@@ -1,0 +1,794 @@
+[07-Oct-2023 12:58:38 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[07-Oct-2023 13:01:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[07-Oct-2023 13:01:38 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[07-Oct-2023 19:56:04 Asia/Kolkata] PHP Fatal error:  Uncaught DivisionByZeroError: Division by zero in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php:8
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php(145): calculatePercentage()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php on line 8
+[07-Oct-2023 19:57:59 Asia/Kolkata] PHP Fatal error:  Uncaught DivisionByZeroError: Division by zero in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php:8
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php(147): calculatePercentage()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php on line 8
+[07-Oct-2023 19:59:35 Asia/Kolkata] PHP Fatal error:  Uncaught DivisionByZeroError: Division by zero in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php:8
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php(147): calculatePercentage()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php on line 8
+[07-Oct-2023 19:59:50 Asia/Kolkata] PHP Fatal error:  Uncaught DivisionByZeroError: Division by zero in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php:8
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php(146): calculatePercentage()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php on line 8
+[09-Oct-2023 10:35:54 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/drpanda.h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/profile.php on line 15
+[09-Oct-2023 07:36:15 UTC] PHP Warning:  Undefined global variable $_SESSION in /home/s5furp1zjab8/public_html/drpanda.h360.in/Specialization.php on line 60
+[09-Oct-2023 07:36:15 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/s5furp1zjab8/public_html/drpanda.h360.in/Specialization.php on line 60
+[09-Oct-2023 07:36:15 UTC] PHP Warning:  Undefined global variable $_SESSION in /home/s5furp1zjab8/public_html/drpanda.h360.in/Specialization.php on line 61
+[09-Oct-2023 07:36:15 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/s5furp1zjab8/public_html/drpanda.h360.in/Specialization.php on line 61
+[09-Oct-2023 07:36:15 UTC] PHP Warning:  Undefined global variable $_SESSION in /home/s5furp1zjab8/public_html/drpanda.h360.in/Specialization.php on line 62
+[09-Oct-2023 07:36:15 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/s5furp1zjab8/public_html/drpanda.h360.in/Specialization.php on line 62
+[09-Oct-2023 13:26:56 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:27:51 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:28:30 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:29:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:32:18 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:32:30 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:32:30 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:32:30 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:32:30 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:32:30 Asia/Kolkata] PHP Warning:  Undefined variable $SessionOrgId in /home/s5furp1zjab8/public_html/drpanda.h360.in/dashboard.php on line 398
+[09-Oct-2023 13:32:31 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:32:31 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:32:31 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:32:31 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:32:31 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:32:31 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:32:45 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:32:45 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:32:45 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:32:45 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:33:17 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:33:17 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:17 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:17 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:33:17 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:33:17 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:33:25 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:33:25 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:25 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:25 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:33:36 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:33:36 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:36 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:36 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:33:36 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:33:36 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:33:39 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:33:39 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:39 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:33:39 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:34:29 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:34:29 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:34:29 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:34:29 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:34:30 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:34:30 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:34:30 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:34:30 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:34:30 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:34:30 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:34:48 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:34:48 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:34:48 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:34:48 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:35:01 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:35:01 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:35:01 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:35:01 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:35:01 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:35:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:36:00 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:36:00 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:36:00 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:36:00 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:36:00 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:36:00 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:64
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(64): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:37:53 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:37:53 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:37:53 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:37:53 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:37:53 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:37:53 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:64
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(64): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:38:16 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:38:16 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:38:16 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:38:16 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:38:16 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:38:16 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:63
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(63): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 63
+[09-Oct-2023 13:38:44 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:38:44 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:38:44 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:38:44 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:38:44 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:38:44 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:64
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(64): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:38:57 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:38:57 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:38:57 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:38:57 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:38:57 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:38:57 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:64
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(64): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:39:00 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:39:00 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:39:00 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:39:00 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:39:00 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:39:00 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:64
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(64): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 64
+[09-Oct-2023 13:39:12 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:39:12 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:39:12 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:39:12 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:39:12 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 62
+[09-Oct-2023 13:39:12 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:62
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(62): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 62
+[09-Oct-2023 13:39:50 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:39:50 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:39:50 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:39:50 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 13:40:39 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 3
+[09-Oct-2023 13:40:39 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:40:39 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 32
+[09-Oct-2023 13:40:39 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/header.php on line 157
+[09-Oct-2023 15:20:18 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 176
+[09-Oct-2023 16:32:44 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 176
+[09-Oct-2023 18:38:04 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 176
+[09-Oct-2023 18:38:05 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/drpanda.h360.in/AllPatients.php on line 176
+[13-Oct-2023 19:14:44 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:149
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(149): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 149
+[13-Oct-2023 19:15:18 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:149
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(149): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 149
+[13-Oct-2023 19:15:48 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:149
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(149): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 149
+[13-Oct-2023 19:18:05 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:18:05 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:18:05 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:18:05 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:18:05 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray1 in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 149
+[13-Oct-2023 19:18:05 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:149
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(149): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 149
+[13-Oct-2023 19:19:01 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:19:01 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:19:01 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:19:01 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:19:01 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray1 in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 152
+[13-Oct-2023 19:19:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:152
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(152): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 152
+[13-Oct-2023 19:19:22 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:19:22 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:19:22 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:19:22 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:19:22 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray1 in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 150
+[13-Oct-2023 19:19:22 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:150
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(150): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 150
+[13-Oct-2023 19:19:48 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:19:48 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:19:48 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:19:48 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:19:48 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray1 in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 150
+[13-Oct-2023 19:19:48 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:150
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(150): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 150
+[13-Oct-2023 19:20:12 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:20:12 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:20:12 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:20:12 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:20:12 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray1 in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 153
+[13-Oct-2023 19:20:12 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 153
+[13-Oct-2023 19:22:03 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:22:03 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:22:03 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:22:03 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:22:03 Asia/Kolkata] PHP Warning:  Undefined variable $PatientNamesArray1 in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 150
+[13-Oct-2023 19:22:03 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/prescription.php:150
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/prescription.php(150): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/prescription.php on line 150
+[13-Oct-2023 19:23:52 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:23:52 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:23:52 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:23:52 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:24:09 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:24:09 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:24:09 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:24:09 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:24:49 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:24:49 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:24:49 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:24:49 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:28:18 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:28:18 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:28:18 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:28:18 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:29:10 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:29:10 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:29:10 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:29:10 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:32:19 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:32:19 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:32:19 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:32:19 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:32:22 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:32:22 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:32:22 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:32:22 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 19:34:55 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 19:34:55 Asia/Kolkata] PHP Warning:  Undefined variable $ProfileData in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:34:55 Asia/Kolkata] PHP Warning:  Attempt to read property "image_url" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 32
+[13-Oct-2023 19:34:55 Asia/Kolkata] PHP Warning:  Attempt to read property "organization_name" on null in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 157
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "security_id" in /home/s5furp1zjab8/public_html/h360.in/config/functions.php on line 5
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "org_id" in /home/s5furp1zjab8/public_html/h360.in/config/functions.php on line 14
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "org_id" in /home/s5furp1zjab8/public_html/h360.in/config/functions.php on line 22
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 3
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "security_id" in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 5
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "role_id" in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 6
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "org_id" in /home/s5furp1zjab8/public_html/h360.in/ajax/header.php on line 7
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "security_id" in /home/s5furp1zjab8/public_html/h360.in/AppointmentOnline.php on line 145
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "role_id" in /home/s5furp1zjab8/public_html/h360.in/AppointmentOnline.php on line 146
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "org_id" in /home/s5furp1zjab8/public_html/h360.in/AppointmentOnline.php on line 147
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "security_id" in /home/s5furp1zjab8/public_html/h360.in/AppointmentOnline.php on line 352
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "role_id" in /home/s5furp1zjab8/public_html/h360.in/AppointmentOnline.php on line 353
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined array key "org_id" in /home/s5furp1zjab8/public_html/h360.in/AppointmentOnline.php on line 354
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined variable $color in /home/s5furp1zjab8/public_html/h360.in/index.php on line 76
+[13-Oct-2023 20:04:14 Asia/Kolkata] PHP Warning:  Undefined variable $message in /home/s5furp1zjab8/public_html/h360.in/index.php on line 76
+[14-Oct-2023 12:54:26 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[14-Oct-2023 17:29:33 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[14-Oct-2023 17:29:58 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[14-Oct-2023 17:30:10 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[14-Oct-2023 17:30:33 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[14-Oct-2023 17:30:41 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 09:11:03 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:11:32 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:13:26 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:14:15 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:14:49 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:14:56 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:15:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:22:58 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:24:29 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:25:49 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:26:21 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:28:02 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:28:14 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:28:27 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:28:40 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[16-Oct-2023 18:30:26 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 09:46:43 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 09:58:16 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:19:41 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:21:36 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:23:42 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:24:33 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:26:46 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:27:18 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:27:49 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:45:17 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 12:45:54 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 14:30:05 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 14:32:47 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[17-Oct-2023 14:51:46 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: array_unique(): Argument #1 ($array) must be of type array, null given in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php:176
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/AllPatients.php(176): array_unique()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/AllPatients.php on line 176
+[03-Nov-2023 16:34:07 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:20 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:50 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:51 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/config/functions.php(2): require_once('/home/s5furp1zj...')
+#2 /home/s5furp1zjab8/public_html/h360.in/ajax/header.php(2): require_once('/home/s5furp1zj...')
+#3 /home/s5furp1zjab8/public_html/h360.in/dashboard.php(2): require_once('/home/s5furp1zj...')
+#4 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:53 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:55 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:56 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:57 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/config/functions.php(2): require_once('/home/s5furp1zj...')
+#2 /home/s5furp1zjab8/public_html/h360.in/ajax/header.php(2): require_once('/home/s5furp1zj...')
+#3 /home/s5furp1zjab8/public_html/h360.in/dashboard.php(2): require_once('/home/s5furp1zj...')
+#4 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:57 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:34:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:35:00 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:35:00 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:35:00 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[03-Nov-2023 16:35:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[22-Nov-2023 15:21:45 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[29-Dec-2023 06:18:49 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[29-Dec-2023 19:33:19 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[31-Jan-2024 00:14:43 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[02-Feb-2024 09:25:42 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[03-Feb-2024 03:25:39 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[06-Feb-2024 05:16:27 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[07-Feb-2024 18:53:27 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[08-Feb-2024 05:10:16 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[07-Feb-2024 23:44:17 UTC] PHP Warning:  require_once(../../config/config.php): Failed to open stream: No such file or directory in /home/s5furp1zjab8/public_html/h360.in/message.php on line 4
+[07-Feb-2024 23:44:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/config.php' (include_path='.:/opt/alt/php81/usr/share/pear:/opt/alt/php81/usr/share/php:/usr/share/pear:/usr/share/php') in /home/s5furp1zjab8/public_html/h360.in/message.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/message.php on line 4
+[10-Feb-2024 02:48:26 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[10-Feb-2024 02:48:42 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[10-Feb-2024 10:30:30 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[20-Feb-2024 04:13:21 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[20-Feb-2024 10:29:08 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[25-Feb-2024 11:30:40 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[26-Feb-2024 23:40:00 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[11-Jul-2024 08:23:48 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9
+[30-Sep-2024 18:17:40 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[04-Oct-2024 03:07:59 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/profile.php:15
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/profile.php(15): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/profile.php on line 15
+[16-Dec-2024 22:10:31 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'vulcantechsroot'@'localhost' (using password: YES) in /home/s5furp1zjab8/public_html/h360.in/config/config.php:9
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/config/config.php(9): mysqli_connect()
+#1 /home/s5furp1zjab8/public_html/h360.in/index.php(2): require_once('/home/s5furp1zj...')
+#2 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/config/config.php on line 9

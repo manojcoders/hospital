@@ -1,0 +1,5 @@
+All Pateints Reports 
+  1.prescripition view doctors name invisible.
+  2.Consultants doctor name and fee and rupees in words 
+  3.test groups
+  5.doctor time slot message view id

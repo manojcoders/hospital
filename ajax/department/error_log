@@ -1,0 +1,80 @@
+[11-Oct-2023 16:03:17 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[11-Oct-2023 16:03:21 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[11-Oct-2023 16:04:27 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:31:51 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:32:22 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:32:34 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:33:09 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:33:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:33:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:33:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:33:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:33:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:44:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:54:05 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:55:19 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
+[13-Oct-2023 09:57:11 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php:47
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php(47): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/department/AddModifyDepartments.php on line 47
