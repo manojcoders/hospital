@@ -183,9 +183,9 @@ require_once("ajax/header.php");
                                             <div class="card shadow-none">
                                                 <div class="card-body">
                                                     <div class="row">
-                                                        <div class="form-group col-lg-9">
+                                                        <div class="form-group col-lg-12">
                                                             <div class="row" style="margin-left: 2px;">
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="patientId"> Name <span id="patient" class="text-danger">*</span> </label>
                                                                     <select class="form-control form-select patientIdName" name="patientIdName" id="patientIdName" onchange="GetNameByIds()">
                                                                         <option value="">Select Name</option>
@@ -235,7 +235,7 @@ require_once("ajax/header.php");
                                                                         ?>
                                                                     </select>
                                                                 </div>
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="patientId"> Id <span id="patient" class="text-danger">*</span> </label>
                                                                     <select class="form-control form-select patientId" name="patientId" id="patientId" onchange="GetNameByAgeGender()">
                                                                         <option value="">Select Id</option>
@@ -287,7 +287,7 @@ require_once("ajax/header.php");
                                                                         ?>
                                                                     </select>
                                                                 </div>
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="appoint_register_id"> Appointment Id <span id="patient" class="text-danger">*</span></label>
                                                                         <select class="form-control form-select appoint_register_id " name="appoint_register_id" id="appoint_register_id">
                                                                             <option value="">Select Appointment Ids</option>
@@ -327,13 +327,13 @@ require_once("ajax/header.php");
                                                                             ?>
                                                                         </select>
                                                                 </div>
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="age"> Age <span id="patient" class="text-danger">*</span> </label>
                                                                     <input class="form-control" name="age" id="age" value="">
                                                                 </div>
                                                             </div>
                                                             <div class="row mt-3" style="margin-left: 0px;">
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="menu_web_url" style="margin: 4px; margin-left: 20px;"> Gender <span class="text-danger">*</span></label>
                                                                     <div class="" style="margin: 5px; margin-left: 20px;">
                                                                         <input  type="radio" name="gender" id="male" value="Male" /> 
@@ -342,7 +342,7 @@ require_once("ajax/header.php");
                                                                         <input type="radio" name="gender" id="others"  value="Others"  /> Others </br>
                                                                     </div>
                                                                 </div>
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <input type="hidden" name="dept_id" id="dept_id">
                                                                     <label for="menu_web_url">RX Groups</label>
                                                                     <select class="form-control form-select RX_Group" name="RX_Group_Id" id="RX_Group_Id" >
@@ -359,7 +359,7 @@ require_once("ajax/header.php");
                                                                             <?php } ?>
                                                                     </select> 
                                                                 </div>
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <input type="hidden" name="dept_id" id="dept_id">
                                                                     <label for="menu_web_url">Test Groups</label>
                                                                     <select class="form-control form-select " name="test_group_id" id="test_group_id" onchange="GetAutoTest()">
@@ -376,7 +376,7 @@ require_once("ajax/header.php");
                                                                             <?php } ?>
                                                                     </select> 
                                                                 </div>
-                                                                <div class="form-group col-lg-3 col-sm-12">
+                                                                <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="test_name"> Test Name <span class="text-danger">*</span> </label>
                                                                     <select class="form-control form-select tests" name="tests[]" id="tests" multiple>
                                                                         <?php
@@ -393,9 +393,75 @@ require_once("ajax/header.php");
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="form-group col-lg-2">
-                                                            <label>Patient Vitals</label>
-                                                            <textarea name="patientvitals" id="patientvitals" class="form-controlnew"  placeholder="Enter Vitals"  style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea>
+                                                    </div>
+                                                    <div class="row align-items-start g-3">
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group mt-4">
+                                                                <label>Chief Complaint</label></br>
+                                                                <textarea name="chiefcomplaint" id="chiefcomplaint" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group mt-4">
+                                                                <label>Past History</label></br>
+                                                                <textarea name="pasthistory" id="pasthistory" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group mt-4">
+                                                                <label>Systemic Examination /Other Findings</label></br>
+                                                                <textarea name="systematicexam" id="systematicexam" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row align-items-start g-3">
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group mt-4">
+                                                                <label>Previous Investigations</label></br>
+                                                                <textarea name="previousinv" id="previousinv" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group mt-4">
+                                                                <label>Review</label></br>
+                                                                <textarea name="review" id="review" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="form-group mt-4">
+                                                                <label>Remarks</label></br>
+                                                                <textarea name="remarks" id="remarks" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea>
+                                                                <div class="mt-3" name="testdetails" id="testdetails" ></div> 
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row align-items-start px-3">
+                                                        <div class="col-lg-10">
+                                                            <div class="form-group mt-4">
+                                                                <label>Transfer/Shiftout/Discharge Details</label>
+                                                                <div class="d-flex flex-wrap pt-3">
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="opDischarge" value="OP Discharge">
+                                                                        <label class="form-check-label" for="opDischarge">OP Discharge</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="advisedAdmission" value="Advised admission">
+                                                                        <label class="form-check-label" for="advisedAdmission">Advised admission</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="refusedAdmission" value="Refused admission">
+                                                                        <label class="form-check-label" for="refusedAdmission">Refused admission</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="crossConsultations" value="Cross Consultations">
+                                                                        <label class="form-check-label" for="crossConsultations">Cross Consultations</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="reviewWithReports" value="Review with Reports">
+                                                                        <label class="form-check-label" for="reviewWithReports">Review with Reports</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                     <!-- Add Button -->
@@ -405,59 +471,51 @@ require_once("ajax/header.php");
                                                         </a>
                                                     </div>
                                                     <div class="row align-items-start g-3">
-                                                        <!-- Left Side: Textarea -->
-                                                        <div class="col-lg-4">
-                                                            <div class="form-group mt-4">
-                                                                <label>Notes</label></br>
-                                                                <textarea name="note" id="note" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea>
-                                                                <div class="mt-3" name="testdetails" id="testdetails" ></div> 
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-8">
+                                                        <div class="col-lg-12">
                                                             <div class="adding-new-record card-body">
                                                                 <div class="row g-3">
-                                                                    <div class="col-lg-3">
+                                                                    <div class="col-lg-3 col-md-3">
                                                                         <label for="type">Medicine Type</label>
                                                                         <select class="form-control form-select type" name="type[]" id="type">
                                                                             <option value="">Select Type</option>
                                                                         </select>
                                                                     </div>
 
-                                                                    <div class="col-lg-3">
+                                                                    <div class="col-lg-3 col-md-3">
                                                                         <label for="drugName">Medicine</label>
                                                                         <select class="form-control form-select medicine" name="drugName[]" id="drugName">
                                                                             <option value="">Select Medicine</option>
                                                                         </select>
                                                                     </div>
 
-                                                                    <div class="col-lg-3">
+                                                                    <div class="col-lg-3 col-md-3">
                                                                         <label for="unit">Unit</label>
                                                                         <select class="form-control form-select unit" name="unit[]" id="unit">
                                                                             <option value="">Select Unit</option>
                                                                         </select>
                                                                     </div>
 
-                                                                    <div class="col-lg-3">
+                                                                    <div class="col-lg-3 col-md-3">
                                                                         <label for="quantity">Quantity</label>
                                                                         <input class="form-control" name="quantity[]" id="quantity">
                                                                         <span id="lblError2" style="color: gray"></span>
                                                                     </div>
 
-                                                                    <div class="col-lg-6">
+                                                                    <div class="col-lg-6 col-md-6">
                                                                         <label for="dosagetime">Dosage and Time</label>
                                                                         <select class="form-control form-select dosagetime" name="dosagetime[]" id="dosagetime">
                                                                             <option value="">Select Dosage Time</option>
                                                                         </select>
                                                                     </div>
 
-                                                                    <div class="col-lg-3">
+                                                                    <div class="col-lg-3 col-md-3">
                                                                         <label for="frequency">Frequency <span class="text-danger">*</span></label>
                                                                         <select class="form-control form-select frequency" name="frequency[]" id="frequency">
                                                                             <option value="">Select Frequency</option>
                                                                         </select>
                                                                     </div>
 
-                                                                    <div class="col-lg-3">
+                                                                    <div class="col-lg-3 col-md-3">
                                                                         <label for="duration">Duration <span class="text-danger">*</span></label>
                                                                         <input class="form-control" name="duration[]" id="duration">
                                                                         <span id="lblError3" style="color: gray"></span>
@@ -466,9 +524,24 @@ require_once("ajax/header.php");
                                                             </div>
                                                         </div> <!-- Row Ends -->
                                                     </div>
-                                                    <div class="row">
-                                                        <label>Additional Notes</label>
-                                                        <textarea name="additionalnote" id="additionalnote" class="form-controlnew" placeholder="Enter notes"  style="height:auto;resize: both;overflow: hidden;"></textarea>
+                                                    <div class="row align-items-start ms-3">
+                                                        <div class="col-lg-8 ">
+                                                            <div class="form-group mt-4">
+                                                                <label for="reviewAfter">Review After</label>
+                                                                <div class="d-flex">
+                                                                    <input type="number" id="reviewAfterDays" class="form-control me-2" placeholder="Enter days" value="">(OR) 
+                                                                    <input type="date" id="reviewAfterDate" class="form-control" value="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row align-items-start g-3">
+                                                        <div class="col-lg-8">
+                                                            <div class="form-group mt-4">
+                                                                <label>Instructions</label>
+                                                                <textarea name="instructions" id="instructions" class="form-controlnew" placeholder="Enter instructions"  style="height:auto;resize: both;overflow: hidden;"></textarea>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
