@@ -86,7 +86,7 @@ require_once("ajax/header.php");
                                 </div>
                         <div class="adding-new-record card-body">
                             <div class="row ">
-                                <div class="form-group col-lg-3 col-sm-12">
+                                <div class="form-group col-lg-6 col-sm-12">
                                     <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>
                                     <select class="form-control form-select medicine"  name="medicine[]" id="medicine" >
                                     </select>
@@ -101,7 +101,12 @@ require_once("ajax/header.php");
                                     <select class="form-control form-select unit" name="unit[]" id="unit" >
                                     </select>
                                 </div>
-                                <div class="form-group col-lg-3 col-sm-12 ">
+                                <div class="form-group col-lg-6 col-sm-12 ">
+                                    <label for="dose_d"> Dosage  <span class="text-danger">*</span> </label>
+                                    <select class="form-control form-select dosage" name="dosage[]" id="dosage" >
+                                    </select>
+                                </div>
+                                <!--<div class="form-group col-lg-3 col-sm-12 ">
                                 <label for="dosage"> Dosage <span class="text-danger">*</span> </label>
                                     <select class="form-control form-select dosage" name="dosage[]" id="dosage" >
                                     </select>
@@ -115,7 +120,7 @@ require_once("ajax/header.php");
                                     <label for="time"> Time <span class="text-danger">*</span> </label>
                                     <select class="form-control form-select time" name="time[]" id="time" >
                                     </select>
-                                </div>
+                                </div>-->
                                 <div class="form-group col-lg-3 col-sm-12">
                                     <label for="frequency">  Frequency <span class="text-danger">*</span> </label>
                                     <select class="form-control form-select frequency"  name="frequency[]" id="frequency" >
@@ -177,15 +182,15 @@ $("document").ready(function() {
     $('.type').select2();
     $('.unit').select2();
     $('.dosage').select2();
-    $('.time').select2();
+    //$('.time').select2();
     $('.frequency').select2();
     getRxGroup();
     getMedicine('');
     getMedicineType('');
     getMedicineUnit('');
     getDosages('');
-    getInTake('');
-    getTimes('');
+    //getInTake('');
+    //getTimes('');
     getFrequency('');
     getDuration('');
     getQuantity('');
@@ -360,7 +365,7 @@ function getDosages(id, value=null) {
         success: function(data) {
             var optionData = '<option value=""> Select Dosage </option>';
             $.each(data, function(key, val) {
-                optionData += '<option value="' + val.dosage_id + '"> ' + val.dosages + ' </option>';
+                optionData += '<option value="' + val.doseandtime_id + '"> ' + val.dose_schedule + ' </option>';
             });
             $("#dosage" + id).html(optionData);
             // console.log(data);
@@ -547,7 +552,7 @@ $("#FormId").submit(function() {
         dosage.push($(this).val());
     });
 
-    var when = [];
+    /*var when = [];
     $("select[name='when[]']").each(function() {
         when.push($(this).val());
     });
@@ -555,7 +560,7 @@ $("#FormId").submit(function() {
     var time = [];
     $("select[name='time[]']").each(function() {
         time.push($(this).val());
-    });
+    });*/
 
     var frequency = [];
     $("select[name='frequency[]']").each(function() {
@@ -610,7 +615,7 @@ $("#FormId").submit(function() {
 
         }
 
-    let when_elements = document.getElementsByName("when[]");
+    /*let when_elements = document.getElementsByName("when[]");
         for (var i = 0; i < when_elements.length; i++) {
         var when_val = when_elements[i].value;
 
@@ -629,16 +634,16 @@ $("#FormId").submit(function() {
                 swal('warning', 'Please Select Time!', 'warning');
                 return;
             }
-        }
+        }*/
 
     let frequency_elements = document.getElementsByName("frequency[]");
         for (var i = 0; i < frequency_elements.length; i++) {
         var frequency_val = frequency_elements[i].value;
             
-                if(frequency_val == "" ) {
-                    swal('warning', 'Please Select frequency !', 'warning');
-                    return;
-                }
+            if(frequency_val == "" ) {
+                swal('warning', 'Please Select frequency !', 'warning');
+                return;
+             }
         }
 
 
@@ -689,8 +694,8 @@ for (var i = 0; i < quantity_element.length; i++) {
         subitem['type'] = type;
         subitem['unit'] = unit;
         subitem['dosage'] = dosage;
-        subitem['when'] = when;
-        subitem['time'] = time;
+        //subitem['when'] = when;
+        //subitem['time'] = time;
         subitem['frequency'] = frequency;
         subitem['duration'] = duration_array;
         subitem['quantity'] = quantity_array;
@@ -817,7 +822,7 @@ function deleteMedicine(rx_group_id,rx_group_name) {
                 <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
             </div>\
             <div class="row ">\
-                <div class="form-group col-lg-3 col-sm-12">\
+                <div class="form-group col-lg-6 col-sm-12">\
                     <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>\
                     <select class="form-control form-select medicine"  name="medicine[]" id="medicine' + NewInputsCount + '" >\
                     </select>\
@@ -832,21 +837,11 @@ function deleteMedicine(rx_group_id,rx_group_name) {
                     <select class="form-control form-select unit" name="unit[]" id="unit' + NewInputsCount + '" >\
                     </select>\
                 </div>\
-                <div class="form-group col-lg-3 col-sm-12 ">\
+                <div class="form-group col-lg-6 col-sm-12 ">\
                 <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
                     <select class="form-control form-select" name="dosage[]" id="dosage' + NewInputsCount + '" >\
                     </select>\
                 </div> \
-                <div class="form-group col-lg-3 col-sm-12 ">\
-                    <label for="when"> In-take-period <span class="text-danger">*</span> </label>\
-                    <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '" multiple>\
-                    </select>\
-                </div>\
-                <div class="form-group col-lg-3 col-sm-12 ">\
-                    <label for="time"> Time <span class="text-danger">*</span> </label>\
-                    <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '" >\
-                    </select>\
-                </div>\
                 <div class="form-group col-lg-3 col-sm-12">\
                     <label for="frequency">  Frequency <span class="text-danger">*</span> </label>\
                     <select class="form-control form-select"  name="frequency[]" id="frequency' + NewInputsCount + '" >\
@@ -869,8 +864,8 @@ function deleteMedicine(rx_group_id,rx_group_name) {
         getMedicineType(NewInputsCount);
         getMedicineUnit(NewInputsCount);
         getDosages(NewInputsCount);
-        getInTake(NewInputsCount);
-        getTimes(NewInputsCount);
+        //getInTake(NewInputsCount);
+        //getTimes(NewInputsCount);
         getFrequency(NewInputsCount);
         durartin(NewInputsCount);
         quantity(NewInputsCount);
@@ -899,7 +894,7 @@ function getPresRx(rx_group_id) {
                     <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
                 </div>\
                 <div class="row ">\
-                    <div class="form-group col-lg-3 col-sm-12">\
+                    <div class="form-group col-lg-6 col-sm-12">\
                         <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>\
                         <select class="form-control form-select medicine"  name="medicine[]" id="medicine' + NewInputsCount + '" >\
                         </select>\
@@ -914,21 +909,11 @@ function getPresRx(rx_group_id) {
                         <select class="form-control form-select unit" name="unit[]" id="unit' + NewInputsCount + '" >\
                         </select>\
                     </div>\
-                    <div class="form-group col-lg-3 col-sm-12 ">\
+                    <div class="form-group col-lg-6 col-sm-12 ">\
                     <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
                         <select class="form-control form-select" name="dosage[]" id="dosage' + NewInputsCount + '" >\
                         </select>\
                     </div> \
-                    <div class="form-group col-lg-3 col-sm-12 ">\
-                        <label for="when"> In-take-period <span class="text-danger">*</span> </label>\
-                        <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '" multiple>\
-                        </select>\
-                    </div>\
-                    <div class="form-group col-lg-3 col-sm-12 ">\
-                        <label for="time"> Time <span class="text-danger">*</span> </label>\
-                        <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '" >\
-                        </select>\
-                    </div>\
                     <div class="form-group col-lg-3 col-sm-12">\
                         <label for="frequency">  Frequency <span class="text-danger">*</span> </label>\
                         <select class="form-control form-select"  name="frequency[]" id="frequency' + NewInputsCount + '" >\
@@ -947,13 +932,13 @@ function getPresRx(rx_group_id) {
                         <textarea class="form-control w-100"  name="notes[]"  id="notes' + NewInputsCount + '" value=""></textarea>\
                     </div>\
                 </div>'); 
-                $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
+                $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
                 getMedicine(NewInputsCount, val.medicine_name);
                 getMedicineType(NewInputsCount, val.medicine_type);
                 getMedicineUnit(NewInputsCount, val.unit);
                 getDosages(NewInputsCount, val.dosage);
-                getInTake(NewInputsCount, val.in_time_period);
-                getTimes(NewInputsCount, val.timing);
+                //getInTake(NewInputsCount, val.in_time_period);
+                //getTimes(NewInputsCount, val.timing);
                 getFrequency(NewInputsCount, val.frequency);
                 getDuration(NewInputsCount, val.duration);
                 getQuantity(NewInputsCount, val.quantity);
@@ -985,7 +970,7 @@ $(document).on('click', '.add-more-form', function () {
             <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
         </div>\
         <div class="row ">\
-            <div class="form-group col-lg-3 col-sm-12">\
+            <div class="form-group col-lg-6 col-sm-12">\
                 <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>\
                 <select class="form-control form-select medicine"  name="medicine[]" id="medicine' + NewInputsCount + '" >\
                 </select>\
@@ -1000,21 +985,11 @@ $(document).on('click', '.add-more-form', function () {
                 <select class="form-control form-select unit" name="unit[]" id="unit' + NewInputsCount + '" >\
                 </select>\
             </div>\
-            <div class="form-group col-lg-3 col-sm-12 ">\
+            <div class="form-group col-lg-6 col-sm-12 ">\
             <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
                 <select class="form-control form-select" name="dosage[]" id="dosage' + NewInputsCount + '" >\
                 </select>\
             </div> \
-            <div class="form-group col-lg-3 col-sm-12 ">\
-                <label for="when"> In-take-period <span class="text-danger">*</span> </label>\
-                <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '" multiple>\
-                </select>\
-            </div>\
-            <div class="form-group col-lg-3 col-sm-12 ">\
-                <label for="time"> Time <span class="text-danger">*</span> </label>\
-                <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '" >\
-                </select>\
-            </div>\
             <div class="form-group col-lg-3 col-sm-12">\
                 <label for="frequency">  Frequency <span class="text-danger">*</span> </label>\
                 <select class="form-control form-select"  name="frequency[]" id="frequency' + NewInputsCount + '" >\
@@ -1034,13 +1009,13 @@ $(document).on('click', '.add-more-form', function () {
             </div>\
         </div>');
         // getRxGroup();
-        $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
+        $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
         getMedicine(NewInputsCount);
         getMedicineType(NewInputsCount);
         getMedicineUnit(NewInputsCount);
         getDosages(NewInputsCount);
-        getInTake(NewInputsCount);
-        getTimes(NewInputsCount);
+        //getInTake(NewInputsCount);
+        //getTimes(NewInputsCount);
         getFrequency(NewInputsCount);
         durartin(NewInputsCount);
         quantity(NewInputsCount);
