@@ -1,0 +1,74 @@
+<?php
+require_once("../../config/functions.php");
+    $SessionUserId = $_SESSION['security_id'];
+    $SessionRoleId = $_SESSION['role_id'];
+    $SessionOrgId = $_SESSION['org_id'];
+
+$msg = 0;
+$doseandtime_id = $_POST['doseandtime_id'];
+$dosage = $_POST['dosage'];
+$Intake_period = $_POST['Intake_period'];
+$time = $_POST['time'];
+$dosage_combination = $_POST['dosage_combination'];
+$organizations = $_POST['organizations'];
+
+if($dosage != "" && $Intake_period != "" && $time != "") {
+
+    if($doseandtime_id !="") {
+        if($SessionUserId == "1"){
+            $getAdminDoctor = mysqli_query($conn, "SELECT dose_id,intake_time_id FROM dosageandtime WHERE dose_id='$dosage' AND  intake_time_id='$Intake_period' AND status='1' AND modified_by='$SessionUserId' AND doseandtime_id!='$doseandtime_id' AND org_id='$organizations'") or die(mysqli_error($conn));
+        }else{
+            $getAdminDoctor = mysqli_query($conn, "SELECT dose_id,intake_time_id FROM dosageandtime WHERE dose_id='$dosage' AND  intake_time_id='$Intake_period' AND  status='1' AND modified_by='$SessionUserId' AND org_id='$SessionOrgId' AND doseandtime_id!='$doseandtime_id'") or die(mysqli_error($conn));
+        }
+
+        $result=mysqli_num_rows($getAdminDoctor);
+        if ($result > 0) {  
+            $msg = 3;
+        }else{
+            if($SessionUserId == "1"){
+                if($organizations != ""){
+                    $UpdateMenuData = mysqli_query($conn, "UPDATE dosageandtime SET dose_id='$dosage', intake_time_id='$Intake_period', dose_schedule='$dosage_combination',modified_by='$SessionUserId',org_id='$organizations' WHERE doseandtime_id='$doseandtime_id'") or die(mysqli_error($conn));
+                    if($UpdateMenuData) {
+                        $msg = 2;
+                    }
+                }
+            } else{
+                $UpdateMenuData = mysqli_query($conn, "UPDATE dosageandtime SET dose_id='$dosage', intake_time_id='$Intake_period', dose_schedule='$dosage_combination',modified_by='$SessionUserId' WHERE doseandtime_id='$doseandtime_id'") or die(mysqli_error($conn));
+                if($UpdateMenuData) {
+                    $msg = 2;
+                }
+            }
+        }
+    } else {
+        if($SessionUserId == "1"){
+            $getAdminDoctor = mysqli_query($conn, "SELECT dose_id,intake_time_id FROM dosageandtime WHERE dose_id='$dosage' AND  intake_time_id='$Intake_period' AND status='1' AND org_id='$organizations' ") or die(mysqli_error($conn));
+            $result=mysqli_num_rows($getAdminDoctor);
+        }else{
+            $getAdminDoctor = mysqli_query($conn, "SELECT dose_id,intake_time_id FROM dosageandtime WHERE dose_id='$dosage' AND  intake_time_id='$Intake_period' AND status='1' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
+            $result=mysqli_num_rows($getAdminDoctor);
+        }
+       
+        if ($result > 0) {
+            $msg = 3;
+        }else{
+            if($SessionUserId == "1"){
+                if($organizations != ""){
+                    $InserMenuData = mysqli_query($conn, "INSERT INTO dosageandtime(dose_id, intake_time_id, dose_schedule,org_id, status,created_by, modified_by) VALUES ('$dosage', '$Intake_period', '$dosage_combination','$organizations','1','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
+                    if($InserMenuData) {
+                        $msg = 1;
+                    }
+                }
+            } else{
+                if($SessionOrgId != ""){
+                    $InserMenuData = mysqli_query($conn, "INSERT INTO dosageandtime(dose_id, intake_time_id, dose_schedule,org_id, status,created_by, modified_by) VALUES ('$dosage', '$Intake_period', '$dosage_combination','$SessionOrgId','1','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
+                    if($InserMenuData) {
+                        $msg = 1;
+                    }
+                }
+            }
+        }
+    }
+}else{
+    echo "0";
+}
+echo $msg;
