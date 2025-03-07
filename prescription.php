@@ -3,6 +3,9 @@ require_once("ajax/header.php");
 ?>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <style>
 
     .btn-group, .btn-group-vertical {
@@ -27,7 +30,6 @@ require_once("ajax/header.php");
 
 .col-lg-4 {
     width: 31.333333%;
-    margin-left: 18px;
 }
 
 .form-group {
@@ -67,15 +69,7 @@ require_once("ajax/header.php");
             <li class="breadcrumb-item">Doctor Menu</li>
             <li class="breadcrumb-item">Add/Modify Prescription</li>
         </ul>
-        
-        <ul class="breadcrumb breadcrumb-style" >
-            <li class="breadcrumb-item" style="z-index: 1; position: absolute; left: 91%; top: 0;">
-                <div class="form-group">
-                    
-                </div>
-            </li>
-        </ul>
-
+       
         <div class="col-12 col-md-12 col-lg-12">
             <div class="card">
                 <div class="card-header">
@@ -92,7 +86,7 @@ require_once("ajax/header.php");
                                 $GetValue=mysqli_query($conn, "SELECT size_id,size_name FROM pagessize WHERE status='1' AND size_id='$resSize->sizes' ORDER BY size_id ASC") or die(mysqli_error($conn));
                             ?>
                             <input type="hidden" name="size_id" id="size_id" value="<?php echo $resSize->bill_size_id ?>">
-                            <div class="row">
+                            <!--<div class="row">
                                 <div class="form-group col-lg-4 col-sm-12">
                                     <label for="sizes" class=""> Page Size <span class="text-danger">*</span></label>
                                     <select class="form-control form-select " name="sizes" id="sizes" >
@@ -111,9 +105,7 @@ require_once("ajax/header.php");
                                         ?>
                                     </select>
                                 </div>
-                            </div>  
-                            <div class="card mt-5">
-                                <div class="card-body">
+                            </div>-->
                                 <?php
                                     if ($SessionUserId == "1" && $SessionRoleId == "1") {
                                     ?>
@@ -138,7 +130,10 @@ require_once("ajax/header.php");
                                                     <label for="todaydate">Date:</label>
                                                 </div>
                                                 <div class="form-group" style="width: 200px;">
-                                                    <input type="date" name="todaydate" id="todaydate" class="form-control">
+                                                <?php
+                                                $today = date('Y-m-d'); // Get today's date in YYYY-MM-DD format
+                                                ?>
+                                                <input type="date" name="todaydate1" id="todaydate1" class="form-control" value="<?= $today ?>">
                                                 </div>
                                             </div>
                                             <div class="d-flex mt-2 align-items-center">
@@ -163,7 +158,10 @@ require_once("ajax/header.php");
                                                 <label for="todaydate">Date:</label>
                                             </div>
                                             <div class="form-group" style="width: 200px;">
-                                                <input type="date" name="todaydate" id="todaydate" class="form-control">
+                                            <?php
+                                                $today = date('Y-m-d'); // Get today's date in YYYY-MM-DD format
+                                                ?>
+                                                <input type="date" name="todaydate" id="todaydate" class="form-control" value="<?= $today ?>">
                                             </div>
                                         </div>
                                         <div class="d-flex mt-2 align-items-center">
@@ -289,7 +287,7 @@ require_once("ajax/header.php");
                                                                 </div>
                                                                 <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="appoint_register_id"> Appointment Id <span id="patient" class="text-danger">*</span></label>
-                                                                        <select class="form-control form-select appoint_register_id " name="appoint_register_id" id="appoint_register_id">
+                                                                        <select class="form-control form-select appoint_register_id " name="appoint_register_id" id="appoint_register_id" >
                                                                             <option value="">Select Appointment Ids</option>
                                                                             <?php
                                                                                 $AppointmentIdsArray = [];
@@ -335,11 +333,10 @@ require_once("ajax/header.php");
                                                             <div class="row mt-3" style="margin-left: 0px;">
                                                                 <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <label for="menu_web_url" style="margin: 4px; margin-left: 20px;"> Gender <span class="text-danger">*</span></label>
-                                                                    <div class="" style="margin: 5px; margin-left: 20px;">
-                                                                        <input  type="radio" name="gender" id="male" value="Male" /> 
-                                                                        <span style="margin-top: -100px;">Male</span></br>
-                                                                        <input type="radio" name="gender" id="female" value="Female"  /> Female</br>
-                                                                        <input type="radio" name="gender" id="others"  value="Others"  /> Others </br>
+                                                                    <div style="margin: 5px; margin-left: 20px;">
+                                                                        <label for="male"><input type="radio" name="gender" id="male" value="Male"> Male</label>
+                                                                        <label for="female"><input type="radio" name="gender" id="female" value="Female"> Female</label>
+                                                                        <label for="others"><input type="radio" name="gender" id="others" value="Others"> Others</label>
                                                                     </div>
                                                                 </div>
                                                                 <div class="form-group col-lg-3 col-md-3 col-sm-12">
@@ -393,72 +390,153 @@ require_once("ajax/header.php");
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="row align-items-start g-3">
+                                                    </div></br>
+                                                    <div class="row mt-5">
+                                                        <div class="col-md-4 col-lg-4 col-12 mb-2 ms-3">
+                                                            <label for="bpAdult" class="form-label"><strong>BP <i class="fa-solid fa-wheelchair"></i> (mmHg)</strong></label>
+                                                            <div class="d-flex align-items-center">
+                                                                <input type="text" id="bpSitpre" name="bpSitpre" class="form-control " >
+                                                                <span style="font-size:20px;font-weight:bold;" class="mx-2">/</span>
+                                                                <input type="text" id="bpSitpost" name="bpSitpost" class="form-control ">
+                                                            </div>
+                                                            <input type="hidden" name="vital_id" id="vital_id" value="">
+                                                        </div>
+                                                        <div class="col-md-4 col-lg-4 col-12 mb-2">
+                                                            <label for="bpStand" class="form-label"><strong>BP <i class="fa-solid fa-person"></i>(Pediatric) (mmHg)</strong></label>
+                                                            <div class="d-flex align-items-center">
+                                                                <input type="text" id="bpStandpre" name="bpStandpre" class="form-control " >
+                                                                <span style="font-size:20px;font-weight:bold;" class="mx-2">/</span>
+                                                                <input type="text" id="bpStandpost" name="bpStandpost" class="form-control " >
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="weight" class="form-label"><strong>Weight (Kg)</strong></label>
+                                                            <input type="text" id="weight" name="weight" class="form-control" >
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="height" class="form-label"><strong>Height (cm)</strong></label>
+                                                            <input type="text" id="height" name="height" class="form-control" >
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2 ms-3">
+                                                            <label for="grbs" class="form-label"><strong>GRBS (mg/dL)</strong></label>
+                                                            <input type="text" id="grbs" name="grbs" class="form-control">
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="heartRate" class="form-label"><strong>Heart Rate (min)</strong></label>
+                                                            <input type="text" id="heartRate" name="heartRate" class="form-control">
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="temperature" class="form-label"><strong>Temp (°F)</strong></label>
+                                                            <input type="text" id="temperature" name="temperature" class="form-control" >
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="respiration" class="form-label"><strong>Resp (min)</strong></label>
+                                                            <input type="text" id="respiration" name="respiration" class="form-control">
+                                                        </div>
+                                                        <div class="col-md-3 col-lg-3 col-12 mb-2">
+                                                            <label for="spo2" class="form-label"><strong>SP02 (%) (on Room Air)</strong></label>
+                                                            <input type="text" id="spo2" name="spo2" class="form-control" >
+                                                        </div>
+                                                        <div class="col-md-2 col-lg-2 col-12 mb-2 ms-3">
+                                                            <label for="bloodGroup" class="form-label"><strong>Blood Group</strong></label>
+                                                            <select id="bloodGroup" name="bloodGroup" class="form-select">
+                                                                <option value="" disabled selected>--Select--</option>
+                                                                <option value="A+">A+</option>
+                                                                <option value="A-">A-</option>
+                                                                <option value="B+">B+</option>
+                                                                <option value="B-">B-</option>
+                                                                <option value="O+">O+</option>
+                                                                <option value="O-">O-</option>
+                                                                <option value="AB+">AB+</option>
+                                                                <option value="AB-">AB-</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="cpap" class="form-label"><strong>CPAP</strong></label>
+                                                            <input type="text" id="cpap" name="cpap" class="form-control">
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="hfnc" class="form-label"><strong>HFNC</strong></label>
+                                                            <input type="text" id="hfnc" name="hfnc" class="form-control" >
+                                                        </div>
+                                                        <div class="col-md-2 col-md-2 col-lg-2 col-12 mb-2">
+                                                            <label for="vo2" class="form-label"><strong>VO2</strong></label>
+                                                            <input type="text" id="vo2" name="vo2" class="form-control" >
+                                                        </div>
+                                                        <div class="col-md-3 col-md-4 col-lg-3 col-12 mb-2">
+                                                            <label for="bmi" class="form-label"><strong>BMI Value</strong></label>
+                                                            <div class="d-flex align-items-center">
+                                                                <input type="text" id="bmi" name="bmi" class="form-control" >
+                                                                <span class="mx-1" style="font-size:30px;font weight:bold;">-</span>
+                                                                <input type="text" id="bmi1" name="bmi1" class="form-control" >
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12 col-md-12 col-lg-12 col-12 mb-2 ms-3">
+                                                            <label for="overview" class="form-label"><strong>Over-View of Patient</strong></label></br>
+                                                            <textarea name="overview" id="overview" class="form-control" placeholder="Enter notes" style="width:95%;height:auto;resize: vertical;overflow: hidden;"></textarea>
+                                                        </div>
+                                                    </div></br>
+
+                                                    <div class="row align-items-start mt-5" style="margin-left:0px;">
                                                         <div class="col-lg-4">
                                                             <div class="form-group mt-4">
                                                                 <label>Chief Complaint</label></br>
-                                                                <textarea name="chiefcomplaint" id="chiefcomplaint" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                                <textarea name="chiefcomplaint" id="chiefcomplaint" class="form-control" placeholder="Enter notes" style="width:100%;height:auto;resize: vertical;overflow: hidden;"></textarea> 
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-4">
                                                             <div class="form-group mt-4">
                                                                 <label>Past History</label></br>
-                                                                <textarea name="pasthistory" id="pasthistory" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                                <textarea name="pasthistory" id="pasthistory" class="form-control" placeholder="Enter notes" style="width:100%;height:auto;resize: vertical;overflow: hidden;"></textarea> 
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-4">
                                                             <div class="form-group mt-4">
                                                                 <label>Systemic Examination /Other Findings</label></br>
-                                                                <textarea name="systematicexam" id="systematicexam" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                                <textarea name="systematicexam" id="systematicexam" class="form-control" placeholder="Enter notes" style="width:100%;height:auto;resize: vertical;overflow: hidden;"></textarea> 
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row align-items-start g-3">
+                                                    <div class="row align-items-start" style="margin-left:0px;">
                                                         <div class="col-lg-4">
                                                             <div class="form-group mt-4">
                                                                 <label>Previous Investigations</label></br>
-                                                                <textarea name="previousinv" id="previousinv" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                                <textarea name="previousinv" id="previousinv" class="form-control" placeholder="Enter notes" style="width:100%;height:auto;resize: vertical;overflow: hidden;"></textarea> 
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-4">
                                                             <div class="form-group mt-4">
                                                                 <label>Review</label></br>
-                                                                <textarea name="review" id="review" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea> 
+                                                                <textarea name="review" id="review" class="form-control" placeholder="Enter notes" style="width:100%;height:auto;resize: vertical;overflow: hidden;"></textarea> 
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-4">
                                                             <div class="form-group mt-4">
                                                                 <label>Remarks</label></br>
-                                                                <textarea name="remarks" id="remarks" class="form-controlnew" placeholder="Enter notes" style="min-width:300px;height:auto;resize: both;overflow: hidden;"></textarea>
+                                                                <textarea name="remarks" id="remarks" class="form-control" placeholder="Enter notes" style="width:100%;height:auto;resize: vertical;overflow: hidden;"></textarea>
                                                                 <div class="mt-3" name="testdetails" id="testdetails" ></div> 
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row align-items-start px-3">
-                                                        <div class="col-lg-10">
+                                                    <div class="row align-items-start px-3"style="margin-left:0px;">
+                                                        <div class="col-lg-12">
                                                             <div class="form-group mt-4">
                                                                 <label>Transfer/Shiftout/Discharge Details</label>
                                                                 <div class="d-flex flex-wrap pt-3">
                                                                     <div class="form-check">
-                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="opDischarge" value="OP Discharge">
-                                                                        <label class="form-check-label" for="opDischarge">OP Discharge</label>
+                                                                    <label class="form-check-label" for="opDischarge"><input class="mx-2" type="radio" name="transferDetails" id="opDischarge" value="OP Discharge">OP Discharge</label>
                                                                     </div>
                                                                     <div class="form-check">
-                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="advisedAdmission" value="Advised admission">
-                                                                        <label class="form-check-label" for="advisedAdmission">Advised admission</label>
+                                                                    <label class="form-check-label" for="advisedAdmission"><input  class="mx-2" type="radio" name="transferDetails" id="advisedAdmission" value="Advised admission">Advised admission</label>
                                                                     </div>
                                                                     <div class="form-check">
-                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="refusedAdmission" value="Refused admission">
-                                                                        <label class="form-check-label" for="refusedAdmission">Refused admission</label>
+                                                                    <label class="form-check-label" for="refusedAdmission"><input class="mx-2" type="radio" name="transferDetails" id="refusedAdmission" value="Refused admission">Refused admission</label>
                                                                     </div>
                                                                     <div class="form-check">
-                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="crossConsultations" value="Cross Consultations">
-                                                                        <label class="form-check-label" for="crossConsultations">Cross Consultations</label>
+                                                                    <label class="form-check-label" for="crossConsultations"><input class="mx-2" type="radio" name="transferDetails" id="crossConsultations" value="Cross Consultations">Cross Consultations</label>
                                                                     </div>
                                                                     <div class="form-check">
-                                                                        <input class="form-check-input" type="radio" name="transferDetails" id="reviewWithReports" value="Review with Reports">
-                                                                        <label class="form-check-label" for="reviewWithReports">Review with Reports</label>
+                                                                    <label class="form-check-label" for="reviewWithReports"><input class="mx-2" type="radio" name="transferDetails" id="reviewWithReports" value="Review with Reports">Review with Reports</label>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -470,7 +548,7 @@ require_once("ajax/header.php");
                                                             <i class="fas fa-plus"></i>
                                                         </a>
                                                     </div>
-                                                    <div class="row align-items-start g-3">
+                                                    <div class="row align-items-start mt-5">
                                                         <div class="col-lg-12">
                                                             <div class="adding-new-record card-body">
                                                                 <div class="row g-3">
@@ -520,26 +598,30 @@ require_once("ajax/header.php");
                                                                         <input class="form-control" name="duration[]" id="duration">
                                                                         <span id="lblError3" style="color: gray"></span>
                                                                     </div>
+                                                                    <div class="col-lg-12 col-md-12">
+                                                                        <label for="instructions">Instructions</label></br>
+                                                                        <textarea name="madicineinstr[]" id="madicineinstr" class="form-control" placeholder="Enter instructions" style="width:99%;height:auto;resize: vertical;overflow: hidden;"></textarea>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div> <!-- Row Ends -->
                                                     </div>
-                                                    <div class="row align-items-start ms-3">
+                                                    <div class="row align-items-start mt-5 ms-3">
                                                         <div class="col-lg-8 ">
                                                             <div class="form-group mt-4">
                                                                 <label for="reviewAfter">Review After</label>
                                                                 <div class="d-flex">
-                                                                    <input type="number" id="reviewAfterDays" class="form-control me-2" placeholder="Enter days" value="">(OR) 
+                                                                    <input type="number" id="reviewAfterDays" class="form-control me-2" placeholder="Enter days" value=""><span style="text-align:center;" class="my-2 me-2">(OR)</span>
                                                                     <input type="date" id="reviewAfterDate" class="form-control" value="">
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row align-items-start g-3">
-                                                        <div class="col-lg-8">
+                                                    <div class="row align-items-start ms-3">
+                                                        <div class="col-lg-12">
                                                             <div class="form-group mt-4">
-                                                                <label>Instructions</label>
-                                                                <textarea name="instructions" id="instructions" class="form-controlnew" placeholder="Enter instructions"  style="height:auto;resize: both;overflow: hidden;"></textarea>
+                                                                <label for="instructions">Instructions</label></br>
+                                                                <textarea name="instructions" id="instructions" class="form-control" placeholder="Enter instructions" style="width:95%;height:auto;resize: vertical;overflow: hidden;"></textarea>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -551,8 +633,6 @@ require_once("ajax/header.php");
                                 <div class="card-footer text-center">
                                     <button class="btn btn-primary" name="saveData" id="saveData">Submit</button>
                                 </div>
-                            </div>
-
                         </form>
                     </div>
                 </div>
@@ -615,10 +695,9 @@ require_once("ajax/header.php");
         getTime('');
         getFrequencyTime('');
         gettests();
-
         getDuration('');
         getQuantity('');
-        // getNote('');
+        getNote('');
 
         duration();
         quantity();
@@ -629,12 +708,9 @@ require_once("ajax/header.php");
 
     // var Tests = new Choices('#tests', {
     //    removeItemButton: true,
-    //  }); 
-
-
-    //get data view 
+    //  });
     document.addEventListener("DOMContentLoaded", function () {
-        let textareas = ["note", "patientvitals", "additionalnote"]; // List of textarea IDs
+        let textareas = ["chiefcomplaint", "pasthistory", "systematicexam","previousinv","review","remarks","madicineinstr","instructions"]; // List of textarea IDs
 
         textareas.forEach(id => {
             let textarea = document.getElementById(id);
@@ -778,6 +854,10 @@ require_once("ajax/header.php");
                                 <span id="lblError3" style="color: gray"></span>\
                                 </select>\
                             </div>\
+                            <div class="col-lg-12 col-md-12">\
+                                <label for="instructions">Instructions</label></br>\
+                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: vertical;overflow: hidden;"></textarea>\
+                            </div>\
                             </div>');
                             $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosagetime' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
                     getMedichines(NewInputsCount, val.medicine_name);
@@ -789,7 +869,7 @@ require_once("ajax/header.php");
                     getFrequencyTime(NewInputsCount, val.frequency);
                     getDuration(NewInputsCount, val.duration);
                     getQuantity(NewInputsCount, val.quantity);
-                    // getNote(NewInputsCount, val.notes);
+                    getNote(NewInputsCount, val.notes);
                     quantity(NewInputsCount);
                     duration(NewInputsCount); 
                     NewInputsCount++;
@@ -929,6 +1009,129 @@ require_once("ajax/header.php");
         });
     }
 
+    function getvitalid(appval) {
+        console.log("Function Called with Value: ", appval); // Debugging Log
+
+        if (!appval) {
+            console.log("No appointment selected.");
+            return; // Prevent unnecessary AJAX call
+        }
+
+        $.ajax({
+            url: 'ajax/Wprescripation/getvitalsdata.php',
+            type: 'POST',
+            dataType: 'json',
+            data: { appointment_id: appval },
+            success: function(data) {
+                console.log("AJAX Response: ", data); // Debugging Log
+
+                if (data.length > 0) {
+                    $("#vital_id").val(data[0].id);
+                    
+                    // Handle BP Sit
+                    var bpsit = data[0].BPsit;
+                    if (bpsit && bpsit.includes("/")) {
+                        var bpParts = bpsit.split("/"); 
+                        $("#bpSitpre").val(bpParts[0]);
+                        $("#bpSitpost").val(bpParts[1]);
+                    }
+
+                    // Handle BP Stand
+                    var bpstand = data[0].BPstand;
+                    if (bpstand && bpstand.includes("/")) {
+                        var bpParts = bpstand.split("/"); 
+                        $("#bpStandpre").val(bpParts[0]);
+                        $("#bpStandpost").val(bpParts[1]);
+                    }
+
+                    $("#weight").val(data[0].weight);
+                    $("#height").val(data[0].height);
+                    $("#grbs").val(data[0].GRBS);
+                    $("#heartRate").val(data[0].heartrate);
+                    $("#temperature").val(data[0].temperature);
+                    $("#respiration").val(data[0].resp);
+                    $("#spo2").val(data[0].sp02percent);
+                    $("#bloodGroup").val(data[0].bloodgroup);
+                    $("#cpap").val(data[0].CPAP);
+                    $("#hfnc").val(data[0].HFNC);
+                    $("#vo2").val(data[0].VO2);
+
+                    // Handle BMI
+                    var bmi = data[0].BMIvalue;
+                    if (bmi && bmi.includes("-")) {
+                        var bmiParts = bmi.split("-"); 
+                        $("#bmi").val(bmiParts[0]);
+                        $("#bmi1").val(bmiParts[1]);
+                    }
+
+                    $("#overview").val(data[0].Overviewofpatient);
+                } else {
+                    console.log("No data received");
+                    $("#vital_id").val(""); 
+                }
+
+                getprescriptiondetails(appval);
+            },
+            error: function(err) {
+                console.log("Error fetching vital ID:", err);
+            }
+        });
+    }
+
+    function getprescriptiondetails(appval){
+        console.log("Function Called with Value: ", appval); // Debugging Log
+
+        if (!appval) {
+            console.log("No appointment selected.");
+            return; // Prevent unnecessary AJAX call
+        }
+
+        $.ajax({
+            url: 'ajax/Wprescripation/getprescriptiondata.php',
+            type: 'POST',
+            dataType: 'json',
+            data: { appointment_id: appval },
+            success: function(data) {
+                console.log("AJAX Response: ", data); // Debugging Log
+                var transportselect=$("input[name='transferDetails']");
+                if (data.length > 0) {
+                $("#chiefcomplaint").val(data[0].chiefcomplaint);
+                $("#pasthistory").val(data[0].pasthistory);
+                $("#systematicexam").val(data[0].systemicexam);
+                $("#previousinv").val(data[0].previousinvest);
+                $("#review").val(data[0].review);
+                $("#remarks").val(data[0].remarks);
+                transportselect.filter('[value="' + data[0].transferdetails + '"]').prop('checked', true);
+                let reviewAfter = data[0].reviewafter;
+
+                if ($.isNumeric(reviewAfter)) {
+                    // If it's a number, set it in days
+                    $("#reviewAfterDays").val(reviewAfter);
+                    $("#reviewAfterDate").val(""); // Clear date field
+                } else if (/^\d{4}-\d{2}-\d{2}$/.test(reviewAfter)) {
+                    // Convert YYYY-MM-DD to DD-MM-YYYY
+                    let parts = reviewAfter.split("-");
+                    let formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+
+                    // Set it as a date
+                    $("#reviewAfterDate").val(formattedDate);
+                    $("#reviewAfterDays").val(""); // Clear days field
+                } else {
+                    console.warn("Invalid reviewafter value:", reviewAfter);
+                }
+
+                $("#instructions").val(data[0].instructions);
+                } else {
+                    console.log("No data received");
+                }
+
+            },
+            error: function(err) {
+                console.log("Error fetching vital ID:", err);
+            }
+        });
+    }
+
 
     // get Time 
     function getTime(id, value=null) {
@@ -1033,27 +1236,27 @@ require_once("ajax/header.php");
     }
 
     // get note
-    // function getNote(id, value=null) { 
-    //     $.ajax({
-    //         url: 'ajax/Wprescripation/getNote.php',
-    //         type: 'get',
-    //         dataType: 'json',
-    //         success: function(data) {
-    //             console.log(data);
-    //             var optionData = '';
-    //             $.each(data, function(key, val) {
-    //                 optionData += '' + val.notes + '';
-    //             });
-    //             $("#note").html(optionData);
-    //             if(value) {
-    //                 $("#notes" + id).val(value);
-    //             }
-    //         },
-    //         error: function(err) {
-    //             console.log(err);
-    //         }
-    //     });
-    // }
+    function getNote(id, value=null) { 
+         $.ajax({
+             url: 'ajax/Wprescripation/getNote.php',
+             type: 'get',
+             dataType: 'json',
+             success: function(data) {
+                 console.log(data);
+                 var optionData = '';
+                 $.each(data, function(key, val) {
+                     optionData += '' + val.notes + '';
+                 });
+                 $("#madicineinstr").html(optionData);
+                 if(value) {
+                     $("#madicineinstr" + id).val(value);
+                 }
+             },
+             error: function(err) {
+                 console.log(err);
+             }
+         });
+     }
 
     // data insert and update functionality
 
@@ -1062,6 +1265,7 @@ require_once("ajax/header.php");
         // var note_array=[];
         var duration_array=[];
         var quantity_array=[];
+        var madicineinstr_array=[];
 
         var prescription_id = $("#prescription_id").val();
         var organizations = $("#organizations").val();
@@ -1072,9 +1276,40 @@ require_once("ajax/header.php");
         var RX_Group = $("#RX_Group_Id").val();
         var Test_Group = $("#test_group_id").val();
         var Gender = $("input[name='gender']:checked").val();
-        var additionalnote = $("#additionalnote").val();
-        var patientvitals = $("#patientvitals").val();
-        var notes = $("#note").val();
+
+        var bpsitpre=$("#bpSitpre").val();
+        var bpsitpost=$("#bpSitpost").val();
+        var bpsit = bpsitpre + "/" + bpsitpost;
+        var bpstandpre=$("#bpStandpre").val();
+        var bpstandpost=$("#bpStandpost").val();
+        var bpstand= bpstandpre + "/" + bpstandpost;
+        var weight=$("#weight").val();
+        var height=$("#height").val();
+        var grbs=$("#grbs").val();
+        var heartrate=$("#heartRate").val();
+        var temperature=$("#temperature").val();
+        var resp=$("#respiration").val();
+        var spo2=$("#spo2").val();
+        var bloodgroup=$("#bloodGroup").val();
+        var cpap=$("#cpap").val();
+        var hfnc=$("#hfnc").val();
+        var vo2=$("#vo2").val();
+        var bmipre=$("#bmi").val();
+        var bmipost=$("#bmi1").val();
+        var bmi = bmipre + "-" + bmipost;
+        var overview = $("#overview").val();
+
+        var chiefcomplaint = $("#chiefcomplaint").val();
+        var pasthistory = $("#pasthistory").val();
+        var systematicexam = $("#systematicexam").val();
+        var previousinv = $("#previousinv").val();
+        var review = $("#review").val();
+        var remarks = $("#remarks").val();
+        var vitalid = $("#vital_id").val();
+        var transferdetails = $("input[name='transferDetails']:checked").val();
+
+        //var additionalnote = $("#additionalnote").val();
+        //var notes = $("#note").val();
 
         var drugName = [];
         let drugName_elements = document.getElementsByName("drugName[]");
@@ -1203,7 +1438,7 @@ require_once("ajax/header.php");
 
         var duration_element = document.getElementsByName("duration[]");
         var quantity_element = document.getElementsByName("quantity[]");
-        var note_element = document.getElementsByName("notes[]");
+        var madicineinstr_element = document.getElementsByName("madicineinstr[]");
 
         for (var i = 0; i < duration_element.length; i++) {
         var duration = duration_element[i].value;
@@ -1224,6 +1459,18 @@ require_once("ajax/header.php");
                 return false; 
             }
         }
+
+        for (var i = 0; i < madicineinstr_element.length; i++) {
+        var madicineinstr = madicineinstr_element[i].value;
+        madicineinstr_array.push(madicineinstr);
+        }
+
+        var reviewafterdays = $("#reviewAfterDays").val();
+
+        var reviewafterdate = $("#reviewAfterDate").val();
+
+        var instructions = $("#instructions").val();
+
 
         
         // for (var i = 0; i < note_element.length; i++) {
@@ -1248,7 +1495,29 @@ require_once("ajax/header.php");
             subitem['age'] = age;
             subitem['gender'] = Gender;
             subitem['rx_id'] = RX_Group;
-            subitem['test_group_id'] = Test_Group;
+            subitem['test_group_id'] = Test_Group;           
+            subitem['BPsit'] = bpsit;
+            subitem['BPstand'] = bpstand;
+            subitem['weight'] = weight;
+            subitem['height'] = height;
+            subitem['GRBS'] = grbs;
+            subitem['heartrate'] = heartrate;
+            subitem['temperature'] = temperature;
+            subitem['resp'] = resp;
+            subitem['sp02percent'] = spo2;
+            subitem['bloodgroup'] = bloodgroup;
+            subitem['CPAP'] = cpap;
+            subitem['HFNC'] = hfnc;
+            subitem['VO2'] = vo2;
+            subitem['BMIvalue'] = bmi;
+            subitem['overviewofpatient'] = overview;
+            subitem['chiefcomplaint'] = chiefcomplaint;
+            subitem['pasthistory'] = pasthistory;
+            subitem['systemicexam'] =systematicexam;
+            subitem['previousinvest'] = previousinv;
+            subitem['review'] = review;
+            subitem['remarks'] = remarks;
+            subitem['transferdetails'] = transferdetails;
             subitem['drugName'] = drugName;
             subitem['type'] = Type;
             subitem['unit'] = unitName;
@@ -1256,13 +1525,12 @@ require_once("ajax/header.php");
             subitem['frequency'] = frequency;
             subitem['duration'] = duration_array;
             subitem['quantity'] = quantity_array;
-            subitem['notes'] = notes;
+            subitem['notes'] = madicineinstr_array;
             subitem['tests'] = tests.toString();
-            subitem['additionalnote'] = additionalnote;
-            subitem['patientvitals'] = patientvitals;
-
+            subitem['reviewafter'] = reviewafterdays ? reviewafterdays : reviewafterdate;
+            subitem['instructions'] = instructions;
+            subitem['vitalid'] =vitalid;
             console.log(subitem);
-
              $.ajax({
                  url: 'ajax/Wprescripation/addpatient.php',
                  type: 'POST',
@@ -1383,6 +1651,10 @@ require_once("ajax/header.php");
                                 <span id="lblError3" style="color: gray"></span>\
                                 </select>\
                             </div>\
+                            <div class="col-lg-12 col-md-12">\
+                                <label for="instructions">Instructions</label></br>\
+                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: vertical;overflow: hidden;"></textarea>\
+                            </div>\
                             </div>');
         $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
         getMedichines(NewInputsCountIni);
@@ -1394,7 +1666,7 @@ require_once("ajax/header.php");
         getTime(NewInputsCountIni);
         getDuration(NewInputsCountIni);
         getQuantity(NewInputsCountIni);
-        // getNote(NewInputsCountIni);
+        getNote(NewInputsCountIni);
         NewInputsCountIni++;
     }
 
@@ -1421,7 +1693,7 @@ require_once("ajax/header.php");
         $("#male").prop("checked", gender === "Male");
         $("#female").prop("checked", gender === "Female");
         $("#others").prop("checked", gender === "Other");
-
+        
     }
     
 
@@ -1491,6 +1763,10 @@ require_once("ajax/header.php");
                                 <span id="lblError3" style="color: gray"></span>\
                                 </select>\
                             </div>\
+                            <div class="col-lg-12 col-md-12">\
+                                <label for="instructions">Instructions</label></br>\
+                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: both;overflow: hidden;"></textarea>\
+                            </div>\
                             </div>');
                     $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
                     // getmedical(NewInputsCount);
@@ -1503,7 +1779,7 @@ require_once("ajax/header.php");
                     getFrequencyTime(NewInputsCount, val.frequency_ids);
                     getDuration(NewInputsCount, val.duration);
                     getQuantity(NewInputsCount, val.quantity);
-                    // getNote(NewInputsCount, val.note);
+                    getNote(NewInputsCount, val.note);
                     // gettests(NewInputsCount, val.test_id);
                     NewInputsCount++;
                 });
@@ -1610,6 +1886,10 @@ require_once("ajax/header.php");
                                 <span id="lblError3" style="color: gray"></span>\
                                 </select>\
                             </div>\
+                            <div class="col-lg-12 col-md-12">\
+                                <label for="instructions">Instructions</label></br>\
+                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: both;overflow: hidden;"></textarea>\
+                            </div>\
                             </div>');
                     $('#drugName' + NewInputsCountIni + ', #type' + NewInputsCountIni + ', #unit' + NewInputsCountIni + ', #dosagetime' + NewInputsCountIni + ', #time' + NewInputsCountIni + ', #frequency' + NewInputsCountIni).select2();
         getMedichines(NewInputsCountIni);
@@ -1621,7 +1901,7 @@ require_once("ajax/header.php");
         getFrequencyTime(NewInputsCountIni);
         getDuration(NewInputsCountIni);
         getQuantity(NewInputsCountIni);
-        // getNote(NewInputsCountIni);
+        getNote(NewInputsCountIni);
         // NewInputsCountIni++;
             duration(NewInputsCountIni);      
             quantity(NewInputsCountIni);      
@@ -1890,12 +2170,9 @@ function GetNameByAgeGender() {
         data: { customValue: customValue },
         dataType: 'json',
         success: function(data) {
-            // console.log(data);
             var AppointmentIdSelect = $("#appoint_register_id");
             var ageSelect = $("#age");
             var genderSelect = $("input[name='gender']");
-
-            // Clear existing options
             AppointmentIdSelect.empty();
             ageSelect.empty();
 
@@ -1909,12 +2186,20 @@ function GetNameByAgeGender() {
             // Set the value of input field
             if (data.length > 0) {
                 ageSelect.val(data[0].age);
-                // Update the gender radio buttons based on data
                 genderSelect.filter('[value="' + data[0].gender + '"]').prop('checked', true);
+                
             } else {
                 // Clear the gender radio buttons if no data is available
                 genderSelect.prop('checked', false);
             }
+            
+            setTimeout(function() {
+                var AppointmentIdSelected = $("#appoint_register_id").val();
+                console.log("Calling getvitalid after 3 seconds:", AppointmentIdSelect);
+                console.log(AppointmentIdSelected);
+                getvitalid(AppointmentIdSelected);
+            }, 3000); 
+           
         },
         error: function(err) {
             console.log(err);
