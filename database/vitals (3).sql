@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 07, 2025 at 05:48 AM
+-- Generation Time: Mar 07, 2025 at 12:49 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `vitals` (
-  `id` int(11) NOT NULL,
+  `vital_id` int(11) NOT NULL,
   `BPsit` varchar(225) DEFAULT NULL,
   `BPstand` varchar(225) DEFAULT NULL,
   `weight` varchar(225) DEFAULT NULL,
@@ -49,7 +49,8 @@ CREATE TABLE `vitals` (
   `status` enum('1','0') NOT NULL DEFAULT '1',
   `created_by` int(11) NOT NULL,
   `modified_by` int(11) NOT NULL,
-  `createdatetime` timestamp NOT NULL DEFAULT current_timestamp()
+  `createdatetime` timestamp NULL DEFAULT NULL,
+  `modifydatetime` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -60,7 +61,7 @@ CREATE TABLE `vitals` (
 -- Indexes for table `vitals`
 --
 ALTER TABLE `vitals`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`vital_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -70,7 +71,7 @@ ALTER TABLE `vitals`
 -- AUTO_INCREMENT for table `vitals`
 --
 ALTER TABLE `vitals`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `vital_id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
