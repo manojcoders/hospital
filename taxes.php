@@ -278,7 +278,7 @@ setInterval(function() {
                         GetTaxes();
                         $('#formid').load('taxes.php');
                     } else if(data == 2) {
-                        swal('',   ' Tax RecordUpdated Successfully ', "success");
+                        swal('',   ' Tax Record Updated Successfully ', "success");
                         $("#taxes_hid_id").val('');
                         GetTaxes();
                     } else if(data == 3) {

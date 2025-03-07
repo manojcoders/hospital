@@ -343,11 +343,11 @@ require_once("ajax/header.php");
                 },
                 success: function(data) {
                     if(data == 1) {
-                        swal('', "Record Added Successfully",'success');
+                        swal('', "Service Added Successfully",'success');
                         $("#service_id").val('');
                         Getservies();
                     } else if(data == 2) {
-                        swal('', "Record Updated Successfully",'success');
+                        swal('', "Service Updated Successfully",'success');
                         $("#service_id").val('');
                         Getservies();
                     }
@@ -392,7 +392,7 @@ require_once("ajax/header.php");
                     },
                     success: function(data) {
                         if(data == 1) {
-                            swal('',"Record Deleted Successfully", 'success');
+                            swal('',"Service Deleted Successfully", 'success');
                             Getservies();
                         } else {
                             swal('','Error . Please try again', 'error')
@@ -404,7 +404,7 @@ require_once("ajax/header.php");
                 });
                 
                 $('#deleteID').val(service_id);
-                swal(''," Record Deleted Successfully", 'success').then((result) => {
+                swal(''," Service Deleted Successfully", 'success').then((result) => {
                     $('#deleteFormId').submit();
                 });
             }
