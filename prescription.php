@@ -1095,6 +1095,7 @@ require_once("ajax/header.php");
                 console.log("AJAX Response: ", data); // Debugging Log
                 var transportselect=$("input[name='transferDetails']");
                 if (data.length > 0) {
+                    $("#prescription_id").val(data[0].prescription_id);
                 $("#chiefcomplaint").val(data[0].chiefcomplaint);
                 $("#pasthistory").val(data[0].pasthistory);
                 $("#systematicexam").val(data[0].systemicexam);

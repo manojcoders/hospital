@@ -17,7 +17,7 @@ if (isset($_POST['appointment_id'])) {  // Change GET to POST
     $appointment_id = mysqli_real_escape_string($conn, $_POST['appointment_id']);
 
     // Debugging: Log the query
-    $query = "SELECT * FROM vitals WHERE appointment_id='$appointment_id' AND org_id='$SessionOrgId' AND status='1' ORDER BY id ASC";
+    $query = "SELECT * FROM vitals WHERE appointment_id='$appointment_id' AND org_id='$SessionOrgId' AND status='1' ORDER BY vital_id ASC";
     error_log("Executing Query: " . $query);  // Logs query execution
 
     $sql = mysqli_query($conn, $query);
