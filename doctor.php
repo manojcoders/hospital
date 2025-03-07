@@ -162,6 +162,10 @@ require_once("ajax/header.php");
                                 <label> Fee  <span class="text-danger">*</span> </label>
                                 <input type ="text" class="form-control " name="price" id="price" >
                             </div>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label> Details  <span class="text-danger">*</span> </label>
+                                <textarea name="details" id="details" class="form-control"></textarea>
+                            </div>
                             </div>
                     </div>
 
@@ -331,6 +335,11 @@ require_once("ajax/header.php");
             swal('',"Please Select Organizations",'warning')
             return false;
         }
+        var details=$("#details").val();
+        if(details == "") {
+            swal('',"Please Select Details",'warning')
+            return false;
+        }
         
     });
  
@@ -427,6 +436,7 @@ require_once("ajax/header.php");
         var departments = $("#departments").val();
         var doctor_fee = $("#price").val();
         var organizations = $("#organizations").val();
+        var details = $("#details").val();
             // alert(doc_email);organizations
 
                     
@@ -458,7 +468,8 @@ require_once("ajax/header.php");
                     'doc_services': doc_services.toString(),
                     'departments':departments,
                     'doctor_fee': doctor_fee,
-                    'organizations': organizations 
+                    'organizations': organizations,
+                    'details':details
                 },
                 
                 success: function(data) {

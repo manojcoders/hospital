@@ -20,9 +20,11 @@ $starttime1 = trim($starttime, '[]"');
 $endtime=json_encode($available_ending_time);
 $endtime2 = trim($endtime, '[]"');
 
+// echo $organizations;
 if($SessionOrgId) {
     $organizations = $SessionOrgId;
 }
+// echo $organizations;
 
 if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
     if($Timeslot_id != "") {
@@ -135,7 +137,6 @@ if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
                         if($available_start_time[$i]<$available_start_time[$i-1]){
                             $InserPrescData = mysqli_query($conn, "INSERT INTO doctors_time_slot(doctorName_registrationNumber,available_date,doctortime_type,modify_by,created_by,org_id,status) VALUES ('$doc_name','$available_date','$doctortime_type','$SessionUserId','$SessionUserId','$organizations','1')") or die(mysqli_error($conn));
                             $Timeslot_id = mysqli_insert_id($conn);
-
                             $InserPrescSubData = mysqli_query($conn, "INSERT INTO doctors_time_slot2(doctors_time_id,starting_Time,ending_Time,created_by,modify_by,status,org_id) VALUES ('$Timeslot_id', '$available_start_time[$i]', '$available_ending_time[$i]','$SessionUserId', '$SessionUserId','1','$organizations')") or die(mysqli_error($conn));
                                 $msg= 1;
                         }else{
@@ -145,6 +146,7 @@ if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
                             }else{
                                 $InserPrescData = mysqli_query($conn, "INSERT INTO doctors_time_slot(doctorName_registrationNumber,available_date,doctortime_type,modify_by,created_by,org_id,status) VALUES ('$doc_name','$available_date','$doctortime_type','$SessionUserId','$SessionUserId','$organizations','1')") or die(mysqli_error($conn));
                                 $Timeslot_id = mysqli_insert_id($conn);
+                                
                                 for ($i=0; $i < count($available_start_time); $i++) {
                                     $InserPrescSubData = mysqli_query($conn, "INSERT INTO doctors_time_slot2(doctors_time_id,starting_Time,ending_Time,created_by,modify_by,status,org_id) VALUES ('$Timeslot_id', '$available_start_time[$i]', '$available_ending_time[$i]','$SessionUserId', '$SessionUserId','1','$organizations')") or die(mysqli_error($conn));
                                 }

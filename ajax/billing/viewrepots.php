@@ -11,16 +11,35 @@
     $mobile_number=$_POST['mobile_number'];
     $patient_name=$_POST['patient_name'];
 
-    if($SessionUserId == "1"){
-        $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND patient_name='$patient_name' AND mobile_number='$mobile_number'");
-    }else{
-        $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND patient_name='$patient_name' AND mobile_number='$mobile_number' AND org_id='$SessionOrgId'");
-    }
+    if ($SessionUserId == "1") {
+      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND patient_name='$patient_name' AND mobile_number='$mobile_number'");
+  } else {
+      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND patient_name='$patient_name' AND mobile_number='$mobile_number' AND org_id='$SessionOrgId'");
+  }
 
-    $resapport=mysqli_fetch_object($getappoint);
-    $bill_id = $resapport->bill_id;
-    $org = $resapport->org_id;
-    // echo $org;
+  $resapport = mysqli_fetch_object($getappoint);
+
+  if ($resapport) {
+      $bill_id = $resapport->bill_id;
+      $org = $resapport->org_id;
+      $bill_date = $resapport->bill_date;
+      $appoint_id = $resapport->appoint_id; // Assuming this is the primary key for updating
+
+      // If bill_date is empty or '0000-00-00', update the database
+      if ($bill_date == '0000-00-00' || empty($bill_date)) {
+          $current_date = date("Y-m-d");
+          $updateQuery = "UPDATE appointment_online SET bill_date = '$current_date' WHERE appoint_id = '$appoint_id'";
+          mysqli_query($conn, $updateQuery);
+
+          // Use the updated date
+          $bill_date = $current_date;
+      }
+
+      // Format for display
+      $bill_date_display = date("d/m/Y", strtotime($bill_date));
+  } else {
+      $bill_date_display = "N/A"; // Handle case where no appointment is found
+  }
 
     $getuid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode'") or die(mysqli_error($conn));
     $resuid=mysqli_fetch_object($getuid);
@@ -269,7 +288,7 @@
                 <b>Age/Sex:- </b>
               </td>
               <td>
-                <?php echo date("d/m/Y")?><br>
+                <?=$bill_date_display?><br>
                 <?= $resapport->patient_name ?><br>
                 <?= $resapport->age ?>/<?= $resapport->gender ?>
               </td>

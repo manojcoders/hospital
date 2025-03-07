@@ -504,7 +504,7 @@ if(organizations == ""){
     swal('', 'please select the organization', 'warning');
     return;
 }
-window.open("ajax/billsize/sample1_consoltation.php?organizations="+organizations,"_blank");
+window.open("ajax/billsize/Consoltation.php?Org="+organizations,"_blank");
 
 }
 
@@ -525,7 +525,7 @@ if(organizations2 == ""){
     swal('', 'please select the organization', 'warning');
     return;
 }
-var url = "ajax/billsize/sample3_testbill.php?organizations2=" + organizations2;
+var url = "ajax/billsize/TestBill.php?Org_id=" + organizations2;
 window.open(url, '_blank');
 }
 

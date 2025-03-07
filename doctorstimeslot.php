@@ -1449,7 +1449,6 @@ selectedDaysIndex.value = selectedDatesindexString;
         var todate2=$("#end_date1").val();
         var selectedDays1=$("#weekdays").val();
         var selectedDaysIndex1 = $("#selectedDaysIndex").val();
-    
 
         var available_start_time1 = [];
         $("input[name='available_start_time1[]']").each(function() {

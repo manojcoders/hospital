@@ -889,7 +889,7 @@ function showRedSubmitButton() {
             },
             dataType: 'json',
             success: function(data) {
-                // console.log(data);
+                console.log(data);
                 var optionData = '<option value=""> Select Doctor Name</option>';
                 $.each(data, function(key, val) {
                     optionData += '<option value="'+ val.doctorName_registrationNumber +'"> ' + val.doctor_name + ' </option>';
@@ -910,7 +910,7 @@ function showRedSubmitButton() {
         var timeId = $("#doctor_name").val();
         var appoint_date = $("#appoint_date").val();
         var organizations = $("#organizations").val();
-
+        
         var item = {};
         item['doctorName_registrationNumber'] = timeId;
         item['available_date'] = appoint_date;

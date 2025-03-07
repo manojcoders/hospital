@@ -32,6 +32,8 @@ $doctorName_registrationNumber = $_POST['doctorName_registrationNumber'];
 $appoint_date = $_POST['available_date'];
 $organizations = $_POST['organizations'];
 
+// echo $doctorName_registrationNumber;
+
 if($SessionOrgId) {
     $organizations = $SessionOrgId;
 }

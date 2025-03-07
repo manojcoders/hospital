@@ -711,7 +711,7 @@ for (var i = 0; i < quantity_element.length; i++) {
         dataType: 'json',
         success: function(data) {
 
-            console.log(data);
+            console.log("data" +data);
             if(data == 1) {
                 swal({
                     title: '',

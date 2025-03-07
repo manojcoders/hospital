@@ -115,7 +115,7 @@
                             </div>
                             <div class="row">
                                 <div class="card-footer text-center">
-                                <button type="button" class="btn btn-primary" name="saveData" id="saveData" value="" target="_blank" onclick="myFunction()">Submit</button>
+                                <button type="button" class="btn btn-primary" name="saveData" id="saveData" value="" target="_blank" onclick="myFunction()">Search</button>
                                 </div>
                             </div>
                         </div>

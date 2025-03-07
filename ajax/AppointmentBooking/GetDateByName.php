@@ -7,6 +7,8 @@ $SessionOrgId = $_SESSION['org_id'];
 $appoint_date = $_POST['appoint_date'];
 $org_id = $_POST['org_id'];
 
+// echo $SessionUserId;
+
 $result = [];
 
 
