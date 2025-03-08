@@ -1054,7 +1054,7 @@ require_once("ajax/header.php");
                 console.log("AJAX Response: ", data); // Debugging Log
 
                 if (data.length > 0) {
-                    $("#vital_id").val(data[0].id);
+                    $("#vital_id").val(data[0].vital_id);
                     
                     // Handle BP Sit
                     var bpsit = data[0].BPsit;
@@ -1107,7 +1107,7 @@ require_once("ajax/header.php");
     }
 
     function getprescriptiondetails(appval){
-        console.log("Function Called with Value: ", appval); // Debugging Log
+        //console.log("Function Called with Value: ", appval); // Debugging Log
 
         if (!appval) {
             console.log("No appointment selected.");
@@ -1120,7 +1120,7 @@ require_once("ajax/header.php");
             dataType: 'json',
             data: { appointment_id: appval },
             success: function(data) {
-                console.log("AJAX Response: ", data); // Debugging Log
+                //console.log("AJAX Response: ", data); // Debugging Log
                 var transportselect=$("input[name='transferDetails']");
                 if (data.length > 0) {
                 $("#prescription_id").val(data[0].prescription_id);
@@ -1132,9 +1132,7 @@ require_once("ajax/header.php");
                 $("#remarks").val(data[0].remarks);
                 transportselect.filter('[value="' + data[0].transferdetails + '"]').prop('checked', true);
                 let reviewAfter = data[0].reviewafter;
-                console.log(data[0].rx_id);
                 $("#RX_Group_Id").val(data[0].rx_id);
-                console.log(data[0].test_group_id);
                 $("#test_group_id").val(data[0].test_group_id);
                 $("#reviewAfterDays").val(reviewAfter);
                 let reviewAfterdate = data[0].reviewafterdate; 
@@ -1266,7 +1264,7 @@ require_once("ajax/header.php");
              type: 'get',
              dataType: 'json',
              success: function(data) {
-                 console.log(data);
+                 //console.log(data);
                  var optionData = '';
                  $.each(data, function(key, val) {
                      optionData += '' + val.notes + '';
@@ -1743,7 +1741,7 @@ require_once("ajax/header.php");
             },
             dataType: 'json',
             success: function(data) {
-                console.log(data);
+                //console.log(data);
                 $('.adding-new-record').html('');
                 NewInputsCount = 1;
                 $.each(data, function(key, val){
@@ -2226,10 +2224,10 @@ function GetNameByAgeGender() {
             
             setTimeout(function() {
                 var AppointmentIdSelected = $("#appoint_register_id").val();
-                console.log("Calling getvitalid after 3 seconds:", AppointmentIdSelect);
-                console.log(AppointmentIdSelected);
+                //console.log("Calling getvitalid after 3 seconds:", AppointmentIdSelect);
+                //console.log(AppointmentIdSelected);
                 getvitalid(AppointmentIdSelected);
-            }, 3000); 
+            }, 2000); 
            
         },
         error: function(err) {
