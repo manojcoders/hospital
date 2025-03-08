@@ -140,7 +140,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="OrgIdByPatientNames()">
+                                <select class="form-control form-select organizations" name="organizations" id="organizations">
                                     <option value="">Select Organization</option>
                                     <?php
                                     $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -374,6 +374,26 @@ $(document).ready(function() {
             });
         }
     });
+    
+    $("#organizations").change(function() {
+        var orgId = $(this).val();
+        
+        if(orgId){
+            $.ajax({
+                url: "ajax/vitals/getappointmentsdata.php", 
+                type: "POST",
+                data: { org_id: orgId }, 
+                success: function(response) {
+                    console.log(response);
+                    $("#appointID").html(response); 
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        }
+
+    });
     $(document).on("click", ".add-vitals-btn", function() {
         $('#saveVitals').text('Add');
         $("#vitalsForm")[0].reset(); 
@@ -454,6 +474,7 @@ $(document).ready(function() {
                     }).then(function() {
                         $("#addVitalsModal").modal("hide"); 
                         $('#saveVitals').text('Add');
+                        $("#appointID").trigger('change');
                         $("#vitalsForm")[0].reset();      
                         GetVitalsDetails()                   
                     });
