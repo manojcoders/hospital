@@ -856,7 +856,7 @@ require_once("ajax/header.php");
                             </div>\
                             <div class="col-lg-12 col-md-12">\
                                 <label for="instructions">Instructions</label></br>\
-                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: vertical;overflow: hidden;"></textarea>\
+                                <textarea name="madicineinstr[]" id="madicineinstr'+ NewInputsCount +'" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: vertical;overflow: hidden;"></textarea>\
                             </div>\
                             </div>');
                             $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosagetime' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
@@ -1560,7 +1560,8 @@ require_once("ajax/header.php");
                              $("#prescription_id").val('');
                              getpriscription();
                              clearData();
-                             location.reload(); 
+                             window.location.href = "http://localhost/h360/ajax/billsize/Prescrption.php?Org_id=" + organizations + "&appointment_id=" + prescription_id;
+                             //location.reload(); 
                          });
                      } else if(data == 2) {
                           swal("success", "Prescription update Successfully", "success");
@@ -1584,7 +1585,8 @@ require_once("ajax/header.php");
                          $("#prescription_id").val('');
                          getpriscription();
                          clearData();
-                         location.reload(); 
+                         window.location.href = "http://localhost/h360/ajax/billsize/Prescrption.php?Org_id=" + organizations + "&appointment_id=" + prescription_id;
+                         //location.reload(); 
                     });
                      } else {
                          swal('', 'All fields Required','warning');
@@ -1654,7 +1656,7 @@ require_once("ajax/header.php");
                             </div>\
                             <div class="col-lg-12 col-md-12">\
                                 <label for="instructions">Instructions</label></br>\
-                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: vertical;overflow: hidden;"></textarea>\
+                                <textarea name="madicineinstr[]" id="madicineinstr'+ NewInputsCount +'" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: vertical;overflow: hidden;"></textarea>\
                             </div>\
                             </div>');
         $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
@@ -1766,7 +1768,7 @@ require_once("ajax/header.php");
                             </div>\
                             <div class="col-lg-12 col-md-12">\
                                 <label for="instructions">Instructions</label></br>\
-                                <textarea name="madicineinstr[]" id="madicineinstr" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: both;overflow: hidden;"></textarea>\
+                                <textarea name="madicineinstr[]" id="madicineinstr'+ NewInputsCount +'" class="form-controlnew" placeholder="Enter instructions" style="min-width:900px;height:auto;resize: both;overflow: hidden;"></textarea>\
                             </div>\
                             </div>');
                     $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
