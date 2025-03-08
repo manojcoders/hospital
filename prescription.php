@@ -1136,27 +1136,13 @@ require_once("ajax/header.php");
                 $("#RX_Group_Id").val(data[0].rx_id);
                 console.log(data[0].test_group_id);
                 $("#test_group_id").val(data[0].test_group_id);
-               
-                if ($.isNumeric(reviewAfter)) {
-                    // If it's a number, set it in days
-                    $("#reviewAfterDays").val(reviewAfter);
-                    $("#reviewAfterDate").val(""); // Clear date field
-                } else if (/^\d{4}-\d{2}-\d{2}$/.test(reviewAfter)) {
-                    // Convert YYYY-MM-DD to DD-MM-YYYY
-                    let parts = reviewAfter.split("-");
-                    let formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
-
-                    // Set it as a date
-                    $("#reviewAfterDate").val(formattedDate);
-                    $("#reviewAfterDays").val(""); // Clear days field
-                    
-                } else {
-                    console.warn("Invalid reviewafter value:", reviewAfter);
-                }
-
+                $("#reviewAfterDays").val(reviewAfter);
+                let reviewAfterdate = data[0].reviewafterdate; 
+                $("#reviewAfterDate").val(reviewAfterdate); 
                 $("#instructions").val(data[0].instructions);
                 rxgroupsgata(data[0].rx_id);
                 GetAutoTest(data[0].test_group_id);
+                getPresMedi(data[0].prescription_id);
                 //$("#RX_Group_Id").val(patientIdName).trigger('change');
                 //$("#test_group_id").val(patientIdName).trigger('change');
                 } else {
@@ -1308,6 +1294,8 @@ require_once("ajax/header.php");
         var prescription_id = $("#prescription_id").val();
         var organizations = $("#organizations").val();
         var patientIdName = $("#patientIdName").val();
+        var prescriptiondate=$("#todaydate").val();
+        var prescriptionplace=$("#place").val();
         var patientId = $("#patientId").val();
         var appoint_register_id = $("#appoint_register_id").val();
         var age = $("#age").val();
@@ -1527,6 +1515,8 @@ require_once("ajax/header.php");
 
             subitem['prescription_id'] = prescription_id;
             subitem['organizations'] = organizations;
+            subitem['prescriptiondate'] =prescriptiondate;
+            subitem['prescriptionplace'] =prescriptionplace;
             subitem['patientIdName'] = patientIdName;
             subitem['patientId'] = patientId;
             subitem['appoint_register_id'] = appoint_register_id;
@@ -1565,7 +1555,8 @@ require_once("ajax/header.php");
             subitem['quantity'] = quantity_array;
             subitem['notes'] = madicineinstr_array;
             subitem['tests'] = tests.toString();
-            subitem['reviewafter'] = reviewafterdays ? reviewafterdays : reviewafterdate;
+            subitem['reviewafter'] = reviewafterdays;
+            subitem['reviewafterdate'] = reviewafterdate;
             subitem['instructions'] = instructions;
             subitem['vitalid'] =vitalid;
             console.log(subitem);
@@ -1752,7 +1743,7 @@ require_once("ajax/header.php");
             },
             dataType: 'json',
             success: function(data) {
-                // console.log(data);
+                console.log(data);
                 $('.adding-new-record').html('');
                 NewInputsCount = 1;
                 $.each(data, function(key, val){
