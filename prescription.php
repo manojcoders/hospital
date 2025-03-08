@@ -1142,6 +1142,7 @@ require_once("ajax/header.php");
                 $("#instructions").val(data[0].instructions);
                 rxgroupsgata(data[0].rx_id);
                 GetAutoTest(data[0].test_group_id);
+                getPresMedi(data[0].prescription_id);
                 //$("#RX_Group_Id").val(patientIdName).trigger('change');
                 //$("#test_group_id").val(patientIdName).trigger('change');
                 } else {
@@ -1742,7 +1743,7 @@ require_once("ajax/header.php");
             },
             dataType: 'json',
             success: function(data) {
-                // console.log(data);
+                console.log(data);
                 $('.adding-new-record').html('');
                 NewInputsCount = 1;
                 $.each(data, function(key, val){
