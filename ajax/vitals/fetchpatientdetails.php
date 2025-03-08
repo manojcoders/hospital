@@ -88,7 +88,7 @@ if (isset($_POST['appointID'])) {
                                 <tr>
                                     <th>BP // (mmHg)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['BPsit']); ?></td>
                                     <th>GRBS (mg/dL)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['GRBS']); ?></td>
-                                    <th>Blood Group</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['	bloodgroup']); ?></td>
+                                    <th>Blood Group</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['bloodgroup']); ?></td>
                                 </tr>
                                 <tr>
                                     <th>BP (Pediatric) (mmHg)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['BPstand']); ?></td>
