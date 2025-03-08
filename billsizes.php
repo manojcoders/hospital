@@ -350,8 +350,8 @@ $("#FormId1").submit( function() {
     var sizes = $("#sizes1").val();
     var organizations = $("#organizations1").val();
     // Get the CKEditor instance and its content
-    var ckeditor_PP_instance = CKEDITOR.instances.ckeditor_PP;
-    var ckeditor_PP = ckeditor_PP_instance.getData();
+    // var ckeditor_PP_instance = CKEDITOR.instances.ckeditor_PP;
+    // var ckeditor_PP = ckeditor_PP_instance.getData();
 
     if(!sizes){
         swal('', 'All fields required!', 'warning');
@@ -364,8 +364,8 @@ $("#FormId1").submit( function() {
         data: {
             'size_id':size_id,
             'sizes': sizes,
-            'organizations': organizations,
-            'ckeditor_PP': ckeditor_PP
+            'organizations': organizations
+            // 'ckeditor_PP': ckeditor_PP
         },
         success: function(data) {
             console.log(data);
@@ -395,8 +395,8 @@ event.preventDefault();
     var sizes = $("#sizes2").val();
     var organizations = $("#organizations2").val();
     // Get the CKEditor instance and its content
-    var ckeditor_TP_instance = CKEDITOR.instances.ckeditor_TP;
-    var ckeditor_TP = ckeditor_TP_instance.getData();
+    // var ckeditor_TP_instance = CKEDITOR.instances.ckeditor_TP;
+    // var ckeditor_TP = ckeditor_TP_instance.getData();
 
     if(!sizes){
     swal('', 'All fields required!', 'warning');
@@ -410,7 +410,7 @@ event.preventDefault();
             'size_id':size_id,
             'sizes': sizes,
             'organizations': organizations,
-            'ckeditor_TP': ckeditor_TP,
+            // 'ckeditor_TP': ckeditor_TP,
         },
         success: function(data) {
             console.log(data);
@@ -520,13 +520,13 @@ window.open(url, '_blank');
 }
 
 function setInputValues2() {
-var organizations2 = $("#organizations2").val();
-if(organizations2 == ""){
-    swal('', 'please select the organization', 'warning');
-    return;
-}
-var url = "ajax/billsize/TestBill.php?Org_id=" + organizations2;
-window.open(url, '_blank');
+    var organizations2 = $("#organizations2").val();
+    if(organizations2 == ""){
+        swal('', 'please select the organization', 'warning');
+        return;
+    }
+    var url = "ajax/billsize/TestBill.php?Org_id=" + organizations2;
+    window.open(url, '_blank');
 }
 
 // function setInputValues() {
