@@ -117,9 +117,9 @@ require_once("ajax/header.php");
                                         }
                                     ?>
                                 
-                                    <div class="form-group w-100">
+                                    <!-- <div class="form-group w-100">
                                         <textarea id="ckeditor_CP" name="ckeditor_CP" value=""><?php echo $resSize->note ?></textarea>
-                                    </div>
+                                    </div> -->
 
                                     <div class="card-footer text-left">
                                         <a type="button" target="_blank" class="dropdown-item btn btn-primary" style="width:120px" onclick="setInputValues()">Sample view</a>
@@ -188,9 +188,9 @@ require_once("ajax/header.php");
                                     <?php
                                         }
                                     ?>
-                                    <div class="form-group w-100">
+                                    <!-- <div class="form-group w-100">
                                         <textarea id="ckeditor_PP"><?php echo $resSize1->note ?></textarea>
-                                    </div>
+                                    </div> -->
                                     <div class="card-footer text-left">
                                             <a type="button" target="_blank" class="dropdown-item btn btn-primary" style="width:120px" onclick="setInputValues1()">Sample view</a>
                                     </div>
@@ -257,9 +257,9 @@ require_once("ajax/header.php");
                                         }
                                     ?>
                                 
-                                    <div class="form-group w-100">
+                                    <!-- <div class="form-group w-100">
                                         <textarea id="ckeditor_TP"><?php echo $resSize->note ?></textarea>
-                                    </div>  
+                                    </div>   -->
                                     
                                     <div class="card-footer text-left">
                                         <a type="button" target="_blank" class="dropdown-item btn btn-primary" style="width:120px" onclick="setInputValues2()">Sample view</a>
@@ -292,12 +292,12 @@ require_once("ajax/header.php");
 $("document").ready(function() {
 });
 
-$(function () {
-    CKEDITOR.replace("ckeditor_CP");
-    CKEDITOR.replace("ckeditor_PP");
-    CKEDITOR.replace("ckeditor_TP");
-    CKEDITOR.config.height = 300;
-});
+// $(function () {
+//     CKEDITOR.replace("ckeditor_CP");
+//     CKEDITOR.replace("ckeditor_PP");
+//     CKEDITOR.replace("ckeditor_TP");
+//     CKEDITOR.config.height = 300;
+// });
 
 $("#FormId").submit( function() {
     event.preventDefault();
@@ -305,8 +305,8 @@ $("#FormId").submit( function() {
     var sizes = $("#sizes").val();
     var organizations = $("#organizations").val();
     // Get the CKEditor instance and its content
-    var ckeditor_CP_instance = CKEDITOR.instances.ckeditor_CP;
-    var ckeditor_CP = ckeditor_CP_instance.getData();
+    // var ckeditor_CP_instance = CKEDITOR.instances.ckeditor_CP;
+    // var ckeditor_CP = ckeditor_CP_instance.getData();
 
     if(!sizes){
         swal('', 'All fields required!', 'warning');
@@ -320,7 +320,7 @@ $("#FormId").submit( function() {
             'size_id':size_id,
             'sizes': sizes,
             'organizations': organizations,
-            'ckeditor_CP': ckeditor_CP,
+            // 'ckeditor_CP': ckeditor_CP,
         },
         success: function(data) {
             console.log(data);

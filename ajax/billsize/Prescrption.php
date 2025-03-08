@@ -291,23 +291,25 @@
       <!-- <input type="hidden" name="org_id" id="org_id" value="<?php echo $org_id ?>"> -->
 
       <?php
-        $id=$_GET['Org_id'];
-        $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
-        $resPresMedic = mysqli_fetch_object($getPresMedicines);
+        $org_id=$_GET['Org_id'];
+        $appointment_id=$_GET['appointment_id'];
 
-        $getPres= mysqli_query($conn,"SELECT * FROM  prescripition WHERE prescription_id='$resPresMedic->prescription_id'") or die(mysqli_error($conn));
-        
+        // $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
+        // $resPresMedic = mysqli_fetch_object($getPresMedicines);
+
+        $getPres= mysqli_query($conn,"SELECT * FROM  prescripition WHERE org_id='$org_id' AND appoint_register_id='$appointment_id'") or die(mysqli_error($conn));
+
         $res5=mysqli_fetch_object($getPres);
-        $appoint_register_id = $res5->appoint_register_id;
         $testIDS=$res5->test_id;
+        $id=$res5->prescription_id;
 
-        $getappnt= mysqli_query($conn,"SELECT * FROM  appointment_online WHERE appoint_register_id='$appoint_register_id'") or die(mysqli_error($conn));
+        $getappnt= mysqli_query($conn,"SELECT * FROM  appointment_online WHERE appoint_register_id='$appointment_id'") or die(mysqli_error($conn));
         $res6=mysqli_fetch_object($getappnt);
 
-        $getorg= mysqli_query($conn,"SELECT * FROM  organization WHERE org_id='$id'") or die(mysqli_error($conn));
+        $getorg= mysqli_query($conn,"SELECT * FROM  organization WHERE org_id='$org_id'") or die(mysqli_error($conn));
         $res7=mysqli_fetch_object($getorg);
 
-        $getvitals= mysqli_query($conn,"SELECT * FROM  vitals WHERE appointment_id='$appoint_register_id'") or die(mysqli_error($conn));
+        $getvitals= mysqli_query($conn,"SELECT * FROM  vitals WHERE appointment_id='$appointment_id'") or die(mysqli_error($conn));
         $res8=mysqli_fetch_object($getvitals); 
 
         $getdoc= mysqli_query($conn,"SELECT * FROM  doctors WHERE doc_id='$res6->doctor_name'") or die(mysqli_error($conn));
@@ -372,7 +374,7 @@
               if ($SessionUserId == "1" && $SessionRoleId == "1") {
             ?>
             <div class="row" style="margin-left: 2px;">
-              <div class="form-group col-lg-3 col-sm-12">
+              <!-- <div class="form-group col-lg-3 col-sm-12">
                 <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
                 <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="OrgIdByPatientNames()">
                   <option value="">Select Organization</option>
@@ -385,7 +387,7 @@
                       }
                     ?>
                 </select>
-              </div>
+              </div> -->
               <div class="d-flex flex-column align-items-end" style="row-gap: 0px;"> 
                 <div class="d-flex align-items-center" style="margin-bottom: 0px;">
                   <div class="form-group me-2">
@@ -554,7 +556,7 @@
                           </div>
                           <p class="section-title">Chief Complaint :</p>
                           <!-- <input type="text" class="form-control" value="ON AND OFF CHEST DISCOMFORT+" readonly> -->
-                          <div id="Overviewofpatient"></div>
+                          <div id="chiefcomplaint"></div>
                           <!-- <p class="section-title mt-3">Plan Of Admission-Advised admission:</p>
                           <table>
                               <thead>
@@ -582,43 +584,47 @@
                           </table> -->
 
                           <p class="section-title mt-3">Rx :</p>
-                          <p><strong>TOTAL NO. OF MEDICINES: 1</strong></p>
+
+                          <?php
+                              // Fetch total count of medicines
+                              $getPresMedicines = mysqli_query($conn, "SELECT * FROM prescription_medicines WHERE status='1' AND prescription_id='$id'") or die(mysqli_error($conn));
+                              $totalMedicines = mysqli_num_rows($getPresMedicines); // Get total count
+                          ?>
+
+                          <p><strong>TOTAL NO. OF MEDICINES: <?php echo $totalMedicines; ?></strong></p>
+
                           <table>
                               <thead>
                                   <tr>
                                       <th>Medicine</th>
-                                      <th>Frequency</th>
-                                      <th>Route - Timing - Duration</th>
+                                      <th>Frequency - Timing - Duration</th>
                                   </tr>
                               </thead>
                               <tbody>
-                                <?php
-                                  $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
-                                  while($resPresMedic = mysqli_fetch_object($getPresMedicines)){
-                                    $getMedicine=mysqli_query($conn,"SELECT medicine_name,scientific_name FROM medicines WHERE medicine_id='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
-                                    $res1=mysqli_fetch_object($getMedicine);
-                                    $medicineName=$res1->medicine_name;
-                                    $scientific_name=$res1->scientific_name;
+                              <?php
+                                  while ($resPresMedic = mysqli_fetch_object($getPresMedicines)) {
+                                      // Fetch Medicine Details
+                                      $getMedicine = mysqli_query($conn, "SELECT medicine_name, scientific_name FROM medicines WHERE medicine_id='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
+                                      $res1 = mysqli_fetch_object($getMedicine);
+                                      $medicineName = $res1->medicine_name ?? 'N/A';
+                                      $scientific_name = $res1->scientific_name ?? 'N/A';
 
-                                    $getmedid =mysqli_query($conn, "SELECT * FROM rx_groups  WHERE status='1' AND medicine_name='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
-                                    $resmed=mysqli_fetch_object($getmedid);
-
-                                    $getdosage =mysqli_query($conn, "SELECT * FROM dosageandtime  WHERE status='1' AND dose_id='$resmed->dosage'") or die(mysqli_error($conn));
-                                    $resdosage=mysqli_fetch_object($getdosage);
-
-                                ?>
-                                <tr>
-                                  <td class="service">
-                                    <span class="medicine"><?php echo $medicineName?></span><br>
-                                    <span style="font-size: 11px;">(<?php echo $scientific_name ?>)</span>
-                                  </td>
-                                  <td class="desc"><?php echo $resdosage->dose_schedule?></td>
-                                  <td class="desc"></td>
-                                </tr>
-                              <?php                     
-                                }
+                                      // Fetch Dosage Details
+                                      $getdosage = mysqli_query($conn, "SELECT * FROM dosageandtime WHERE status='1' AND doseandtime_id='$resPresMedic->dosage_id'") or die(mysqli_error($conn));
+                                      $resdosage = mysqli_fetch_object($getdosage);
+                                      $dose_schedule = $resdosage->dose_schedule ?? 'Not Available';
                               ?>
-                            </tbody>
+                                  <tr>
+                                      <td class="service">
+                                          <span class="medicine"><?php echo $medicineName; ?></span><br>
+                                          <span style="font-size: 11px;">(<?php echo $scientific_name; ?>)</span>
+                                      </td>
+                                      <td class="desc"><?php echo $dose_schedule; ?></td>
+                                  </tr>
+                              <?php
+                                  }
+                              ?>
+                              </tbody>
                           </table>
 
                           <hr>
@@ -912,6 +918,11 @@
             <button type="button" class="btn btn-primary button-class" name="saveData" id="saveData" value="" >Submit</button>
           </div>
         </div> -->
+        <!-- Centered Print Button -->
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="window.print()" class="btn btn-primary">Print</button>
+        </div>
+
       </page>
     </form>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -1039,7 +1050,7 @@
     var details = "<?= isset($res9->details) ? htmlspecialchars($res9->details) : 'N/A'; ?>";
     var docspecialty = "<?= isset($res10->description) ? htmlspecialchars($res10->description) : 'N/A'; ?>";
     var specialty = "<?= isset($res10->departmentName) ? htmlspecialchars($res10->departmentName) : 'N/A'; ?>";
-    var Overviewofpatient = "<?= isset($res8->Overviewofpatient) ? htmlspecialchars($res8->Overviewofpatient) : 'N/A'; ?>";
+    var chiefcomplaint = "<?= isset($res5->chiefcomplaint) ? htmlspecialchars($res5->chiefcomplaint) : 'N/A'; ?>";
     $("#patient_name").text(patientName);
     $("#age_gender").text(age + " / " + gender);
     $("#mobile").text(mobile_number);
@@ -1070,7 +1081,7 @@
     $("#docdetails1").text(details);
     $("#docspecialty1").text(docspecialty);
     $("#specialty1").text(specialty);
-    $("#Overviewofpatient").text(Overviewofpatient);
+    $("#chiefcomplaint").text(chiefcomplaint);
   });
 
     </script>
