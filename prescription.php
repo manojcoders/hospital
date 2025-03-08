@@ -342,7 +342,7 @@ require_once("ajax/header.php");
                                                                 <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <input type="hidden" name="dept_id" id="dept_id">
                                                                     <label for="menu_web_url">RX Groups</label>
-                                                                    <select class="form-control form-select RX_Group" name="RX_Group_Id" id="RX_Group_Id" >
+                                                                    <select class="form-control form-select RX_Group" name="RX_Group_Id" id="RX_Group_Id" onchange="rxgroupsgata(this.value);">
                                                                         <option value="" >Select RX Group</option>
                                                                             <?php
                                                                             if($SessionUserId == "1" && $SessionRoleId=="1"){
@@ -359,7 +359,7 @@ require_once("ajax/header.php");
                                                                 <div class="form-group col-lg-3 col-md-3 col-sm-12">
                                                                     <input type="hidden" name="dept_id" id="dept_id">
                                                                     <label for="menu_web_url">Test Groups</label>
-                                                                    <select class="form-control form-select " name="test_group_id" id="test_group_id" onchange="GetAutoTest()">
+                                                                    <select class="form-control form-select " name="test_group_id" id="test_group_id" onchange="GetAutoTest(this.value)">
                                                                         <option value="" >Select Test Groups</option>
                                                                             <?php
                                                                             if($SessionUserId == "1" && $SessionRoleId=="1"){
@@ -678,6 +678,7 @@ require_once("ajax/header.php");
         $("#appoint_register_id").select2();
         $(".patientId").select2();
         $(".patientIdName").select2();
+        $(".bloodGroup").select2();
         // $(".RX_Group").select2();
         $(".organizations").select2();
         $(".medicine").select2();
@@ -691,13 +692,13 @@ require_once("ajax/header.php");
         getMedicineType('');
         getUnit('');
         getDosages('');
-        getInTakePeriod('');
-        getTime('');
+        //getInTakePeriod('');
+        //getTime('');
         getFrequencyTime('');
         gettests();
         getDuration('');
         getQuantity('');
-        getNote('');
+        //getNote('');
 
         duration();
         quantity();
@@ -730,6 +731,33 @@ require_once("ajax/header.php");
             this.style.height = this.scrollHeight + "px"; // Expand based on content
         }
     });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const reviewAfterDays = document.getElementById("reviewAfterDays");
+        const reviewAfterDate = document.getElementById("reviewAfterDate");
+
+        // Update date when days are entered
+        reviewAfterDays.addEventListener("input", function () {
+            let days = parseInt(this.value, 10);
+            if (!isNaN(days)) {
+                let currentDate = new Date();
+                currentDate.setDate(currentDate.getDate() + days);
+                reviewAfterDate.value = currentDate.toISOString().split("T")[0]; // Format YYYY-MM-DD
+            }
+        });
+
+        // Update days when date is entered
+        reviewAfterDate.addEventListener("input", function () {
+            let selectedDate = new Date(this.value);
+            let currentDate = new Date();
+            if (!isNaN(selectedDate)) {
+                let diffTime = selectedDate - currentDate;
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); // Convert to days
+                reviewAfterDays.value = diffDays >= 0 ? diffDays : ""; // Only positive days
+            }
+        });
+    });
+
 
     function getpriscription() {
         var org_id = '<?=$SessionOrgId ?>';
@@ -793,8 +821,8 @@ require_once("ajax/header.php");
     }
 
     // onclick rx group auto fill data
-    $("#RX_Group_Id").change(function() {
-        var rx_group_id = $(this).val();
+    function rxgroupsgata(rx_group_id){
+        //var rx_group_id = $(this).val();
         $.ajax({
             type: 'POST',
             url: 'ajax/Wprescripation/GetRXgroup.php',
@@ -864,19 +892,19 @@ require_once("ajax/header.php");
                     getMedicineType(NewInputsCount, val.medicine_type);
                     getDosages(NewInputsCount, val.dosage);
                     getUnit(NewInputsCount, val.unit);
-                    getTime(NewInputsCount, val.timing);
-                    getInTakePeriod(NewInputsCount, val.in_time_period);
+                    //getTime(NewInputsCount, val.timing);
+                    //getInTakePeriod(NewInputsCount, val.in_time_period);
                     getFrequencyTime(NewInputsCount, val.frequency);
                     getDuration(NewInputsCount, val.duration);
                     getQuantity(NewInputsCount, val.quantity);
-                    getNote(NewInputsCount, val.notes);
+                    getNote(NewInputsCount, val.note);
                     quantity(NewInputsCount);
                     duration(NewInputsCount); 
                     NewInputsCount++;
                 });
             }
         });
-    });
+    };
 
 
 
@@ -1095,7 +1123,7 @@ require_once("ajax/header.php");
                 console.log("AJAX Response: ", data); // Debugging Log
                 var transportselect=$("input[name='transferDetails']");
                 if (data.length > 0) {
-                    $("#prescription_id").val(data[0].prescription_id);
+                $("#prescription_id").val(data[0].prescription_id);
                 $("#chiefcomplaint").val(data[0].chiefcomplaint);
                 $("#pasthistory").val(data[0].pasthistory);
                 $("#systematicexam").val(data[0].systemicexam);
@@ -1104,7 +1132,11 @@ require_once("ajax/header.php");
                 $("#remarks").val(data[0].remarks);
                 transportselect.filter('[value="' + data[0].transferdetails + '"]').prop('checked', true);
                 let reviewAfter = data[0].reviewafter;
-
+                console.log(data[0].rx_id);
+                $("#RX_Group_Id").val(data[0].rx_id);
+                console.log(data[0].test_group_id);
+                $("#test_group_id").val(data[0].test_group_id);
+               
                 if ($.isNumeric(reviewAfter)) {
                     // If it's a number, set it in days
                     $("#reviewAfterDays").val(reviewAfter);
@@ -1117,11 +1149,16 @@ require_once("ajax/header.php");
                     // Set it as a date
                     $("#reviewAfterDate").val(formattedDate);
                     $("#reviewAfterDays").val(""); // Clear days field
+                    
                 } else {
                     console.warn("Invalid reviewafter value:", reviewAfter);
                 }
 
                 $("#instructions").val(data[0].instructions);
+                rxgroupsgata(data[0].rx_id);
+                GetAutoTest(data[0].test_group_id);
+                //$("#RX_Group_Id").val(patientIdName).trigger('change');
+                //$("#test_group_id").val(patientIdName).trigger('change');
                 } else {
                     console.log("No data received");
                 }
@@ -1248,7 +1285,7 @@ require_once("ajax/header.php");
                  $.each(data, function(key, val) {
                      optionData += '' + val.notes + '';
                  });
-                 $("#madicineinstr").html(optionData);
+                 $("#madicineinstr" + id).html(optionData);
                  if(value) {
                      $("#madicineinstr" + id).val(value);
                  }
@@ -1560,7 +1597,7 @@ require_once("ajax/header.php");
                              $("#prescription_id").val('');
                              getpriscription();
                              clearData();
-                             window.location.href = "http://localhost/h360/ajax/billsize/Prescrption.php?Org_id=" + organizations + "&appointment_id=" + prescription_id;
+                             window.location.href = "http://localhost/h360/ajax/billsize/Prescrption.php?Org_id=" + organizations + "&appointment_id=" + appoint_register_id;
                              //location.reload(); 
                          });
                      } else if(data == 2) {
@@ -1585,7 +1622,7 @@ require_once("ajax/header.php");
                          $("#prescription_id").val('');
                          getpriscription();
                          clearData();
-                         window.location.href = "http://localhost/h360/ajax/billsize/Prescrption.php?Org_id=" + organizations + "&appointment_id=" + prescription_id;
+                         window.location.href = "http://localhost/h360/ajax/billsize/Prescrption.php?Org_id=" + organizations + "&appointment_id=" + appoint_register_id;
                          //location.reload(); 
                     });
                      } else {
@@ -1665,8 +1702,8 @@ require_once("ajax/header.php");
         getFrequencyTime(NewInputsCountIni);
         getMedicineType(NewInputsCountIni);
         getUnit(NewInputsCountIni);
-        getInTakePeriod(NewInputsCountIni);
-        getTime(NewInputsCountIni);
+        //getInTakePeriod(NewInputsCountIni);
+        //getTime(NewInputsCountIni);
         getDuration(NewInputsCountIni);
         getQuantity(NewInputsCountIni);
         getNote(NewInputsCountIni);
@@ -1777,8 +1814,8 @@ require_once("ajax/header.php");
                     getMedicineType(NewInputsCount, val.type_id);
                     getUnit(NewInputsCount, val.unit_id);
                     getDosages(NewInputsCount, val.dosage_id);
-                    getInTakePeriod(NewInputsCount, val.intake_id);
-                    getTime(NewInputsCount, val.time_id);
+                    //getInTakePeriod(NewInputsCount, val.intake_id);
+                    //getTime(NewInputsCount, val.time_id);
                     getFrequencyTime(NewInputsCount, val.frequency_ids);
                     getDuration(NewInputsCount, val.duration);
                     getQuantity(NewInputsCount, val.quantity);
@@ -2086,8 +2123,8 @@ require_once("ajax/header.php");
         });
     }
 
-    function GetAutoTest() {
-        var test_group_id = $('#test_group_id').val();
+    function GetAutoTest(test_group_id) {
+        //var test_group_id = $('#test_group_id').val();
         if(Timing) {
             Timing.removeActiveItems();
         }
