@@ -12,6 +12,18 @@ $time = $_POST['time'];
 $dosage_combination = $_POST['dosage_combination'];
 $organizations = $_POST['organizations'];
 
+function getFrequency($dose_schedule) {
+    $pattern = explode('|', $dose_schedule)[0];
+    $values = explode('-', $pattern); 
+
+    $count = array_sum(array_map('intval', $values)); 
+    return $count;
+}
+
+$frequency = getFrequency($dosage_combination);
+
+
+
 if($dosage != "" && $Intake_period != "" && $time != "") {
 
     if($doseandtime_id !="") {
@@ -27,13 +39,13 @@ if($dosage != "" && $Intake_period != "" && $time != "") {
         }else{
             if($SessionUserId == "1"){
                 if($organizations != ""){
-                    $UpdateMenuData = mysqli_query($conn, "UPDATE dosageandtime SET dose_id='$dosage', intake_time_id='$Intake_period', dose_schedule='$dosage_combination',modified_by='$SessionUserId',org_id='$organizations' WHERE doseandtime_id='$doseandtime_id'") or die(mysqli_error($conn));
+                    $UpdateMenuData = mysqli_query($conn, "UPDATE dosageandtime SET frequency = '$frequency', dose_id='$dosage', intake_time_id='$Intake_period', dose_schedule='$dosage_combination',modified_by='$SessionUserId',org_id='$organizations' WHERE doseandtime_id='$doseandtime_id'") or die(mysqli_error($conn));
                     if($UpdateMenuData) {
                         $msg = 2;
                     }
                 }
             } else{
-                $UpdateMenuData = mysqli_query($conn, "UPDATE dosageandtime SET dose_id='$dosage', intake_time_id='$Intake_period', dose_schedule='$dosage_combination',modified_by='$SessionUserId' WHERE doseandtime_id='$doseandtime_id'") or die(mysqli_error($conn));
+                $UpdateMenuData = mysqli_query($conn, "UPDATE dosageandtime SET frequency = '$frequency', dose_id='$dosage', intake_time_id='$Intake_period', dose_schedule='$dosage_combination',modified_by='$SessionUserId' WHERE doseandtime_id='$doseandtime_id'") or die(mysqli_error($conn));
                 if($UpdateMenuData) {
                     $msg = 2;
                 }
@@ -53,14 +65,14 @@ if($dosage != "" && $Intake_period != "" && $time != "") {
         }else{
             if($SessionUserId == "1"){
                 if($organizations != ""){
-                    $InserMenuData = mysqli_query($conn, "INSERT INTO dosageandtime(dose_id, intake_time_id, dose_schedule,org_id, status,created_by, modified_by) VALUES ('$dosage', '$Intake_period', '$dosage_combination','$organizations','1','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
+                    $InserMenuData = mysqli_query($conn, "INSERT INTO dosageandtime(dose_id, intake_time_id, frequency, dose_schedule,org_id, status,created_by, modified_by) VALUES ('$dosage', '$Intake_period', '$frequency' ,'$dosage_combination','$organizations','1','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
                     if($InserMenuData) {
                         $msg = 1;
                     }
                 }
             } else{
                 if($SessionOrgId != ""){
-                    $InserMenuData = mysqli_query($conn, "INSERT INTO dosageandtime(dose_id, intake_time_id, dose_schedule,org_id, status,created_by, modified_by) VALUES ('$dosage', '$Intake_period', '$dosage_combination','$SessionOrgId','1','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
+                    $InserMenuData = mysqli_query($conn, "INSERT INTO dosageandtime(dose_id, intake_time_id, frequency, dose_schedule,org_id, status,created_by, modified_by) VALUES ('$dosage', '$Intake_period', '$frequency' ,'$dosage_combination','$SessionOrgId','1','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
                     if($InserMenuData) {
                         $msg = 1;
                     }

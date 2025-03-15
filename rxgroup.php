@@ -225,7 +225,6 @@ $("document").ready(function() {
 
 var org_id = '<?=$SessionOrgId ?>';
 
-
 function getRxGroup() {
     $.ajax({
         url: 'ajax/rxgroup/getMedicineData.php',
@@ -285,6 +284,44 @@ function getRxGroup() {
     });
 }
 
+// Changes
+$(document).on('change', '.medicine', function() {
+    let medicine_id = $(this).val(); 
+    let currentRow = $(this).closest('.row');
+
+    $.ajax({
+        url: 'ajax/rxgroup/getMedicineDetails.php', 
+        type: 'POST',
+        data: {medicine_id: medicine_id},
+        dataType: 'json',  
+        success: function(results) {
+            console.log(results);
+            currentRow.find('.type').val(results.type).trigger('change');
+            if (results.unit !== '0' && results.unit !== '') {  
+                currentRow.find('.unit').val(results.unit).trigger('change');  
+            }
+        }
+    });
+});
+
+$(document).on('change', '.dosage', function() {
+    let doseandtime_id = $(this).val(); 
+    let currentRow = $(this).closest('.row');
+
+    $.ajax({
+        url: 'ajax/rxgroup/getDosageDetails.php', 
+        type: 'POST',
+        data: {doseandtime_id: doseandtime_id},
+        dataType: 'json',  
+        success: function(results) {
+            if (results.frequency !== '0' && results.frequency !== '') {  
+                currentRow.find('.frequency').val(results.frequency).trigger('change');  
+            }
+        }
+    });
+});
+// Changes
+
 // medicine getting
 function getMedicine(id, value=null) { 
     var org_id = $("#organizations").val();
@@ -324,7 +361,7 @@ function getMedicineType(id, value=null) {
             });
             $("#type" + id).html(optionData);
             if(value) {
-                $("#type" + id).val(value);
+                $("#type" + id).val(value).trigger('change');;
             }
         },
         error: function(err) {
@@ -346,7 +383,7 @@ function getMedicineUnit(id, value=null) {
             });
             $("#unit" + id).html(optionData);
             if(value) {
-                $("#unit" + id).val(value);
+                $("#unit" + id).val(value).trigger('change');
             }
         },
         error: function(err) {
@@ -368,7 +405,7 @@ function getDosages(id, value=null) {
                 optionData += '<option value="' + val.doseandtime_id + '"> ' + val.dose_schedule + ' </option>';
             });
             $("#dosage" + id).html(optionData);
-            // console.log(data);
+            console.log(data);
             if(value) {
                 $("#dosage" + id).val(value);
             }
@@ -441,7 +478,7 @@ function getFrequency(id, value=null) {
             });
             $("#frequency" + id).html(optionData);
             if(value) {
-                $("#frequency" + id).val(value);
+                $("#frequency" + id).val(value).trigger('change');
             }
         },
         error: function(err) {
