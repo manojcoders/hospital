@@ -54,28 +54,41 @@ if($doc_name != "" && $Gender != "" && $specialtis != "" && $doc_services != "" 
         }
     } else {
 
-            $getAdminDoctor = mysqli_query($conn,"SELECT * FROM doctors WHERE status='1' AND phone_number='$phonenumber' $addorgid") or die(mysqli_error($conn));
+        $getAdminDoctor = mysqli_query($conn,"SELECT * FROM doctors WHERE status='1' AND phone_number='$phonenumber' $addorgid") or die(mysqli_error($conn));
         
         $result=mysqli_num_rows($getAdminDoctor);
         if ($result > 0) {
             $msg = 3;
         }else{
-                $getAdminDoctoremail = mysqli_query($conn,"SELECT * FROM doctors WHERE status='1' AND email='$email' $addorgid") or die(mysqli_error($conn));
+            $getAdminDoctoremail = mysqli_query($conn,"SELECT * FROM doctors WHERE status='1' AND email='$email' $addorgid") or die(mysqli_error($conn));
         
             $resultemail=mysqli_num_rows($getAdminDoctoremail);
             if ($resultemail > 0) {
                 $msg = 4;
             }else{
+                
+                $newDocNum = $doc_num;
+                $checkDocNum = mysqli_query($conn, "SELECT doc_registration_number FROM doctors WHERE doc_registration_number='$doc_num' $addorgid") or die(mysqli_error($conn));
+
+                if (mysqli_num_rows($checkDocNum) > 0) {
+                    $lastDocNum = mysqli_fetch_assoc(mysqli_query($conn, "SELECT doc_registration_number FROM doctors WHERE doc_registration_number LIKE 'D%' ORDER BY doc_registration_number DESC LIMIT 1"));
+                    
+                    $lastNumber = (int)substr($lastDocNum['doc_registration_number'], -4) + 1;
+                    $newDocNum = "D" . date("Ymd") . str_pad($lastNumber, 4, '0', STR_PAD_LEFT);
+                } else {
+                    $newDocNum = $doc_num;
+                }
+
                 if($SessionUserId == "1"){
                     if($organizations != ""){
-                        $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by) VALUES ('$doc_num','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$organizations', '$details', '1','$SessionUserId','$SessionUserId')") or die(mysqli_error($conn));
+                        $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by) VALUES ('$newDocNum','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$organizations', '$details', '1','$SessionUserId','$SessionUserId')") or die(mysqli_error($conn));
                         if($InserMenuData) {
                             $msg = 1;
                         }
                     }
                 } else{
                     if($SessionUserId != ""){
-                    $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by) VALUES ('$doc_num','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$SessionOrgId', '$details','1','$SessionUserId','$SessionUserId')") or die(mysqli_error($conn));
+                    $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by) VALUES ('$newDocNum','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$SessionOrgId', '$details','1','$SessionUserId','$SessionUserId')") or die(mysqli_error($conn));
                     if($InserMenuData) {
                         $msg = 1;
                     }
