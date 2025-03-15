@@ -24,7 +24,7 @@ if(!$org_id) {
     return;
 }
 
-$id = generateNextDocID($conn, $org_id, $SessionUserId, $currentDate);;
+$id = generateNextDocID($conn, $org_id, $SessionUserId, $currentDate);
 
 
 // $departmentName="";

@@ -352,7 +352,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         ?>
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="E_organizations" id="E_organizations" onchange="EGetOrgByDoctor()">
+                                            <select class="form-control form-select" name="E_organizations" id="E_organizations" onchange="EGetOrgByDoctor();Getorgpatientnames()">
                                                 <option value="">Select Organization</option>
                                                 <?php
                                                 $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -2439,6 +2439,86 @@ function showRedSubmitButton() {
         });
     });
 
+    // Get Names Based on Organization selection
+    function Getorgpatientnames() {
+        var organizationselected = $("#E_organizations").val();
+
+        var patientNameSelect = $("#existing_patient_name");
+        var patientMobileSelect = $("#existing_mobile_number");
+        var appointUnicodeSelect = $("#existing_appoint_unicode");
+        var genderSelect = $("input[name='gender']");
+        var AppointIDSelect = $("#ExistingAppointID");
+        var IDsSelect = $("#AppointIDs");
+        var SystolicSelect = $("#existing_systolic");
+        var DiastolicSelect = $("#existing_diastolic");
+        var TemperatureSelect = $("#existing_temperature");
+        var GlucoseLevelSelect = $("#existing_glucose_level");
+        var AgeSelect = $("#existing_age");
+        var EmailSelect = $("#existing_patient_email");
+        var PaymentMethodSelect = $("#payment_method");
+        var organizationsSelect = $("#E_organizations");
+        var appointDateSelect = $("#existing_appoint_date");
+        var doctorNameSelect = $("#existing_doctor_name");
+        var paymentAmountSelect = $("#payment");
+        var existingStartTimeSelect = $("#existing_start_time");
+        var existingEndTimeSelect = $("#existing_end_time");
+
+        // Get today's date
+        var today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
+
+        // Clear values
+        patientNameSelect.empty();
+        patientMobileSelect.empty();
+        appointUnicodeSelect.val('');
+        AppointIDSelect.val('');
+        IDsSelect.val('');
+        SystolicSelect.val('');
+        DiastolicSelect.val('');
+        TemperatureSelect.val('');
+        GlucoseLevelSelect.val('');
+        AgeSelect.val('');
+        EmailSelect.val('');
+        appointDateSelect.val(today); // Set today's date
+        doctorNameSelect.empty();
+        paymentAmountSelect.val('');
+        existingStartTimeSelect.val('');
+        existingEndTimeSelect.val('');
+
+        // Reset dropdowns
+        patientNameSelect.append('<option value="" selected>Select Name</option>');
+        patientMobileSelect.append('<option value="" selected>Select Mobile Number</option>');
+        doctorNameSelect.append('<option value="" selected>Select Doctor</option>');
+        PaymentMethodSelect.append('<option value="" selected>Select Payment Method</option>');
+
+        
+        $.ajax({
+            url: 'ajax/AppointmentBooking/AppointmentPatientNames.php',
+            type: 'POST',
+            data: { orgid: organizationselected },
+            dataType: 'json',
+            success: function(data) {            
+                if (data.length > 0) {
+                    $.each(data, function(_, val) {
+                        patientNameSelect.append($('<option>', {
+                            text: val.patient_name 
+                        }).attr('data-custom-value', val.appoint_id)); 
+                        patientMobileSelect.append($('<option>', {
+                            value: val.mobile_number,
+                            text: val.mobile_number 
+                        }));
+                    });
+                    
+                } else {
+                    console.log("No patients found for the selected organization.");
+                }
+                
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
     // 
     function GetName() {
         var selectElement = document.getElementById("existing_patient_name");
@@ -2457,8 +2537,6 @@ function showRedSubmitButton() {
             type: 'get',
             dataType: 'json',
             success: function(data) {
-                // console.log(data);
-                // $("#ExistingAppointID").val(data);
                 appointId = data;
        
 
@@ -2470,8 +2548,8 @@ function showRedSubmitButton() {
                 },
                 dataType: 'json',
                 success: function(data) {
-                    // console.log(data);
-                    // return;
+                    console.log(data);
+                    
                     var mobileNumberSelect = $("#existing_mobile_number");
                     var appointUnicodeSelect = $("#existing_appoint_unicode");
                     var genderSelect = $("input[name='gender']");
@@ -2504,7 +2582,7 @@ function showRedSubmitButton() {
                     AgeSelect.empty();
                     EmailSelect.empty();
                     // PaymentMethodSelect.val('');
-                    organizationsSelect.empty();
+                    // organizationsSelect.empty();
                     appoint_dateSelect.empty();
 
                     $.each(data, function(_, val) {
@@ -2521,12 +2599,12 @@ function showRedSubmitButton() {
                     //     }));
                     // });
 
-                    $.each(data, function(_, val) {
-                        organizationsSelect.append($('<option>', {
-                            value: val.org_id,
-                            text: val.org_name
-                        }));
-                    });
+                    // $.each(data, function(_, val) {
+                    //     organizationsSelect.append($('<option>', {
+                    //         value: val.org_id,
+                    //         text: val.org_name
+                    //     }));
+                    // });
 
                     // Set the value of input field
                     if (data.length > 0) {
@@ -2552,8 +2630,9 @@ function showRedSubmitButton() {
                     // Select the first option by default
                     mobileNumberSelect.prop('selectedIndex', 0);
                     // PaymentMethodSelect.prop('selectedIndex', 0);
-                    organizationsSelect.prop('selectedIndex', 0);
-                    if(organizationsSelect =""){
+                    organizationsSelect.val();
+
+                    if(organizationsSelect ==""){
                         // EGetOrgByDoctor();
                     } else{
                         EGetOrgByDoctor();
