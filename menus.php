@@ -27,7 +27,7 @@ require_once("ajax/header.php");
                     <h4>Menus</h4>
                 </div>
                 
-                <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="needs-validation" novalidate="">
+                <form method="POST" id="FormId" action="" enctype="multipart/form-data">
                     <input type="hidden" name="menu_id" id="menu_id" value="" >
                     <div class="card-body">
                         <div class="row">
@@ -46,7 +46,7 @@ require_once("ajax/header.php");
                             
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label for="menu_web_url"> Web URL </label>
-                                <input type="text" class="form-control" name="menu_web_url" id="menu_web_url" value="" >
+                                <input type="text" class="form-control" name="menu_web_url" id="menu_web_url" value="" required>
                             </div>
                             
                             <div class="form-group col-lg-2 col-sm-12">
@@ -62,7 +62,7 @@ require_once("ajax/header.php");
                                 </select>
                             </div>
 
-                            <div class="form-group col-lg-4 col-sm-12">
+                            <div class="form-group col-lg-4 col-sm-12" id="parentMenuShow">
                                 <label for="parent_id"> Parent Menu </label>
                                 <select class="form-control form-select" name="parent_id" id="parent_id" >
                                     <option value=""> Select </option>
@@ -163,8 +163,19 @@ require_once("ajax/header.php");
             }
         });
     }
+    $('#parentMenuShow').hide();
+    $(document).on('change', '#menu_type', function(){
+        var menu_type = $('#menu_type').val();
+        
+        if (menu_type == 's') {
+            $('#parentMenuShow').show();  
+        } else {
+            $('#parent_id').val('');  
+            $('#parentMenuShow').hide();  
+        }
+    });
 
-    $("#FormId").submit(function() {
+    $("#FormId").submit(function(e) {
         var menu_id = $("#menu_id").val();
         var menu_name = $("#menu_name").val();
         var menu_type = $("#menu_type").val();
@@ -192,9 +203,11 @@ require_once("ajax/header.php");
                 success: function(data) {
                     if(data == 1) {
                         swal('', 'Menu Added Successfully', 'success');
+                        $('#parentMenuShow').hide();  
                         GetMenus();
                     } else if(data == 2) {
                         swal('', 'Menu Updated Successfully', 'success');
+                        $('#parentMenuShow').hide();  
                         GetMenus();
                     } else {
                         swal('','Error occured. Please try again', 'error')
@@ -204,6 +217,9 @@ require_once("ajax/header.php");
                     console.log(err);
                 }
             });
+        } else {
+            e.preventDefault();
+            swal('','Please enter data', 'error')
         }
 
     })
@@ -212,6 +228,11 @@ require_once("ajax/header.php");
         $("#menu_id").val(menu_id);
         $("#menu_name").val(menu_name);
         $("#menu_type").val(menu_type);
+        if (menu_type == 's'){
+            $('#parentMenuShow').show();   
+        } else {
+            $('#parentMenuShow').hide(); 
+        }
         $("#menu_order").val(menu_order);
         $("#menu_web_url").val(menu_web_url);
         $("#parent_id").val(parent_id);

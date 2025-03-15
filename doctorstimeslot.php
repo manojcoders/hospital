@@ -576,14 +576,14 @@ $(document).on('change', '.available_start_time1', function(event) {
             selectedDate.getMonth() === currentDate.getMonth() &&
             selectedDate.getFullYear() === currentDate.getFullYear()
         ) {
-            if (selecthours < prasenthours || (selecthours === prasenthours && selectminutes < prasentminutes)) {
-                swal('','Please select the current Time or later','warning'); 
-                event.target.value = prasenthours.toString().padStart(2, '0') + ':' + prasentminutes.toString().padStart(2, '0');
-            }
+            // if (selecthours < prasenthours || (selecthours === prasenthours && selectminutes < prasentminutes)) {
+            //     swal('','Please select the current Time or later','warning'); 
+            //     event.target.value = prasenthours.toString().padStart(2, '0') + ':' + prasentminutes.toString().padStart(2, '0');
+            // }
         }
     });
 
-    $(document).on('change', '.available_start_time1', function(event) {
+$(document).on('change', '.available_start_time1', function(event) {
     const time = event.target.value;
     const splitted = time.split(":");
     const selecthours = parseInt(splitted[0]);
@@ -606,10 +606,10 @@ $(document).on('change', '.available_start_time1', function(event) {
         selectedDate.getMonth() === currentDate.getMonth() &&
         selectedDate.getFullYear() === currentDate.getFullYear()
     ) {
-        if (selecthours < prasenthours || (selecthours === prasenthours && selectminutes < prasentminutes)) {
-            swal('','Please select the current Time or later','warning'); 
-            event.target.value = prasenthours.toString().padStart(2, '0') + ':' + prasentminutes.toString().padStart(2, '0');
-        }
+        // if (selecthours < prasenthours || (selecthours === prasenthours && selectminutes < prasentminutes)) {
+        //     swal('','Please select the current Time or later','warning'); 
+        //     event.target.value = prasenthours.toString().padStart(2, '0') + ':' + prasentminutes.toString().padStart(2, '0');
+        // }
     }
 });
 

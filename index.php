@@ -111,14 +111,14 @@ if (isset($_POST['log'])) {
                                     </div>
 
                                     <div class="form-group">
-                                    <div class="float-right">
-                                                <a href="auth-forgot-password.html" class="text-small">
+                                        <div class="float-right">
+                                                <!-- <a href="auth-forgot-password.html" class="text-small">
                                                     Forgot Password?
-                                                </a>
-                                            </div>
+                                                </a> -->
+                                        </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" name="remember" class="custom-control-input" tabindex="3" id="remember-me">
-                                            <label class="custom-control-label" for="remember-me">Remember Me</label>
+                                            <!-- <input type="checkbox" name="remember" class="custom-control-input" tabindex="3" id="remember-me">
+                                            <label class="custom-control-label" for="remember-me">Remember Me</label> -->
                                         </div>
                                     </div>
 
