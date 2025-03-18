@@ -115,24 +115,30 @@ if ($drugName !="") {
                 if($vitalid != ""){
                 $InserPrescData = mysqli_query($conn, "INSERT INTO prescripition(prescriptiondate,place,patient_name, patient_uid, appoint_register_id, age, gender, rx_id,test_group_id, test_id, chiefcomplaint, pasthistory, systemicexam, previousinvest, review, remarks, transferdetails, reviewafter,reviewafterdate, instructions, status, create_by, modify_by, org_id) VALUES ('$prescriptiondate','$prescriptionplace','$patientIdName', '$patientId', '$appoint_register_id', '$age', '$Gender', '$rx_id','$test_group_id','$tests','$chiefcomplaint','$pasthistory','$systemicexam','$previousinvest','$review','$remarks','$transferdetails',
                 '$reviewafter','$reviewafterdate','$instructions', '1', '$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
+                $result = mysqli_query($conn, "SELECT prescription_id FROM prescripition WHERE appoint_register_id='$appoint_register_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+                $row = mysqli_fetch_assoc($result);
+                $fresh_prescription_id = $row['prescription_id'];
                 $UpdatevitalsData = mysqli_query($conn, "UPDATE vitals SET BPsit='$BPsit', BPstand='$BPstand', weight='$weight',height='$height',GRBS='$GRBS', heartrate='$heartrate', temperature='$temperature',resp='$resp',sp02percent='$sp02percent',bloodgroup='$bloodgroup',CPAP='$CPAP',HFNC='$HFNC',VO2='$VO2',BMIvalue='$BMIvalue', Overviewofpatient='$overviewofpatient' WHERE appointment_id='$appoint_register_id' AND vital_id='$vitalid'") or die(mysqli_error($conn));
                 $prescription_id = mysqli_insert_id($conn);
 
                 for ($i=0; $i < count($drugName); $i++) {
                     // $inTakestr = join(',', $inTake[$i]);
                     // $teststr = join(',', $tests[$i]);
-                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note,patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
+                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note,patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$fresh_prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
                 }
             }else{
                 $InserPrescData = mysqli_query($conn, "INSERT INTO prescripition(prescriptiondate,place,patient_name, patient_uid, appoint_register_id, age, gender, rx_id,test_group_id, test_id, chiefcomplaint, pasthistory, systemicexam, previousinvest, review, remarks, transferdetails, reviewafter,reviewafterdate, instructions, status, create_by, modify_by, org_id) VALUES ('$prescriptiondate','$prescriptionplace','$patientIdName', '$patientId', '$appoint_register_id', '$age', '$Gender', '$rx_id','$test_group_id','$tests','$chiefcomplaint','$pasthistory','$systemicexam','$previousinvest','$review','$remarks','$transferdetails',
                 '$reviewafter','$reviewafterdate','$instructions', '1', '$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
+                $result = mysqli_query($conn, "SELECT prescription_id FROM prescripition WHERE appoint_register_id='$appoint_register_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+                $row = mysqli_fetch_assoc($result);
+                $fresh_prescription_id = $row['prescription_id'];
                 $insertVitalsData = mysqli_query($conn,"INSERT INTO vitals (appointment_id,BPsit, BPstand, weight, height, GRBS, heartrate,temperature, resp, sp02percent, bloodgroup, CPAP, HFNC, VO2, BMIvalue,Overviewofpatient, org_id, created_by, modified_by,createdatetime) VALUES ('$appoint_register_id', '$BPsit', '$BPstand', '$weight', '$height', '$GRBS', '$heartrate', '$temperature', '$resp', '$sp02percent', '$bloodgroup', '$CPAP', '$HFNC', '$VO2', '$BMIvalue','$overviewofpatient','$organizations','$SessionUserId','$SessionUserId', '$datetime')") or die(mysqli_error($conn));
                 $prescription_id = mysqli_insert_id($conn);
 
                 for ($i=0; $i < count($drugName); $i++) {
                     // $inTakestr = join(',', $inTake[$i]);
                     // $teststr = join(',', $tests[$i]);
-                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note,patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
+                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note,patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$fresh_prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
                 }
             }
             }
@@ -142,22 +148,28 @@ if ($drugName !="") {
                 if($vitalid != ""){
                     $InserPrescData = mysqli_query($conn, "INSERT INTO prescripition(prescriptiondate,place,patient_name, patient_uid, appoint_register_id, age, gender, rx_id,test_group_id, test_id, chiefcomplaint, pasthistory, systemicexam, previousinvest, review, remarks, transferdetails, reviewafter,reviewafterdate, instructions, status, create_by, modify_by, org_id) VALUES ('$prescriptiondate','$prescriptionplace','$patientIdName', '$patientId', '$appoint_register_id', '$age', '$Gender', '$rx_id','$test_group_id','$tests','$chiefcomplaint','$pasthistory','$systemicexam','$previousinvest','$review','$remarks','$transferdetails',
                 '$reviewafter','$reviewafterdate','$instructions', '1', '$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
+                $result = mysqli_query($conn, "SELECT prescription_id FROM prescripition WHERE appoint_register_id='$appoint_register_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+                $row = mysqli_fetch_assoc($result);
+                $fresh_prescription_id = $row['prescription_id'];
                 $UpdatevitalsData = mysqli_query($conn, "UPDATE vitals SET BPsit='$BPsit', BPstand='$BPstand', weight='$weight',height='$height',GRBS='$GRBS', heartrate='$heartrate', temperature='$temperature',resp='$resp',sp02percent='$sp02percent',bloodgroup='$bloodgroup',CPAP='$CPAP',HFNC='$HFNC',VO2='$VO2',BMIvalue='$BMIvalue',  Overviewofpatient='$overviewofpatient' WHERE appointment_id='$appoint_register_id' AND vital_id='$vitalid'") or die(mysqli_error($conn));
                 $prescription_id = mysqli_insert_id($conn);
                 for ($i=0; $i < count($drugName); $i++) {
                     // $inTakestr = join(',', $inTake[$i]);
                     // $teststr = join(',', $tests[$i]);
-                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note, patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$SessionOrgId')") or die(mysqli_error($conn));
+                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note, patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$fresh_prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$SessionOrgId')") or die(mysqli_error($conn));
                 }
             }else{
                 $InserPrescData = mysqli_query($conn, "INSERT INTO prescripition(prescriptiondate,place,patient_name, patient_uid, appoint_register_id, age, gender, rx_id,test_group_id, test_id, chiefcomplaint, pasthistory, systemicexam, previousinvest, review, remarks, transferdetails, reviewafter,reviewafterdate, instructions, status, create_by, modify_by, org_id) VALUES ('$prescriptiondate','$prescriptionplace','$patientIdName', '$patientId', '$appoint_register_id', '$age', '$Gender', '$rx_id','$test_group_id','$tests','$chiefcomplaint','$pasthistory','$systemicexam','$previousinvest','$review','$remarks','$transferdetails',
                 '$reviewafter','$reviewafterdate','$instructions', '1', '$SessionUserId', '$SessionUserId','$organizations')") or die(mysqli_error($conn));
+                $result = mysqli_query($conn, "SELECT prescription_id FROM prescripition WHERE appoint_register_id='$appoint_register_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+                $row = mysqli_fetch_assoc($result);
+                $fresh_prescription_id = $row['prescription_id'];
                 $insertVitalsData = mysqli_query($conn,"INSERT INTO vitals (appointment_id,BPsit, BPstand, weight, height, GRBS, heartrate,temperature, resp, sp02percent, bloodgroup, CPAP, HFNC, VO2, BMIvalue,Overviewofpatient, org_id, created_by, modified_by,createdatetime) VALUES ('$appoint_register_id', '$BPsit', '$BPstand', '$weight', '$height', '$GRBS', '$heartrate', '$temperature', '$resp', '$sp02percent', '$bloodgroup', '$CPAP', '$HFNC', '$VO2', '$BMIvalue','$overviewofpatient','$organizations','$SessionUserId','$SessionUserId', '$datetime')") or die(mysqli_error($conn));
                 $prescription_id = mysqli_insert_id($conn);
                 for ($i=0; $i < count($drugName); $i++) {
                     // $inTakestr = join(',', $inTake[$i]);
                     // $teststr = join(',', $tests[$i]);
-                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note, patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$SessionOrgId')") or die(mysqli_error($conn));
+                    $InserPrescSubData = mysqli_query($conn, "INSERT INTO prescription_medicines(prescription_id, medicine_id, type_id, unit_id, dosage_id, frequency_ids, duration, quantity, note, patient_vitals, status, created_by, create_date_time, modified_by, modified_date_time, org_id) VALUES ('$fresh_prescription_id', '$drugName[$i]','$Type[$i]','$unitName[$i]', '$dosage[$i]','$frequency[$i]','$duration[$i]','$quantity[$i]','$note[$i]','$vitalid','1', '$SessionUserId', '$datetime','$SessionUserId', '$SessionUserId','$SessionOrgId')") or die(mysqli_error($conn));
                 }
             }
                 $msg = 1;
