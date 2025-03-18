@@ -515,8 +515,16 @@ if(organizations1 == ""){
     swal('', 'please select the organization', 'warning');
     return false;
 }
-var url = "ajax/billsize/Prescrption.php?Org_id=" + organizations1;
-window.open(url, '_blank');
+
+
+if (organizations1 == '1'){
+    var url = "ajax/billsize/prescrptionDrpandas.php?Org_id=" + organizations1;
+    window.open(url, '_blank');
+} else {
+    var url = "ajax/billsize/Prescrption.php?Org_id=" + organizations1;
+    window.open(url, '_blank');
+}
+
 }
 
 function setInputValues2() {
