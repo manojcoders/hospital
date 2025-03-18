@@ -9,20 +9,22 @@ if (isset($_POST['appointID'])) {
     $appointID = $_POST['appointID'];
 
     $query = "SELECT 
-                a.*, 
-                d.doctor_name
-              FROM appointment_online a 
-              JOIN doctors d ON a.doctor_name = d.doc_id 
-              WHERE a.appoint_id = ? AND a.appoint_status = '1'
-              
-              UNION 
-              
-              SELECT 
-                a.*, 
-                d.doctor_name
-              FROM appointment_existing a 
-              JOIN doctors d ON a.doctor_name = d.doc_id 
-              WHERE a.appoint_id = ? AND a.appoint_status = '1'";
+                a.appoint_id, a.appoint_register_id, a.patient_name, a.gender, a.age, a.mobile_number, 
+                a.appoint_date, a.start_time, a.end_time, a.amount_method, a.amount,
+                a.doctor_fee, d.doctor_name
+            FROM appointment_online a 
+            JOIN doctors d ON a.doctor_name = d.doc_id 
+            WHERE a.appoint_id = ? AND a.appoint_status = '1'
+
+            UNION 
+
+            SELECT 
+                a.appoint_id, a.appoint_register_id, a.patient_name, a.gender, a.age, a.mobile_number, 
+                a.appoint_date, a.start_time, a.end_time, a.amount_method, a.amount,
+                a.doctor_fee, d.doctor_name
+            FROM appointment_existing a 
+            JOIN doctors d ON a.doctor_name = d.doc_id 
+            WHERE a.appoint_id = ? AND a.appoint_status = '1'";
 
     $stmt = $conn->prepare($query);
     $stmt->bind_param("ii", $appointID, $appointID);

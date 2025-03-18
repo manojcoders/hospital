@@ -7,9 +7,25 @@ $SessionOrgId = $_SESSION['org_id'];
 
 function generateNextBillID($conn, $SessionOrgId) {
     $sql = "SELECT COUNT(1) FROM (
-        SELECT * FROM appointment_online WHERE org_id='$SessionOrgId'
+        SELECT 
+            appoint_id, bill_id, bill_date, appoint_register_id, 
+            appoint_unicode, patient_name, gender, systolic, diastolic, 
+            temperature, glucose_level, age, mobile_number, patient_email, 
+            appoint_date, doctor_name, start_time, end_time, doctor_fee, 
+            appoint_status, visitor_status, org_id, created_by, modified_by, 
+            create_date_time, amount_method, amount 
+        FROM appointment_online WHERE org_id='$SessionOrgId'
+
         UNION ALL
-        SELECT * FROM appointment_existing WHERE org_id='$SessionOrgId'
+
+        SELECT 
+            appoint_id, bill_id, bill_date, appoint_register_id, 
+            appoint_unicode, patient_name, gender, systolic, diastolic, 
+            temperature, glucose_level, age, mobile_number, patient_email, 
+            appoint_date, doctor_name, start_time, end_time, doctor_fee, 
+            appoint_status, visitor_status, org_id, created_by, modified_by, 
+            create_date_time, amount_method, amount 
+        FROM appointment_existing WHERE org_id='$SessionOrgId'
     ) AS combined_table";
 
 

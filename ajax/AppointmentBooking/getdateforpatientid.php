@@ -6,9 +6,9 @@
 
     function generateNextID($conn, $SessionOrgId, $SessionUserId, $currentDate){
         $sql = "SELECT COUNT(*) FROM (
-            SELECT * FROM appointment_online WHERE appoint_date='$currentDate' AND org_id='$SessionOrgId'
+            SELECT appoint_id FROM appointment_online WHERE appoint_date='$currentDate' AND org_id='$SessionOrgId'
             UNION ALL
-            SELECT * FROM appointment_existing WHERE appoint_date='$currentDate' AND org_id='$SessionOrgId'
+            SELECT appoint_id FROM appointment_existing WHERE appoint_date='$currentDate' AND org_id='$SessionOrgId'
         ) AS combined_table";
 
     

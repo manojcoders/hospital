@@ -275,7 +275,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="appointID"> Amount <span class="text-danger">*</span> </label>
+                                            <label for="amount"> Amount <span class="text-danger">*</span> </label>
                                             <input type="number" class="form-control amount"  name="amount" id="amount"  value="">
                                         </div>
 
@@ -982,7 +982,7 @@ function showRedSubmitButton() {
                                 columns: buttons_array,
                                 },
                             },
-                              ],
+                             ],
                         });
                     }
                 },

@@ -91,14 +91,69 @@ if ($doctorName_registrationNumber == "") {
         
         if ($appoint_date != $tomorrow_date || strtotime($res_starting_Time) >= strtotime($current_time)) {
             if ($SessionUserId == "1" && $SessionRoleId == "1") {
-                $sql = "SELECT * FROM appointment_online WHERE appoint_status='1' AND start_time='$res_starting_Time' AND end_time='$res_ending_Time' AND appoint_date='$appoint_date' AND doctor_name='$doctorName_registrationNumber'
-                UNION
-                SELECT * FROM appointment_existing WHERE appoint_status='1' AND start_time='$res_starting_Time' AND end_time='$res_ending_Time' AND appoint_date='$appoint_date' AND doctor_name='$doctorName_registrationNumber'";
+                $sql = "SELECT 
+                            appoint_id, bill_id, bill_date, appoint_register_id, 
+                            appoint_unicode, patient_name, gender, systolic, diastolic, 
+                            temperature, glucose_level, age, mobile_number, patient_email, 
+                            appoint_date, doctor_name, start_time, end_time, doctor_fee, 
+                            appoint_status, visitor_status, org_id, created_by, modified_by, 
+                            create_date_time, amount_method, amount 
+                        FROM appointment_online 
+                        WHERE appoint_status='1' 
+                          AND start_time='$res_starting_Time' 
+                          AND end_time='$res_ending_Time' 
+                          AND appoint_date='$appoint_date' 
+                          AND doctor_name='$doctorName_registrationNumber'
+            
+                        UNION
+            
+                        SELECT 
+                            appoint_id, bill_id, bill_date, appoint_register_id, 
+                            appoint_unicode, patient_name, gender, systolic, diastolic, 
+                            temperature, glucose_level, age, mobile_number, patient_email, 
+                            appoint_date, doctor_name, start_time, end_time, doctor_fee, 
+                            appoint_status, visitor_status, org_id, created_by, modified_by, 
+                            create_date_time, amount_method, amount 
+                        FROM appointment_existing 
+                        WHERE appoint_status='1' 
+                          AND start_time='$res_starting_Time' 
+                          AND end_time='$res_ending_Time' 
+                          AND appoint_date='$appoint_date' 
+                          AND doctor_name='$doctorName_registrationNumber'";
             } else {
-                $sql = "SELECT * FROM appointment_online WHERE appoint_status='1' AND start_time='$res_starting_Time' AND end_time='$res_ending_Time' AND appoint_date='$appoint_date' AND doctor_name='$doctorName_registrationNumber' AND org_id='$SessionOrgId'
-                UNION
-                SELECT * FROM appointment_existing WHERE appoint_status='1' AND start_time='$res_starting_Time' AND end_time='$res_ending_Time' AND appoint_date='$appoint_date' AND doctor_name='$doctorName_registrationNumber' AND org_id='$SessionOrgId'";
+                $sql = "SELECT 
+                            appoint_id, bill_id, bill_date, appoint_register_id, 
+                            appoint_unicode, patient_name, gender, systolic, diastolic, 
+                            temperature, glucose_level, age, mobile_number, patient_email, 
+                            appoint_date, doctor_name, start_time, end_time, doctor_fee, 
+                            appoint_status, visitor_status, org_id, created_by, modified_by, 
+                            create_date_time, amount_method, amount 
+                        FROM appointment_online 
+                        WHERE appoint_status='1' 
+                          AND start_time='$res_starting_Time' 
+                          AND end_time='$res_ending_Time' 
+                          AND appoint_date='$appoint_date' 
+                          AND doctor_name='$doctorName_registrationNumber' 
+                          AND org_id='$SessionOrgId'
+            
+                        UNION
+            
+                        SELECT 
+                            appoint_id, bill_id, bill_date, appoint_register_id, 
+                            appoint_unicode, patient_name, gender, systolic, diastolic, 
+                            temperature, glucose_level, age, mobile_number, patient_email, 
+                            appoint_date, doctor_name, start_time, end_time, doctor_fee, 
+                            appoint_status, visitor_status, org_id, created_by, modified_by, 
+                            create_date_time, amount_method, amount 
+                        FROM appointment_existing 
+                        WHERE appoint_status='1' 
+                          AND start_time='$res_starting_Time' 
+                          AND end_time='$res_ending_Time' 
+                          AND appoint_date='$appoint_date' 
+                          AND doctor_name='$doctorName_registrationNumber' 
+                          AND org_id='$SessionOrgId'";
             }
+            
 
             $combinedQuery = mysqli_query($conn, $sql) or die(mysqli_error($conn));
             $rowCount = mysqli_num_rows($combinedQuery);
