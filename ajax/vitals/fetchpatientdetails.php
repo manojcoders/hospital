@@ -11,7 +11,8 @@ if (isset($_POST['appointID'])) {
     $query = "SELECT 
                 a.appoint_id, a.appoint_register_id, a.patient_name, a.gender, a.age, a.mobile_number, 
                 a.appoint_date, a.start_time, a.end_time, a.amount_method, a.amount,
-                a.doctor_fee, d.doctor_name
+                a.doctor_fee, d.doctor_name, a.patient_email,
+                a.temperature, a.diastolic, a.systolic, a.glucose_level
             FROM appointment_online a 
             JOIN doctors d ON a.doctor_name = d.doc_id 
             WHERE a.appoint_id = ? AND a.appoint_status = '1'
@@ -21,7 +22,8 @@ if (isset($_POST['appointID'])) {
             SELECT 
                 a.appoint_id, a.appoint_register_id, a.patient_name, a.gender, a.age, a.mobile_number, 
                 a.appoint_date, a.start_time, a.end_time, a.amount_method, a.amount,
-                a.doctor_fee, d.doctor_name
+                a.doctor_fee, d.doctor_name, a.patient_email,
+                a.temperature, a.diastolic, a.systolic, a.glucose_level
             FROM appointment_existing a 
             JOIN doctors d ON a.doctor_name = d.doc_id 
             WHERE a.appoint_id = ? AND a.appoint_status = '1'";
