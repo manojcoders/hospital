@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 18, 2025 at 07:17 AM
+-- Generation Time: Mar 18, 2025 at 12:56 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -1203,8 +1203,8 @@ INSERT INTO `menus` (`menu_id`, `menu_name`, `menu_type`, `menu_order`, `status`
 (69, 'Doctor Menu', 'p', 7, '1', '', 0, '2023-07-11 12:23:04', 'menu-toggle has-dropdown', '', 1, 1, '2023-07-11 09:57:52', 0),
 (70, 'All Patients', 's', 6, '1', 'AllPatients.php', 68, '2023-07-11 15:08:53', '', '', 1, 1, '2023-07-15 08:34:25', 0),
 (71, 'Administrator', 'p', 2, '1', '', 0, '2023-07-11 15:22:57', 'menu-toggle has-dropdown', 'monitor', 1, 1, '2023-07-12 11:06:58', 0),
-(72, 'Visitors Doctor', 's', 3, '1', 'visitors_doctor.php', 69, '2023-07-11 15:30:53', '', '', 1, 1, '2023-07-11 10:00:53', 0),
-(73, 'Visitors Doctor Display', 's', 4, '1', 'visitors_doctor_display.php', 69, '2023-07-11 15:31:49', '', '', 1, 1, '2023-07-11 10:01:49', 0),
+(72, 'Visitors Doctor', 's', 4, '1', 'visitors_doctor.php', 69, '2023-07-11 15:30:53', '', '', 1, 1, '2025-03-18 06:41:10', 0),
+(73, 'Visitors Doctor Display', 's', 5, '1', 'visitors_doctor_display.php', 69, '2023-07-11 15:31:49', '', '', 1, 1, '2025-03-18 06:41:25', 0),
 (74, 'Dashboard-1', 's', 1, '0', 'dashboard.php', 1, '2023-07-18 17:25:25', '', '', 1, 1, '2023-10-28 09:50:09', 0),
 (75, 'Dashboard-2', 's', 2, '0', 'dashbord2.php', 1, '2023-07-18 17:26:57', '', '', 1, 1, '2023-10-28 09:38:39', 0),
 (76, 'Test Reports', 's', 3, '0', 'TestReport.php', 68, '2023-08-03 11:14:21', '', '', 1, 1, '2023-08-03 07:32:32', 0),
@@ -1214,7 +1214,8 @@ INSERT INTO `menus` (`menu_id`, `menu_name`, `menu_type`, `menu_order`, `status`
 (80, 'Settings', 'p', 8, '1', '', 0, '2023-10-26 18:53:49', 'menu-toggle has-dropdown', '', 1, 1, '2023-10-26 13:23:49', 0),
 (81, 'Print Sizes', 's', 1, '1', 'billsizes.php', 80, '2023-10-26 18:55:54', '', '', 1, 1, '2023-10-26 13:25:54', 0),
 (82, 'Dosage and Time', 's', 6, '1', 'dosageandtime.php', 67, '2025-02-01 10:20:37', NULL, '', 0, 0, '2025-02-01 09:24:43', 0),
-(83, 'Vitals', 's', 3, '1', 'vitals.php', 66, '2023-05-30 13:04:55', '', '', 1, 1, '2025-03-01 09:13:23', 0);
+(83, 'Vitals', 's', 3, '1', 'vitals.php', 66, '2023-05-30 13:04:55', '', '', 1, 1, '2025-03-01 09:13:23', 0),
+(89, 'Prescription Reports', 's', 4, '1', 'prescriptionreports.php', 68, '2023-05-25 18:22:22', '', '', 1, 1, '2025-03-18 09:12:10', 0);
 
 -- --------------------------------------------------------
 
@@ -1405,6 +1406,7 @@ CREATE TABLE `prescripition` (
   `remarks` varchar(250) NOT NULL,
   `transferdetails` varchar(250) NOT NULL,
   `reviewafter` varchar(250) NOT NULL,
+  `reviewafterdate` varchar(30) NOT NULL,
   `instructions` varchar(250) NOT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
   `create_date_time` datetime NOT NULL DEFAULT current_timestamp(),
@@ -1586,7 +1588,9 @@ INSERT INTO `role_menus` (`role_menus_id`, `role_id`, `menu_id`, `created_by`, `
 (414, 1, 82, 0, '2025-02-01 09:26:10', 0),
 (415, 2, 82, 0, '2025-02-01 09:26:10', 0),
 (416, 2, 83, 1, '2023-10-26 13:27:10', 0),
-(417, 1, 83, 1, '2023-10-26 13:26:18', 0);
+(417, 1, 83, 1, '2023-10-26 13:26:18', 0),
+(418, 2, 89, 1, '2023-10-26 13:27:10', 0),
+(419, 1, 89, 1, '2023-10-26 13:26:18', 0);
 
 -- --------------------------------------------------------
 
@@ -2447,7 +2451,7 @@ ALTER TABLE `appointment_existing`
 -- AUTO_INCREMENT for table `appointment_online`
 --
 ALTER TABLE `appointment_online`
-  MODIFY `appoint_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=532;
+  MODIFY `appoint_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=533;
 
 --
 -- AUTO_INCREMENT for table `bill_pages`
@@ -2525,7 +2529,7 @@ ALTER TABLE `medicines`
 -- AUTO_INCREMENT for table `menus`
 --
 ALTER TABLE `menus`
-  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=89;
+  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
 
 --
 -- AUTO_INCREMENT for table `meta`
@@ -2567,13 +2571,13 @@ ALTER TABLE `payment_method`
 -- AUTO_INCREMENT for table `prescripition`
 --
 ALTER TABLE `prescripition`
-  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `prescription_medicines`
 --
 ALTER TABLE `prescription_medicines`
-  MODIFY `pm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `pm_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `prescription_test`
@@ -2591,7 +2595,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `role_menus`
 --
 ALTER TABLE `role_menus`
-  MODIFY `role_menus_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=418;
+  MODIFY `role_menus_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=420;
 
 --
 -- AUTO_INCREMENT for table `rx_groups`
