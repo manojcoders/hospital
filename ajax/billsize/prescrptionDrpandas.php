@@ -357,11 +357,11 @@
             <!-- <img src="logo.png"> -->
           </div>
           <!-- <h1>INVOICE 3-2-1</h1> -->
-          <div id="company" class="clearfix">
-            <!-- <div>Company Name</div>
+          <!--<div id="company" class="clearfix">
+            <div>Company Name</div>
             <div>455 Foggy Heights,<br /> AZ 85004, US</div>
             <div>(602) 519-0450</div>
-            <div><a href="mailto:company@example.com">company@example.com</a></div> -->
+            <div><a href="mailto:company@example.com">company@example.com</a></div>
             <div class="col-10"></div>
             <div class="col-2">
               <button id="increase-top-margin" class="btn btn-primary button-class" onclick="insertmargine1()">
@@ -371,7 +371,7 @@
                 <i class="bi bi-dash-square"></i>-
               </button>
             </div>
-          </div>
+          </div>-->
           <div id="project">
             <!-- <div><span>PROJECT</span> Website development</div>
             <div><span>CLIENT</span> John Doe</div>
@@ -609,74 +609,56 @@
                                   </tr>
                               </tbody>
                           </table> -->
-
-                          <p class="section-title mt-2 mb-1">Rx :</p>
-
                           <?php
                               // Fetch total count of medicines
                               $getPresMedicines = mysqli_query($conn, "SELECT * FROM prescription_medicines WHERE status='1' AND prescription_id='$id'") or die(mysqli_error($conn));
                               $totalMedicines = mysqli_num_rows($getPresMedicines); // Get total count
+
+                              // Show the div only if there are medicines
+                              if ($totalMedicines > 0) {
                           ?>
+                              <div id="medicinediv">
+                                  <p class="section-title mt-2 mb-1">Rx :</p>
 
-                          <p><strong>TOTAL NO. OF MEDICINES: <?php echo $totalMedicines; ?></strong></p>
+                                  <p><strong>TOTAL NO. OF MEDICINES: <?php echo $totalMedicines; ?></strong></p>
 
-                          <table>
-                              <thead>
-                                  <tr>
-                                      <th>Medicine</th>
-                                      <th>Frequency - Timing - Duration</th>
-                                  </tr>
-                              </thead>
-                              <tbody>
-                              <?php
-                                  while ($resPresMedic = mysqli_fetch_object($getPresMedicines)) {
-                                      // Fetch Medicine Details
-                                      $getMedicine = mysqli_query($conn, "SELECT medicine_name, scientific_name FROM medicines WHERE medicine_id='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
-                                      $res1 = mysqli_fetch_object($getMedicine);
-                                      $medicineName = $res1->medicine_name ?? 'N/A';
-                                      $scientific_name = $res1->scientific_name ?? 'N/A';
+                                  <table>
+                                      <thead>
+                                          <tr>
+                                              <th>Medicine</th>
+                                              <th>Frequency - Timing - Duration</th>
+                                          </tr>
+                                      </thead>
+                                      <tbody>
+                                      <?php
+                                          while ($resPresMedic = mysqli_fetch_object($getPresMedicines)) {
+                                              // Fetch Medicine Details
+                                              $getMedicine = mysqli_query($conn, "SELECT medicine_name, scientific_name FROM medicines WHERE medicine_id='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
+                                              $res1 = mysqli_fetch_object($getMedicine);
+                                              $medicineName = $res1->medicine_name ?? 'N/A';
+                                              $scientific_name = $res1->scientific_name ?? 'N/A';
 
-                                      // Fetch Dosage Details
-                                      $getdosage = mysqli_query($conn, "SELECT * FROM dosageandtime WHERE status='1' AND doseandtime_id='$resPresMedic->dosage_id'") or die(mysqli_error($conn));
-                                      $resdosage = mysqli_fetch_object($getdosage);
-                                      $dose_schedule = $resdosage->dose_schedule ?? 'Not Available';
-                              ?>
-                                  <tr>
-                                      <td class="service">
-                                          <span class="medicine"><?php echo $medicineName; ?></span><br>
-                                          <span style="font-size: 11px;">(<?php echo $scientific_name; ?>)</span>
-                                      </td>
-                                      <td class="desc"><?php echo $dose_schedule; ?></td>
-                                  </tr>
-                              <?php
-                                  }
-                              ?>
-                              </tbody>
-                          </table>
-
-
-                          <!--<div class="footer">
-                            <strong><h6 class="docname" id="docname1"></h6>
-                            <h6 class="docdetails" id="docdetails1"></h6>
-                            <h6 class="docspecialty" id="docspecialty1"></h6>
-                            <h6 class="specialty" id="specialty1"></h6></strong>
-                          </div>
-                          <div class="footer-line"></div>
-
-                          <div class="footer-info">
-                              <p><strong>Dr. Ashwin Kumar Panda | Regd No : APMC/FMR/79755</strong></p>
-                              <p><a href="#">www.medicoverhospitals.in</a></p>
-                          </div>
-
-                          <div class="footer-info mt-2">
-                              <p>Created By : K B S S SANTHI - 017580</p>
-                              <p>Created On : <?= date('d-M-Y h:i A') ?></p>
-                          </div>
-
-                          <div class="footer-info">
-                              <p>Printed By : Ashwin Kumar Panda - FTC1513</p>
-                              <p>Printed On : <?= date('d-M-Y h:i A') ?></p>
-                          </div>-->
+                                              // Fetch Dosage Details
+                                              $getdosage = mysqli_query($conn, "SELECT * FROM dosageandtime WHERE status='1' AND doseandtime_id='$resPresMedic->dosage_id'") or die(mysqli_error($conn));
+                                              $resdosage = mysqli_fetch_object($getdosage);
+                                              $dose_schedule = $resdosage->dose_schedule ?? 'Not Available';
+                                      ?>
+                                          <tr>
+                                              <td class="service">
+                                                  <span class="medicine"><?php echo $medicineName; ?></span><br>
+                                                  <span style="font-size: 11px;">(<?php echo $scientific_name; ?>)</span>
+                                              </td>
+                                              <td class="desc"><?php echo $dose_schedule; ?></td>
+                                          </tr>
+                                      <?php
+                                          }
+                                      ?>
+                                      </tbody>
+                                  </table>
+                              </div>
+                          <?php
+                              } // End of if condition
+                          ?>
 
                       </div>
 
