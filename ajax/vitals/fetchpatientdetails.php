@@ -15,7 +15,7 @@ if (isset($_POST['appointID'])) {
                 a.temperature, a.diastolic, a.systolic, a.glucose_level
             FROM appointment_online a 
             JOIN doctors d ON a.doctor_name = d.doc_id 
-            WHERE a.appoint_id = ? AND a.appoint_status = '1'
+            WHERE a.appoint_id = '$appointID' AND a.appoint_status = '1'
 
             UNION 
 
@@ -26,24 +26,24 @@ if (isset($_POST['appointID'])) {
                 a.temperature, a.diastolic, a.systolic, a.glucose_level
             FROM appointment_existing a 
             JOIN doctors d ON a.doctor_name = d.doc_id 
-            WHERE a.appoint_id = ? AND a.appoint_status = '1'";
+            WHERE a.appoint_id = '$appointID' AND a.appoint_status = '1'";
+            
 
-    $stmt = $conn->prepare($query);
-    $stmt->bind_param("ii", $appointID, $appointID);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    
+    $stmt = mysqli_query($conn, $query) or die(mysqli_error($conn));
+   
 
-    if ($result->num_rows > 0) {
-        $row = $result->fetch_assoc();
-       
-        $vitalsQuery = "SELECT * FROM vitals WHERE appointment_id = ?";
-        $vitalsStmt = $conn->prepare($vitalsQuery);
-        $vitalsStmt->bind_param("s", $row['appoint_register_id']);
-        $vitalsStmt->execute();
-        $vitalsResult = $vitalsStmt->get_result();
-        $hasVitals = $vitalsResult->num_rows > 0;
-        $vitalsData = $vitalsResult->fetch_assoc();
+    if (mysqli_num_rows($stmt) > 0) {
+        // $row = $result->fetch_assoc();
+        $row = mysqli_fetch_array($stmt);
+        
+        $appoint_register_id = $row['appoint_register_id'];
+
+        $vitalsQuery = "SELECT * FROM vitals WHERE appointment_id = '$appoint_register_id'";
+        $vitalsStmt = mysqli_query($conn, $vitalsQuery) or die(mysqli_error($conn));
+        // $vitalsResult = $vitalsStmt->get_result();
+        $hasVitals = mysqli_num_rows($vitalsStmt) > 0;
+        $vitalsData = mysqli_fetch_array($vitalsStmt);
+        
         ?>
         <div class="card">
             <div class="card-header">
@@ -53,35 +53,35 @@ if (isset($_POST['appointID'])) {
                 <table class="table table-borderless" >
                     <tbody>
                         <tr>
-                            <th>Name</th><td>:</td><td><?php echo htmlspecialchars($row['patient_name']); ?></td>
-                            <th>Doctor Name</th><td>:</td><td><?php echo htmlspecialchars($row['doctor_name']); ?></td>
-                            <th>Appointment Date</th><td>:</td><td><?php echo htmlspecialchars($row['appoint_date']); ?></td>
+                            <th>Name</th><td>:</td><td><?php echo $row['patient_name'] ?></td>
+                            <th>Doctor Name</th><td>:</td><td><?php echo $row['doctor_name'] ?></td>
+                            <th>Appointment Date</th><td>:</td><td><?php echo $row['appoint_date'] ?></td>
                         </tr>
                         <tr>
-                            <th>Gender</th><td>:</td><td><?php echo htmlspecialchars($row['gender']); ?></td>
-                            <th>Temperature</th><td>:</td><td><?php echo htmlspecialchars($row['temperature']); ?></td>
-                            <th>Time</th><td>:</td><td><?php echo htmlspecialchars($row['start_time']); ?> - <?php echo htmlspecialchars($row['end_time']); ?></td>
+                            <th>Gender</th><td>:</td><td><?php echo $row['gender'] ?></td>
+                            <th>Temperature</th><td>:</td><td><?php echo $row['temperature'] ?></td>
+                            <th>Time</th><td>:</td><td><?php echo $row['start_time'] ?> - <?php echo $row['end_time'] ?></td>
                         </tr>
                         <tr>
-                            <th>Age</th><td>:</td><td><?php echo htmlspecialchars($row['age']); ?></td>
-                            <th>Diastolic</th><td>:</td><td><?php echo htmlspecialchars($row['diastolic']); ?></td>
-                            <th>Payment Method</th><td>:</td><td><?php echo htmlspecialchars($row['amount_method']); ?></td>                            
+                            <th>Age</th><td>:</td><td><?php echo $row['age'] ?></td>
+                            <th>Diastolic</th><td>:</td><td><?php echo $row['diastolic'] ?></td>
+                            <th>Payment Method</th><td>:</td><td><?php echo $row['amount_method'] ?></td>                            
                         </tr>
                         <tr>
-                            <th>Mobile</th><td>:</td><td><?php echo htmlspecialchars($row['mobile_number']); ?></td>
-                            <th>Systolic</th><td>:</td><td><?php echo htmlspecialchars($row['systolic']); ?></td>
-                            <th>Fee</th><td>:</td><td><?php echo htmlspecialchars($row['doctor_fee']); ?></td>                            
+                            <th>Mobile</th><td>:</td><td><?php echo $row['mobile_number'] ?></td>
+                            <th>Systolic</th><td>:</td><td><?php echo $row['systolic'] ?></td>
+                            <th>Fee</th><td>:</td><td><?php echo $row['doctor_fee'] ?></td>                            
                         </tr>
                         <tr>
-                            <th>Email</th><td>:</td><td><?php echo htmlspecialchars($row['patient_email']); ?></td>
-                            <th>Glucose Level</th><td>:</td><td><?php echo htmlspecialchars($row['glucose_level']); ?></td>                            
-                            <th>Amount</th><td>:</td><td><?php echo htmlspecialchars($row['amount']); ?></td>
+                            <th>Email</th><td>:</td><td><?php echo $row['patient_email'] ?></td>
+                            <th>Glucose Level</th><td>:</td><td><?php echo $row['glucose_level'] ?></td>                            
+                            <th>Amount</th><td>:</td><td><?php echo $row['amount'] ?></td>
                         </tr>
                     </tbody>
                 </table>
 
                 <?php if ($hasVitals){ 
-                    $overview = htmlspecialchars($vitalsData['Overviewofpatient']);
+                    $overview = $vitalsData['Overviewofpatient'];
                 ?>
                     <div class="card-header ">
                         <h4>Vitals:</h4>
@@ -90,28 +90,28 @@ if (isset($_POST['appointID'])) {
                         <table class="table table-borderless" >
                             <tbody>
                                 <tr>
-                                    <th>BP // (mmHg)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['BPsit']); ?></td>
-                                    <th>GRBS (mg/dL)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['GRBS']); ?></td>
-                                    <th>Blood Group</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['bloodgroup']); ?></td>
+                                    <th>BP // (mmHg)</th><td>:</td><td><?php echo $vitalsData['BPsit'] ?></td>
+                                    <th>GRBS (mg/dL)</th><td>:</td><td><?php echo $vitalsData['GRBS'] ?></td>
+                                    <th>Blood Group</th><td>:</td><td><?php echo $vitalsData['bloodgroup'] ?></td>
                                 </tr>
                                 <tr>
-                                    <th>BP (Pediatric) (mmHg)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['BPstand']); ?></td>
-                                    <th>Heart Rate (min)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['heartrate']); ?></td>
-                                    <th>CPAP</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['CPAP']); ?> - <?php echo htmlspecialchars($vitalsData['end_time']); ?></td>
+                                    <th>BP (Pediatric) (mmHg)</th><td>:</td><td><?php echo $vitalsData['BPstand'] ?></td>
+                                    <th>Heart Rate (min)</th><td>:</td><td><?php echo $vitalsData['heartrate'] ?></td>
+                                    <th>CPAP</th><td>:</td><td><?php echo $vitalsData['CPAP'] ?> - <?php echo $vitalsData['end_time'] ?></td>
                                 </tr>
                                 <tr>
-                                    <th>Weight (Kg)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['weight']); ?></td>
-                                    <th>Temp (°F)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['temperature']); ?></td>
-                                    <th>HFNC</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['HFNC']); ?></td>                            
+                                    <th>Weight (Kg)</th><td>:</td><td><?php echo $vitalsData['weight'] ?></td>
+                                    <th>Temp (°F)</th><td>:</td><td><?php echo $vitalsData['temperature'] ?></td>
+                                    <th>HFNC</th><td>:</td><td><?php echo $vitalsData['HFNC'] ?></td>                            
                                 </tr>
                                 <tr>
-                                    <th>Height (cm)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['height']); ?></td>
-                                    <th>Resp (min)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['resp']); ?></td>
-                                    <th>VO2</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['VO2']); ?></td>                            
+                                    <th>Height (cm)</th><td>:</td><td><?php echo $vitalsData['height'] ?></td>
+                                    <th>Resp (min)</th><td>:</td><td><?php echo $vitalsData['resp'] ?></td>
+                                    <th>VO2</th><td>:</td><td><?php echo $vitalsData['VO2'] ?></td>                            
                                 </tr>
                                 <tr>
-                                    <th>SP02 (%) (on Room Air)</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['sp02percent']); ?></td>                            
-                                    <th>BMI Value</th><td>:</td><td><?php echo htmlspecialchars($vitalsData['BMIvalue']); ?></td>
+                                    <th>SP02 (%) (on Room Air)</th><td>:</td><td><?php echo $vitalsData['sp02percent'] ?></td>                            
+                                    <th>BMI Value</th><td>:</td><td><?php echo $vitalsData['BMIvalue'] ?></td>
                                     <th>Over-View of Patient</th><td>:</td><td><?php echo strlen($overview) > 5 ? substr($overview, 0, 5) . '...' : $overview; ?></td>
                                 </tr>
                                 
