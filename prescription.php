@@ -1586,7 +1586,7 @@ require_once("ajax/header.php");
                              $("#prescription_id").val('');
                              getpriscription();
                              clearData();
-                             window.location.href = "ajax/billsize/PrescrptionDrpandas.php?Org_id=" + organizations + "&appointment_id=" + appoint_register_id;
+                             window.location.href = "ajax/billsize/prescrptionDrpandas.php?Org_id=" + organizations + "&appointment_id=" + appoint_register_id;
                              //location.reload(); 
                          });
                      } else if(data == 2) {
@@ -1611,7 +1611,7 @@ require_once("ajax/header.php");
                          $("#prescription_id").val('');
                          getpriscription();
                          clearData();
-                         window.location.href = "ajax/billsize/PrescrptionDrpandas.php?Org_id=" + organizations + "&appointment_id=" + appoint_register_id;
+                         window.location.href = "ajax/billsize/prescrptionDrpandas.php?Org_id=" + organizations + "&appointment_id=" + appoint_register_id;
                          //location.reload(); 
                     });
                      } else {

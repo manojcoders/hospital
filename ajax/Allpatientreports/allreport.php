@@ -113,9 +113,19 @@
                                     $sanitized_ids = array_map(function ($id) use ($conn) {
                                         return mysqli_real_escape_string($conn, trim($id));
                                     }, $ids);
-
+                                    
+                                    $sanitized_ids = array_filter(array_map(function ($id) use ($conn) {
+                                        return mysqli_real_escape_string($conn, trim($id));
+                                    }, $ids));
+                                    
+                                    if (empty($sanitized_ids)) {
+                                        $sanitized_ids = ['0'];
+                                    }
+                
                                     $ids_str = implode(',', $sanitized_ids);
-
+                                    
+                                    
+                                    
                                     $sql = "SELECT intake_name FROM in_take_period WHERE intake_id IN ($ids_str)";
                                     $getsariviesdata = mysqli_query($conn, $sql) or die(mysqli_error($conn));
 
@@ -151,22 +161,26 @@
                             $test_ids = $res5->test_group_id;
                             // $test_id_array = array_map('intval', explode(',', $test_ids));
                             // $test_id_string = "'" . implode("','", $test_id_array) . "'";
-                            $gettests =mysqli_query($conn,"SELECT * FROM test_group WHERE test_group_id IN ($test_ids)") or die(mysqli_error($conn));
-                            if (mysqli_num_rows($gettests) > 0) {
-                                // $total = 0;
-                                // $i = 1;
-                                while ($res6 = mysqli_fetch_object($gettests)){
-                                    $testprice = $res6->test_group_price;
+                            if($test_ids) {
+                                $gettests =mysqli_query($conn,"SELECT * FROM test_group WHERE test_group_id IN ($test_ids)") or die(mysqli_error($conn));
+                                if (mysqli_num_rows($gettests) > 0) {
+                                    // $total = 0;
+                                    // $i = 1;
+                                    while ($res6 = mysqli_fetch_object($gettests)){
+                                        $testprice = $res6->test_group_price;
+                                    }
+                                } else {
+                                    $gettests_hs =mysqli_query($conn,"SELECT * FROM tests WHERE test_id IN ($res5->test_id)") or die(mysqli_error($conn));
+                                    while ($res6 = mysqli_fetch_object($gettests_hs)){
+                                     
+                                        $testprice_hs = $res6->test_price;
+                                        $testgst_hs = $res6->test_gst;
+    
+                                        $testprice += $testprice_hs*$testgst_hs/100+$testprice_hs;
+                                    }
                                 }
                             } else {
-                                $gettests_hs =mysqli_query($conn,"SELECT * FROM tests WHERE test_id IN ($res5->test_id)") or die(mysqli_error($conn));
-                                while ($res6 = mysqli_fetch_object($gettests_hs)){
-                                 
-                                    $testprice_hs = $res6->test_price;
-                                    $testgst_hs = $res6->test_gst;
-
-                                    $testprice += $testprice_hs*$testgst_hs/100+$testprice_hs;
-                                }
+                                $testprice = 0;
                             }
                         ?>
 
@@ -512,44 +526,52 @@
                                              $gettestgroup= mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$res5->test_group_id'");
                                             $restest=mysqli_fetch_object($gettestgroup);
                                             $test_ids = $res5->test_id;
-                                            $test_id_array = array_map('intval', explode(',', $test_ids));
-                                            $test_id_string = "'" . implode("','", $test_id_array) . "'";
-                                            $testprice = $restest->test_group_price;
-                                            $gettests =mysqli_query($conn,"SELECT * FROM tests WHERE test_id IN ($test_ids)") or die(mysqli_error($conn));
-                                            if (mysqli_num_rows($gettests) > 0) {
-                                                $total = 0;
-                                                $i = 1;
-                                                while ($res6 = mysqli_fetch_object($gettests)){
-                                                    $test = $res6->test_name;
-                                                    $PriceTD = "";
-                                                    $GSTTD = "";
-                                                    
-                                                    if ($testprice) { 
-                                                        if($i == 1) {
-                                                            $total = $testprice;
-
-                                                            $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
-                                                            $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically" >Rs. ' . $restest->test_group_price .' /-</td>';
-                                                        }
-                                                    } else { 
-
-                                                        $testprice1 = $res6->test_price;
-                                                        $testgst = $res6->test_gst;
-
-                                                        $total += $testprice1*$res6->test_gst/100+$testprice1;
+                                            if($test_ids) {
+                                                $test_id_array = array_map('intval', explode(',', $test_ids));
+                                                $test_id_string = "'" . implode("','", $test_id_array) . "'";
+                                                $testprice = $restest->test_group_price;
+                                                $gettests =mysqli_query($conn,"SELECT * FROM tests WHERE test_id IN ($test_ids)") or die(mysqli_error($conn));
+                                                if (mysqli_num_rows($gettests) > 0) {
+                                                    $total = 0;
+                                                    $i = 1;
+                                                    while ($res6 = mysqli_fetch_object($gettests)){
+                                                        $test = $res6->test_name;
+                                                        $PriceTD = "";
+                                                        $GSTTD = "";
                                                         
-                                                        $GSTTD = '<td>' . $testgst . '%</td>';
-                                                        $PriceTD = '<td class="center-vertically" >Rs. ' . $testprice1 . ' /- </td>';
+                                                        if ($testprice) { 
+                                                            if($i == 1) {
+                                                                $total = $testprice;
+    
+                                                                $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
+                                                                $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically" >Rs. ' . $restest->test_group_price .' /-</td>';
+                                                            }
+                                                        } else { 
+    
+                                                            $testprice1 = $res6->test_price;
+                                                            if(!$testprice1) {
+                                                                $testprice1 = 0;
+                                                            }
+                                                            $testgst = $res6->test_gst;
+    
+                                                            $total += $testprice1*$res6->test_gst/100+$testprice1;
+                                                            
+                                                            $GSTTD = '<td>' . $testgst . '%</td>';
+                                                            $PriceTD = '<td class="center-vertically" >Rs. ' . $testprice1 . ' /- </td>';
+                                                        }
+                                   
+                                             ?>               
+                                            <tr>
+                                                <td><?=$i++;?></td>
+                                                <td><?php echo $res5->create_date  ?></td>
+                                                <td><?php echo $test ?></td>
+                                                <?=$GSTTD . $PriceTD?>
+                                            </tr>
+                                            <?php
                                                     }
-                               
-                                         ?>               
-                                        <tr>
-                                            <td><?=$i++;?></td>
-                                            <td><?php echo $res5->create_date  ?></td>
-                                            <td><?php echo $test ?></td>
-                                            <?=$GSTTD . $PriceTD?>
-                                        </tr>
-                                        <?php
+                                                } else {
+                                                    // No records found
+                                                    echo "<p>No tests found for these test IDs.</p>";
                                                 }
                                             } else {
                                                 // No records found

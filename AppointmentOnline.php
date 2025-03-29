@@ -1241,7 +1241,7 @@ function showRedSubmitButton() {
         // console.log(subitem);
 
         $.ajax({
-            url: 'ajax/AppointmentBooking/AddModifyAppoint_online.php',
+            url: 'ajax/AppointmentBooking/addmodifyappoint_online.php',
             type: 'POST',
             data: subitem,
             success: function(data) {

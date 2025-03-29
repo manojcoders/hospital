@@ -326,7 +326,7 @@ $(document).on('change', '.dosage', function() {
 function getMedicine(id, value=null) { 
     var org_id = $("#organizations").val();
     $.ajax({
-        url: 'ajax/RxGroup/getMedicine.php',
+        url: 'ajax/rxgroup/getMedicine.php',
         type: 'post',
         data: {
             'org_id': org_id
@@ -396,7 +396,7 @@ function getMedicineUnit(id, value=null) {
 // get dosages
 function getDosages(id, value=null) {
     $.ajax({
-        url: 'ajax/rxgroup/getDosage.php',
+        url: 'ajax/rxgroup/getdosage.php',
         type: 'get',
         dataType: 'json',
         success: function(data) {

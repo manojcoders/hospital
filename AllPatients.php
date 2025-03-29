@@ -443,7 +443,7 @@ function GetNameAndNumberAndIDByID() {
     }
 
     $.ajax({
-        url: 'ajax/Allpatientreports/getNameAndNumberAndIDById.php',
+        url: 'ajax/Allpatientreports/GetNameAndNumberAndIDByID.php',
         type: 'POST',
         data: {
             patient_name: patient_name,
@@ -532,6 +532,9 @@ function myFunction() {
 
             $("#showData").show();
           }
+        },
+        error: function(err) {
+            console.log(err);
         }
       });
     }

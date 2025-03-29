@@ -285,7 +285,7 @@
             }
 
             $.ajax({
-                url: 'ajax/billing/getNameAndNumberAndIDById.php',
+                url: 'ajax/billing/GetNameAndNumberAndIDByID.php',
                 type: 'POST',
                 data: {
                     patient_name: patient_name,

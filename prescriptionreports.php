@@ -171,7 +171,7 @@ $("document").ready(function() {
 
     function printPrescription(org_id, appoint_register_id) {
         if (org_id && appoint_register_id) {
-            window.open("ajax/billsize/PrescrptionDrpandas.php?Org_id=" + org_id + "&appointment_id=" + appoint_register_id, "_blank");
+            window.open("ajax/billsize/prescrptionDrpandas.php?Org_id=" + org_id + "&appointment_id=" + appoint_register_id, "_blank");
         } else {
             swal("Error!", "Something went wrong. Please try again.", "error");
         }

@@ -330,7 +330,7 @@ function GetNameAndNumberAndIDByID() {
     }
 
     $.ajax({
-        url: 'ajax/TestReports/getNameAndNumberAndIDById.php',
+        url: 'ajax/TestReports/GetNameAndNumberAndIDByID.php',
         type: 'POST',
         data: {
             patient_name: patient_name,
