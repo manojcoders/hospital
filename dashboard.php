@@ -678,6 +678,15 @@ function gettestgroup(){
   });
 }
 
+
+$(document).on("click" ,".clickable-row" ,function() {
+    var appointmentId = $(this).data("appoint-register-id");
+    if (appointmentId) {
+        window.location.href = "prescription.php?appointRegisterId=" + appointmentId;
+    }
+});
+
+
 function gettests(){ 
   var test_group_id =$("#tests").val();
   var part ={};

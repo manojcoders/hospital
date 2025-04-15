@@ -88,7 +88,44 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
                         <i class="fa fa-ellipsis-v"></i>
                     </a>
                     <div class="dropdown-menu dropdown-menu-center" style=" width:40px;">
-                        <a href="#" class="dropdown-item has-icon" onclick='editAppointment(`<?=$resAppointmentData->org_id?>`,`<?=$resAppointmentData->amount?>`,`<?=$resAppointmentData->amount_method?>`,`<?=$resAppointmentData->bill_id?>`,`<?=$resAppointmentData->appoint_id ?>`,`<?=$resAppointmentData->appoint_register_id?>`,`<?=$resAppointmentData->patient_name?>`,`<?=$resAppointmentData->appoint_unicode?>`, `<?=$resAppointmentData->mobile_number?>`, `<?=$resAppointmentData->gender?>`, `<?=$resAppointmentData->systolic?>`,`<?=$resAppointmentData->diastolic?>`, `<?=$resAppointmentData->temperature?>`, `<?=$resAppointmentData->glucose_level?>`, `<?=$resAppointmentData->age?>`, `<?=$resAppointmentData->patient_email?>`, `<?=$resAppointmentData->appoint_date?>`, `<?=$resAppointmentData->doctor_name?>`, `<?=$resAppointmentData->start_time ?>`,`<?=$resAppointmentData->end_time?>`,`<?=$resAppointmentData->doctor_fee?>`)'> <i class="fa fa-edit"></i> Update</a>
+                    <a href="#" class="dropdown-item has-icon" onclick='editAppointment(
+                            `<?=$resAppointmentData->org_id?>`,
+                            `<?=$resAppointmentData->amount?>`,
+                            `<?=$resAppointmentData->amount_method?>`,
+                            `<?=$resAppointmentData->bill_id?>`,
+                            `<?=$resAppointmentData->appoint_id?>`,
+                            `<?=$resAppointmentData->appoint_register_id?>`,
+                            `<?=$resAppointmentData->patient_name?>`,
+                            `<?=$resAppointmentData->appoint_unicode?>`,
+                            `<?=$resAppointmentData->mobile_number?>`,
+                            `<?=$resAppointmentData->gender?>`,
+                            `<?=$resAppointmentData->systolic?>`,
+                            `<?=$resAppointmentData->diastolic?>`,
+                            `<?=$resAppointmentData->temperature?>`,
+                            `<?=$resAppointmentData->glucose_level?>`,
+                            `<?=$resAppointmentData->age?>`,
+                            `<?=$resAppointmentData->patient_email?>`,
+                            `<?=$resAppointmentData->appoint_date?>`,
+                            `<?=$resAppointmentData->doctor_name?>`,
+                            `<?=$resAppointmentData->start_time?>`,
+                            `<?=$resAppointmentData->end_time?>`,
+                            `<?=$resAppointmentData->doctor_fee?>`,
+
+                            `<?=$resAppointmentData->bpSit_systolic?>`,
+                            `<?=$resAppointmentData->bpSit_diastolic?>`,
+                            `<?=$resAppointmentData->bpStand_systolic?>`,
+                            `<?=$resAppointmentData->bpStand_diastolic?>`,
+                            `<?=$resAppointmentData->weight?>`,
+                            `<?=$resAppointmentData->height?>`,
+                            `<?=$resAppointmentData->bmi?>`,
+                            `<?=$resAppointmentData->heart_rate?>`,
+                            `<?=$resAppointmentData->temperature?>`,         
+                            `<?=$resAppointmentData->grbs?>`,
+                            `<?=$resAppointmentData->spO2?>`,
+                            `<?=$resAppointmentData->patient_overview?>`,
+                            `<?=$resAppointmentData->respiration_rate?>`
+                        )'><i class="fa fa-edit"></i> Update</a>
+
                         <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteAppointment('<?=$resAppointmentData->appoint_id?>', '<?=$resAppointmentData->patient_name?>')"> <i class="fa fa-times"></i>  Delete </a>
                     </div>
                 </li>

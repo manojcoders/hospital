@@ -495,7 +495,7 @@ $(document).ready(function() {
 
     $(document).on("click", ".edit-vital", function () {
         var vitalData = $(this).data("vital");
-        console.log("Editing Vital:", vitalData); 
+        // console.log("Editing Vital:", vitalData); 
 
         $('#modalAppointId').val(vitalData.appointment_id);
         $('#vital_id').val(vitalData.vital_id);

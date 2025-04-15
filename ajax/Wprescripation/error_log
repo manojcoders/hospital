@@ -1,0 +1,342 @@
+[09-Oct-2023 13:32:57 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/Wprescripation/getTests.php on line 6
+[09-Oct-2023 13:32:57 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/Wprescripation/getNote.php on line 5
+[09-Oct-2023 13:33:26 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/Wprescripation/getTests.php on line 6
+[09-Oct-2023 13:33:26 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/Wprescripation/getNote.php on line 5
+[09-Oct-2023 13:34:49 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/Wprescripation/getTests.php on line 6
+[09-Oct-2023 13:34:49 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/drpanda.h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:20:15 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:20:15 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:20:15 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:23:54 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:23:55 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:23:55 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:24:11 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:24:12 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:24:12 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:24:50 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:24:50 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:24:50 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:28:18 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:28:19 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:28:19 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:32:23 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:32:23 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:32:23 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[13-Oct-2023 19:34:57 Asia/Kolkata] PHP Warning:  Undefined property: stdClass::$patientName in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/GetMenu.php on line 60
+[13-Oct-2023 19:34:57 Asia/Kolkata] PHP Warning:  Undefined array key "tests" in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getTests.php on line 6
+[13-Oct-2023 19:34:57 Asia/Kolkata] PHP Warning:  Undefined variable $SessionRoleId in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/getNote.php on line 5
+[16-Oct-2023 18:34:28 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:28','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:30 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:30','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:34 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:34','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:34 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:34','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:35 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:35','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:35 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:35','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:35 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:35','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:36 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:36','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:37 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:37','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:37 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:37','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:37 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:37','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:47 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:47','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:34:47 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:34:47','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:35:10 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:35:10','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:35:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:35:32','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:35:32 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:35:32','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:35:52 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:35:52','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:35:53 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:35:53','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[16-Oct-2023 18:35:53 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'k','1', '2', '2023-10-16 18:35:53','2', '2','2')' at line 1 in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:75
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(75): mysqli_query()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 75
+[18-Oct-2023 12:58:21 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:30 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:32 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:50 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:55 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:56 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:59 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:59 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:59 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:58:59 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:59:00 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:59:00 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:59:54 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:59:55 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 12:59:57 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:00:35 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:04:57 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:00 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:06 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:17 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:18 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:21 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:21 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:22 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:22 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:22 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:23 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:25 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:25 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:26 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:26 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:27 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 13:05:27 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:26:09 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:26:11 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:26:12 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:26:33 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:26:48 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:26:49 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:27:00 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:27:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:27:01 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49
+[18-Oct-2023 15:27:02 Asia/Kolkata] PHP Fatal error:  Uncaught TypeError: join(): Argument #1 ($pieces) must be of type array, string given in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php:49
+Stack trace:
+#0 /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php(49): join()
+#1 {main}
+  thrown in /home/s5furp1zjab8/public_html/h360.in/ajax/Wprescripation/addpatient.php on line 49

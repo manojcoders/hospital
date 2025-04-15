@@ -9,21 +9,16 @@ $SessionOrgId = $_SESSION['org_id'];
 
 $results = [];
 
-// Enable error reporting for debugging
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-if (isset($_POST['appointment_id'])) {  // Change GET to POST
+if (isset($_POST['appointment_id'])) {  
     $appointment_id = mysqli_real_escape_string($conn, $_POST['appointment_id']);
 
-    // Debugging: Log the query
-    $query = "SELECT * FROM vitals WHERE appointment_id='$appointment_id' AND org_id='$SessionOrgId' AND status='1' ORDER BY vital_id ASC";
-    error_log("Executing Query: " . $query);  // Logs query execution
+    $query = "SELECT * FROM appointment_online WHERE appoint_register_id='$appointment_id' AND org_id='$SessionOrgId' ORDER BY appoint_id ASC";
+    error_log("Executing Query: " . $query); 
 
     $sql = mysqli_query($conn, $query);
 
     if (!$sql) {
-        die(json_encode(["error" => mysqli_error($conn)])); // Capture SQL error
+        die(json_encode(["error" => mysqli_error($conn)])); 
     }
 
     while ($row = mysqli_fetch_object($sql)) {

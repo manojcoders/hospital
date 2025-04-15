@@ -96,7 +96,6 @@ require_once("ajax/header.php");
                                         $SessionOrgId = $_SESSION['org_id'];
 
                                         if($SessionUserId == "1" && $SessionRoleId=="1"){
-                                            if($SessionUserId == "1" && $SessionRoleId=="1"){
                                     ?>
                                     <div class="form-group col-lg-4 col-sm-12">                                       
                                         <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
@@ -113,7 +112,10 @@ require_once("ajax/header.php");
                                         </select>
                                     </div>
                                     <?php
-                                            }
+                                        } else {
+                                    ?>
+                                    <input type="hidden" id="organizations" name="organizations" value="<?= $SessionOrgId ?>" />
+                                    <?php
                                         }
                                     ?>
                                 
@@ -166,7 +168,6 @@ require_once("ajax/header.php");
                                         $SessionOrgId = $_SESSION['org_id'];
 
                                         if($SessionUserId == "1" && $SessionRoleId=="1"){
-                                            if($SessionUserId == "1" && $SessionRoleId=="1"){
                                     ?>
                                     <div class="form-group col-lg-4 col-sm-12">                                       
                                         <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
@@ -183,8 +184,9 @@ require_once("ajax/header.php");
                                         </select>
                                     </div>
                                     <?php
-                                        }
+                                        } else {
                                     ?>
+                                    <input type="hidden" id="organizations1" name="organizations1" value="<?= $SessionOrgId ?>" />
                                     <?php
                                         }
                                     ?>
@@ -236,7 +238,6 @@ require_once("ajax/header.php");
                                         $SessionOrgId = $_SESSION['org_id'];
 
                                         if($SessionUserId == "1" && $SessionRoleId=="1"){
-                                            if($SessionUserId == "1" && $SessionRoleId=="1"){
                                     ?>
                                      <div class="form-group col-lg-4 col-sm-12">                                       
                                         <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
@@ -253,7 +254,10 @@ require_once("ajax/header.php");
                                         </select>
                                     </div>
                                     <?php
-                                            }
+                                        } else {
+                                    ?>
+                                    <input type="hidden" id="organizations2" name="organizations2" value="<?= $SessionOrgId ?>" />
+                                    <?php
                                         }
                                     ?>
                                 

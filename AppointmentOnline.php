@@ -8,7 +8,7 @@ $SessionOrgId = $_SESSION['org_id'];
 ?>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
     .select2 {
         width:100%!important;
@@ -144,7 +144,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                 <input type="hidden" name="bill_id" id="bill_id" value="" >
                                 <div class="card-body">
                                     <div class="row">
-                                    <?php 
+                                        <?php 
 
                                         if($SessionUserId == "1" && $SessionRoleId=="1"){
                                         ?>
@@ -174,33 +174,8 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <label for="appoint_unicode"> Registration ID <span class="text-danger">*</span> </label>
                                             <input type="text" class="form-control"  name="appoint_unicode" id="appoint_unicode"  value="" disabled>
                                         </div>
-
-                                        <!-- <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="amount_method" class="amount_method"> Payment Method <span class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="amount_method" id="amount_method">
-                                                <option value="">Select Payment Method</option>
-                                                <?php
-                                                $getPayment_method = mysqli_query($conn, "SELECT payment_method_id, payment_method FROM payment_method WHERE status='1'  ORDER BY payment_method_id ASC") or die(mysqli_error($conn));
-                                                while($resPayment=mysqli_fetch_object($getPayment_method)) {
-                                                ?>
-                                                <option value="<?php echo $resPayment->payment_method ;?>"><?php echo $resPayment->payment_method ;?></option>
-                                                <?php
-                                                }
-                                                ?>
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="appointID"> Amount <span class="text-danger">*</span> </label>
-                                            <input type="tel" class="form-control amount"  name="amount" id="amount"  value="">
-                                        </div> -->
                                     </div>
                                     <div class="row">
-                                        <!-- <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="appoint_unicode"> Registration ID <span class="text-danger">*</span> </label>
-                                            <input type="text" class="form-control"  name="appoint_unicode" id="appoint_unicode"  value="" disabled>
-                                        </div> -->
-                                        
-
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="Patient Name"> Name <span class="text-danger">*</span> </label>
                                             <input type="text" class="form-control"  name="patient_name" id="patient_name"  value=""/>
@@ -211,58 +186,106 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <input type="tel" class="form-control"  name="mobile_number" id="mobile_number"  value=""  required/>
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="form-group col-lg-1 col-sm-12">
                                             <label for="Doctor Name"> Age <span class="text-danger">*</span> </label>
                                             <input class="form-control" name="age" id="age" value=""/>
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="patient_email" style="margin: 4px; margin-left: 40px;"> Gender <span class="text-danger">*</span></label>
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="patient_gender" > Gender <span class="text-danger">*</span></label>
                                             <br> 
-                                            <div class="" style="margin: 5px; margin-left: 40px;">
+                                            <div class="">
                                                 <input type="radio" name="gender" id="male" value="Male"/> Male
                                                 <input type="radio" name="gender" id="female" value="Female" /> Female
                                                 <input type="radio" name="gender" id="other"  value="Others" /> Others 
                                             </div>     
                                         </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12" >
-                                            <label for="patient_bp" >Systolic</label>
-                                            <label for="patient_bp" style="padding-left: 93px;"> Diastolic </label>
+                                        
+                                        <div class="form-group col-lg-3 col-sm-12">
+                                            <label for="patient_email"> Email</label>
+                                            <input type="text" class="form-control"  name="patient_email" id="patient_email"  value=""/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-lg-2 col-sm-12" >
+                                            <label for="patient_bp_sit" >BP<i class="fa-solid fa-wheelchair"></i>/mmHg</label>
                                             <div class="input-wrapper">
-                                                <input type="text" class="form-control" name="systolic" id="systolic" value="">
+                                                <input type="text" class="form-control" name="bpSit_systolic" id="bpSit_systolic" value="">
                                                 <span class="divider">/</span>
-                                                <input type="text" class="form-control"  name="diastolic" id="diastolic" value="" >
+                                                <input type="text" class="form-control"  name="bpSit_diastolic" id="bpSit_diastolic" value="" >
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-lg-2 col-sm-12" >
+                                            <label for="patient_bp_stand" >BP<i class="fa-solid fa-person"></i>/mmHg</label>
+                                            <div class="input-wrapper">
+                                                <input type="text" class="form-control" name="bpStand_systolic" id="bpStand_systolic" value="">
+                                                <span class="divider">/</span>
+                                                <input type="text" class="form-control"  name="bpStand_diastolic" id="bpStand_diastolic" value="" >
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="weight">Weight (Kg)</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="weight" id="weight"  value=""/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="height">Height (cms)</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="height" id="height"  value=""/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="bmi">BMI Value</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="bmi" id="bmi"  value=""/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="grbs">GRBS (mg/dL)</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="grbs" id="grbs"  value=""/>
                                             </div>
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Patient_temp"> Temperature  </label>
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="heart_rate">Heart Rate/min</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="heart_rate" id="heart_rate"  value=""/>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="temperature"> Temp (°F)</label>
                                             <div class="input-group ">
                                                 <input type="text" class="form-control"  name="temperature" id="temperature"  value=""/>
-                                                <span class="input-group-text" >°C</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="respiration_rate"> Resp / min</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="respiration_rate" id="respiration_rate"  value=""/>
                                             </div>
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Patient_glucose"> Glucose Level </label>
+                                            <label for="spO2">SP02 (%) (on Room Air)</label>
                                             <div class="input-group ">
-                                                <input type="tel" class="form-control"  name="glucose_level" id="glucose_level"  value=""/>
+                                                <input type="tel" class="form-control"  name="spO2" id="spO2"  value=""/>
                                                 <span class="input-group-text" >%</span>
                                             </div>
                                         </div>
 
-                                        <!-- <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Doctor Name"> Patient Age <span class="text-danger">*</span> </label>
-                                            <input class="form-control" name="age" id="age" value=""/>
-                                        </div> -->
-
-                                        
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="patient_email"> Email  <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control"  name="patient_email" id="patient_email"  value=""/>
+                                            <label for="patient_overview">Over-View of Patient</label>
+                                            <div class="input-group ">
+                                                <input type="text" class="form-control"  name="patient_overview" id="patient_overview"  value=""/>
+                                            </div>
                                         </div>
-
+                                    </div>
+                                    <div class="row">
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="date"> Date <span class="text-danger">*</span> </label>
                                             <input type="date" class="form-control" name="appoint_date" id="appoint_date" value="<?php echo $currentDate; ?>" onchange="GetDateByDoctorName()" />
@@ -302,7 +325,6 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <!-- Time Slots -->
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
 
@@ -437,46 +459,105 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <input type="text" class="form-control"  name="existing_appoint_unicode" id="existing_appoint_unicode"  value="" disabled/>
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                        <label for="patient_email" style="margin: 4px; margin-left: 40px;"> Gender <span class="text-danger">*</span></label>
-                                            <br> 
-                                            <div class="" style="margin: 5px; margin-left: 40px;">
-                                            <input type="radio" name="gender" id="male" value="Male"/> Male
-                                            <input type="radio" name="gender" id="female" value="Female" /> Female
-                                            <input type="radio" name="gender" id="other" value="Others" /> Others 
-                                            </div>
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="patient_email"> Gender <span class="text-danger">*</span></label>
+                                                <br> 
+                                                <div class="">
+                                                    <input type="radio" name="gender" id="male" value="Male"/> Male
+                                                    <input type="radio" name="gender" id="female" value="Female" /> Female
+                                                    <input type="radio" name="gender" id="other" value="Others" /> Others 
+                                                </div>
                                         </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12" >
-                                            <label for="patient_bp" >Systolic</label>
-                                            <label for="patient_bp" style="padding-left: 93px;"> Diastolic </label>
-                                            <div class="input-wrapper">
-                                                <input type="text" class="form-control" name="existing_systolic" id="existing_systolic" value="">
-                                                <span class="divider">/</span>
-                                                <input type="text" class="form-control"  name="existing_diastolic" id="existing_diastolic" value="" >
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Patient_temp"> Temperature  </label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="existing_temperature" id="existing_temperature"  value=""/>
-                                                <span class="input-group-text" >°C</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Patient_glucose"> Glucose Level  </label>
-                                            <div class="input-group ">
-                                                <input type="tel" class="form-control"  name="existing_glucose_level" id="existing_glucose_level"  value="" />
-                                                <span class="input-group-text" >%</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="form-group col-lg-1 col-sm-12">
                                             <label for="Age"> Age <span class="text-danger">*</span> </label>
                                             <input type="text" class="form-control" name="existing_age" id="existing_age" value=""/>
                                         </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_bpSit_systolic">BP <i class="fa-solid fa-wheelchair"></i> /mmHg</label>
+                                            <div class="input-wrapper">
+                                                <input type="text" class="form-control" name="existing_bpSit_systolic" id="existing_bpSit_systolic" value="">
+                                                <span class="divider">/</span>
+                                                <input type="text" class="form-control" name="existing_bpSit_diastolic" id="existing_bpSit_diastolic" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_bpStand_systolic">BP <i class="fa-solid fa-person"></i> /mmHg</label>
+                                            <div class="input-wrapper">
+                                                <input type="text" class="form-control" name="existing_bpStand_systolic" id="existing_bpStand_systolic" value="">
+                                                <span class="divider">/</span>
+                                                <input type="text" class="form-control" name="existing_bpStand_diastolic" id="existing_bpStand_diastolic" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_weight">Weight (Kg)</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_weight" id="existing_weight" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_height">Height (cms)</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_height" id="existing_height" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_bmi">BMI Value</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_bmi" id="existing_bmi" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_grbs">GRBS (mg/dL)</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_grbs" id="existing_grbs" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_heart_rate">Heart Rate/min</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_heart_rate" id="existing_heart_rate" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_temperature">Temp (°F)</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_temperature" id="existing_temperature" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="existing_respiration_rate">Resp / min</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_respiration_rate" id="existing_respiration_rate" value="">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-3 col-sm-12">
+                                            <label for="existing_spO2">SPO2 (%) (on Room Air)</label>
+                                            <div class="input-group">
+                                                <input type="tel" class="form-control" name="existing_spO2" id="existing_spO2" value="">
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-3 col-sm-12">
+                                            <label for="existing_patient_overview">Over-View of Patient</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="existing_patient_overview" id="existing_patient_overview" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">    
 
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="patient_email"> Email  <span class="text-danger">*</span></label>
@@ -560,27 +641,39 @@ $SessionOrgId = $_SESSION['org_id'];
         <div class="modal-body">
         <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="" >
         <div class="" id="showMenusData1">
-            <input type="hidden" name="appoint_id1" id="appoint_id1" value="" >
-            <input type="hidden" name="patient_name1" id="patient_name1"  value=""/>
-            <input type="hidden"  name="appoint_unicode1" id="appoint_unicode1"  value=""/>
-            <input type="hidden"  name="appointID1" id="appointID1"  value=""/>
-            <input type="hidden" name="gender" id="gender1" value=""/>
-            <input type="hidden"  name="systolic1" id="systolic1"  value=""/>
-            <input type="hidden"  name="diastolic1" id="diastolic1"  value=""/>
-            <input type="hidden"  name="temperature1" id="temperature1"  value=""/>
-            <input type="hidden"  name="glucose_level1" id="glucose_level1"  value=""/>
-            <input type="hidden" name="age1" id="age1" value=""/>
-            <input type="hidden" name="mobile_number1" id="mobile_number1"  value="" />
-            <input type="hidden" name="patient_email1" id="patient_email1"  value=""/>
-            <input type="hidden" name="appoint_date1" id="appoint_date1"  value=""/>
-            <input type="hidden" name="doctor_name1" id="doctor_name1" value="" />
-            <input type="hidden" name="start_time1" id="start_time1" value=""/>  
-            <input type="hidden" name="end_time1" id="end_time1"  value="" />
-            <input type="hidden" name="hidden111" id="hidden111"  value="" />
-            <input type="hidden" name="organizations" id="organizations"  value="" />
-            <input type="hidden" name="amount_method1" id="amount_method1"  value="" />
-            <input type="hidden" name="amount1" id="amount1"  value="" />
-            <input type="hidden" name="billID1" id="billID1"  value="" />
+            <input type="hidden" name="appoint_id1" id="appoint_id1" value="">
+            <input type="hidden" name="patient_name1" id="patient_name1" value="">
+            <input type="hidden" name="appoint_unicode1" id="appoint_unicode1" value="">
+            <input type="hidden" name="appointID1" id="appointID1" value="">
+            <input type="hidden" name="gender" id="gender1" value="">
+            <input type="hidden" name="temperature1" id="temperature1" value="">
+            <input type="hidden" name="age1" id="age1" value="">
+            <input type="hidden" name="mobile_number1" id="mobile_number1" value="">
+            <input type="hidden" name="patient_email1" id="patient_email1" value="">
+            <input type="hidden" name="appoint_date1" id="appoint_date1" value="">
+            <input type="hidden" name="doctor_name1" id="doctor_name1" value="">
+            <input type="hidden" name="start_time1" id="start_time1" value="">  
+            <input type="hidden" name="end_time1" id="end_time1" value="">
+            <input type="hidden" name="hidden111" id="hidden111" value="">
+            <input type="hidden" name="organizations" id="organizations" value="">
+            <input type="hidden" name="amount_method1" id="amount_method1" value="">
+            <input type="hidden" name="amount1" id="amount1" value="">
+            <input type="hidden" name="billID1" id="billID1" value="">
+
+            <!-- New Inputs for Vital Signs -->
+            <input type="hidden" name="bpSit_systolic1" id="bpSit_systolic1" value="">
+            <input type="hidden" name="bpSit_diastolic1" id="bpSit_diastolic1" value="">
+            <input type="hidden" name="bpStand_systolic1" id="bpStand_systolic1" value="">
+            <input type="hidden" name="bpStand_diastolic1" id="bpStand_diastolic1" value="">
+            <input type="hidden" name="weight1" id="weight1" value="">
+            <input type="hidden" name="height1" id="height1" value="">
+            <input type="hidden" name="bmi1" id="bmi1" value="">
+            <input type="hidden" name="heart_rate1" id="heart_rate1" value="">
+            <input type="hidden" name="grbs1" id="grbs1" value="">
+            <input type="hidden" name="spO21" id="spO21" value="">
+            <input type="hidden" name="patient_overview1" id="patient_overview1" value="">
+            <input type="hidden" name="respiration_rate1" id="respiration_rate1" value="">
+
 
             
             <!-- <b id="data1"></b> -->
@@ -609,7 +702,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     <p>Gender: - <b id="data3"></b></p>
                 </div>
                 <div class="col-6">
-                    <p>Blood Pressure: - <b id="data12"></b>/<b id="data15"></b></p>
+                    <p>Blood Pressure <i class="fa-solid fa-wheelchair"></i>: - <b id="data12"></b>/<b id="data15"></b></p>
                 </div>
             </div>
             <div class="row">
@@ -700,10 +793,10 @@ $SessionOrgId = $_SESSION['org_id'];
                 <input type="hidden"  name="appoint_unicode2" id="appoint_unicode2"  value=""/>
                 <input type="hidden"  name="appointID2" id="appointID2"  value=""/>
                 <input type="hidden" name="gender2" id="gender2" value=""/>
-                <input type="hidden" name="systolic2" id="systolic2" value=""/>
-                <input type="hidden" name="diastolic2" id="diastolic2" value=""/>
+                <!-- <input type="hidden" name="systolic2" id="systolic2" value=""/> -->
+                <!-- <input type="hidden" name="diastolic2" id="diastolic2" value=""/> -->
                 <input type="hidden" name="temperature2" id="temperature2" value=""/>
-                <input type="hidden" name="glucose_level2" id="glucose_level2" value=""/>
+                <!-- <input type="hidden" name="glucose_level2" id="glucose_level2" value=""/> -->
                 <input type="hidden" name="age2" id="age2" value=""/>
                 <input type="hidden" name="mobile_number2" id="mobile_number2"  value="" />
                 <input type="hidden" name="patient_email2" id="patient_email2"  value=""/>
@@ -715,6 +808,20 @@ $SessionOrgId = $_SESSION['org_id'];
                 <input type="hidden" name="payment_method2" id="payment_method2"  value="" />
                 <input type="hidden" name="payment2" id="payment2"  value="" />
                 <input type="hidden" name="billId2" id="billId2"  value="" />
+
+                <input type="hidden" name="bpSit_systolic2" id="bpSit_systolic2" value="" />
+                <input type="hidden" name="bpSit_diastolic2" id="bpSit_diastolic2" value="" />
+                <input type="hidden" name="bpStand_systolic2" id="bpStand_systolic2" value="" />
+                <input type="hidden" name="bpStand_diastolic2" id="bpStand_diastolic2" value="" />
+                <input type="hidden" name="weight2" id="weight2" value="" />
+                <input type="hidden" name="height2" id="height2" value="" />
+                <input type="hidden" name="bmi2" id="bmi2" value="" />
+                <input type="hidden" name="grbs2" id="grbs2" value="" />
+                <input type="hidden" name="heart_rate2" id="heart_rate2" value="" />
+                <input type="hidden" name="respiration_rate2" id="respiration_rate2" value="" />
+                <input type="hidden" name="spO22" id="spO22" value="" />
+                <input type="hidden" name="patient_overview2" id="patient_overview2" value="" />
+
                 <div class="row">
                     <div class="col-12">
                         <p>Payment Method / Amount: - <b id="payment_method_view"></b> / <b id="payment_view"></b></p>
@@ -790,7 +897,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <script>
 
-function showRedSubmitButton() {
+    function showRedSubmitButton() {
         $("#saveData").hide();
         $("#redSaveData").show();
     }
@@ -1056,39 +1163,53 @@ function showRedSubmitButton() {
     }
     
     // popup data view
-    function myConformation(appoint_id,appointID, patient_name,appoint_unicode, gender, systolic, diastolic, temperature, glucose_level, age, mobile_number, patient_email, appoint_date, doctor_name, start_time,end_time,organizations,amount_method,amount,bill_id) {
+    function myConformation() {
         var appoint_id = $("#appoint_id").val();
         var appointID = $("#appointID").val();
         var patient_name = $("#patient_name").val();
         var appoint_unicode = $("#appoint_unicode").val();
         var gender = $("input[name='gender']:checked").val();
-        var systolic = $("#systolic").val();
-        var diastolic = $("#diastolic").val();
-        var temperature = $("#temperature").val();
-        var glucose_level = $("#glucose_level").val();
-        var age = $("#age").val();
         var mobile_number = $("#mobile_number").val();
+        var organizations = $("#organizations").val();
         var patient_email = $("#patient_email").val();
+        var age = $("#age").val();
+        // var systolic = $("#systolic").val();
+        // var diastolic = $("#diastolic").val();
+
+        var bpSit_systolic = $("#bpSit_systolic").val();
+        var bpSit_diastolic = $("#bpSit_diastolic").val();
+        var bpStand_systolic = $("#bpStand_systolic").val();
+        var bpStand_diastolic = $("#bpStand_diastolic").val();
+        var weight = $("#weight").val();
+        var height = $("#height").val();
+        var bmi = $("#bmi").val();
+        var heart_rate = $("#heart_rate").val();
+        var temperature = $("#temperature").val();
+        var grbs = $("#grbs").val();
+        var spO2 = $("#spO2").val();
+        var patient_overview = $("#patient_overview").val();
+        var respiration_rate = $("#respiration_rate").val();
+        
+        
+        
         var appoint_date = $("#appoint_date").val();
         var doctor_name = $("#doctor_name").val();
         var start_time = $("#start_time").val();
         var end_time = $("#end_time").val();
-        var organizations = $("#organizations").val();
-        // alert(organizations);
         var amount_method = $("#amount_method").val();
         var amount = $("#amount").val();
         var bill_id = $("#bill_id").val();
-        
+
 
         $("#data1").html(appoint_id);
         $("#data16").html(appointID);
         $("#data2").html(patient_name);
         $("#data11").html(appoint_unicode);
         $("#data3").html(gender);
-        $("#data12").html(systolic);
-        $("#data15").html(diastolic);
+        $("#data12").html(bpSit_systolic);
+        $("#data15").html(bpSit_diastolic);
         $("#data13").html(temperature);
-        $("#data14").html(glucose_level);
+        $("#data14").html(grbs);
         $("#data10").html(age);
         $("#data4").html(mobile_number);
         $("#data5").html(patient_email);
@@ -1101,16 +1222,11 @@ function showRedSubmitButton() {
         $("#BillIDdata").html(bill_id);
 
 
-
         $("#appoint_id1").val(appoint_id);
         $("#appointID1").val(appointID);
         $("#patient_name1").val(patient_name);
         $("#appoint_unicode1").val(appoint_unicode);
         $("#gender1").val(gender);
-        $("#systolic1").val(systolic);
-        $("#diastolic1").val(diastolic);
-        $("#temperature1").val(temperature);
-        $("#glucose_level1").val(glucose_level);
         $("#age1").val(age);
         $("#mobile_number1").val(mobile_number);
         $("#patient_email1").val(patient_email);
@@ -1122,6 +1238,20 @@ function showRedSubmitButton() {
         $("#amount_method1").val(amount_method);
         $("#amount1").val(amount);
         $("#billID1").val(bill_id);
+
+        $("#bpSit_systolic1").val(bpSit_systolic);
+        $("#bpSit_diastolic1").val(bpSit_diastolic);
+        $("#bpStand_systolic1").val(bpStand_systolic);
+        $("#bpStand_diastolic1").val(bpStand_diastolic);
+        $("#weight1").val(weight);
+        $("#height1").val(height);
+        $("#bmi1").val(bmi);
+        $("#heart_rate1").val(heart_rate);
+        $("#temperature1").val(temperature);
+        $("#grbs1").val(grbs);
+        $("#spO21").val(spO2);
+        $("#patient_overview1").val(patient_overview);
+        $("#respiration_rate1").val(respiration_rate);
     }
 
     // Insert And Update Data
@@ -1131,19 +1261,27 @@ function showRedSubmitButton() {
         document.getElementById('basicModal').removeAttribute('style');
 
         var appoint_id = $("#appoint_id1").val();
-        var organizations = $("#organizations").val();
-        // alert(organizations);
         var appointID = $("#appointID1").val();
         var patient_name = $("#patient_name1").val().trim();
         var appoint_unicode = $("#appoint_unicode1").val();
         var gender = $("#gender1").val();
-        var systolic = $("#systolic1").val().trim();
-        var diastolic = $("#diastolic1").val().trim();
-        var temperature = $("#temperature1").val().trim();
-        var glucose_level = $("#glucose_level1").val().trim();
-        var age = $("#age1").val();
         var mobile_number = $("#mobile_number1").val();
+        var organizations = $("#organizations").val();
         var patient_email = $("#patient_email1").val().trim();
+        var age = $("#age1").val();
+        var bpSit_systolic = $("#bpSit_systolic1").val();
+        var bpSit_diastolic = $("#bpSit_diastolic1").val();
+        var bpStand_systolic = $("#bpStand_systolic1").val();
+        var bpStand_diastolic = $("#bpStand_diastolic1").val();
+        var weight = $("#weight1").val();
+        var height = $("#height1").val();
+        var bmi = $("#bmi1").val();
+        var heart_rate = $("#heart_rate1").val();
+        var temperature = $("#temperature1").val().trim();
+        var grbs = $("#grbs1").val();
+        var spO2 = $("#spO21").val();
+        var patient_overview = $("#patient_overview1").val();
+        var respiration_rate = $("#respiration_rate1").val();
         var appoint_date = $("#appoint_date1").val();
         var doctor_name = $("#doctor_name1").val();
         var start_time = $("#start_time1").val();
@@ -1152,7 +1290,8 @@ function showRedSubmitButton() {
         var amount = $("#amount1").val();
         var bill_id = $("#billID1").val();
 
-       if(!patient_name && !mobile_number && !age && !gender && !patient_email && !appoint_date && !doctor_name && !amount && !amount_method) {
+
+       if(!patient_name && !mobile_number && !age && !gender && !appoint_date && !doctor_name && !amount) {
             swal('', 'All fields Required','warning');
             return;
         }
@@ -1164,11 +1303,9 @@ function showRedSubmitButton() {
         }
 
         if(!$('#mobile_number').val().match('[0-9]{10}'))  {
-        swal('', 'Please Enter valid number','warning');
-        return;
+            swal('', 'Please Enter valid number','warning');
+            return;
         }  
-
-
 
         if(! age) {
             swal('', 'Please Enter Patient Age','warning');
@@ -1181,10 +1318,12 @@ function showRedSubmitButton() {
             return;
         }
 
-        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test($('#patient_email1').val())) {
-            swal('', 'Please Enter valid Email', 'warning');
-            return;
+        if (patient_email !== '') {
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(patient_email)) {
+                swal('', 'Please enter a valid Email', 'warning');
+                return;
+            }
         }
 
         if(! appoint_date) {
@@ -1203,43 +1342,86 @@ function showRedSubmitButton() {
             return;
         }
 
-        if(! amount_method) {
-            swal('', 'Please Select Payment Method','warning');
-            return;
-        }
+        
 
-        // if(! organizations) {
-        //     swal('', 'Please Select Organization Name','warning');
-        //     return;
-        // }
+        var subitem = {
+            appoint_id1: appoint_id,
+            appointID1: appointID,
+            patient_name1: patient_name,
+            appoint_unicode1: appoint_unicode,
+            gender1: gender,
+            mobile_number1: mobile_number,
+            organizations: organizations,
+            patient_email1: patient_email,
+            age1: age,
+            bpSit_systolic1: bpSit_systolic,
+            bpSit_diastolic1: bpSit_diastolic,
+            bpStand_systolic1: bpStand_systolic,
+            bpStand_diastolic1: bpStand_diastolic,
+            weight1: weight,
+            height1: height,
+            bmi1: bmi,
+            heart_rate1: heart_rate,
+            temperature1: temperature,
+            grbs1: grbs,
+            spO21: spO2,
+            patient_overview1: patient_overview,
+            respiration_rate1: respiration_rate,
+            appoint_date1: appoint_date,
+            doctor_name1: doctor_name,
+            start_time1: start_time,
+            end_time1: end_time,
+            amount_method1: amount_method,
+            amount1: amount,
+            billID1: bill_id
+        };
 
+        console.log(subitem);
+        if (!appoint_id) {
+            $.ajax({
+                url: 'ajax/AppointmentBooking/AppointIdVerify.php',
+                type: 'POST',
+                data: { appointID: appointID },
+                success: function(data) {
+                    var verifiedAppointID = JSON.parse(data);
+                    if (appointID !== verifiedAppointID) {
+                        swal({
+                            title: '',
+                            text: 'Appointment ID already exists. Do you want to proceed with the new ID?',
+                            icon: 'warning',
+                            buttons: {
+                                ok: {
+                                    text: 'OK',
+                                    value: true,
+                                    visible: true,
+                                    className: 'btn btn-primary'
+                                }
+                            },
+                            allowOutsideClick: false
+                        }).then(function(willProceed) {
+                            if (willProceed) {
+                                subitem['appointID1'] = verifiedAppointID;
+                                submitForm(subitem); 
+                            } else {
+                                // location.reload();
+                                $("#appointID").val(verifiedAppointID);
+                                $("#appointID1").val(verifiedAppointID);
+                            }
+                        });
+                    } else {
+                        submitForm(subitem); 
+                    }
+                },
+                error: function(error) {
+                    console.error("Error in AJAX:", error);
+                }
+            });
+        } else {
+            submitForm(subitem);
+        }        
+    });
 
-
-        var subitem = {};
-
-        subitem['appoint_id1'] = appoint_id;
-        subitem['appointID1'] = appointID;
-        subitem['patient_name1'] = patient_name;
-        subitem['appoint_unicode1'] = appoint_unicode;
-        subitem['systolic1'] = systolic;
-        subitem['diastolic1'] = diastolic;
-        subitem['temperature1'] = temperature;
-        subitem['glucose_level1'] = glucose_level;
-        subitem['gender1'] = gender;
-        subitem['age1'] = age;
-        subitem['mobile_number1'] = mobile_number;
-        subitem['patient_email1'] = patient_email;
-        subitem['appoint_date1'] = appoint_date;
-        subitem['doctor_name1'] = doctor_name;
-        subitem['start_time1'] = start_time;
-        subitem['end_time1'] = end_time;
-        subitem['organizations'] = organizations;
-        subitem['amount_method1'] = amount_method;
-        subitem['amount1'] = amount;
-        subitem['billID1'] = bill_id;
-
-        // console.log(subitem);
-
+    function submitForm(subitem) {
         $.ajax({
             url: 'ajax/AppointmentBooking/addmodifyappoint_online.php',
             type: 'POST',
@@ -1264,7 +1446,7 @@ function showRedSubmitButton() {
                         $('#basicModal').html('');
                         $("#Myform")[0].reset();
                         GetAppointment();
-                        location.reload(); // Refresh the page
+                        location.reload(); 
                     });
                 } else if(data == 2) {
                     swal({
@@ -1315,45 +1497,63 @@ function showRedSubmitButton() {
                 console.log(err);
             }
         });
-    })
+    }
 
 
         // edit functionality
-    function editAppointment(organizations,amount,amount_method,bill_id,appoint_id, appointID, patient_name,appoint_unicode, mobile_number, gender, systolic, diastolic, temperature, glucose_level, age, patient_email, appoint_date, doctor_name, start_time,end_time) {
-        
-        $("#organizations").val(organizations);
-        $("#appoint_date").val(appoint_date).trigger('change');
-        $("#amount_method").val(amount_method);
-        $("#bill_id").val(bill_id);
+        function editAppointment(
+            organizations, amount, amount_method, bill_id, appoint_id, appointID, patient_name, appoint_unicode,
+            mobile_number, gender, systolic, diastolic, temperature, glucose_level, age, patient_email, appoint_date,
+            doctor_name, start_time, end_time, doctor_fee,
 
-        $("#appoint_id").val(appoint_id);
-        $("#appointID").val(appointID);
-        $("#patient_name").val(patient_name);
-        $("#appoint_unicode").val(appoint_unicode);
-        $("#mobile_number").val(mobile_number);
-        $("#male").prop("checked", gender === "Male");
-        $("#female").prop("checked", gender === "Female");
-        $("#other").prop("checked", gender === "Others");
-        $("#systolic").val(systolic);
-        $("#diastolic").val(diastolic);
-        $("#temperature").val(temperature);
-        $("#glucose_level").val(glucose_level);
-        $("#age").val(age);
-        $("#patient_email").val(patient_email);
-        // var currentDate = new Date().toISOString().split("T")[0];
-        // $("#appoint_date").attr("min", currentDate);
-        
-        $("#start_time").val(start_time);
-        $("#end_time").val(end_time);
-        setTimeout(function() {
-            $("#doctor_name").val(doctor_name);
-            GetDoctorTime();
-            $("#amount").val(amount);
-        }, 500);
-        // $('#pills-home-tab').tab('show');
+            bpSit_systolic, bpSit_diastolic, bpStand_systolic, bpStand_diastolic,
+            weight, height, bmi, heart_rate, temperature2, grbs, spO2, patient_overview, respiration_rate
+        ) {
+            $("#organizations").val(organizations);
+            $("#appoint_date").val(appoint_date).trigger('change');
+            $("#amount_method").val(amount_method);
+            $("#bill_id").val(bill_id);
 
-        $("#saveData").html("Update");
-    }
+            $("#appoint_id").val(appoint_id);
+            $("#appointID").val(appointID);
+            $("#patient_name").val(patient_name);
+            $("#appoint_unicode").val(appoint_unicode);
+            $("#mobile_number").val(mobile_number);
+            $("#male").prop("checked", gender === "Male");
+            $("#female").prop("checked", gender === "Female");
+            $("#other").prop("checked", gender === "Others");
+            $("#systolic").val(systolic);
+            $("#diastolic").val(diastolic);
+            $("#temperature").val(temperature);
+            $("#glucose_level").val(glucose_level);
+            $("#age").val(age);
+            $("#patient_email").val(patient_email);
+            $("#start_time").val(start_time);
+            $("#end_time").val(end_time);
+
+            $("#bpSit_systolic").val(bpSit_systolic);
+            $("#bpSit_diastolic").val(bpSit_diastolic);
+            $("#bpStand_systolic").val(bpStand_systolic);
+            $("#bpStand_diastolic").val(bpStand_diastolic);
+            $("#weight").val(weight);
+            $("#height").val(height);
+            $("#bmi").val(bmi);
+            $("#heart_rate").val(heart_rate);
+            $("#grbs").val(grbs);
+            $("#spO2").val(spO2);
+            $("#patient_overview").val(patient_overview);
+            $("#respiration_rate").val(respiration_rate);
+
+            setTimeout(function() {
+                $("#doctor_name").val(doctor_name);
+                GetDoctorTime();
+                $("#amount").val(amount);
+                $("#doctor_fee").val(doctor_fee);
+            }, 500);
+
+            $("#saveData").html("Update");
+        }
+
 
 
     // Delete Data Records
@@ -1564,7 +1764,7 @@ function showRedSubmitButton() {
 
     // Blood Pressure systolic
     $(function () {
-        $("#systolic").keypress(function (e) {
+        $("#bpSit_systolic").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
             $("#systolicID").html("");
             var regex = /^[0-9/ ]+$/;
@@ -1576,7 +1776,7 @@ function showRedSubmitButton() {
         });
     });
     $(function () {
-        $("#systolic").keyup(function () {
+        $("#bpSit_systolic").keyup(function () {
             var organizationName = $(this).val();
             if (!organizationName.trim()) {
             $(this).val('');
@@ -1584,7 +1784,7 @@ function showRedSubmitButton() {
         });
     });
     $(function () {
-        $("#systolic").on("paste", function (e) {
+        $("#bpSit_systolic").on("paste", function (e) {
             var pastedData = e.originalEvent.clipboardData.getData("text/plain");
             var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
             document.execCommand("insertText", false, cleanedValue);
@@ -1592,18 +1792,18 @@ function showRedSubmitButton() {
         });
     });
     setInterval(function() {
-        original = document.getElementById("systolic").value;
+        original = document.getElementById("bpSit_systolic").value;
         if (original.length > 3) {
         lastCharRemove =
             original.slice(0, original.length - 1);
-        document.getElementById('systolic').value = lastCharRemove;
+        document.getElementById('bpSit_systolic').value = lastCharRemove;
         }
     }, 100);
 
 
     // Blood Pressure diastolic
     $(function () {
-        $("#diastolic").keypress(function (e) {
+        $("#bpSit_diastolic").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
                 $("#diastolicID").html("");
                 var regex = /^[0-9/ ]+$/;
@@ -1615,7 +1815,7 @@ function showRedSubmitButton() {
         });
     });
     $(function () {
-        $("#diastolic").keyup(function () {
+        $("#bpSit_diastolic").keyup(function () {
             var organizationName = $(this).val();
             if (!organizationName.trim()) {
             $(this).val('');
@@ -1623,7 +1823,7 @@ function showRedSubmitButton() {
         });
     });
     $(function () {
-        $("#diastolic").on("paste", function (e) {
+        $("#bpSit_diastolic").on("paste", function (e) {
             var pastedData = e.originalEvent.clipboardData.getData("text/plain");
             var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
             document.execCommand("insertText", false, cleanedValue);
@@ -1631,11 +1831,11 @@ function showRedSubmitButton() {
         });
     });
     setInterval(function() {
-        original = document.getElementById("diastolic").value;
+        original = document.getElementById("bpSit_diastolic").value;
         if (original.length > 3) {
         lastCharRemove =
             original.slice(0, original.length - 1);
-        document.getElementById('diastolic').value = lastCharRemove;
+        document.getElementById('bpSit_diastolic').value = lastCharRemove;
         }
     }, 100);
 
@@ -1760,7 +1960,7 @@ function showRedSubmitButton() {
                     var buttons_array= [0, 1, 2, 3, 4 , 5, 6, 7, 8, 9];
                         if(org_id == "0"){
                                 buttons_array = [0, 1, 2, 3, 4 , 5, 6, 7, 8, 9, 10];
-                            }
+                        }
                     $("#tableExport2").dataTable({
                         retrieve: true,
                         dom: 'lBrftip',
@@ -2028,7 +2228,7 @@ function showRedSubmitButton() {
     }
 
     // Existing Patient Conformation
-    function myExistingConformation(appointDate, atmt_id,AppointIDs, patient_name,appoint_unicode, appointID, gender, existing_systolic, existing_diastolic, temperature, glucose_level, age, mobile_number, patient_email, appoint_date, doctor_name, start_time,end_time,organizations,payment_method,payment,bill_id) {
+    function myExistingConformation() {
         var appointDate = $("#appointDate").val();
         // alert(appointDate);
         var atmt_id = $("#atmt_id").val();
@@ -2037,10 +2237,10 @@ function showRedSubmitButton() {
         var appoint_unicode = $("#existing_appoint_unicode").val();
         var appointID = $("#ExistingAppointID").val();
         var gender = $("input[name='gender']:checked").val();
-        var existing_systolic = $("#existing_systolic").val();
-        var existing_diastolic = $("#existing_diastolic").val();
+        // var existing_systolic = $("#existing_systolic").val();
+        // var existing_diastolic = $("#existing_diastolic").val();
         var temperature = $("#existing_temperature").val();
-        var glucose_level = $("#existing_glucose_level").val();
+        // var glucose_level = $("#existing_glucose_level").val();
         var age = $("#existing_age").val();
         // alert(age);
         var mobile_number = $("#existing_mobile_number").val();
@@ -2055,6 +2255,19 @@ function showRedSubmitButton() {
         var payment = $("#payment").val();
         var bill_id = $("#Existing_bill_id").val();
 
+        var bpSit_systolic = $("#existing_bpSit_systolic").val();
+        var bpSit_diastolic = $("#existing_bpSit_diastolic").val();
+        var bpStand_systolic = $("#existing_bpStand_systolic").val();
+        var bpStand_diastolic = $("#existing_bpStand_diastolic").val();
+        var weight = $("#existing_weight").val();
+        var height = $("#existing_height").val();
+        var bmi = $("#existing_bmi").val();
+        var grbs = $("#existing_grbs").val();
+        var heart_rate = $("#existing_heart_rate").val();
+        var respiration_rate = $("#existing_respiration_rate").val();
+        var spO2 = $("#existing_spO2").val();
+        var patient_overview = $("#existing_patient_overview").val();
+
 
         // $("#d").html(atmt_id);
         // $("#e").html(AppointIDs);
@@ -2062,10 +2275,10 @@ function showRedSubmitButton() {
         $("#ExistingData3").html(appoint_unicode);
         $("#ExistingData15").html(appointID);
         $("#ExistingData10").html(gender);
-        $("#ExistingData11").html(existing_systolic);
-        $("#ExistingData14").html(existing_diastolic);
+        $("#ExistingData11").html(bpSit_systolic);
+        $("#ExistingData14").html(bpSit_diastolic);
         $("#ExistingData12").html(temperature);
-        $("#ExistingData13").html(glucose_level);
+        $("#ExistingData13").html(grbs);
         $("#ExistingData1").html(age);
         // alert(age);
         $("#ExistingData4").html(mobile_number);
@@ -2085,10 +2298,10 @@ function showRedSubmitButton() {
         $("#appoint_unicode2").val(appoint_unicode);
         $("#appointID2").val(appointID);
         $("#gender2").val(gender);
-        $("#systolic2").val(existing_systolic);
-        $("#diastolic2").val(existing_diastolic);
+        // $("#systolic2").val(existing_systolic);
+        // $("#diastolic2").val(existing_diastolic);
         $("#temperature2").val(temperature);
-        $("#glucose_level2").val(glucose_level);
+        // $("#glucose_level2").val(glucose_level);
         $("#age2").val(age);
         $("#mobile_number2").val(mobile_number);
         $("#patient_email2").val(patient_email);
@@ -2100,11 +2313,23 @@ function showRedSubmitButton() {
         $("#payment_method2").val(payment_method);
         $("#payment2").val(payment);
         $("#billId2").val(bill_id);
+        $("#bpSit_systolic2").val(bpSit_systolic);
+        $("#bpSit_diastolic2").val(bpSit_diastolic);
+        $("#bpStand_systolic2").val(bpStand_systolic);
+        $("#bpStand_diastolic2").val(bpStand_diastolic);
+        $("#weight2").val(weight);
+        $("#height2").val(height);
+        $("#bmi2").val(bmi);
+        $("#grbs2").val(grbs);
+        $("#heart_rate2").val(heart_rate);
+        $("#respiration_rate2").val(respiration_rate);
+        $("#spO22").val(spO2);
+        $("#patient_overview2").val(patient_overview);
+
     }
     
     // Insert And Update Data
     $("#MyFormId").submit(function() {
-        // alert(0);
         event.preventDefault();
 
         document.getElementById('exampleModal').removeAttribute('style');
@@ -2116,10 +2341,10 @@ function showRedSubmitButton() {
         var appoint_unicode = $("#appoint_unicode2").val();
         var appointID = $("#appointID2").val();
         var gender = $("#gender2").val();
-        var systolic = $("#systolic2").val().trim();
-        var diastolic = $("#diastolic2").val().trim();
+        // var systolic = $("#systolic2").val().trim();
+        // var diastolic = $("#diastolic2").val().trim();
         var temperature = $("#temperature2").val().trim();
-        var glucose_level = $("#glucose_level2").val().trim();
+        // var glucose_level = $("#glucose_level2").val().trim();
         var age = $("#age2").val();
         var mobile_number = $("#mobile_number2").val();
         var patient_email = $("#patient_email2").val().trim();
@@ -2128,32 +2353,29 @@ function showRedSubmitButton() {
         var start_time = $("#start_time2").val();
         var end_time = $("#end_time2").val();
         var organizations = $("#E_organizations2").val();
-        // alert(organizations);
         var payment_method = $("#payment_method2").val();
         var payment = $("#payment2").val();
         var bill_id = $("#billId2").val();
 
-        // if(! patient_name) {
-        //     swal('', 'All fields Required','warning');
-        //     return;
-        // }
+        var bpSit_systolic = $("#bpSit_systolic2").val();
+        var bpSit_diastolic = $("#bpSit_diastolic2").val();
+        var bpStand_systolic = $("#bpStand_systolic2").val();
+        var bpStand_diastolic = $("#bpStand_diastolic2").val();
+        var weight = $("#weight2").val();
+        var height = $("#height2").val();
+        var bmi = $("#bmi2").val();
+        var grbs = $("#grbs2").val();
+        var heart_rate = $("#heart_rate2").val();
+        var respiration_rate = $("#respiration_rate2").val();
+        var spO2 = $("#spO22").val();
+        var patient_overview = $("#patient_overview2").val();
 
-        // if(!$('#existing_mobile_number').val().match('[0-9]{10}'))  {
-        //     swal('', 'Please Enter valid number','warning');
-        //     return;
-        // }  
 
-        // var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        // if (!emailPattern.test($('#patient_email2').val())) {
-        //     swal('', 'Please Enter valid Email', 'warning');
-        //     return;
-        // }
 
-        if(!patient_name && !mobile_number && !age && !gender && !patient_email && !appoint_date && !doctor_name && !amount && !amount_method) {
+        if(!patient_name && !mobile_number && !age && !gender && !appoint_date && !doctor_name && !amount) {
             swal('', 'All fields Required','warning');
             return;
         }
-
 
         if(! patient_name) {
             swal('', 'Please Enter Patient Name','warning');
@@ -2161,28 +2383,27 @@ function showRedSubmitButton() {
         }
 
         if(!$('#mobile_number2').val().match('[0-9]{10}'))  {
-        swal('', 'Please Enter valid number','warning');
-        return;
+            swal('', 'Please Enter valid number','warning');
+            return;
         }  
-
-
 
         if(! age) {
             swal('', 'Please Enter Patient Age','warning');
             return;
         }
 
-
         if(! gender) {
             swal('', 'Please Select Gender','warning');
             return;
         }
 
-        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test($('#patient_email2').val())) {
-            swal('', 'Please Enter valid Email', 'warning');
-            return;
-        }
+        if (patient_email !== ''){
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test($('#patient_email2').val())) {
+                swal('', 'Please Enter valid Email', 'warning');
+                return;
+            }
+        }        
 
         if(! appoint_date) {
             swal('', 'Please Select Date','warning');
@@ -2200,40 +2421,46 @@ function showRedSubmitButton() {
             return;
         }
 
-        if(! payment_method) {
-            swal('', 'Please Select Payment Method','warning');
-            return;
-        }
 
         if(! start_time) {
             swal('', 'Please Select Time Slot','warning');
             return;
         }
 
-        var subitem = {};
+        var subitem = {
+            appointDate2: appointDate,
+            atmt_id: atmt_id,
+            AppointIDs: AppointIDs,
+            patient_name2: patient_name,
+            appoint_unicode2: appoint_unicode,
+            appointID2: appointID,
+            gender2: gender,
+            temperature2: temperature,
+            age2: age,
+            mobile_number2: mobile_number,
+            patient_email2: patient_email,
+            appoint_date2: appoint_date,
+            doctor_name2: doctor_name,
+            start_time2: start_time,
+            end_time2: end_time,
+            E_organizations2: organizations,
+            payment_method2: payment_method,
+            payment2: payment,
+            billId2: bill_id,
+            bpSit_systolic2: bpSit_systolic,
+            bpSit_diastolic2: bpSit_diastolic,
+            bpStand_systolic2: bpStand_systolic,
+            bpStand_diastolic2: bpStand_diastolic,
+            weight2: weight,
+            height2: height,
+            bmi2: bmi,
+            grbs2: grbs,
+            heart_rate2: heart_rate,
+            respiration_rate2: respiration_rate,
+            spO22: spO2,
+            patient_overview2: patient_overview
+        };
 
-        subitem['appointDate2'] = appointDate;
-        subitem['atmt_id'] = atmt_id;
-        subitem['AppointIDs'] = AppointIDs;
-        subitem['patient_name2'] = patient_name;
-        subitem['appoint_unicode2'] = appoint_unicode;
-        subitem['appointID2'] = appointID;
-        subitem['gender2'] = gender;
-        subitem['systolic2'] = systolic;
-        subitem['diastolic2'] = diastolic;
-        subitem['temperature2'] = temperature;
-        subitem['glucose_level2'] = glucose_level;
-        subitem['age2'] = age;
-        subitem['mobile_number2'] = mobile_number;
-        subitem['patient_email2'] = patient_email;
-        subitem['appoint_date2'] = appoint_date;
-        subitem['doctor_name2'] = doctor_name;
-        subitem['start_time2'] = start_time;
-        subitem['end_time2'] = end_time;
-        subitem['E_organizations2'] = organizations;
-        subitem['payment_method2'] = payment_method;
-        subitem['payment2'] = payment;
-        subitem['billId2'] = bill_id;
 
         // console.log(subitem);
         $.ajax({
@@ -2295,10 +2522,14 @@ function showRedSubmitButton() {
         });
     });
 
-
-    // edit functionality
-    function editAppointmentExisting(atmt_id, AppointIDs, bill_id, appointID, organizations, payment_method, patient_name, mobile_number, appoint_unicode, gender, systolic, diastolic, temperature, glucose_level, age, patient_email,appoint_date, doctor_name, payment, start_time, end_time) {
-        // alert(payment_method);
+    function editAppointmentExisting(
+        atmt_id, AppointIDs, bill_id, appointID, organizations, payment_method, 
+        patient_name, mobile_number, appoint_unicode, gender, systolic, diastolic, 
+        temperature, glucose_level, age, patient_email, appoint_date, doctor_name, 
+        payment, start_time, end_time,
+        bpSit_systolic, bpSit_diastolic, bpStand_systolic, bpStand_diastolic,
+        weight, height, bmi, grbs, heart_rate, respiration_rate, spO2, patient_overview
+    ) {
         $("#atmt_id").val(atmt_id);
         $("#AppointIDs").val(AppointIDs);
         $("#Existing_bill_id").val(bill_id);
@@ -2309,25 +2540,43 @@ function showRedSubmitButton() {
         $("#existing_patient_name").val(patient_name).trigger('change');
         $("#existing_mobile_number").val(mobile_number).trigger('change');
         $("#existing_appoint_unicode").val(appoint_unicode);
+
+      
         $("#male").prop("checked", gender === "Male");
         $("#female").prop("checked", gender === "Female");
         $("#others").prop("checked", gender === "Others");
-        $("#existing_systolic").val(systolic);
-        $("#existing_diastolic").val(diastolic);
+
+        // $("#existing_systolic").val(systolic);
+        // $("#existing_diastolic").val(diastolic);
         $("#existing_temperature").val(temperature);
-        $("#existing_glucose_level").val(glucose_level);
+        // $("#existing_glucose_level").val(glucose_level);
         $("#existing_age").val(age);
         $("#existing_patient_email").val(patient_email);
         $("#payment").val(payment);
         $("#existing_start_time").val(start_time);
         $("#existing_end_time").val(end_time);
-        setTimeout(function() {
+
+        $("#existing_bpSit_systolic").val(bpSit_systolic);
+        $("#existing_bpSit_diastolic").val(bpSit_diastolic);
+        $("#existing_bpStand_systolic").val(bpStand_systolic);
+        $("#existing_bpStand_diastolic").val(bpStand_diastolic);
+        $("#existing_weight").val(weight);
+        $("#existing_height").val(height);
+        $("#existing_bmi").val(bmi);
+        $("#existing_grbs").val(grbs);
+        $("#existing_heart_rate").val(heart_rate);
+        $("#existing_respiration_rate").val(respiration_rate);
+        $("#existing_spO2").val(spO2);
+        $("#existing_patient_overview").val(patient_overview);
+
+        setTimeout(function () {
             $("#existing_doctor_name").val(doctor_name);
             GetDoctorTimeExisting();
         }, 200);
 
         $("#saveDataExisting").html("update");
     }
+
 
 
     // Delete Data Records
@@ -2449,10 +2698,10 @@ function showRedSubmitButton() {
         var genderSelect = $("input[name='gender']");
         var AppointIDSelect = $("#ExistingAppointID");
         var IDsSelect = $("#AppointIDs");
-        var SystolicSelect = $("#existing_systolic");
-        var DiastolicSelect = $("#existing_diastolic");
+        // var SystolicSelect = $("#existing_systolic");
+        // var DiastolicSelect = $("#existing_diastolic");
         var TemperatureSelect = $("#existing_temperature");
-        var GlucoseLevelSelect = $("#existing_glucose_level");
+        // var GlucoseLevelSelect = $("#existing_glucose_level");
         var AgeSelect = $("#existing_age");
         var EmailSelect = $("#existing_patient_email");
         var PaymentMethodSelect = $("#payment_method");
@@ -2472,10 +2721,10 @@ function showRedSubmitButton() {
         appointUnicodeSelect.val('');
         AppointIDSelect.val('');
         IDsSelect.val('');
-        SystolicSelect.val('');
-        DiastolicSelect.val('');
+        // SystolicSelect.val('');
+        // DiastolicSelect.val('');
         TemperatureSelect.val('');
-        GlucoseLevelSelect.val('');
+        // GlucoseLevelSelect.val('');
         AgeSelect.val('');
         EmailSelect.val('');
         appointDateSelect.val(today); // Set today's date
@@ -2548,7 +2797,7 @@ function showRedSubmitButton() {
                 },
                 dataType: 'json',
                 success: function(data) {
-                    console.log(data);
+                    // console.log(data);
                     
                     var mobileNumberSelect = $("#existing_mobile_number");
                     var appointUnicodeSelect = $("#existing_appoint_unicode");
@@ -2556,10 +2805,10 @@ function showRedSubmitButton() {
                     var AppointIDSelect = $("#ExistingAppointID");
                     var IDsSelect = $("#AppointIDs");
 
-                    var SystolicSelect = $("#existing_systolic");
-                    var DiastolicSelect = $("#existing_diastolic");
+                    // var SystolicSelect = $("#existing_systolic");
+                    // var DiastolicSelect = $("#existing_diastolic");
                     var TemperatureSelect = $("#existing_temperature");
-                    var GlucoseLevelSelect = $("#existing_glucose_level");
+                    // var GlucoseLevelSelect = $("#existing_glucose_level");
                     var AgeSelect = $("#existing_age");
                     var EmailSelect = $("#existing_patient_email");
 
@@ -2575,10 +2824,10 @@ function showRedSubmitButton() {
                     appointUnicodeSelect.empty();
                     AppointIDSelect.empty();
                     IDsSelect.empty();
-                    SystolicSelect.empty();
-                    DiastolicSelect.empty();
+                    // SystolicSelect.empty();
+                    // DiastolicSelect.empty();
                     TemperatureSelect.empty();
-                    GlucoseLevelSelect.empty();
+                    // GlucoseLevelSelect.empty();
                     AgeSelect.empty();
                     EmailSelect.empty();
                     // PaymentMethodSelect.val('');
@@ -2612,19 +2861,37 @@ function showRedSubmitButton() {
                         appointUnicodeSelect.val(data[0].appoint_unicode);
                         AppointIDSelect.val(data[0].appoint_register_id);
                         IDsSelect.val(data[0].appoint_id);
-                        SystolicSelect.val(data[0].systolic);
-                        DiastolicSelect.val(data[0].diastolic);
+                        // SystolicSelect.val(data[0].systolic);
+                        // DiastolicSelect.val(data[0].diastolic);
                         TemperatureSelect.val(data[0].temperature);
-                        GlucoseLevelSelect.val(data[0].glucose_level);
+                        // GlucoseLevelSelect.val(data[0].glucose_level);
                         AgeSelect.val(data[0].patient_age);
                         EmailSelect.val(data[0].patient_email);
                         PaymentMethodSelect.val(data[0].payment_type);
                         appoint_dateSelect.val(data[0].appoint_date);
+
+                        $('#existing_bpSit_systolic').val(data[0].bpSit_systolic);
+                        $('#existing_bpSit_diastolic').val(data[0].bpSit_diastolic);
+
+                        $('#existing_bpStand_systolic').val(data[0].bpStand_systolic);
+                        $('#existing_bpStand_diastolic').val(data[0].bpStand_diastolic);
+
+                        $('#existing_weight').val(data[0].weight);
+                        $('#existing_height').val(data[0].height);
+                        $('#existing_bmi').val(data[0].bmi);
+
+                        $('#existing_grbs').val(data[0].grbs);
+                        $('#existing_heart_rate').val(data[0].heart_rate);
+                        $('#existing_respiration_rate').val(data[0].respiration_rate);
+                        $('#existing_spO2').val(data[0].spO2);
+                        $('#existing_patient_overview').val(data[0].patient_overview);
                         // Update the gender radio buttons based on data
                         genderSelect.filter('[value="' + data[0].gender + '"]').prop('checked', true);
                     } else {
                         // Clear the gender radio buttons if no data is available
                         genderSelect.prop('checked', false);
+                        $('#existing_bpSit_systolic, #existing_bpSit_diastolic, #existing_bpStand_systolic, #existing_bpStand_diastolic, #existing_weight, #existing_height, #existing_bmi, #existing_grbs, #existing_heart_rate, #existing_temperature, #existing_respiration_rate, #existing_spO2, #existing_patient_overview').val('');
+
                     }
 
                     // Select the first option by default
@@ -2651,7 +2918,7 @@ function showRedSubmitButton() {
 
     // existing_blood_pressure
     $(function () {
-        $("#existing_blood_pressure").keypress(function (e) {
+        $("#existing_bpSit_systolic").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
             $("#existing_blood_pressureID").html("");
             var regex = /^[A-Za-z0-9/ ]+$/;
@@ -2663,7 +2930,7 @@ function showRedSubmitButton() {
         });
     });
     $(function () {
-        $("#existing_blood_pressure").keyup(function () {
+        $("#existing_bpSit_systolic").keyup(function () {
             var organizationName = $(this).val();
             if (!organizationName.trim()) {
             $(this).val('');
@@ -2695,7 +2962,7 @@ function showRedSubmitButton() {
 
     // existing_glucose_level
     $(function () {
-        $("#existing_glucose_level").keypress(function (e) {
+        $("#existing_grbs").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
             $("#existing_glucose_levelID").html("");
             var regex = /^[0-9/]+$/;
@@ -2706,7 +2973,7 @@ function showRedSubmitButton() {
         });
     });
     $(function () {
-        $("#existing_glucose_level").keyup(function () {
+        $("#existing_grbs").keyup(function () {
             var organizationName = $(this).val();
             if (!organizationName.trim()) {
             $(this).val('');
@@ -2717,7 +2984,7 @@ function showRedSubmitButton() {
 
 // Amont payment
 
-$(function () {
+    $(function () {
         $("#payment").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
             $("#payment").html("");

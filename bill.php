@@ -343,7 +343,7 @@
                 // console.log(data);
                     if (data) {
                         $("#showData").html(data);
-                        var PrintButton = '<center><input  class="btn btn-primary mt-5 hide-on-print " style="width:100px; " type="button" id="print"  value="Print" onclick="printDiv()"</center>';
+                        var PrintButton = '<center><input  class="btn btn-primary hide-on-print " style="width:100px; " type="button" id="print"  value="Print" onclick="printDiv()"</center>';
                         // $("#FormId")[0].reset();
 
                         $("#showDataPB").html(PrintButton);
@@ -365,6 +365,4 @@
                 }
             });
         }
-
-
     </script>
