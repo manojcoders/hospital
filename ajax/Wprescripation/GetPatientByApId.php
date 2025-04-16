@@ -11,10 +11,10 @@ $SessionOrgId = $_SESSION['org_id'];
 $patientIdName = isset($_POST['patientIdName']) ? $_POST['patientIdName'] : '';
 $patientIdName = filter_var($patientIdName, FILTER_SANITIZE_STRING);
 
-    $query1 = "SELECT DISTINCT(appoint_unicode),appoint_id FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate' AND patient_name='$patientIdName'";
+    $query1 = "SELECT DISTINCT(appoint_unicode),appoint_id,mobile_number FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate' AND patient_name='$patientIdName'";
     $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
 
-    $query2 = "SELECT DISTINCT(appoint_unicode),appoint_id FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate' AND patient_name='$patientIdName'";
+    $query2 = "SELECT DISTINCT(appoint_unicode),appoint_id,mobile_number FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate' AND patient_name='$patientIdName'";
     $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
 
 $options = array();
@@ -33,10 +33,12 @@ $PatientNamesArray = array();
 foreach ($options as $option) {
     $Keyvalue1 = $option['appoint_id'];
     $Keyvalue2 = $option['appoint_unicode'];
+    $mobile_number = $option['mobile_number'];
 
     $PatientNamesArray[] = array(
         'Keyvalue1' => $Keyvalue1,
         'Keyvalue2' => $Keyvalue2,
+        'mobile_number' => $mobile_number,
     );
 }
 

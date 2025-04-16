@@ -69,15 +69,19 @@ require_once("ajax/header.php");
             <li class="breadcrumb-item">Add/Modify Prescription</li>
         </ul>
         
-        <ul class="breadcrumb breadcrumb-style" >
+        <!-- <ul class="breadcrumb breadcrumb-style" >
             <li class="breadcrumb-item" style="z-index: 1; position: absolute; left: 91%; top: 0;">
                 <div class="form-group">
                     
                 </div>
             </li>
-        </ul>
+        </ul> -->
 
-        <div class="col-12 col-md-12 col-lg-12">
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="prescriptionold.php" class="btn btn-primary me-md-2" type="button">Old</a>
+        </div>
+
+        <div class="col-12 col-md-12 col-lg-12 mt-2">
             <div class="card">
                 <div class="card-header">
                     <h4>Prescription</h4>
@@ -125,23 +129,22 @@ require_once("ajax/header.php");
 
                             <div class="row">
                                 <div class="row mb-lg-5 mb-sm-3">
-
-                                    <div class="form-group col-lg-3 col-sm-12">
+                                    <div class="form-group col-lg-4 col-sm-12">
                                         <label for="patientId"> Name <span id="patient" class="text-danger">*</span> </label>
-                                        <select class="form-control form-select patientIdName" name="patientIdName" id="patientIdName" onchange="GetNameByIds();">
+                                        <select class="form-control patientIdName" name="patientIdName" id="patientIdName" onchange="GetNumberANDIdByName();">
                                             <option value="">Select Name</option>
                                             <?php
                                             if ($SessionUserId == "1") {
-                                                $query1 = "SELECT DISTINCT(patient_name), appoint_register_id  FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate'";
+                                                $query1 = "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate'";
                                                 $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
 
                                                 $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate'";
                                                 $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
                                             } else {
-                                                $query1 = "SELECT DISTINCT(patient_name),appoint_register_id FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate' AND org_id='$SessionOrgId'";
+                                                $query1 = "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' AND appoint_date='$currentDate'";
                                                 $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
 
-                                                $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate' AND org_id='$SessionOrgId'";
+                                                $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1' AND org_id='$SessionOrgId' AND appoint_date='$currentDate'";
                                                 $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
                                             }
 
@@ -160,7 +163,7 @@ require_once("ajax/header.php");
 
                                             foreach ($options as $option) {
                                                 $Keyvalue1 = $option['patient_name'];
-                                                $Keyvalue2 = $option['appoint_register_id'];
+                                                $Keyvalue2 = $option['patient_name'];
 
                                                 $PatientNamesArray[] = array(
                                                     'Keyvalue' => $Keyvalue1,
@@ -178,8 +181,24 @@ require_once("ajax/header.php");
                                             ?>
                                         </select>
                                     </div>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="mobileNumber"> Mobile <span class="text-danger">*</span> </label>
+                                        <select type="tel" class="form-control form-select mobile_number"  name="mobile_number" id="mobile_number" placeholder="Select Mobile Number" onchange="GetPatientNameAndIDByNumber()">  
+                                            <option value="" >Select Mobile Number</option>
+                                            <?php
+                                            if($SessionUserId=="1"){
+                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
+                                            } else{
+                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' AND appoint_date='$currentDate' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
+                                            }
+                                                while($row=mysqli_fetch_object($getTestGroup)) {
+                                            ?>
+                                            <option value="<?=$row->mobile_number ?>" > <?= $row->mobile_number ?> </option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
 
-                                    <div class="form-group col-lg-3 col-sm-12" >
+                                    <div class="form-group col-lg-4 col-sm-12" >
                                         <label for="patientId"> Id <span id="patient" class="text-danger">*</span> </label>
                                         <select class="form-control form-select patientId" name="patientId" id="patientId" onchange="GetNameByAgeGender()">
                                             <option value="">Select Id</option>
@@ -232,7 +251,7 @@ require_once("ajax/header.php");
                                         </select>
                                     </div>
 
-                                    <div class="form-group col-lg-3 col-sm-12">
+                                    <div class="form-group col-lg-4 col-sm-12 mt-2">
                                         <label for="appoint_register_id"> Appointment Id <span id="patient" class="text-danger">*</span> </label>
                                         <select class="form-control form-select appoint_register_id " name="appoint_register_id" id="appoint_register_id" onchange ="getvitalid(this.value);">
                                             <option value="">Select Appointment Ids</option>
@@ -273,18 +292,32 @@ require_once("ajax/header.php");
                                             </select>
                                     </div>
 
-                                    <div class="form-group col-lg-1 col-sm-12">
+                                    <div class="form-group col-lg-4 col-sm-12 mt-2">
                                         <label for="age"> Age <span id="patient" class="text-danger">*</span> </label>
                                         <input class="form-control" name="age" id="age" value="">
                                     </div>
-                                    <div class="form-group col-lg-2 col-sm-12">
-                                        <label for="menu_web_url"> Gender <span class="text-danger">*</span></label>
-                                        <br> 
-                                        <div class=" ">
-                                            <input  type="radio" name="gender" id="male" value="Male" /> Male                                            
-                                            <input type="radio" name="gender" id="female" value="Female"  /> Female
-                                            <input type="radio" name="gender" id="others"  value="Others"  /> Others 
-                                        </div>
+                                    <div class="form-group col-lg-4 col-sm-12 mt-2">
+                                        <label for="menu_web_url">Gender <span class="text-danger">*</span></label>
+                                        <div class="selectgroup w-100 ">
+                                            <label>
+                                                <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
+                                                <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1">
+                                                    <i class="bi bi-gender-male"></i> Male
+                                                </span>
+                                            </label>                  
+                                            <label>
+                                                <input type="radio" name="gender" id="female" value="Female" class="selectgroup-input-radio" />
+                                                <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1">
+                                                    <i class="bi bi-gender-female"></i> Female
+                                                </span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="gender" id="others" value="Others" class="selectgroup-input-radio" />
+                                                <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1">
+                                                    <i class="bi bi-gender-ambiguous"></i> Other
+                                                </span>
+                                            </label>                  
+                                            </div>
                                     </div>
                                 </div>
                               
@@ -500,7 +533,16 @@ require_once("ajax/header.php");
                                     <option value="">
                                 </datalist>
                             </div>
-                        </div>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="test_price">Price<span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">₹</div>
+                                        </div>
+                                        <input type="text" class="form-control currency" name="test_price" id="test_price" value="">
+                                    </div>
+                                </div>
+                            </div>
 
 
                         <div class="row">
@@ -714,6 +756,12 @@ require_once("ajax/header.php");
 
         // GetPatientNameIDByID();
         GetAutoTest();
+
+        // GetPatientNameAndIDByNumber();
+        $('.mobile_number').select2();
+        // GetNumberANDIdByName();
+
+      
     });
 
     var $reviewInput = $('#reviewInput');
@@ -2070,24 +2118,39 @@ function handleDosageChange(selectedDose) {
             type: 'get',
             dataType: 'json',
             success: function (data) {
-                // console.log(data);
-                var optionData = '';
-                $.each(data, function (key, val) {
-                    optionData += '<option value="' + val.test_name + '">';
+                allTests = data;
+
+                let optionData = '';
+                $.each(data, function (index, test) {
+                    optionData += '<option value="' + test.test_name + '">';
                 });
                 $("#investigationDatalist").html(optionData);
-                $("#edit_investigationDatalist").html(optionData);                
 
                 if (value) {
                     $('#investigation').val(value.toUpperCase());
-                    $('#edit_investigation').val(value.toUpperCase());                    
+                    setPriceByTestName(value.toUpperCase());
                 }
             },
             error: function (err) {
-                console.log("Error fetching investigations:", err);
+                console.log("Error fetching test data:", err);
             }
         });
     }
+        function setTestPriceByName(name) {
+        const test = allTests.find(t => t.test_name.toUpperCase() === name.toUpperCase());
+        if (test) {
+            $('#test_price').val(test.test_price);
+        } else {
+            $('#test_price').val('');
+        }
+        // console.log("error:",test);
+    }
+    $(document).ready(function () {
+        gettests();
+        $('#investigation').on('input', function () {
+            setTestPriceByName($(this).val());
+        });
+    });
 
     function GetAutoTest() {
         var test_group_id = $('#test_group_id').val();
@@ -2252,26 +2315,125 @@ function OrgIdByPatientNames(){
     });
 }
 
-function GetNameByIds(){
-    var patientIdName = $('#patientIdName').val();
+// function GetNameByIds(){
+//     var patientIdName = $('#patientIdName').val();
+//     $.ajax({
+//         url: 'ajax/Wprescripation/GetPatientByApId.php',
+//         type: 'POST',
+//         data: { patientIdName: patientIdName },
+//         dataType: 'json',
+//         success: function(data) {
+//             // console.log(data);
+//             var optionData = '<option value=""> Select Id </option>';
+//             $.each(data, function(key, val) {
+//                 optionData +='<option data-custom-value="'+ val.Keyvalue1 +'" value="'+ val.Keyvalue2 +'">'+ val.Keyvalue2 +'</option>';
+//             });
+//             $("#patientId").html(optionData);
+
+//             var optionData = '<option value=""> Select Mobile Number </option>';
+//             $.each(data, function(key, val) {
+//                 optionData +='<option data-custom-value="'+ val.mobile_number +'" value="'+ val.mobile_number +'">'+ val.mobile_number +'</option>';
+//             });
+//             $("#mobile_number").html(optionData);
+//         },
+//         error: function(err) {
+//             console.log(err);
+//         } 
+//     });
+// }
+
+function GetPatientNameAndIDByNumber() {
+    var patient_number = $('#mobile_number').val();
     $.ajax({
-        url: 'ajax/Wprescripation/GetPatientByApId.php',
+        url: 'ajax/Wprescripation/getPatientNameAndIdByNumber.php',
         type: 'POST',
-        data: { patientIdName: patientIdName },
+        data: {
+            patient_number: patient_number
+        },
         dataType: 'json',
         success: function(data) {
-            // console.log(data);
-            var optionData = '<option value=""> Select Id </option>';
-            $.each(data, function(key, val) {
-                optionData +='<option data-custom-value="'+ val.Keyvalue1 +'" value="'+ val.Keyvalue2 +'">'+ val.Keyvalue2 +'</option>';
+            var appointUnicodeSelect = $("#patientId");
+            var PatientNameSelect = $("#patientIdName");
+            var AppointNumberSelect = $("#appoint_register_id");
+
+            appointUnicodeSelect.empty();
+            PatientNameSelect.empty();
+            AppointNumberSelect.empty();
+
+            $.each(data, function(_, val) {
+                appointUnicodeSelect.append($('<option>', {
+                    value: val.appoint_unicode,
+                    text: val.appoint_unicode
+                }));
+
+                PatientNameSelect.append($('<option>', {
+                    value: val.patient_name,
+                    text: val.patient_name
+                }));
+
+                AppointNumberSelect.append($('<option>', {
+                    value: val.appoint_register_id,
+                    text: val.appoint_register_id
+                }));
+
+                getvitalid(val.appoint_register_id);
             });
-            $("#patientId").html(optionData);
+
+            // Select the first option by default
+            appointUnicodeSelect.prop('selectedIndex', 0);
+            PatientNameSelect.prop('selectedIndex', 0);
+            AppointNumberSelect.prop('selectedIndex', 0);
         },
-        error: function(err) {
-            console.log(err);
+        error: function(xhr, status, error) {
+            console.log("AJAX Error:", error);
         }
     });
 }
+function GetNumberANDIdByName(){
+    var patient_name = $('#patientIdName').val();
+    $.ajax({
+        url: 'ajax/Wprescripation/getPatientNumberAndIdByName.php',
+        type: 'POST',
+        data: {
+            patient_name: patient_name
+        },
+        dataType: 'json',
+        success: function(data) {
+            console.log(data);
+            var appointUnicodeSelect = $("#patientId");
+            var PatientNumberSelect = $("#mobile_number");
+            var AppointNumberSelect = $("#appoint_register_id");
 
+            appointUnicodeSelect.empty();
+            PatientNumberSelect.empty();
+            AppointNumberSelect.empty();
 
+            $.each(data, function(_, val) {
+                appointUnicodeSelect.append($('<option>', {
+                    value: val.appoint_unicode,
+                    text: val.appoint_unicode
+                }));
+
+                PatientNumberSelect.append($('<option>', {
+                    value: val.mobile_number,
+                    text: val.mobile_number
+                }));
+
+                AppointNumberSelect.append($('<option>', {
+                    value: val.appoint_register_id,
+                    text: val.appoint_register_id
+                }));
+                getvitalid(val.appoint_register_id);
+            });
+
+            // Select the first option by default
+            appointUnicodeSelect.prop('selectedIndex', 0);
+            PatientNumberSelect.prop('selectedIndex', 0);
+            AppointNumberSelect.prop('selectedIndex', 0);
+        },
+        error: function(xhr, status, error) {
+            console.log("AJAX Error:", error);
+        }
+    }); 
+}
 </script>

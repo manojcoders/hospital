@@ -1,0 +1,2439 @@
+<?php
+require_once("ajax/header.php");
+?>
+
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css"> -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+
+.btn-group, .btn-group-vertical {
+    position: relative;
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    vertical-align: middle;
+    margin-top: 20px;
+    }
+
+.Pule {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 26px;
+    padding: 0.3rem 0.8rem;
+    letter-spacing: .5px;
+    margin-top: 21px;
+    margin-right: 18px;
+}
+
+
+.col-lg-4 {
+    width: 31.333333%;
+    /* margin-left: 18px; */
+}
+
+.form-group {
+    margin-bottom: 5px;
+}
+
+.add_row{
+    margin-right: 17px;
+    margin-top: 16px;
+}
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    }
+.divider {
+    margin: 0 5px;
+    
+}
+</style>
+
+<!-- Main Content -->
+<div class="main-content">
+    <section class="section">
+        <ul class="breadcrumb breadcrumb-style ">
+            <li class="breadcrumb-item">
+              <h4 class="page-title m-b-0">Prescription</h4>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="dashboard.php">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+            </li>
+            <li class="breadcrumb-item">Doctor Menu</li>
+            <li class="breadcrumb-item">Add/Modify Prescription</li>
+        </ul>
+        
+        <!-- <ul class="breadcrumb breadcrumb-style" >
+            <li class="breadcrumb-item" style="z-index: 1; position: absolute; left: 91%; top: 0;">
+                <div class="form-group">
+                    
+                </div>
+            </li>
+        </ul> -->
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="prescription.php" class="btn btn-primary me-md-2" type="button">New</a>
+        </div>
+
+        <div class="col-12 col-md-12 col-lg-12 mt-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Prescription</h4>
+                </div>
+                
+                <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="">
+                    <input type="hidden" name="prescription_id" id="prescription_id" value="" >
+                    <div class="card-body">
+
+                        <div class="row">
+                            <?php 
+                            $SessionUserId = $_SESSION['security_id'];
+                            $SessionRoleId = $_SESSION['role_id'];
+                            $SessionOrgId = $_SESSION['org_id'];
+
+                            if($SessionUserId == "1" && $SessionRoleId=="1"){
+                            ?>
+
+                            <div class="row">
+                                <div class="row mb-lg-5 mb-sm-3">
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="OrgIdByPatientNames();getMedichines('');">
+                                            <option value="">Select Organization</option>
+                                            <?php
+                                            $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                            while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                            ?>
+                                                <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
+                                            <?php
+                                            }
+                                            ?>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <?php
+                            } else{
+                            ?>
+                            <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
+                            <?php
+                            }
+                            ?>
+
+                            <div class="row">
+                                <div class="row mb-lg-5 mb-sm-3">
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="patientId"> Name <span id="patient" class="text-danger">*</span> </label>
+                                        <select class="form-control patientIdName" name="patientIdName" id="patientIdName" onchange="GetNumberANDIdByName();">
+                                            <option value="">Select Name</option>
+                                            <?php
+                                            if ($SessionUserId == "1") {
+                                                $query1 = "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1'";
+                                                $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
+
+                                                $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1'";
+                                                $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
+                                            } else {
+                                                $query1 = "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId'";
+                                                $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
+
+                                                $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1' AND org_id='$SessionOrgId'";
+                                                $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
+                                            }
+
+                                            $options = array();
+
+                                            while ($row1 = mysqli_fetch_assoc($result1)) {
+                                                $options[] = $row1;
+                                            }
+
+                                            while ($row2 = mysqli_fetch_assoc($result2)) {
+                                                $options[] = $row2;
+                                            }
+
+                                            $isDataIdentical = count($options) > 0 ? true : false;
+                                            $PatientNamesArray = array();
+
+                                            foreach ($options as $option) {
+                                                $Keyvalue1 = $option['patient_name'];
+                                                $Keyvalue2 = $option['patient_name'];
+
+                                                $PatientNamesArray[] = array(
+                                                    'Keyvalue' => $Keyvalue1,
+                                                    'Keyvalue2' => $Keyvalue2
+                                                );
+                                            }
+
+                                            $PatientNamesArray = array_unique($PatientNamesArray, SORT_REGULAR);
+
+                                            foreach ($PatientNamesArray as $patient) {
+                                                ?>
+                                                <option data-custom-value="<?= $patient['Keyvalue2'] ?>" value="<?= $patient['Keyvalue'] ?>"><?= $patient['Keyvalue'] ?></option>
+                                                <?php
+                                            }
+                                            ?>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="mobileNumber"> Mobile <span class="text-danger">*</span> </label>
+                                        <select type="tel" class="form-control form-select mobile_number"  name="mobile_number" id="mobile_number" placeholder="Select Mobile Number" onchange="GetPatientNameAndIDByNumber()">  
+                                            <option value="" >Select Mobile Number</option>
+                                            <?php
+                                            if($SessionUserId=="1"){
+                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
+                                            } else{
+                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
+                                            }
+                                                while($row=mysqli_fetch_object($getTestGroup)) {
+                                            ?>
+                                            <option value="<?=$row->mobile_number ?>" > <?= $row->mobile_number ?> </option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-lg-4 col-sm-12" >
+                                        <label for="patientId"> Id <span id="patient" class="text-danger">*</span> </label>
+                                        <select class="form-control form-select patientId" name="patientId" id="patientId" onchange="GetNameByAgeGender()">
+                                            <option value="">Select Id</option>
+                                            <?php
+                                            if ($SessionUserId == "1" && $SessionRoleId == "1") {
+                                                $query1 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate'";
+                                                $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
+
+                                                $query2 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate'";
+                                                $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
+                                            } else {
+                                                $query1 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate' AND org_id='$SessionOrgId'";
+                                                $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
+
+                                                $query2 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate' AND org_id='$SessionOrgId'";
+                                                $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
+                                            }
+
+                                            $options = array();
+
+                                            while ($row1 = mysqli_fetch_assoc($result1)) {
+                                                $options[] = $row1;
+                                            }
+
+                                            while ($row2 = mysqli_fetch_assoc($result2)) {
+                                                $options[] = $row2;
+                                            }
+
+                                            $isDataIdentical = count($options) > 0 ? true : false;
+                                            $PatientNamesArray = array();
+
+                                            foreach ($options as $option) {
+                                                $Keyvalue = $option['appoint_unicode'];
+                                                $Keyvalue2 = $option['appoint_id'];
+
+                                                $PatientNamesArray[] = array(
+                                                    'Keyvalue' => $Keyvalue,
+                                                    'Keyvalue2' => $Keyvalue2
+                                                );
+                                            }
+
+                                            $PatientNamesArray = array_unique($PatientNamesArray, SORT_REGULAR);
+
+                                            foreach ($PatientNamesArray as $patient) {
+                                                ?>
+                                                <option data-custom-value="<?= $patient['Keyvalue2'] ?>" value="<?= $patient['Keyvalue'] ?>"><?= $patient['Keyvalue'] ?></option>
+                                            <?php
+                                            }
+                                            ?>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-lg-4 col-sm-12 mt-2">
+                                        <label for="appoint_register_id"> Appointment Id <span id="patient" class="text-danger">*</span> </label>
+                                        <select class="form-control form-select appoint_register_id " name="appoint_register_id" id="appoint_register_id" onchange ="getvitalid(this.value);">
+                                            <option value="">Select Appointment Ids</option>
+                                            <?php
+                                                $AppointmentIdsArray = [];
+                                                if($SessionUserId == "1" && $SessionRoleId=="1"){
+                                                    // $sql = mysqli_query($conn, "SELECT * FROM appointment_online m, appointment_existing mr WHERE m.appoint_status='1' AND mr.appoint_status='1' AND m.appoint_unicode=mr.appoint_unicode AND (m.appoint_date='$currentDate' OR mr.appoint_date='$currentDate') ") or die(mysqli_error($conn));
+                                                
+                                                    $sql1 = "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate'";
+                                                    $sqlres1 = mysqli_query($conn, $sql1) or die(mysqli_error($conn));
+            
+                                                    $sql2 = "SELECT * FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate'";
+                                                    $sqlres2 = mysqli_query($conn, $sql2) or die(mysqli_error($conn));
+                                                } else{
+                                                    // $sql = mysqli_query($conn, "SELECT * FROM appointment_online m, appointment_existing mr WHERE m.appoint_status='1' AND mr.appoint_status='1' AND m.appoint_unicode=mr.appoint_unicode AND (m.appoint_date='$currentDate' OR mr.appoint_date='$currentDate') AND m.org_id='$SessionOrgId' AND mr.org_id='$SessionOrgId'") or die(mysqli_error($conn));
+                                                
+                                                    $sql1 = "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_date='$currentDate' AND org_id='$SessionOrgId'";
+                                                    $sqlres1 = mysqli_query($conn, $sql1) or die(mysqli_error($conn));
+            
+                                                    $sql2 = "SELECT * FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$currentDate' AND org_id='$SessionOrgId'";
+                                                    $sqlres2 = mysqli_query($conn, $sql2) or die(mysqli_error($conn));
+                                                }
+                                                while ($row = mysqli_fetch_object($sqlres1)) {
+                                                    $AppointmentIdsArray[] = $row->appoint_register_id;
+                                                }
+                                                while ($row = mysqli_fetch_object($sqlres2)) {
+                                                    $AppointmentIdsArray[] = $row->appoint_register_id;
+                                                }
+                                                
+                                                
+                                                $AppointmentIdsArray = array_unique($AppointmentIdsArray);
+                                                foreach ($AppointmentIdsArray as $appointmentids) {
+                                            ?>
+                                                    <option value="<?=$appointmentids?>" > <?=$appointmentids?> </option>
+                                            <?php   
+                                            }
+                                            ?>
+                                            </select>
+                                    </div>
+
+                                    <div class="form-group col-lg-4 col-sm-12 mt-2">
+                                        <label for="age"> Age <span id="patient" class="text-danger">*</span> </label>
+                                        <input class="form-control" name="age" id="age" value="">
+                                    </div>
+                                    <div class="form-group col-lg-4 col-sm-12 mt-2">
+                                        <label for="menu_web_url">Gender <span class="text-danger">*</span></label>
+                                        <div class="selectgroup w-100 ">
+                                            <label>
+                                                <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
+                                                <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1">
+                                                    <i class="bi bi-gender-male"></i> Male
+                                                </span>
+                                            </label>                  
+                                            <label>
+                                                <input type="radio" name="gender" id="female" value="Female" class="selectgroup-input-radio" />
+                                                <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1">
+                                                    <i class="bi bi-gender-female"></i> Female
+                                                </span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="gender" id="others" value="Others" class="selectgroup-input-radio" />
+                                                <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1">
+                                                    <i class="bi bi-gender-ambiguous"></i> Other
+                                                </span>
+                                            </label>                  
+                                            </div>
+                                    </div>
+                                </div>
+                              
+                                <div class="row">
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_bpSit_systolic">BP <i class="fa-solid fa-wheelchair"></i> /mmHg</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" class="form-control" name="existing_bpSit_systolic" id="existing_bpSit_systolic" value="">
+                                            <span class="divider">/</span>
+                                            <input type="text" class="form-control" name="existing_bpSit_diastolic" id="existing_bpSit_diastolic" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_bpStand_systolic">BP <i class="fa-solid fa-person"></i> /mmHg</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" class="form-control" name="existing_bpStand_systolic" id="existing_bpStand_systolic" value="">
+                                            <span class="divider">/</span>
+                                            <input type="text" class="form-control" name="existing_bpStand_diastolic" id="existing_bpStand_diastolic" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_weight">Weight (Kg)</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_weight" id="existing_weight" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_height">Height (cms)</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_height" id="existing_height" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_bmi">BMI Value</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_bmi" id="existing_bmi" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_grbs">GRBS (mg/dL)</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_grbs" id="existing_grbs" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_heart_rate">Heart Rate/min</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_heart_rate" id="existing_heart_rate" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_temperature">Temp (°F)</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_temperature" id="existing_temperature" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="existing_respiration_rate">Resp / min</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_respiration_rate" id="existing_respiration_rate" value="">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="existing_spO2">SPO2 (%) (on Room Air)</label>
+                                        <div class="input-group">
+                                            <input type="tel" class="form-control" name="existing_spO2" id="existing_spO2" value="">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="existing_patient_overview">Over-View of Patient</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="existing_patient_overview" id="existing_patient_overview" value="">
+                                        </div>
+                                    </div>
+                                </div>   
+
+                                <div class="row mt-lg-4 mt-sm-4" >
+                                    <div class="form-group col-md-4 col-sm-12 ">
+                                    <label for="finalDiagnosis">Final Diagnosis</label><span class="text-danger">*</span>
+                                        <textarea class="form-control"  name="finalDiagnosis" id="finalDiagnosis" value=""></textarea>
+                                    </div>
+                                    <div class="form-group col-md-4  col-sm-12 ">
+                                    <label for="chiefComplaint">Chief Complaint</label><span class="text-danger">*</span>
+                                        <textarea class="form-control"  name="chiefComplaint" id="chiefComplaint" value=""></textarea>
+                                    </div>
+                                    <div class="form-group col-md-4 col-sm-12 ">
+                                    <label for="pastHistory">Past History</label><span class="text-danger">*</span>
+                                        <textarea class="form-control"  name="pastHistory" id="pastHistory" value=""></textarea>
+                                    </div>
+                                </div>   
+                        
+                            </div>      
+                            
+                                
+                                
+                        </div>
+                    </div>
+
+
+                    <div class="adding-new-record card-body">
+                        <div class="row mt-ld-3 mt-sm-3">
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="medicineName">Medicine Name <span class="text-danger">*</span></label>
+                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();">
+                                <datalist id="drugNameDatalist">
+                                    <option value="">
+                                </datalist>
+                            </div>
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="medicineType">Medicine Type <span class="text-danger">*</span></label>
+                                <input list="medicineTypeDatalist"  class="form-control medicinetype" name="medicineType" id="medicineType">
+                                    <datalist id="medicineTypeDatalist">
+                                        <option value="">
+                                    </datalist>
+                                <div id="typeDropdown" class="form-control dropdown-menu" type="hidden"></div>
+                            </div>
+                            
+                            <div class="form-group col-lg-2 col-sm-12">
+                                <label for="unit"> Unit  <span class="text-danger">*</span> </label>
+                                <input list="unitDatalist" class="form-control unit" id="unit" name="unit">
+                                <datalist id="unitDatalist">
+                                    <option value="">
+                                </datalist>
+                            </div>
+
+
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="dosage"> Dosage <span class="text-danger">*</span> </label>
+                                <select class="form-control form-select dosage" name="dosage" id="dosage" onchange="handleDosageChange(this.value)">
+                                    <option value="">Select Dosage</option>
+                                   
+                                </select>
+                            </div>
+
+                            <div class="form-group col-lg-4 col-sm-12 ">
+                                <label for="when"> In-take-period <span class="text-danger">*</span> </label>
+                                <select class="form-control form-select" name="when" id="when">
+                                    <option value=""> Select In-take-period </option>
+                                </select>
+                            </div>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="time"> Time <span class="text-danger">*</span> </label>
+                                <select class="form-control form-select" name="time" id="time">
+                                    <option value="">Select Time</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="dosage"> Duration <span class="text-danger">*</span> </label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control " name="duration_value" id="duration_value" >
+                                    <select class="form-control" name="duration" id="duration">
+                                        <option value="Days">Days</option>
+                                        <option value="Weeks">Weeks</option>
+                                        <option value="Months">Months</option>
+                                        <option value="Till Further Advice">Till Further Advice</option>
+                                    </select>
+                                </div>
+                           </div>
+                           
+                            <div class="form-group col-lg-1 col-sm-12">
+                                <a href="javascript:void(0)" class="adding-medicine float-end btn btn-primary Pule"><i class=" fas fa-plus"></i></a>
+                            </div>
+                            
+                            <div class="form-group col-lg-12  col-sm-12 " >
+                            <label for="notes">Instructions</label>
+                                 <textarea class="form-control"  name="notes"  id="notes" value=""></textarea>
+                            </div>
+
+                            <div class="card-body" id="medicineTableWrapper"></div>
+
+                        </div>
+                        <div class= "row">
+                            <div class="form-group col-lg-6 col-sm-12">
+                                <label for="reviewInput">Review After <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="reviewInput" >
+                                    <select class="form-control" id="reviewSelect">
+                                    <option value="Days">Days</option>
+                                    <option value="Weeks">Weeks</option>
+                                    <option value="Months">Months</option>
+                                    <option value="Till Further Advice">Till Further Advice</option>
+                                    </select>
+
+                                    <p class="my-2 mx-2">(OR)</p>
+
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                      <input type="date" class="form-control" id="calculatedDate" plceholder = "">
+                                    </div>               
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-lg-5 mt-sm-5">
+                            <div class="form-group col-lg-5 col-sm-12">
+                                <label for="investigation">Investigation<span class="text-danger">*</span></label>
+                                <input list="investigationDatalist" class="form-control investigation" id="investigation" name="investigation" oninput="this.value = this.value.toUpperCase();">
+                                <datalist id="investigationDatalist">
+                                    <option value="">
+                                </datalist>
+                            </div>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="test_price">Price<span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">₹</div>
+                                        </div>
+                                        <input type="text" class="form-control currency" name="test_price" id="test_price" value="">
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        <div class="row">
+                            <div class="form-group col-lg-11 col-sm-12">
+                                <label for="testnotes">Instruction</label>
+                                <textarea class="form-control" name="testnotes" id="testnotes"></textarea>
+                            </div>
+                            <div class="form-group col-lg-1 col-sm-12">
+                                <a href="javascript:void(0)" class="adding-form float-end btn btn-primary Pule"><i class=" fas fa-plus"></i></a>
+                            </div>
+
+                            <div id="investigationTableWrapper"></div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="card-footer text-center">
+                        <button class="btn btn-primary" name="saveData" id="saveData" value="" >Submit</button>
+                    </div>
+                   
+                </form>              
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>Prescription List</h4>
+                </div>
+                <div class="card-body"id="showPData">
+                    <div class="col-12 col-md-12 table-responsive">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <form action="" method="POST" id="deleteFormId">
+            <input type="hidden" name="deleteID" id="deleteID" value="" />
+        </form>
+
+    </section>
+
+</div>
+
+<!--  Edit Medicine Modal -->
+<div class="modal fade" id="editVitalsModal" tabindex="-1" role="dialog" aria-labelledby="editVitalsModalTitle">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editVitalsModalTitle">Edit Medicine</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form id="editVitalsForm">
+        <div class="modal-body">
+
+          <div class="row">
+              <!-- Medicine Name -->
+            <div class="form-group col-lg-12 col-sm-12">
+              <label for="edit_drugName">Medicine Name <span class="text-danger">*</span></label>
+              <input list="edit_drugNameDatalist" class="form-control" id="edit_drugName" name="edit_drugName" oninput="this.value = this.value.toUpperCase();">
+              <datalist id="edit_drugNameDatalist">
+                <option value="">
+              </datalist>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Medicine Type -->
+            <div class="form-group col-lg-3 col-sm-12">
+              <label for="edit_medicineType">Medicine Type <span class="text-danger">*</span></label>
+              <input list="edit_medicineTypeDatalist" class="form-control" id="edit_medicineType" name="edit_medicineType">
+              <datalist id="edit_medicineTypeDatalist">
+                <option value="">
+              </datalist>
+            </div>
+
+            <!-- Unit -->
+            <div class="form-group col-lg-3 col-sm-12">
+              <label for="edit_unit">Unit <span class="text-danger">*</span></label>
+              <input list="edit_unitDatalist" class="form-control" id="edit_unit" name="edit_unit">
+              <datalist id="edit_unitDatalist">
+                <option value="">
+              </datalist>
+            </div>
+
+            <!-- Dosage -->
+            <div class="form-group col-lg-4 col-sm-12">
+              <label for="edit_dosage">Dosage <span class="text-danger">*</span></label>
+              <select class="form-control" id="edit_dosage" name="edit_dosage" onchange="getmodalTimeForDose(this.value)">
+                <option value="">Select Dosage</option>
+              </select>
+            </div>
+
+            <!-- In-take-period -->
+            <div class="form-group col-lg-4 col-sm-12">
+              <label for="edit_when">In-take-period <span class="text-danger">*</span></label>
+              <select class="form-control" id="edit_when" name="edit_when">
+                <option value="">Select In-take-period</option>
+              </select>
+            </div>
+
+            <!-- Time -->
+            <div class="form-group col-lg-3 col-sm-12">
+              <label for="edit_time">Time <span class="text-danger">*</span></label>
+              <select class="form-control" id="edit_time" name="edit_time">
+                <option value="">Select Time</option>
+              </select>
+            </div>
+
+            <!-- Duration -->
+            <div class="form-group col-lg-4 col-sm-12">
+              <label for="edit_duration">Duration <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="edit_duration_value" name="edit_duration_value">
+                <select class="form-control" id="edit_duration" name="edit_duration">
+                  <option value="Days">Days</option>
+                  <option value="Weeks">Weeks</option>
+                  <option value="Months">Months</option>
+                  <option value="Till Further Advice">Till Further Advice</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="form-group col-lg-12 col-sm-12">
+              <label for="edit_notes">Instructions <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="edit_notes" name="edit_notes"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer br">
+          <button type="button" class="btn btn-primary" id="updateVitals">Update</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="editInvestigationModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Investigation</h5>
+        <button type="button" class="close" data-bs-dismiss="modal">
+          <span>&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+
+        <label>Investigation</label>
+        <input list="edit_investigationDatalist" class="form-control edit_investigation" id="edit_investigation" name="edit_investigation" oninput="this.value = this.value.toUpperCase();">
+        <datalist id="edit_investigationDatalist">
+            <option value="">
+        </datalist>
+
+        <label class="mt-2">Instruction</label>
+        <textarea class="form-control" id="edit_instruction"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelEditInvestigation" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" id="saveEditInvestigation" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
+
+<?php require_once("ajax/footer.php") ?>
+
+
+<script>
+ 
+    var NewInputsCountIni = 100;
+    var Timing = "";
+
+    $("document").ready(function() {
+        $("#appoint_register_id").select2();
+        $(".patientId").select2();
+        $(".patientIdName").select2();
+        // $(".RX_Group").select2();
+        // $(".organizations").select2();
+        $(".medicine").select2();
+        $(".type").select2();
+        // $(".unit").select2();
+        // $(".dosage").select2();
+        // $(".duration").select2();
+        $(".time").select2();
+        $(".frequency").select2();
+        getpriscription();
+        getMedichines('');
+        getMedicineType('');
+        getUnit('');
+        getDosages('');
+        getInTakePeriod('');
+        // getTime('');
+        // getFrequencyTime('');
+        gettests();
+
+        // getDuration('');
+        getQuantity('');
+        getNote('');
+
+        // getDuration('');
+        quantity();
+
+        // GetPatientNameIDByID();
+        GetAutoTest();
+
+        // GetPatientNameAndIDByNumber();
+        $('.mobile_number').select2();
+        // GetNumberANDIdByName();
+
+      
+    });
+
+    var $reviewInput = $('#reviewInput');
+    var $reviewSelect = $('#reviewSelect');
+    var $calculatedDate = $('#calculatedDate');
+    
+    function formatDate(date) {
+        var yyyy = date.getFullYear();
+        var mm = String(date.getMonth() + 1).padStart(2, '0');
+        var dd = String(date.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+    }
+    
+    $calculatedDate.attr('placeholder', formatDate(new Date()));
+    
+    function updateDate() {
+        var numValue = parseInt($reviewInput.val(), 10);
+        var unit = $reviewSelect.val();
+        var currentDate = new Date();
+        
+        if (!numValue || !unit || unit === "Till Further Advice") {
+        $calculatedDate.val(formatDate(currentDate));
+        return;
+        }
+        
+        var newDate = new Date(currentDate.getTime());
+        
+        switch(unit) {
+        case "Days":
+            newDate.setDate(newDate.getDate() + numValue);
+            break;
+        case "Weeks":
+            newDate.setDate(newDate.getDate() + numValue * 7);
+            break;
+        case "Months":
+            newDate.setMonth(newDate.getMonth() + numValue);
+            break;
+        default:
+            break;
+        }
+        
+        $calculatedDate.val(formatDate(newDate));
+    }
+    
+    $reviewInput.on('input', updateDate);
+    $reviewSelect.on('change', updateDate);
+
+    function getpriscription() {
+        var org_id = '<?=$SessionOrgId ?>';
+
+        $.ajax({
+            url: 'ajax/Wprescripation/GetMenu.php',
+            type: 'GET',
+            success: function(data) {
+                if(data) {
+                    $("#showPData").html(data);
+                    document.getElementById("FormId").reset();
+                    var buttons_array =  [0, 1, 2, 3, 4]; 
+                    if(org_id == "0"){
+                        buttons_array = [0, 1, 2, 3, 4, 5];
+                        }
+                    // $("#tableExportP").dataTable().destroy();
+                    $("#tableExportP").dataTable({
+                        retrieve: true,
+                        // paging: false, 
+                        dom: 'lBrftip',
+                        // dom: '<"top"B>rt<"bottom"flip><"clear">',
+                        buttons: [
+                            {
+                                extend: 'copy',
+                                exportOptions: {
+                                columns: buttons_array
+                                },
+                            },
+                            {
+                                extend: 'excel',
+                                exportOptions: {
+                                columns: buttons_array
+                                },
+                            },
+                            {
+                                extend: 'csv',
+                                exportOptions: {
+                                columns: buttons_array
+                                },
+                            },
+                            {
+                                extend: 'pdf',
+                                exportOptions: {
+                                columns: buttons_array
+                                },
+                            },
+                            {
+                                extend: 'print',
+                                exportOptions: {
+                                columns: buttons_array
+                                },
+                            },
+                        ],
+                    });
+                }
+            },
+            error: function(err)  {
+                console.log(err);
+            }
+        });
+    }
+
+    let tableCreated = false;
+    let medicineArray = [];
+    let editingIndex = null;
+
+    $(document).on('click', '.adding-medicine', function () {
+        let drugName = $('#drugName').val();
+        let typeText = $('#medicineType').val();
+        let unitText = $('#unit').val();
+
+        let dosageId = $('#dosage').val();
+        let dosageText = $('#dosage option:selected').text();
+
+        let whenId = $('#when').val();
+        let whenText = $('#when option:selected').text();
+
+        let timeId = $('#time').val();
+        let timeText = $('#time option:selected').text();
+
+        let duration_value = $('#duration_value').val();
+        let duration = $('#duration').val();
+
+        let notes = $('#notes').val();
+        let shortNotes = notes.length > 10 ? notes.substring(0, 10) + "..." : notes;
+
+        if (!drugName || !typeText || !unitText || !dosageId || !whenId || !timeId || !duration_value || !duration) {
+            alert("Please fill all fields before adding.");
+            return;
+        }
+
+        const medData = {
+            drugName, typeText, unitText, dosageId, whenId, timeId,
+            duration_value, duration, notes
+        };
+
+        const medDisplay = {
+            drugName, typeText, unitText, dosageText, whenText, timeText,
+            duration, duration_value, shortNotes
+        };
+
+        // Add new medicine to the end of the array
+        medicineArray.push(medData);
+
+        if (!tableCreated) {
+            let table = $('<table id="medicineTable"></table>').css({
+                'font-size': '12px',
+                'width': '100%',
+                'border-collapse': 'collapse',
+                'border': '1px solid #ccc',
+                'margin-top': '10px'
+            });
+
+            let thead = $('<thead></thead>').append(
+                $('<tr></tr>').append(
+                    $('<th>S.No</th>'),
+                    $('<th>Medicine</th>'),
+                    $('<th>Type</th>'),
+                    $('<th>Unit</th>'),
+                    $('<th>Dosage</th>'),
+                    $('<th>In-take</th>'),
+                    $('<th>Time</th>'),
+                    $('<th>Duration</th>'),
+                    $('<th>Note</th>'),
+                    $('<th>Action</th>')
+                )
+            );
+
+            thead.find('th').css({
+                'padding': '8px',
+                'border': '1px solid #ddd',
+                'background': 'lightblue',
+                'text-align': 'center',
+                'font-weight': 'bold'
+            });
+
+            let tbody = $('<tbody></tbody>').css({
+                'padding': '2px',
+                'margin': '0',
+            });
+
+            table.append(thead).append(tbody);
+            $('#medicineTableWrapper').append(table);
+            tableCreated = true;
+        }
+
+        appendRowToTable(medDisplay, medicineArray.length - 1); // Use the correct index
+
+        $('#drugName, #medicineType, #unit, #dosage, #when, #time, #duration_value, #notes').val('');
+    });
+
+    function appendRowToTable(data, index) {
+        let row = $('<tr></tr>');
+        row.append($('<td class="sno"></td>').text(index + 1));
+        row.append($('<td></td>').text(data.drugName));
+        row.append($('<td></td>').text(data.typeText));
+        row.append($('<td></td>').text(data.unitText));
+        row.append($('<td></td>').text(data.dosageText));
+        row.append($('<td></td>').text(data.whenText));
+        row.append($('<td></td>').text(data.timeText));
+        row.append($('<td></td>').text(data.duration_value + ' ' + data.duration));
+        row.append($('<td></td>').text(data.shortNotes));
+
+        row.children('td').css({
+            'padding': '2px 4px',
+            'border': '1px solid #ccc',
+            'font-size': '12px',
+            'text-align': 'center'
+        });
+
+        const actionTd = $('<td></td>').css({ 'text-align': 'center', 'border': '1px solid #ccc' });
+
+        const editIcon = $('<i class="fas fa-edit edit-btn" title="Edit"></i>').css({
+            'cursor': 'pointer', 'margin-right': '5px', 'color': '#007bff'
+        }).data('index', index);
+
+        const deleteIcon = $('<i class="fas fa-trash delete-btn" title="Delete"></i>').css({
+            'cursor': 'pointer', 'color': 'red'
+        });
+
+        actionTd.append(editIcon).append(deleteIcon);
+        row.append(actionTd);
+
+        $('#medicineTable tbody').append(row);
+        updateSerialNumbers();
+    }
+
+    function updateSerialNumbers() {
+        $('#medicineTable tbody tr').each(function(i) {
+            $(this).find('td.sno').text(i + 1);
+        });
+    }
+
+    $(document).on('click', '.delete-btn', function () { 
+        const row = $(this).closest('tr');
+        const index = row.index();
+        
+        medicineArray.splice(index, 1);
+        row.remove();
+
+        if ($('#medicineTable tbody tr').length === 0) {
+            $('#medicineTable').remove();
+            tableCreated = false;
+        } else {
+            updateSerialNumbers();
+        }
+    });
+
+    $(document).on('click', '.edit-btn', function () {
+        editingIndex = $(this).data('index');
+        const med = medicineArray[editingIndex];
+
+        $('#edit_drugName').val(med.drugName);
+        $('#edit_medicineType').val(med.typeText);
+        $('#edit_unit').val(med.unitText);
+        $('#edit_dosage').val(med.dosageId);
+        getmodalTimeForDose(med.dosageId);
+        $('#edit_when').val(med.whenId);
+        $('#edit_duration_value').val(med.duration_value);
+        $('#edit_duration').val(med.duration);
+        $('#edit_notes').val(med.notes);
+        $('#edit_time').val(med.timeId);
+
+        $('#editVitalsModal').modal('show');
+    });
+
+
+    $('#updateVitals').on('click', function () {
+        if (editingIndex !== null) {
+            const updated = {
+                drugName: $('#edit_drugName').val(),
+                typeText: $('#edit_medicineType').val(),
+                unitText: $('#edit_unit').val(),
+                dosageId: $('#edit_dosage').val(),
+                whenId: $('#edit_when').val(),
+                timeId: $('#edit_time').val(),
+                duration_value: $('#edit_duration_value').val(),
+                duration: $('#edit_duration').val(),
+                notes: $('#edit_notes').val()
+            };
+
+            medicineArray[editingIndex] = updated;
+
+            const display = {
+                drugName: updated.drugName,
+                typeText: updated.typeText,
+                unitText: updated.unitText,
+                dosageText: $('#edit_dosage option:selected').text(),
+                whenText: $('#edit_when option:selected').text(),
+                timeText: $('#edit_time option:selected').text(),
+                duration_value: updated.duration_value,
+                duration: updated.duration,
+                shortNotes: updated.notes.length > 10 ? updated.notes.substring(0, 10) + "..." : updated.notes
+            };
+
+            const row = $('#medicineTable tbody tr').eq(editingIndex);
+            const cells = row.find('td');
+
+            cells.eq(1).text(display.drugName);
+            cells.eq(2).text(display.typeText);
+            cells.eq(3).text(display.unitText);
+            cells.eq(4).text(display.dosageText);
+            cells.eq(5).text(display.whenText);
+            cells.eq(6).text(display.timeText);
+            cells.eq(7).text(display.duration_value + ' ' + display.duration);
+            cells.eq(8).text(display.shortNotes);
+
+            $('#editVitalsModal').modal('hide');
+            editingIndex = null;
+        }
+    });
+
+    // Medicine One
+
+    // Tests One
+    let investigationArray = [];
+    let editingInvestigationIndex = null;
+    let investigationTableCreated = false;
+
+    $(document).on('click', '.adding-form', function () {
+        let investigation = $('#investigation').val().trim();
+        let instruction = $('#testnotes').val().trim();
+
+        if (!investigation) {
+            alert("Please enter investigation.");
+            return;
+        }
+
+        const data = { investigation, instruction };
+        const display = { investigation, instruction };
+
+        investigationArray.push(data);
+
+        if (!investigationTableCreated) {
+            let table = $('<table id="investigationTable"></table>').css({
+                'font-size': '12px',
+                'width': '100%',
+                'border-collapse': 'collapse',
+                'border': '1px solid #ccc',
+                'margin-top': '10px'
+            });
+
+            let thead = $('<thead></thead>').append(
+                $('<tr></tr>').append(
+                    $('<th>S.No</th>'),
+                    $('<th>Investigation</th>'),
+                    $('<th>Instruction</th>'),
+                    $('<th>Action</th>')
+                )
+            );
+
+            thead.find('th').css({
+                'padding': '8px',
+                'border': '1px solid #ddd',
+                'background': 'lightblue',
+                'text-align': 'center',
+                'font-weight': 'bold'
+            });
+
+            let tbody = $('<tbody></tbody>').css({ 'padding': '2px', 'margin': '0' });
+
+            table.append(thead).append(tbody);
+            $('#investigationTableWrapper').append(table); 
+            investigationTableCreated = true;
+        }
+
+        appendInvestigationRow(display, investigationArray.length - 1);
+
+        $('#investigation, #testnotes').val('');
+    });
+
+
+    function appendInvestigationRow(data, index) {
+        let row = $('<tr></tr>');
+        row.append($('<td class="sno"></td>').text(index + 1));
+        row.append($('<td></td>').text(data.investigation));
+        row.append($('<td></td>').text(data.instruction));
+
+        row.children('td').css({
+            'padding': '2px 4px',
+            'border': '1px solid #ccc',
+            'font-size': '12px',
+            'text-align': 'center'
+        });
+
+        const actionTd = $('<td></td>').css({ 'text-align': 'center', 'border': '1px solid #ccc' });
+
+        const editIcon = $('<i class="fas fa-edit edit-investigation-btn" title="Edit"></i>').css({
+            'cursor': 'pointer', 'margin-right': '5px', 'color': '#007bff'
+        }).data('index', index);
+
+        const deleteIcon = $('<i class="fas fa-trash delete-investigation-btn" title="Delete"></i>').css({
+            'cursor': 'pointer', 'color': 'red'
+        });
+
+        actionTd.append(editIcon).append(deleteIcon);
+        row.append(actionTd);
+
+        $('#investigationTable tbody').append(row);
+        updateInvestigationSno();
+    }
+
+    function updateInvestigationSno() {
+        $('#investigationTable tbody tr').each(function (i) {
+            $(this).find('td.sno').text(i + 1);
+        });
+    }
+    $(document).on('click', '.delete-investigation-btn', function () {
+        const row = $(this).closest('tr');
+        const index = row.index();
+
+        investigationArray.splice(index, 1);
+        row.remove();
+
+        if ($('#investigationTable tbody tr').length === 0) {
+            $('#investigationTable').remove();
+            investigationTableCreated = false;
+        } else {
+            updateInvestigationSno();
+        }
+    });
+    
+    $(document).on('click', '.delete-investigation-btn', function () {
+        const row = $(this).closest('tr');
+        const index = row.index();
+
+        investigationArray.splice(index, 1);
+        row.remove();
+
+        if ($('#investigationTable tbody tr').length === 0) {
+            $('#investigationTable').remove();
+            investigationTableCreated = false;
+        } else {
+            updateInvestigationSno();
+        }
+    });
+
+    $(document).on('click', '.edit-investigation-btn', function () {
+        editingInvestigationIndex = $(this).data('index');
+        const data = investigationArray[editingInvestigationIndex];
+
+        $('#edit_investigation').val(data.investigation);
+        $('#edit_instruction').val(data.instruction);
+
+        $('#editInvestigationModal').modal('show');
+    });
+
+    $('#cancelEditInvestigation').on('click', function () {
+        $('#editInvestigationModal').modal('hide');
+        editingInvestigationIndex = null;
+    });
+
+    $('#saveEditInvestigation').on('click', function () {
+        if (editingInvestigationIndex !== null) {
+            const updated = {
+                investigation: $('#edit_investigation').val().trim(),
+                instruction: $('#edit_instruction').val().trim()
+            };
+
+            investigationArray[editingInvestigationIndex] = updated;
+
+            const shortInstruction = updated.instruction;
+
+            const row = $('#investigationTable tbody tr').eq(editingInvestigationIndex);
+            const cells = row.find('td');
+
+            cells.eq(1).text(updated.investigation);
+            cells.eq(2).text(shortInstruction);
+
+            $('#editInvestigationModal').modal('hide');
+            editingInvestigationIndex = null;
+        }
+    });
+
+
+    // Tests One 
+
+
+
+function getvitalid(appoint_register_id) {
+        if (!appoint_register_id) {
+            console.log("No appointment selected.");
+            return; 
+        }
+
+        $.ajax({
+            url: 'ajax/Wprescripation/getvitalsdata.php',
+            type: 'POST',
+            dataType: 'json',
+            data: { appointment_id: appoint_register_id },
+            success: function(data) {
+                console.log("AJAX Response: ", data); 
+
+                if (data.length > 0) {
+                    $("#existing_bpSit_systolic").val(data[0].bpSit_systolic);
+                    $("#existing_bpSit_diastolic").val(data[0].bpSit_diastolic);
+                    $("#existing_bpStand_systolic").val(data[0].bpStand_systolic);
+                    $("#existing_bpStand_diastolic").val(data[0].bpStand_diastolic);
+                    $("#existing_weight").val(data[0].weight);
+                    $("#existing_height").val(data[0].height);
+                    $("#existing_bmi").val(data[0].bmi);
+                    $("#existing_grbs").val(data[0].grbs);
+                    $("#existing_heart_rate").val(data[0].heart_rate);
+                    $("#existing_temperature").val(data[0].temperature);
+                    $("#existing_respiration_rate").val(data[0].respiration_rate);
+                    $("#existing_spO2").val(data[0].spO2);
+                    $("#existing_patient_overview").val(data[0].patient_overview);
+                    
+                } else {
+                    console.log("No data received");
+                }
+
+            },
+            error: function(err) {
+                console.log("Error fetching vital ID:", err);
+            }
+        });
+    };
+
+
+function handleDosageChange(selectedDose) {
+    if (selectedDose !== "") {
+        getTimeForDose(selectedDose);
+    } else {
+        $("#time").html('<option value="">Select Time</option>');
+    }
+};
+
+
+    var medicineList = [];
+
+    // get medicine name
+    function getMedichines(id, value = null) {
+        var id = '';
+        var org_id = $("#organizations").val();
+        $.ajax({
+            url: 'ajax/Wprescripation/getMedichines.php',
+            type: 'post',
+            data: {
+                'org_id': org_id
+            },
+            dataType: 'json',
+            success: function(data) {
+                // console.log(data);
+                var optionData = '';
+                $.each(data, function(index, val) {
+                    var displayName = val.medicine_name + ' - (' + val.scientific_name + ')';
+
+                    medicineList.push({
+                        medicine_id: val.medicine_id, 
+                        name: displayName
+                    });
+
+                    optionData += '<option value="' + displayName + '"></option>';
+                });
+
+                var $datalist = $("#drugName" + id + "Datalist");
+                if ($datalist.length === 0) {
+                    console.log("No element found matching the selector");
+                } else {
+                    $datalist.html(optionData);
+                    $("#edit_drugNameDatalist").html(optionData);
+                }
+
+                if (value) {
+                    $("#drugName" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    // get medicine type
+    function getMedicineType(id, value = null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getMedicineType.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.type_name + '">'; 
+                });
+
+                $("#medicineType" + id + "Datalist").html(optionData);
+                $("#edit_medicineTypeDatalist").html(optionData);
+
+                if (value) {
+                    $("#medicineType" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    // get unit 
+    function getUnit(id, value=null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getUnit.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.unit_name + '">';
+                });
+                $("#unit" + id + "Datalist").html(optionData);
+                $("#edit_unitDatalist").html(optionData);
+                if(value) {
+                    $("#unit" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+
+    function getDosages(id = '', value = null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getDosages.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '<option value="">Select Dosages</option>';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.dosage_id + '">' + val.dosages + '</option>';
+                });
+
+                // Update both main and modal select elements
+                $("#dosage" + id).html(optionData);
+                $("#edit_dosage").html(optionData);
+
+                if (value) {
+                    $("#dosage" + id).val(value);
+                    $("#edit_dosage").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+   
+
+        
+    function getInTakePeriod(id = '', value = null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getInTakePeriod.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '<option value="">Select Intake Period</option>';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.intake_id + '">' + val.intake_name + '</option>';
+                });
+
+                // Update both main and modal select elements
+                $("#when" + id).html(optionData);
+                $("#edit_when").html(optionData);
+
+                if (value) {
+                    $("#when" + id).val(value);
+                    $("#edit_when").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+
+    function getTimeForDose(doseId, id = '') {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#time" + id).html(timeOptions).trigger('change');
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
+
+    function getmodalTimeForDose(doseId) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#edit_time").html(timeOptions);
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
+
+
+
+    // get quantity
+    function getQuantity(id, value=null) { 
+        $.ajax({
+            url: 'ajax/Wprescripation/getQuantity.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                // console.log(data);
+                var optionData = '';
+                $.each(data, function(key, val) {
+                    optionData += '' + val.quantity + '';
+                });
+                $("#quantity" + id).html(optionData);
+                if(value) {
+                    $("#quantity" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    // get note
+    function getNote(id, value=null) { 
+        $.ajax({
+            url: 'ajax/Wprescripation/getNote.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                // console.log(data);
+                var optionData = '';
+                $.each(data, function(key, val) {
+                    optionData += '' + val.notes + '';
+                });
+                $("#note").html(optionData);
+                if(value) {
+                    $("#notes" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    // data insert and update functionality
+
+    $("#FormId").submit(function() {
+        event.preventDefault();
+        var note_array=[];
+        var duration_array=[];
+        var quantity_array=[];
+
+        var prescription_id = $("#prescription_id").val();
+        var organizations = $("#organizations").val();
+        var patientIdName = $("#patientIdName").val();
+        var patientId = $("#patientId").val();
+        var appoint_register_id = $("#appoint_register_id").val();
+        var age = $("#age").val();
+        var RX_Group = $("#RX_Group_Id").val();
+        var Test_Group = $("#test_group_id").val();
+        var Gender = $("input[name='gender']:checked").val();
+
+        var drugName = [];
+        let drugName_elements = document.getElementsByName("drugName[]");
+        for (var i = 0; i < drugName_elements.length; i++) {
+        var drugNameVal = drugName_elements[i].value;
+            drugName.push(drugNameVal);
+
+            if(drugNameVal == "") {
+                swal('warning', 'Please Select Medicine Name!', 'warning')
+                return false; 
+            }
+        }
+
+        var Type = [];
+        let Type_elements = document.getElementsByName("type[]");
+        for (var i = 0; i < Type_elements.length; i++) {
+        var TypeVal = Type_elements[i].value;
+            Type.push(TypeVal);
+
+            if(TypeVal == "") {
+                swal('warning', 'Please Select Medicine Type!', 'warning')
+                return false; 
+            }
+        }
+
+
+
+        var unitName = [];
+        let unitName_elements = document.getElementsByName("unit[]");
+        for (var i = 0; i < unitName_elements.length; i++) {
+        var unitNameVal = unitName_elements[i].value;
+            unitName.push(unitNameVal);
+
+            if(unitNameVal == "") {
+                swal('warning', 'Please Select Unit!', 'warning')
+                return false; 
+            }
+        }
+
+        var dosage = [];
+        let dosage_elements = document.getElementsByName("dosage[]");
+        for (var i = 0; i < dosage_elements.length; i++) {
+        var dosageVal = dosage_elements[i].value;
+            dosage.push(dosageVal);
+
+            if(dosageVal == "") {
+                swal('warning', 'Please Select Dosage!', 'warning')
+                return false; 
+            }
+        }
+
+        var inTake = [];
+        $("select[name='when[]']").each(function() {
+            inTake.push($(this).val());
+        });
+        
+
+        var frequency = [];
+        let frequency_elements = document.getElementsByName("frequency[]");
+        for (var i = 0; i < frequency_elements.length; i++) {
+        var frequencyVal = frequency_elements[i].value;
+            frequency.push(frequencyVal);
+
+            if(frequencyVal == "") {
+                swal('warning', 'Please Select Frequency!', 'warning')
+                return false; 
+            }
+        }
+
+        var Time = [];
+        let Time_elements = document.getElementsByName("time[]");
+        for (var i = 0; i < Time_elements.length; i++) {
+        var TimeVal = Time_elements[i].value;
+            Time.push(TimeVal);
+
+            if(TimeVal == "") {
+                swal('warning', 'Please Select Time!', 'warning')
+                return false; 
+            }
+        }
+
+        var tests = $("#tests").val();
+
+
+        if(!patientId) {
+        swal('warning', 'Please Select Patient Name!', 'warning');
+        return;
+        }
+
+        if(!appoint_register_id) {
+        swal('warning', 'Please Select Appointment Id!', 'warning');
+        return;
+        }
+
+        if(!age) {
+        swal('warning', 'Please enter Age!', 'warning');
+        return;
+        }
+
+        if(!Gender) {
+        swal('warning', 'Please select Gender!', 'warning');
+        return;
+        }
+
+        // if(!RX_Group) {
+        // swal('warning', 'Please select RX_Group!', 'warning');
+        // return;
+        // }
+
+        // if(!Test_Group) {
+        // swal('warning', 'Please Select Test Group!', 'warning');
+        // return;
+        // }
+
+
+        if(!tests) {
+            swal('warning', 'Please Select Tests!', 'warning');
+            return;
+        }
+
+        if(!patientIdName) {
+            swal('warning', 'Please Select Patient Name!', 'warning');
+            return;
+        }
+
+
+        var duration_element = document.getElementsByName("duration[]");
+        var quantity_element = document.getElementsByName("quantity[]");
+        var note_element = document.getElementsByName("notes[]");
+
+        for (var i = 0; i < duration_element.length; i++) {
+        var duration = duration_element[i].value;
+        duration_array.push(duration);
+
+            if(duration == "") {
+                swal('', 'All fields Required','warning')
+                return false; 
+            }
+        }
+
+
+        for (var i = 0; i < quantity_element.length; i++) {
+        var quantity = quantity_element[i].value;
+        quantity_array.push(quantity);
+            if(quantity == "") {
+                swal('', 'All fields Required','warning')
+                return false; 
+            }
+        }
+
+        
+        for (var i = 0; i < note_element.length; i++) {
+        var note = note_element[i].value;
+        note_array.push(note);
+            if(note == "") {
+                swal('', 'All fields Required','warning')
+                return false; 
+            }
+        }
+
+
+        if (drugName !="") {
+
+            var subitem = {};
+
+            subitem['prescription_id'] = prescription_id;
+            subitem['organizations'] = organizations;
+            subitem['patientIdName'] = patientIdName;
+            subitem['patientId'] = patientId;
+            subitem['appoint_register_id'] = appoint_register_id;
+            subitem['age'] = age;
+            subitem['gender'] = Gender;
+            subitem['rx_id'] = RX_Group;
+            subitem['test_group_id'] = Test_Group;
+            subitem['drugName'] = drugName;
+            subitem['type'] = Type;
+            subitem['unit'] = unitName;
+            subitem['dosage'] = dosage;
+            subitem['when'] = inTake;
+            subitem['frequency'] = frequency;
+            subitem['time'] = Time;
+            subitem['duration'] = duration_array;
+            subitem['quantity'] = quantity_array;
+            subitem['notes'] = note_array;
+            subitem['tests'] = tests.toString();
+
+            $.ajax({
+                url: 'ajax/Wprescripation/addpatient.php',
+                type: 'POST',
+                data: subitem,
+                success: function(data) {
+                    // console.log(data);
+                    if(data == 1) {
+                        // swal("success", "Prescription Added Successfully", "success");
+                        // $("#prescription_id").val('');
+                        // getpriscription();
+                        // clearData();
+                        swal({
+                        title: '',
+                        text: 'Prescription Added Successfully',
+                        icon: 'success',
+                        buttons: {
+                            ok: {
+                                text: 'OK',
+                                value: true,
+                                visible: true,
+                                className: 'btn btn-primary'
+                            }
+                        },
+                        allowOutsideClick: false
+                        }).then(function() {
+                            $("#prescription_id").val('');
+                            getpriscription();
+                            clearData();
+                            location.reload(); // Refresh the page
+                         });
+                    } else if(data == 2) {
+                        // swal("success", "Prescription update Successfully", "success");
+                        // $("#prescription_id").val('');
+                        // getpriscription();
+                        // clearData();
+                        swal({
+                        title: '',
+                        text: 'Prescription updated Successfully',
+                        icon: 'success',
+                        buttons: {
+                            ok: {
+                                text: 'OK',
+                                value: true,
+                                visible: true,
+                                className: 'btn btn-primary'
+                            }
+                        },
+                        allowOutsideClick: false
+                    }).then(function() {
+                        $("#prescription_id").val('');
+                        getpriscription();
+                        clearData();
+                        location.reload(); // Refresh the page
+                    });
+                    } else {
+                        swal('', 'All fields Required','warning');
+                    }
+                },
+                    error: function(err)  {
+                        console.log(err);
+                    }
+            });
+        }
+
+    });
+
+
+
+    // adding flied's clear data
+
+    function clearData() {
+        NewInputsCountIni = 1;
+        $('.adding-new-record').html('');
+        $('.adding-new-record').append('<div class="row open-form">\
+            <input type="hidden" name="lastid[]" id="lastid" value="" >\
+            <div class="form-group col-lg-12 col-sm-12">\
+                <span style="margin-right: 100px;"><a href="javascript:void(0)" class="delet-btn float-end btn btn-danger add_row"><i class=" fas fa-minus"></i></a></span>\
+            </div>\
+            <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="drugName">  Medicine <span class="text-danger">*</span> </label>\
+                    <select class="form-control form-select medicine"  name="drugName[]" id="drugName '+ NewInputsCountIni +'" >\
+                        <option value="">Select Medicine</option>\
+                </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12 ">\
+                    <label for="type"> Medicine Type <span class="text-danger">*</span> </label>\
+                    <select class="form-control form-select type" name="type[]" id="type'+ NewInputsCountIni +'">\
+                        <option value=""> Select Type </option> \
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12 ">\
+                <label for="dose_d"> Unit  <span class="text-danger">*</span> </label>\
+                <select class="form-control form-select unit" name="unit[]" id="unit'+ NewInputsCountIni +'" >\
+                        <option value=""> Select Unit </option>\
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12 ">\
+                <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
+                <select class="form-control form-select" name="dosage[]" id="dosage'+ NewInputsCountIni +'" >\
+                <option value=""> Select Dosage </option>\
+                </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12 ">\
+                    <label for="when"> In-take-period <span class="text-danger">*</span> </label>\
+                    <select class="form-control form-select" name="when[]" id="when'+ NewInputsCountIni +'" multiple>\
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12 ">\
+                <label for="time"> Time <span class="text-danger">*</span> </label>\
+                <select class="form-control form-select" name="time[]" id="time'+ NewInputsCountIni +'" >\
+                        <option value=""> Select Time </option>\
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="frequency1">  Frequency <span class="text-danger">*</span> </label>\
+                    <select class="form-control form-select"  name="frequency[]" id="frequency'+ NewInputsCountIni +'" >\
+                        <option value="">Select Frequency</option>\
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="duration">  Duration <span class="text-danger">*</span> </label>\
+                    <input class="form-control" name="duration[]" id="duration'+ NewInputsCountIni +'" value="">\
+                    <span id="lblError3" style="color: gray"></span>\
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="quantity"> Quantity <span class="text-danger">*</span> </label>\
+                    <input class="form-control" name="quantity[]" id="quantity'+ NewInputsCountIni +'" value="">\
+                    <span id="lblError2" style="color: gray"></span>\
+                    </select>\
+                </div>\
+                <div class="form-group col-lg-12  col-sm-12 " style="padding-left: 30px; padding-right: 30px;">\
+                <label for="notes">Note</label><span class="text-danger">*</span>\
+                        <textarea class="form-control  "  name="notes[]"  id="notes'+ NewInputsCountIni +'" value=""></textarea>\
+                </div>\
+        </div>');
+        $('#drugName' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #time' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
+        getMedichines(NewInputsCountIni);
+        getDosages(NewInputsCountIni);
+        getFrequencyTime(NewInputsCountIni);
+        getMedicineType(NewInputsCountIni);
+        getUnit(NewInputsCountIni);
+        getInTakePeriod(NewInputsCountIni);
+        getTime(NewInputsCountIni);
+        getDuration(NewInputsCountIni);
+        getQuantity(NewInputsCountIni);
+        getNote(NewInputsCountIni);
+        NewInputsCountIni++;
+    }
+
+
+    // // edit data
+    function editP(prescription_id, organizations, patientIdName, patientId, appoint_register_id, age, gender, rx_id, test_group_id, tests) {
+        $("#prescription_id").val(prescription_id);
+        $("#organizations").val(organizations).trigger('change');
+        setTimeout(function() {
+            $("#patientIdName").val(patientIdName).trigger('change');
+            $("#RX_Group_Id").val(rx_id);
+            $("#test_group_id").val(test_group_id);
+            $("#tests").val(tests);
+            Timing.setChoiceByValue(tests.split(','));
+            getPresMedi(prescription_id);
+
+            setTimeout(function() {
+                $("#patientId").val(patientId).trigger('change');
+            }, 200);
+        }, 200);
+        
+        $("#appoint_register_id").val(appoint_register_id).trigger('change');
+        $("#age").val(age);
+        $("#male").prop("checked", gender === "Male");
+        $("#female").prop("checked", gender === "Female");
+        $("#others").prop("checked", gender === "Other");
+
+    }
+    
+
+
+    // delete functionality
+
+    function deleteP(prescription_id, patientName) {
+        swal({
+            title: "Are you sure?",
+            text: "Do you really want to Delete Prescripition  Record?",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: 'ajax/Wprescripation/delete.php',
+                    type: 'POST',
+                    data: {
+                        'prescription_id': prescription_id
+                    },
+                    success: function(data) {
+                        if(data == 1) {
+                            swal('',  ' Deleted Successfully', 'success');
+                            getpriscription();
+                            clearData();
+                        } else {
+                            swal('error','Error occured. Please try again', 'error')
+                        }
+                    },
+                    error: function(err)  {
+                        console.log(err);
+                    }
+                });
+                
+                $('#deleteID').val(prescription_id);
+                swal('',' Deleted Successfully', 'success').then((result) => {
+                    $('#deleteFormId').submit();
+                });
+            }
+        });
+    }
+
+    // remove form data
+
+    $(document).on('click', '.delet-btn', function () {
+        $(this).closest('.open-form').remove();
+    });
+
+
+
+    function myFunction(prescription_id) {
+        location.replace("patientPrescription.php?ItemId=" + prescription_id); 
+    }
+
+    // duration loop validation
+    function duration(NewInputsCountIni) {
+        $("#duration").keypress(function (e) {
+            var keyCode = e.keyCode || e.which;
+            $("#lblError").html("");
+            var regex = /^[A-Za-z0-9 ]+$/;
+            var isValid = regex.test(String.fromCharCode(keyCode));
+            if (!isValid) {
+                $("#lblError").html("Only Alphabets&Number allowed.");
+            }
+            return isValid;
+        });
+        if (typeof NewInputsCountIni == 'number') {
+            $("#duration" + NewInputsCountIni).keypress(function (e) {
+                var keyCode = e.keyCode || e.which;
+                $("#lblError" + NewInputsCountIni).html("");
+                var regex = /^[A-Za-z0-9 ]+$/;
+                var isValid = regex.test(String.fromCharCode(keyCode));
+                if (!isValid) {
+                    $("#lblError" + NewInputsCountIni).html("Only Alphabets&Number allowed.");
+                }
+                return isValid;
+            });
+            $(function () {
+                $("#duration"+ NewInputsCountIni).on("paste", function (e) {
+                    var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+                    var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
+                    document.execCommand("insertText", false, cleanedValue);
+                    e.preventDefault();
+                });
+            });
+        }
+        $(function () {
+            $("#duration").keyup(function () {
+                var duration = $(this).val();
+                if (!duration.trim()) {
+                $(this).val('');
+                }
+            });
+            $("#duration"+ NewInputsCountIni).keyup(function () {
+                var duration = $(this).val();
+                if (!duration.trim()) {
+                $(this).val('');
+               }
+            });
+            $(function () {
+                $("#duration"+ NewInputsCountIni).on("paste", function (e) {
+                    var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+                    var cleanedValue = pastedData.replace(/[^\d\10/10a-z]+/g, ""); // Remove non-alphabetic characters
+                    document.execCommand("insertText", false, cleanedValue);
+                    e.preventDefault();
+                });
+            });
+        });
+    }
+
+    // quantity Loop Validation
+    function quantity(NewInputsCountIni) {
+        $("#quantity").keypress(function (e) {
+            var keyCode = e.keyCode || e.which;
+            $("#lblError").html("");
+            var regex = /^[0-9]+$/;
+            var isValid = regex.test(String.fromCharCode(keyCode));
+            if (!isValid) {
+                $("#lblError").html("Only Alphabets&Number allowed.");
+            }
+            return isValid;
+        });
+
+        if (typeof NewInputsCountIni == 'number') {
+            $("#quantity" + NewInputsCountIni).keypress(function (e) {
+            var keyCode = e.keyCode || e.which;
+            $("#lblError" + NewInputsCountIni).html("");
+            var regex = /^[0-9]+$/;
+            var isValid = regex.test(String.fromCharCode(keyCode));
+            if (!isValid) {
+                $("#lblError" + NewInputsCountIni).html("Only Alphabets&Number allowed.");
+            }
+            return isValid;
+        });
+        $(function () {
+            $("#quantity"+ NewInputsCountIni).on("paste", function (e) {
+                var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+                var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
+                document.execCommand("insertText", false, cleanedValue);
+                e.preventDefault();
+            });
+        });
+    }
+    $(function () {
+
+        $("#quantity").keyup(function () {
+            var quantity = $(this).val();
+            if (!quantity.trim()) {
+            $(this).val('');
+            }
+        });
+
+
+        $("#quantity"+ NewInputsCountIni).keyup(function () {
+            var quantity = $(this).val();
+            if (!quantity.trim()) {
+            $(this).val('');
+           }
+        });
+        $(function () {
+            $("#quantity"+ NewInputsCountIni).on("paste", function (e) {
+                var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+                var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
+                document.execCommand("insertText", false, cleanedValue);
+                e.preventDefault();
+            });
+        });
+    });
+    }
+
+
+    // Quantity 
+    $(function () {
+        $("#quantity").keypress(function (e) {
+            var keyCode = e.keyCode || e.which;
+            $("#gstNumberId").html("");
+            var regex = /^[0-9]+$/;
+            var isValid = regex.test(String.fromCharCode(keyCode));
+            if (!isValid) {
+                $("#gstNumberId").html("Only Alphabets and Numbers Allowed.");
+            }
+            return isValid;
+        });
+    });
+    $(function () {
+        $("#quantity").on("paste", function (e) {
+            var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+            var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
+            document.execCommand("insertText", false, cleanedValue);
+            e.preventDefault();
+        });
+    });
+
+
+    function gettests(value = null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTests.php',
+            type: 'get',
+            dataType: 'json',
+            success: function (data) {
+                allTests = data;
+
+                let optionData = '';
+                $.each(data, function (index, test) {
+                    optionData += '<option value="' + test.test_name + '">';
+                });
+                $("#investigationDatalist").html(optionData);
+
+                if (value) {
+                    $('#investigation').val(value.toUpperCase());
+                    setPriceByTestName(value.toUpperCase());
+                }
+            },
+            error: function (err) {
+                console.log("Error fetching test data:", err);
+            }
+        });
+    }
+        function setTestPriceByName(name) {
+        const test = allTests.find(t => t.test_name.toUpperCase() === name.toUpperCase());
+        if (test) {
+            $('#test_price').val(test.test_price);
+        } else {
+            $('#test_price').val('');
+        }
+        // console.log("error:",test);
+    }
+    $(document).ready(function () {
+        gettests();
+        $('#investigation').on('input', function () {
+            setTestPriceByName($(this).val());
+        });
+    });
+
+    function GetAutoTest() {
+        var test_group_id = $('#test_group_id').val();
+        if(Timing) {
+            Timing.removeActiveItems();
+        }
+        if(test_group_id != "") {
+            $.ajax({
+                url: 'ajax/Wprescripation/getTestGroup.php',
+                type: 'POST',
+                data: { test_group_id: test_group_id },
+                dataType: 'json',
+                success: function(data) {
+                    // Timing.setChoiceByValue(data);
+                },
+                error: function(err) {
+                console.log(err);
+                }
+            });
+        }
+    }
+
+
+    // Patient Age 
+    $(function () {
+            $("#age").keypress(function (e) {
+                var keyCode = e.keyCode || e.which;
+                $("#ageID").html("");
+                var regex = /^[0-9]+$/;
+                var isValid = regex.test(String.fromCharCode(keyCode));
+                if (!isValid) {
+                    $("#ageID").html("Only Alphabets Allowed.");
+                }
+                return isValid;
+         });
+        });
+    $(function () {
+        $("#age").on("paste", function (e) {
+            var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+            var cleanedValue = pastedData.replace(/[^\d\10/10]+/g, ""); // Remove non-alphabetic characters
+            document.execCommand("insertText", false, cleanedValue);
+            e.preventDefault();
+        });
+    });
+
+
+// GetNameByAgeGender auto fill
+function GetNameByAgeGender() {
+    let selectElement = document.getElementById("patientId");
+    if (!selectElement) {
+        console.error("Select element not found.");
+        return;
+    }
+
+    let selectedOption = selectElement.options[selectElement.selectedIndex];
+    if (!selectedOption) {
+        console.error("No option selected.");
+        return;
+    }
+
+    let customValue = selectedOption.getAttribute("data-custom-value");
+    if (!customValue) {
+        console.log("Patient name is required.");
+        return;
+    }
+
+    $.ajax({
+        url: 'ajax/Wprescripation/GetNameByAgeGender.php',
+        type: 'POST',
+        data: { customValue: customValue },
+        dataType: 'json',
+        success: function(data) {
+            // console.log(data);
+            var AppointmentIdSelect = $("#appoint_register_id");
+            var ageSelect = $("#age");
+            var genderSelect = $("input[name='gender']");
+
+            // Clear existing options
+            AppointmentIdSelect.empty();
+            ageSelect.empty();
+
+            $.each(data, function(_, val) {
+                AppointmentIdSelect.append($('<option>', {
+                    value: val.appoint_register_id,
+                    text: val.appoint_register_id
+                }));
+            });
+
+            // Set the value of input field
+            if (data.length > 0) {
+                AppointmentIdSelect.val(data[0].appoint_register_id);
+                // Trigger the change event so any event listeners will fire
+                AppointmentIdSelect.trigger('change');
+                ageSelect.val(data[0].age);
+                // Update the gender radio buttons based on data
+                genderSelect.filter('[value="' + data[0].gender + '"]').prop('checked', true);
+            } else {
+                // Clear the gender radio buttons if no data is available
+                genderSelect.prop('checked', false);
+            }
+        },
+        error: function(err) {
+            console.log(err);
+        }
+    });
+}
+
+// Org Id by Patient Names
+function OrgIdByPatientNames(){
+    var org_id = $('#organizations').val();
+    $.ajax({
+        url: 'ajax/Wprescripation/GetOrgIdByPatients.php',
+        type: 'POST',
+        data: { org_id: org_id },
+        dataType: 'json',
+        success: function(data) {
+            var optionDataT = ''; 
+            var optionDataPN = '<option value=""> Select Name </option>';
+            var optionDataRX = '<option value=""> Select RX Group </option>';
+            var optionDataTG = '<option value=""> Select Test Groups </option>';
+            var optionDataMN = '<option value=""> Select Medicine Name </option>';
+            $.each(data, function(key, val) {
+
+                for(var i = 0; i < (val.patients).length; i++ ) {
+                    optionDataPN +='<option value="'+ val.patients[i] +'">'+ val.patients[i] +'</option>';  
+                }
+                
+                $.each(val.rx_groups, function(key1, val1){
+                    optionDataRX +='<option value="'+ val1.rx_group_id +'">'+ val1.rx_group_name +'</option>';  
+                })
+                
+                $.each(val.test_groups, function(key1, val1){
+                    optionDataTG +='<option value="'+ val1.test_group_id +'">'+ val1.test_group_name +'</option>';  
+                })
+                
+                $.each(val.tests, function(key1, val1){
+                    optionDataT +='<option value="'+ val1.test_id +'">'+ val1.test_name +'</option>';  
+                })
+                
+                $.each(val.medicines, function(key1, val1){
+                    optionDataMN +='<option value="'+ val1.medicine_id +'">'+ val1.medicine_name +'</option>';  
+                })
+               
+            });
+            
+            // console.log(data);
+
+            $("#patientIdName").html(optionDataPN);
+            $("#RX_Group_Id").html(optionDataRX);
+            $("#test_group_id").html(optionDataTG);
+            Timing.destroy();
+            $("#tests").html(optionDataT);
+            $(".medicine").html(optionDataMN);
+            Timing = new Choices('#tests', {
+                removeItemButton: true,
+            }); 
+            // GetNameByIds();
+        },
+        error: function(err) {
+            console.log(err);
+        }
+    });
+}
+
+// function GetNameByIds(){
+//     var patientIdName = $('#patientIdName').val();
+//     $.ajax({
+//         url: 'ajax/Wprescripation/GetPatientByApId.php',
+//         type: 'POST',
+//         data: { patientIdName: patientIdName },
+//         dataType: 'json',
+//         success: function(data) {
+//             // console.log(data);
+//             var optionData = '<option value=""> Select Id </option>';
+//             $.each(data, function(key, val) {
+//                 optionData +='<option data-custom-value="'+ val.Keyvalue1 +'" value="'+ val.Keyvalue2 +'">'+ val.Keyvalue2 +'</option>';
+//             });
+//             $("#patientId").html(optionData);
+
+//             var optionData = '<option value=""> Select Mobile Number </option>';
+//             $.each(data, function(key, val) {
+//                 optionData +='<option data-custom-value="'+ val.mobile_number +'" value="'+ val.mobile_number +'">'+ val.mobile_number +'</option>';
+//             });
+//             $("#mobile_number").html(optionData);
+//         },
+//         error: function(err) {
+//             console.log(err);
+//         } 
+//     });
+// }
+
+function GetPatientNameAndIDByNumber() {
+    var patient_number = $('#mobile_number').val();
+    $.ajax({
+        url: 'ajax/Wprescripation/getPatientNameAndIdByNumber.php',
+        type: 'POST',
+        data: {
+            patient_number: patient_number
+        },
+        dataType: 'json',
+        success: function(data) {
+            var appointUnicodeSelect = $("#patientId");
+            var PatientNameSelect = $("#patientIdName");
+            var AppointNumberSelect = $("#appoint_register_id");
+
+            appointUnicodeSelect.empty();
+            PatientNameSelect.empty();
+            AppointNumberSelect.empty();
+
+            $.each(data, function(_, val) {
+                appointUnicodeSelect.append($('<option>', {
+                    value: val.appoint_unicode,
+                    text: val.appoint_unicode
+                }));
+
+                PatientNameSelect.append($('<option>', {
+                    value: val.patient_name,
+                    text: val.patient_name
+                }));
+
+                AppointNumberSelect.append($('<option>', {
+                    value: val.appoint_register_id,
+                    text: val.appoint_register_id
+                }));
+
+                getvitalid(val.appoint_register_id);
+            });
+
+            // Select the first option by default
+            appointUnicodeSelect.prop('selectedIndex', 0);
+            PatientNameSelect.prop('selectedIndex', 0);
+            AppointNumberSelect.prop('selectedIndex', 0);
+        },
+        error: function(xhr, status, error) {
+            console.log("AJAX Error:", error);
+        }
+    });
+}
+function GetNumberANDIdByName(){
+    var patient_name = $('#patientIdName').val();
+    $.ajax({
+        url: 'ajax/Wprescripation/getPatientNumberAndIdByName.php',
+        type: 'POST',
+        data: {
+            patient_name: patient_name
+        },
+        dataType: 'json',
+        success: function(data) {
+            console.log(data);
+            var appointUnicodeSelect = $("#patientId");
+            var PatientNumberSelect = $("#mobile_number");
+            var AppointNumberSelect = $("#appoint_register_id");
+
+            appointUnicodeSelect.empty();
+            PatientNumberSelect.empty();
+            AppointNumberSelect.empty();
+
+            $.each(data, function(_, val) {
+                appointUnicodeSelect.append($('<option>', {
+                    value: val.appoint_unicode,
+                    text: val.appoint_unicode
+                }));
+
+                PatientNumberSelect.append($('<option>', {
+                    value: val.mobile_number,
+                    text: val.mobile_number
+                }));
+
+                AppointNumberSelect.append($('<option>', {
+                    value: val.appoint_register_id,
+                    text: val.appoint_register_id
+                }));
+                getvitalid(val.appoint_register_id);
+            });
+
+            // Select the first option by default
+            appointUnicodeSelect.prop('selectedIndex', 0);
+            PatientNumberSelect.prop('selectedIndex', 0);
+            AppointNumberSelect.prop('selectedIndex', 0);
+        },
+        error: function(xhr, status, error) {
+            console.log("AJAX Error:", error);
+        }
+    }); 
+}
+</script>
