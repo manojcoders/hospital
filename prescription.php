@@ -640,6 +640,36 @@ require_once("ajax/header.php");
   </div>
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="editInvestigationModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Investigation</h5>
+        <button type="button" class="close" data-bs-dismiss="modal">
+          <span>&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+
+        <label>Investigation</label>
+        <input list="edit_investigationDatalist" class="form-control edit_investigation" id="edit_investigation" name="edit_investigation" oninput="this.value = this.value.toUpperCase();">
+        <datalist id="edit_investigationDatalist">
+            <option value="">
+        </datalist>
+
+        <label class="mt-2">Instruction</label>
+        <textarea class="form-control" id="edit_instruction"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelEditInvestigation" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" id="saveEditInvestigation" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
@@ -792,7 +822,6 @@ require_once("ajax/header.php");
         });
     }
 
-    //  Medicine One 
     let tableCreated = false;
     let medicineArray = [];
     let editingIndex = null;
@@ -1112,6 +1141,59 @@ require_once("ajax/header.php");
             updateInvestigationSno();
         }
     });
+    
+    $(document).on('click', '.delete-investigation-btn', function () {
+        const row = $(this).closest('tr');
+        const index = row.index();
+
+        investigationArray.splice(index, 1);
+        row.remove();
+
+        if ($('#investigationTable tbody tr').length === 0) {
+            $('#investigationTable').remove();
+            investigationTableCreated = false;
+        } else {
+            updateInvestigationSno();
+        }
+    });
+
+    $(document).on('click', '.edit-investigation-btn', function () {
+        editingInvestigationIndex = $(this).data('index');
+        const data = investigationArray[editingInvestigationIndex];
+
+        $('#edit_investigation').val(data.investigation);
+        $('#edit_instruction').val(data.instruction);
+
+        $('#editInvestigationModal').modal('show');
+    });
+
+    $('#cancelEditInvestigation').on('click', function () {
+        $('#editInvestigationModal').modal('hide');
+        editingInvestigationIndex = null;
+    });
+
+    $('#saveEditInvestigation').on('click', function () {
+        if (editingInvestigationIndex !== null) {
+            const updated = {
+                investigation: $('#edit_investigation').val().trim(),
+                instruction: $('#edit_instruction').val().trim()
+            };
+
+            investigationArray[editingInvestigationIndex] = updated;
+
+            const shortInstruction = updated.instruction;
+
+            const row = $('#investigationTable tbody tr').eq(editingInvestigationIndex);
+            const cells = row.find('td');
+
+            cells.eq(1).text(updated.investigation);
+            cells.eq(2).text(shortInstruction);
+
+            $('#editInvestigationModal').modal('hide');
+            editingInvestigationIndex = null;
+        }
+    });
+
 
     // Tests One 
 
@@ -1970,8 +2052,8 @@ function handleDosageChange(selectedDose) {
                 $("#gstNumberId").html("Only Alphabets and Numbers Allowed.");
             }
             return isValid;
-         });
-        });
+        });
+    });
     $(function () {
         $("#quantity").on("paste", function (e) {
             var pastedData = e.originalEvent.clipboardData.getData("text/plain");
@@ -1994,9 +2076,11 @@ function handleDosageChange(selectedDose) {
                     optionData += '<option value="' + val.test_name + '">';
                 });
                 $("#investigationDatalist").html(optionData);
+                $("#edit_investigationDatalist").html(optionData);                
 
                 if (value) {
                     $('#investigation').val(value.toUpperCase());
+                    $('#edit_investigation').val(value.toUpperCase());                    
                 }
             },
             error: function (err) {
