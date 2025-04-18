@@ -465,7 +465,7 @@ require_once("ajax/header.php");
                                         <span>
                                             Chief Complaint
                                             <div class="btn-group">
-                                                <i class="fa fa-history dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
+                                                <i class="fa fa-history cheifhistory dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
                                                 <ul class="dropdown-menu p-2" id="CheiftemplateDropdown" style="width: 300px; max-height: 300px; overflow-y: auto;">
                                                 <!-- Dynamic content will be appended here -->
                                                 </ul>
@@ -484,7 +484,7 @@ require_once("ajax/header.php");
                                             <span>
                                                 Past History
                                                 <div class="btn-group">
-                                                    <i class="fa fa-history dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
+                                                    <i class="fa fa-history pasthistory dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
                                                     <ul class="dropdown-menu p-2" id="PasttemplateDropdown" style="width: 300px; max-height: 300px; overflow-y: auto;">
                                                     </ul>
                                                 </div>
@@ -664,7 +664,7 @@ require_once("ajax/header.php");
                                     <span>
                                         Investigation<span class="text-danger invest">*</span>
                                         <div class="btn-group ml-5">
-                                            <i class="fa fa-history dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
+                                            <i class="fa fa-history investgationhistory dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
                                             <ul class="dropdown-menu p-2" id="investigationtemplateDropdown" style="width: 300px; max-height: 300px; overflow-y: auto;"></ul>
                                         </div>
                                         <i class="fas fa-plus-circle text-success" id="addinvestigationTemplateBtn" style="cursor:pointer;" title="Add Investigation Template"></i>
@@ -3007,7 +3007,7 @@ $('#templateForm').on('submit', function(e) {
         });
     });
 
-    $(document).on('click', '.fa-history', function(){
+    $(document).on('click', '.cheifhistory', function(){
         $.ajax({
             url: 'ajax/Wprescripation/getcheifTemplates.php',
             type: 'GET',
@@ -3144,7 +3144,7 @@ $('#templateForm').on('submit', function(e) {
         });
     });
 
-    $(document).on('click', '.fa-history', function(){
+    $(document).on('click', '.pasthistory', function(){
         $.ajax({
             url: 'ajax/Wprescripation/getpastTemplates.php',
             type: 'GET',
@@ -3329,7 +3329,7 @@ $('#templateForm').on('submit', function(e) {
         });
     }
 
-    $('.fa-history').on('click', loadInvestigationTemplates);
+    $('.investgationhistory').on('click', loadInvestigationTemplates);
 
     $(document).on('click', '.investigationtemplatename', function () {
         const dataTests = $(this).closest('li').attr('data-tests');
