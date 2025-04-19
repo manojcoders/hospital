@@ -21,12 +21,12 @@ require_once("ajax/header.php");
 .tanNumber, .gstNumber{
     text-transform: uppercase;
 }
-
 /* table.dataTable thead>tr>th.sorting_asc, table.dataTable thead>tr>th.sorting_desc, table.dataTable thead>tr>th.sorting, table.dataTable thead>tr>td.sorting_asc, table.dataTable thead>tr>td.sorting_desc, table.dataTable thead>tr>td.sorting {
     padding-right: 18px;
 } */
 </style>
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
 <!-- Main Content -->
 <div class="main-content">
@@ -65,56 +65,85 @@ require_once("ajax/header.php");
                 <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="">
                     <div class="card-body">
                         <div class="row">
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <input type="hidden" name="org_id" id="org_id" value="">
-                                <input type="hidden" name="lastorg_id" id="lastorg_id" value="<?php echo $lastid; ?>">
-                                <label for="organization"> Organization Name<span class="text-danger">*</span> </label>
-                                <input class="form-control" name="organization_name" id="organization_name" value="" >
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <input type="hidden" name="org_id" id="org_id" value="">
+                            <input type="hidden" name="lastorg_id" id="lastorg_id" value="<?php echo $lastid; ?>">
+                            <label for="organization">Organization Name <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-buildings-fill"></i></span>
+                                <input type="text" class="form-control" name="organization_name" id="organization_name" value="">
                             </div>
+                        </div>
 
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="contact"> Contact </label><span class="text-danger">*</span>
-                                <input type ="text" class="form-control" name="contact" id="contact" value="" >
-                                <p id="validationMessage"></p>
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="contact">Contact <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                <input type="text" class="form-control" name="contact" id="contact" value="">
                             </div>
+                            <p id="validationMessage"></p>
+                        </div>
 
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="email"> Email </label><span class="text-danger">*</span>
-                                <input type="text" class="form-control" name="email" id="email" value="" >
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="email">Email <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                                <input type="text" class="form-control" name="email" id="email" value="">
                             </div>
-                            
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="description"> Description  </label><span class="text-danger">*</span>
-                                <input class="form-control" name="description" id="description" value="" >
+                        </div>
+
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="description">Description <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                                <input type="text" class="form-control" name="description" id="description" value="">
                             </div>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="gst_number"> GST Number <span class="text-danger">*</span> </label>
+                        </div>
+
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="gstNumber">GST Number <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-file-earmark-text"></i></span>
                                 <input type="text" class="form-control gstNumber" name="gstNumber" id="gstNumber" value="">
                             </div>
+                        </div>
 
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="tan_number"> TAN Number <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control tanNumber" name="tanNumber" id="tanNumber"  value="" >
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="tanNumber">TAN Number <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-file-earmark-check"></i></span>
+                                <input type="text" class="form-control tanNumber" name="tanNumber" id="tanNumber" value="">
                             </div>
+                        </div>
 
-                            <!-- <label for="longitude"> Location </label> -->
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Longitude"> Longitude </label><span class="text-danger">*</span>
-                                <input type="text" class="form-control" name="longitude" id="longitude" value="" >
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="longitude">Longitude <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                                <input type="text" class="form-control" name="longitude" id="longitude" value="">
                             </div>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Latitude"> Latitude </label><span class="text-danger">*</span>
+                        </div>
+
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="latitude">Latitude <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
                                 <input type="text" class="form-control" name="latitude" id="latitude" value="">
                             </div>
-                            <div class="form-group col-lg-4 col-sm-12">
+                        </div>
+
+                        <div class="form-group col-lg-4 col-sm-12">
                                 <label for="Latitude"> Logo </label><span class="text-danger">*</span>
                                 <input type="file" class="form-control" name="logo" id="logo" accept=".jpg, .jpeg, .png" value="">
                             </div>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="address"> Address <span class="text-danger">*</span> </label>
-                                <textarea type="text" class="form-control" name="address" id="address" value="" ></textarea>
-                            </div>
 
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="address">Address <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-geo-fill"></i></span>
+                                <textarea class="form-control" name="address" id="address"></textarea>
+                            </div>
+                        </div>
                        </div>
                     </div>
                     
