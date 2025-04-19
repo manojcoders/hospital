@@ -5,6 +5,22 @@
     $SessionUserId = $_SESSION['security_id'];
     $SessionRoleId = $_SESSION['role_id'];
     $SessionOrgId = $_SESSION['org_id'];
+
+    $uploadDirHead = '../organisation_images/';
+    $logoFileNameHead = '';
+
+    if ($SessionOrgId){
+        $result = mysqli_query($conn,"SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'");
+
+        $orgHead = mysqli_fetch_assoc($result);
+        $logoFileNameHead = $orgHead['logo']; 
+    }
+
+    if (!empty($logoFileNameHead) && $SessionUserId != '1' ) {
+        $logo_path = 'organisation_images/'. $logoFileNameHead;
+    } else {
+        $logo_path = 'assets/img/h360.png';
+    }
     
     if($SessionUserId != "") {
 
@@ -122,7 +138,7 @@
                                     <?php
                                 }
                             ?>
-                            <!-- <img alt="image" src="img/<?php echo $ProfileData->image_url; ?>" class="user-img-radius-style"style="border-radius: 50px;height: 30px;">  -->
+                            
                         </a>
                     
                         <div class="dropdown-menu dropdown-menu-right pullDown">
@@ -150,18 +166,9 @@
                     <div class="sidebar-brand">
                         <a href="dashboard.php">
                             <input type="hidden" name="image1" id="image1" value="1">
-                            <?php
-                            if($SessionUserId == '1'){
-                            ?>
-                            <img id="showLogoImage" alt="image" src="assets/img/h360.png" class="header-logo w-50 h-auto">   
-                            <?php
-                            }
-                            if($SessionOrgId == '1'){
-                            ?>
-                           <img id="showLogoImage" alt="image" src="assets/img/pandas.png" class="header-logo w-50 h-auto"> 
-                           <?php
-                            }
-                           ?>
+                            
+                            <img id="showLogoImage" alt="image" src="<?=$logo_path?>" class="header-logo w-50 h-auto">   
+                            
                             <!-- <span class="logo-name"></span> -->
                         </a>
                     </div>
