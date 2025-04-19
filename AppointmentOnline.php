@@ -180,21 +180,19 @@ $SessionOrgId = $_SESSION['org_id'];
                                     </div>
                                     <div class="row">
                                         
-                                    <div class="row">
-                                    <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="patient_name">Patient Name</label>
-                                            <div class="input-group">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text">
-                                                        <i class="bi bi-person-fill"></i>
-                                                    </span>
-                                                </div>
-                                                <input type="text" list="patient_nameDatalist" id="patient_name" name="patient_name" class="form-control">
-                                                <datalist id="patient_nameDatalist"></datalist>
+                                            <div class="form-group col-lg-3 col-sm-12">
+                                                    <label for="patient_name">Patient Name</label>
+                                                    <div class="input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text">
+                                                                <i class="bi bi-person-fill"></i>
+                                                            </span>
+                                                        </div>
+                                                        <input type="text" list="patient_nameDatalist" id="patient_name" name="patient_name" class="form-control">
+                                                        <datalist id="patient_nameDatalist"></datalist>
+                                                    </div>
                                             </div>
-                                    </div>
-
-                                        <div class="form-group col-lg-2 col-sm-12">
+                                            <div class="form-group col-lg-2 col-sm-12">
                                             <label for="patient_mobile">Mobile</label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
@@ -203,8 +201,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 <input type="text" list="patient_mobileDatalist" id="patient_mobile" name="patient_mobile" class="form-control">
                                                 <datalist id="patient_mobileDatalist"></datalist>
                                             </div>
-                                        </div>
-                                      
+                                        </div>                                       
 
                                         <div class="form-group col-lg-2 col-sm-12 ">
                                             <label for="age"> Age <span class="text-danger">*</span></label>
@@ -695,14 +692,14 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <input type="hidden" id="existing_end_time" name="existing_end_time"  value="" />
                                             <label for="Time Slot"> Time Slot <span class="text-danger">*</span> </label>
                                             <div class="row" id="Existing_showTimeSlot" name="Existing_showTimeSlot" id='myDIV1'>
-                                            <!-- Time Slots -->
-                                            </div>
-                                        </div>
+                                            Time Slots -->
+                                            <!-- </div>
+                                        </div> -->
 
-                                    </div>
-                                </div>
+                                    <!-- </div> -->
+                                <!-- </div> -->
 
-                                <div class="card-footer text-center">
+                                <!-- <div class="card-footer text-center">
                                     <button class="btn btn-primary" type="button" name="saveDataExisting" id="saveDataExisting" value="" data-bs-toggle='modal' data-bs-target='#exampleModal'  onclick='myExistingConformation();Two()'> Book Appointment</button>
                                 </div>
                                 
@@ -721,10 +718,10 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
 
-                    </div> -->
+                    </div> 
                 </div>
                 
             <form action="" method="POST" id="deleteFormId">
@@ -1367,7 +1364,6 @@ $SessionOrgId = $_SESSION['org_id'];
         });
 
     }
-    
 
     // New Patient Doctors Fee
     function GetDoctorFee() {

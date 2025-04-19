@@ -22,19 +22,6 @@ $PreviousMonthArray = explode('-', $previousDate);
 
 ?>
 
-<head>
-  <meta charset="UTF-8">
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
-  <title>Gati - Admin Dashboard Template</title>
-  <!-- General CSS Files -->
-  <link rel="stylesheet" href="assets/css/app.min.css">
-  <!-- Template CSS -->
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/bundles/jqvmap/dist/jqvmap.min.css">
-  <!-- Custom style CSS -->
-  <link rel="stylesheet" href="assets/css/custom.css">
-  <link rel='shortcut icon' type='image/x-icon' href='assets/img/favicon.ico' />
 
   <style>
     .shadow{
@@ -76,7 +63,6 @@ $PreviousMonthArray = explode('-', $previousDate);
     }
     
   </style>
-</head>
 
 <!-- Main Content --> 
 <div class="main-content">

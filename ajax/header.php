@@ -54,6 +54,19 @@
     .select2-container--default .select2-selection--single .select2-selection__rendered {
         line-height: 40px !important;
     }
+    .main-sidebar .sidebar-menu li a {
+        font-weight: 700 !important;
+    }
+
+    .form-group>label {
+        font-weight: 800 !important;
+    }
+    table thead th, table th{
+        font-weight: 900 !important;
+    }
+    table tbody td, table td{
+        font-weight: 600 !important;
+    }
 </style>
 
 <body>
