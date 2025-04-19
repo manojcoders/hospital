@@ -7,7 +7,7 @@
 
     
     function generateNextID($conn, $SessionOrgId, $SessionUserId) {
-        $getDateForPatientId = mysqli_query($conn, "SELECT COUNT(DISTINCT appoint_unicode) FROM appointment_online WHERE  org_id='$SessionOrgId' ORDER BY appoint_id ASC") or die(mysqli_error($conn));
+        $getDateForPatientId = mysqli_query($conn, "SELECT COUNT(DISTINCT appoint_unicode) FROM appointment_online WHERE  org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
         $resDateForPatientId = mysqli_fetch_array($getDateForPatientId);
         $count = $resDateForPatientId[0];
     

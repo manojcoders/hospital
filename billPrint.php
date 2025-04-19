@@ -114,6 +114,7 @@ $SessionOrgId = $_SESSION['org_id'];
       }
 
       #logo img {
+        width: 200px;
         float: left;
         margin-top: 0px;
         margin-left: 5px;
@@ -220,11 +221,11 @@ $SessionOrgId = $_SESSION['org_id'];
         text-align: center;
       }
 
-      #qrcode {
+      /* #qrcode {
         width: 150px;
         height: 150px;
         margin: 20px;
-      }
+      } */
     </style>
 
   </head>
@@ -240,29 +241,20 @@ $SessionOrgId = $_SESSION['org_id'];
     <header class="clearfix">
       <div id="logo">
       <?php
-           $SessionUserId = $_SESSION['security_id'];
-           $SessionRoleId = $_SESSION['role_id'];
-           $SessionOrgId = $_SESSION['org_id'];
-           $uploadDir = __DIR__ . '/../../organisation_images/';
-           if ($SessionOrgId != "0") {
-               $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'";
-               $result = mysqli_query($conn, $getLogoQuery);
+              $SessionUserId = $_SESSION['security_id'];
+              $SessionRoleId = $_SESSION['role_id'];
+              $SessionOrgId = $_SESSION['org_id'];
+
+              $getOrgDetails = mysqli_query($conn, "SELECT address,organization_name FROM organization WHERE status='1' AND org_id='$resAppoint->org_id'");
+              $resOrgDetails = mysqli_fetch_object($getOrgDetails);
               
-               if ($result) {
-                   $org = mysqli_fetch_assoc($result);
-                   $logoFileName = $org['logo']; 
-                   if (!empty($logoFileName)) {
-                       echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 30px;">';
-                   } else {
-                       echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
-                   }
-               } else {
-                   echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
-               }
-           } else {
-               echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
-           }
-           ?>
+
+              if($SessionOrgId =="0"){
+              ?>
+              <img alt="image" src="img/org.jpg" >
+              <?php
+              } else{}
+              ?>
       </div>
       <!-- <h1>INVOICE 3-2-1</h1> -->
       <div id="company" class="clearfix">
@@ -366,9 +358,9 @@ $SessionOrgId = $_SESSION['org_id'];
           </tr>
         </tbody>
       </table>
-      <div id="qrcode" >
+      <!-- <div id="qrcode" >
         <img src="./img/drpandasheartcare.png" alt="" width="150px" height="150px">
-      </div>
+      </div> -->
     </main>
     <div class="row">
         <div class="col-10" ></div>
@@ -394,7 +386,7 @@ $SessionOrgId = $_SESSION['org_id'];
 </page>
 </form>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-<script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+<!-- <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script> -->
 
 <script>
 

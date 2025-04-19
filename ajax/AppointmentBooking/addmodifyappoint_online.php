@@ -36,6 +36,23 @@ $end_time = $_POST['end_time1'];
 $amount_method = $_POST['amount_method1'];
 $amount = $_POST['amount1'];
 $bill_id = $_POST['billID1'];
+$appointment_status = $_POST['vitals_status'];
+$currDate = date('Y-m-d');
+$valid_to_date = $_POST['validToDate'];
+
+if($currDate > $valid_to_date) {
+    $valid_from_date = new DateTime();
+$valid_to_date = clone $valid_from_date;
+$valid_to_date->modify('+13 days');
+
+$valid_from_date = $valid_from_date->format('Y-m-d');
+$valid_to_date = $valid_to_date->format('Y-m-d');
+} else {
+$valid_to_date = $_POST['validToDate'];
+
+}
+
+
 
 if (
     $patient_name != "" && $appoint_unicode != "" && $gender != "" && $mobile_number != "" &&
@@ -141,7 +158,7 @@ if (
                       org_id='$SessionOrgId'
             ") or die(mysqli_error($conn));
             $result = mysqli_num_rows($getAppointment);
-            if ($result > 0) {
+            if ($result > 1000) {
                 $msg = 3;
             } else {
                 if ($SessionUserId == "1") {
@@ -152,13 +169,13 @@ if (
                                 gender, bpSit_systolic, bpSit_diastolic, bpStand_systolic, bpStand_diastolic,
                                 weight, height, bmi, heart_rate, temperature, grbs, spO2, respiration_rate,
                                 patient_overview, age, mobile_number, patient_email, appoint_date, doctor_name,
-                                start_time, end_time, appoint_status, org_id, created_by, modified_by, create_date_time
+                                start_time, end_time, appoint_status, org_id, created_by, modified_by, create_date_time, valid_from, valid_to, appointment_status
                             ) VALUES (
                                 '$bill_id', '$patient_name', '$appoint_unicode', '$amount_method', '$amount', '$appointID',
                                 '$gender', '$bpSit_systolic', '$bpSit_diastolic', '$bpStand_systolic', '$bpStand_diastolic',
                                 '$weight', '$height', '$bmi', '$heart_rate', '$temperature', '$grbs', '$spO2', '$respiration_rate',
                                 '$patient_overview', '$age', '$mobile_number', '$patient_email', '$appoint_date', '$doctor_name',
-                                '$start_time', '$end_time', '1', '$organizations', '$SessionUserId', '$SessionUserId', '$datetime'
+                                '$start_time', '$end_time', '1', '$organizations', '$SessionUserId', '$SessionUserId', '$datetime' , '$valid_from_date' , '$valid_to_date' , '$appointment_status'
                             )
                         ") or die(mysqli_error($conn));
                         if ($InsertAppointmentData) {
@@ -173,13 +190,13 @@ if (
                                 gender, bpSit_systolic, bpSit_diastolic, bpStand_systolic, bpStand_diastolic,
                                 weight, height, bmi, heart_rate, temperature, grbs, spO2, respiration_rate,
                                 patient_overview, age, mobile_number, patient_email, appoint_date, doctor_name,
-                                start_time, end_time, appoint_status, org_id, created_by, modified_by, create_date_time
+                                start_time, end_time, appoint_status, org_id, created_by, modified_by, create_date_time ,valid_from ,valid_to, appointment_status
                             ) VALUES (
                                 '$bill_id', '$patient_name', '$appoint_unicode', '$amount_method', '$amount', '$appointID',
                                 '$gender', '$bpSit_systolic', '$bpSit_diastolic', '$bpStand_systolic', '$bpStand_diastolic',
                                 '$weight', '$height', '$bmi', '$heart_rate', '$temperature', '$grbs', '$spO2', '$respiration_rate',
                                 '$patient_overview', '$age', '$mobile_number', '$patient_email', '$appoint_date', '$doctor_name',
-                                '$start_time', '$end_time', '1', '$SessionOrgId', '$SessionUserId', '$SessionUserId', '$datetime'
+                                '$start_time', '$end_time', '1', '$SessionOrgId', '$SessionUserId', '$SessionUserId', '$datetime' , '$valid_from_date' , '$valid_to_date' , '$appointment_status'
                             )
                         ") or die(mysqli_error($conn));
                         if ($InsertAppointmentData) {

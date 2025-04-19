@@ -9,7 +9,6 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 <style>
     .select2 {
         width:100%!important;
@@ -90,24 +89,14 @@ $SessionOrgId = $_SESSION['org_id'];
     } */
 
     .input-wrapper {
-        display: flex;
-        align-items: center;
+    display: flex;
+    align-items: center;
     }
 
     .divider {
         margin: 0 5px;
         
     }
-    /* .bg1{
-      background: linear-gradient(skyblue,grey,black);
-    }
-    .btn-group .btn {
-        font-size: 0.75rem;
-        padding: 0.25rem 0.5rem;
-    }
-    .btn-group i {
-        font-size: 0.85rem;
-    } */
 
 </style>
 
@@ -134,14 +123,14 @@ $SessionOrgId = $_SESSION['org_id'];
 
         <div class="col-12 col-md-12 col-lg-12">
                 <!-- nav tabs  -->
-                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                <!-- <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation" id="open">
                         <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">New Patient</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Existing Patient</button>
                     </li>
-                </ul>
+                </ul> -->
 
                 <div class="tab-content" id="pills-tabContent">
                     <!-- new patient -->
@@ -153,6 +142,9 @@ $SessionOrgId = $_SESSION['org_id'];
                             <form method="POST" id="Myform" action="" enctype="multipart/form-data" class="" >
                                 <input type="hidden" name="appoint_id" id="appoint_id" value="" >
                                 <input type="hidden" name="bill_id" id="bill_id" value="" >
+                                <input type="hidden" name="validto" id="validto">
+                                <input type="hidden" name="appstatus" id="appstatus">
+                                <input type="hidden" name="doc" id="doc">
                                 <div class="card-body">
                                     <div class="row">
                                         <?php 
@@ -187,50 +179,64 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="patient_name">Name <span class="text-danger">*</span></label>
+                                        
+                                    <div class="row">
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                            <label for="patient_name">Patient Name</label>
                                             <div class="input-group">
-                                                <span class="input-group-text">
-                                                    <i class="bi bi-person-fill"></i>
-                                                </span>
-                                                <input type="text" class="form-control" name="patient_name" id="patient_name" value="" />
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                                                        <i class="bi bi-person-fill"></i>
+                                                    </span>
+                                                </div>
+                                                <input type="text" list="patient_nameDatalist" id="patient_name" name="patient_name" class="form-control">
+                                                <datalist id="patient_nameDatalist"></datalist>
                                             </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="mobile_number">Mobile Number <span class="text-danger">*</span></label>
-                                            <div class="input-group">
-                                                <span class="input-group-text">
-                                                    <i class="fas fa-phone"></i>
-                                                </span>
-                                                <input type="tel" class="form-control" name="mobile_number" id="mobile_number" required />
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-1 col-sm-12">
-                                            <label for="Doctor Name"> Age <span class="text-danger">*</span> </label>
-                                            <input class="form-control" name="age" id="age" value=""/>
-                                        </div>
+                                    </div>
 
                                         <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="patient_mobile">Mobile</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-phone-fill"></i>
+                                                </span>
+                                                <input type="text" list="patient_mobileDatalist" id="patient_mobile" name="patient_mobile" class="form-control">
+                                                <datalist id="patient_mobileDatalist"></datalist>
+                                            </div>
+                                        </div>
+                                      
+
+                                        <div class="form-group col-lg-2 col-sm-12 ">
+                                            <label for="age"> Age <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">
+                                                        <i class="fa-solid fa-arrow-up-9-1"></i>
+                                                    </div>
+                                                </div>
+                                                <input class="form-control" name="age" id="age" value=""/>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-lg-4 col-sm-12">
                                             <label for="patient_gender">Gender <span class="text-danger">*</span></label>
                                             <div class="selectgroup w-100 d-flex">
                                                 <label>
                                                     <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
                                                     <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
-                                                        <i class="bi bi-gender-male"></i>&nbsp;Male
+                                                       <b> <i class="bi bi-gender-male"></i>&nbsp;Male</b>
                                                     </span>
                                                 </label>                                        
                                                 <label>
                                                     <input type="radio" name="gender" id="female" value="Female" class="selectgroup-input-radio" />
                                                     <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
-                                                        <i class="bi bi-gender-female"></i>&nbsp;Female
+                                                       <b><i class="bi bi-gender-female"></i>&nbsp;Female</b> 
                                                     </span>
                                                 </label>
                                                 <label>
                                                     <input type="radio" name="gender" id="others" value="Others" class="selectgroup-input-radio" />
                                                     <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
-                                                        <i class="bi bi-gender-ambiguous"></i>Other
+                                                      <b>  <i class="bi bi-gender-ambiguous"></i>&nbsp;Others</b>
                                                     </span>
                                                 </label>                     
                                             </div>
@@ -247,7 +253,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-lg-2 col-sm-12" >
+                                    <div class="form-group col-lg-2 col-sm-12" >
                                             <label for="patient_bp_sit" ><i class="material-icons fa-lg">airline_seat_recline_normal</i>BP/mmHg</label>
                                             <div class="input-wrapper">
                                                 <input type="text" class="form-control" name="bpSit_systolic" id="bpSit_systolic" value="">
@@ -263,65 +269,109 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 <input type="text" class="form-control"  name="bpStand_diastolic" id="bpStand_diastolic" value="" >
                                             </div>
                                         </div>
-                                        
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="weight">Weight (Kg)</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="weight" id="weight"  value=""/>
+                                        <label for="weight"> Weight (Kg)</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fa-solid fa-weight-scale"></i>
+                                                </div>
+                                            </div>
+                                            <input type="text" class="form-control" name="weight" id="weight" value=""/>
+                                        </div>
+                                    </div>
+
+                                   <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="height"> Height (cms)</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fas fa-ruler-vertical"></i>
+                                                </div>
+                                            </div>
+                                            <input type="text" class="form-control" name="height" id="height" value=""/>
+                                        </div>
+
+
+                                        </div>
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="bmi">BMI Value</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <img src="assets/img/bmi.jpeg" alt="BMI Icon" width="18" height="18" class="fw-bold">
+                                                </div>
+                                            </div>
+                                            <input type="text" class="form-control" name="bmi" id="bmi" value=""/>
+                                        </div>
+                                    </div>
+
+                                   <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="grbs">GRBS (mg/dL)</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fa-solid fa-droplet"></i>
+                                                </div>
+                                            </div>
+                                            <input type="text" class="form-control" name="grbs" id="grbs" value=""/>
+                                        </div>
+                                    </div>
+
+
+                                       <div class="form-group col-lg-2 col-sm-12">
+                                            <label for="heart_rate">Heart Rate/min <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fa-solid fa-heart-pulse"></i>
+                                                </span>
+                                                <input type="text" class="form-control" name="heart_rate" id="heart_rate" value="" />
                                             </div>
                                         </div>
+
+
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="height">Height (cms)</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="height" id="height"  value=""/>
+                                            <label for="temperature">Temp (°F) <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-thermometer-half"></i>
+                                                </span>
+                                                <input type="text" class="form-control" name="temperature" id="temperature" value="" />
                                             </div>
                                         </div>
+
+
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="bmi">BMI Value</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="bmi" id="bmi"  value=""/>
-                                            </div>
-                                        </div>
-                                        <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="grbs">GRBS (mg/dL)</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="grbs" id="grbs"  value=""/>
+                                            <label for="respiration_rate">Resp / min <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-lungs-fill"></i>
+                                                </span>
+                                                <input type="text" class="form-control" name="respiration_rate" id="respiration_rate" value="" />
                                             </div>
                                         </div>
 
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="heart_rate">Heart Rate/min</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="heart_rate" id="heart_rate"  value=""/>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="temperature"> Temp (°F)</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="temperature" id="temperature"  value=""/>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="respiration_rate"> Resp / min</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="respiration_rate" id="respiration_rate"  value=""/>
+                                            <label for="spo2"> SpO2 (%)</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">
+                                                        <img src="assets/img/spo2.jpg" alt="SpO2 Icon" width="22" height="22" classs = "fw-bold">
+                                                    </div>
+                                                </div>
+                                                <input type="text" class="form-control" name="spo2" id="spo2" value=""/>
                                             </div>
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="spO2">SP02 (%) (on Room Air)</label>
-                                            <div class="input-group ">
-                                                <input type="tel" class="form-control"  name="spO2" id="spO2"  value=""/>
-                                                <span class="input-group-text" >%</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="patient_overview">Over-View of Patient</label>
-                                            <div class="input-group ">
-                                                <input type="text" class="form-control"  name="patient_overview" id="patient_overview"  value=""/>
+                                            <label for="patient_overview"> Over-View of Patient</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">
+                                                        <i class="fa-solid fa-street-view"></i>
+                                                    </div>
+                                                </div>
+                                                <input type="text" class="form-control" name="patient_overview" id="patient_overview" value=""/>
                                             </div>
                                         </div>
                                     </div>
@@ -331,11 +381,18 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <input type="date" class="form-control" name="appoint_date" id="appoint_date" value="<?php echo $currentDate; ?>" onchange="GetDateByDoctorName()" />
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Doctor Name"> Doctor Name <span class="text-danger">*</span> </label>
-                                            <select class="form-control form-select" name="doctor_name" id="doctor_name" onchange="GetDoctorTime();GetDoctorFee()">
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                <i class="fa fa-stethoscope"></i>
+                                                </div>
+                                            </div>
+                                            <select class="form-control form-select" name="doctor_name" id="doctor_name" onchange="GetDoctorTime();GetDoctorFee();">
                                             </select>
                                         </div>
+                                    </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="amount">Amount <span class="text-danger">*</span></label>
@@ -347,20 +404,27 @@ $SessionOrgId = $_SESSION['org_id'];
                                             </div>
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="amount_method" class="amount_method"> Payment Method <span class="text-danger">*</span></label>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="amount_method" class="amount_method">Payment Method <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="bi bi-cash"></i>
+                                                </div>
+                                            </div>
                                             <select class="form-control form-select" name="amount_method" id="amount_method">
                                                 <option value="">Select Payment Method</option>
                                                 <?php
-                                                $getPayment_method = mysqli_query($conn, "SELECT payment_method_id, payment_method FROM payment_method WHERE status='1'  ORDER BY payment_method_id ASC") or die(mysqli_error($conn));
-                                                while($resPayment=mysqli_fetch_object($getPayment_method)) {
+                                                $getPayment_method = mysqli_query($conn, "SELECT payment_method_id, payment_method FROM payment_method WHERE status='1' ORDER BY payment_method_id ASC") or die(mysqli_error($conn));
+                                                while($resPayment = mysqli_fetch_object($getPayment_method)) {
                                                 ?>
-                                                <option value="<?php echo $resPayment->payment_method ;?>"><?php echo $resPayment->payment_method ;?></option>
+                                                    <option value="<?php echo $resPayment->payment_method; ?>"><?php echo $resPayment->payment_method; ?></option>
                                                 <?php
                                                 }
                                                 ?>
                                             </select>
                                         </div>
+                                    </div>
 
                                         <div class="form-group col-lg-12 col-sm-12" id="">
                                             <input type="hidden" name="start_time" id="start_time" value=""/>  
@@ -397,7 +461,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     </div>
 
                     <!-- existing patient -->
-                    <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+                    <!-- <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                         <div class="card">
                             <div class="card-header">
                                 <h4> Appointment Existing Patient </h4>
@@ -453,14 +517,14 @@ $SessionOrgId = $_SESSION['org_id'];
                                     <div class="row">
                                         
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Patient Name"> Name <span class="text-danger">*</span> </label>
+                                            <label for="Patient Name"> Mobile Number <span class="text-danger">*</span> </label>
                                             <select type="text" class="form-control form-select existing_patient_name"  name="existing_patient_name" id="existing_patient_name" onchange="GetName()">
-                                            <option value="" >Select Name</option>
+                                            <option value="" >Select Mobile Number</option>
                                             <?php
                                             if($SessionUserId == "1" && $SessionRoleId=="1"){
-                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(patient_name), appoint_id FROM appointment_online WHERE appoint_status='1'") or die(mysqli_error($conn));
+                                                $getTestGroup = mysqli_query($conn, "SELECT patient_name, appoint_id, mobile_number FROM appointment_online WHERE appoint_status='1'") or die(mysqli_error($conn));
                                             } else{
-                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(patient_name), appoint_id FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
+                                                $getTestGroup = mysqli_query($conn, "SELECT patient_name, appoint_id, mobile_number FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
                                             }
                                                 while($row=mysqli_fetch_object($getTestGroup)) {
                                                     // $old_date = $row->appoint_date;
@@ -473,23 +537,24 @@ $SessionOrgId = $_SESSION['org_id'];
                                                     // } else{
                                                         $Keyvalue = $row->patient_name ;
                                                         $Keyvalue1 = $row->appoint_id ;
+                                                        $mobile = $row->mobile_number;
                                                     // }
                                             ?>
-                                            <option data-custom-value="<?= $Keyvalue1 ;?>" value="<?= $Keyvalue ;?>" > <?= $Keyvalue ;?> </option>
+                                            <option data-custom-value="<?= $Keyvalue1 ;?>" value="<?= $Keyvalue1 ;?>" > <?= $mobile ;?> </option>
                                             <?php } ?>
                                             </select>
                                             <span id="existing_patient_nameID"></span>
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="mobileNumber"> Mobile Number <span class="text-danger">*</span> </label>
-                                                <select type="tel" class="form-control form-select existing_mobile_number"  name="existing_mobile_number" id="existing_mobile_number" >
-                                                <option value="" >Select Mobile Number</option>
+                                            <label for="mobileNumber"> Name <span class="text-danger">*</span> </label>
+                                                <select type="tel" class="form-control form-select existing_mobile_number"  name="existing_mobile_number" id="existing_mobile_number">
+                                                <option value="" >Select Name</option>
                                                 <?php
-                                                    $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
+                                                    $getTestGroup = mysqli_query($conn, "SELECT mobile_number, appoint_id, patient_name  FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
                                                     while($row=mysqli_fetch_object($getTestGroup)) {
                                                 ?>
-                                                <option value="<?=$row->mobile_number ?>" > <?= $row->mobile_number ?>  </option>
+                                                <option value="<?=$row->appoint_id ?>" > <?= $row->patient_name ?>  </option>
                                                 <?php 
                                                 } 
                                                 ?>
@@ -659,7 +724,7 @@ $SessionOrgId = $_SESSION['org_id'];
                             </div>
                         </div>
 
-                    </div>
+                    </div> -->
                 </div>
                 
             <form action="" method="POST" id="deleteFormId">
@@ -834,7 +899,7 @@ $SessionOrgId = $_SESSION['org_id'];
             <div class="" id="showMenusData2">
                 <input type="hidden" name="appointDate2" id="appointDate2" value="" >
                 <input type="hidden" name="atmt_id" id="atmt_id" value="" >
-                <input type="hidden" name="patient_name2" id="patient_name2"  value=""/>
+                <input type="text" name="patient_name2" id="patient_name2"  value=""/>
                 <input type="hidden"  name="appoint_unicode2" id="appoint_unicode2"  value=""/>
                 <input type="hidden"  name="appointID2" id="appointID2"  value=""/>
                 <input type="hidden" name="gender2" id="gender2" value=""/>
@@ -843,7 +908,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 <input type="hidden" name="temperature2" id="temperature2" value=""/>
                 <!-- <input type="hidden" name="glucose_level2" id="glucose_level2" value=""/> -->
                 <input type="hidden" name="age2" id="age2" value=""/>
-                <input type="hidden" name="mobile_number2" id="mobile_number2"  value="" />
+                <input type="text" name="mobile_number2" id="mobile_number2"  value="" />
                 <input type="hidden" name="patient_email2" id="patient_email2"  value=""/>
                 <input type="hidden" name="appoint_date2" id="appoint_date2"  value=""/>
                 <input type="hidden" name="doctor_name2" id="doctor_name2" value="" />
@@ -940,7 +1005,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <?php require_once("ajax/footer.php") ?>
 
-<script>
+<script>    
 
     function showRedSubmitButton() {
         $("#saveData").hide();
@@ -956,8 +1021,9 @@ $SessionOrgId = $_SESSION['org_id'];
     $("#redSaveData").click(function() {
         timeslots();
     });
-
-    $("document").ready(function() {
+    
+    let patientList = [];
+    $(document).ready(function() {
         // GetDoctorName();
         GetAppointment();
         GetAppointmentExisting();
@@ -983,7 +1049,140 @@ $SessionOrgId = $_SESSION['org_id'];
         $('#existing_mobile_number').val(null).trigger('change');
         $('#existing_appoint_unicode').val('');
         });
+
+        $.ajax({
+            url: "ajax/AppointmentBooking/fetch_patient_names.php",
+            method: "GET",
+            dataType: "json",
+            success: function (data) {
+                patientList = data; // Save the full data
+
+                const nameList = $("#patient_nameDatalist");
+                const mobileList = $("#patient_mobileDatalist");
+
+                nameList.empty();
+                mobileList.empty();
+
+                data.forEach(function (patient) {
+                    const nameMobile = `${patient.name} - ${patient.mobile}`;
+                    const mobileName = `${patient.mobile} - ${patient.name}`;
+
+                    nameList.append(`<option value="${nameMobile}">`);
+                    mobileList.append(`<option value="${mobileName}">`);
+                });
+            }
+        });
+
+        $("#patient_name").on("change", function () {
+            const value = $(this).val();
+            let name = value.trim();
+            let mobile = "";
+            
+            if (value.includes(" - ")) {
+                [name, mobile] = value.split(" - ").map(v => v.trim());
+                $(this).val(name);
+                $("#patient_mobile").val(mobile);
+            }
+
+            checkIfPatientExists(name, mobile);
+        });
+
+        $("#patient_mobile").on("change", function () {
+            const value = $(this).val();
+            let mobile = value.trim();
+            let name = "";
+            
+            if (value.includes(" - ")) {
+                [mobile, name] = value.split(" - ").map(v => v.trim());
+                $(this).val(mobile);
+                $("#patient_name").val(name);
+            }
+
+            checkIfPatientExists(name, mobile);
+        });
+
+        $("#patient_mobile").on("keypress", function (e) {
+            const charCode = e.which ? e.which : e.keyCode;            
+            if (charCode < 48 || charCode > 57) {
+                e.preventDefault();
+            }
+        });        
+
     });
+
+    function checkIfPatientExists(name, mobile) {                
+        $.ajax({
+            url: 'ajax/AppointmentBooking/checkPatientExists.php',
+            type: 'POST',
+            data: { 
+                name: name,
+                mobile: mobile
+            },
+            success: function(data) {
+                // console.log(data.length);
+                console.log(data);                
+
+                if(data != 1) {
+                    var res = JSON.parse(data);
+
+                $("#age").val(res.age);
+                $("#bpSit_systolic").val(res.bpSit_systolic);
+                $("#bpSit_diastolic").val(res.bpSit_diastolic);
+                $("#bpStand_systolic").val(res.bpStand_systolic);
+                $("#bpStand_diastolic").val(res.bpStand_diastolic);
+                $("#weight").val(res.weight);
+                $("#height").val(res.height);
+                $("#bmi").val(res.bmi);
+                $("#grbs").val(res.grbs);
+                $("#heart_rate").val(res.heart_rate);
+                $("#temperature").val(res.temperature);
+                $("#respiration_rate").val(res.respiration_rate);
+                $("#spO2").val(res.spO2);
+                $("#patient_overview").val(res.patient_overview);
+                $("#patient_email").val(res.patient_email);
+                $("#appoint_unicode").val(res.appoint_unicode);
+                $("#male").prop("checked", res.gender === "Male");
+                $("#female").prop("checked", res.gender === "Female");
+                $("#other").prop("checked", res.gender === "Others");
+                $("#validto").val(res.valid_to);
+                $("#appstatus").val(res.appointment_status);
+                $("#doc").val(res.doctor_name);
+                } else {                    
+                    getPatientUniqueID();
+                    getPatientIDUsingDate();
+                    clearData();
+                }
+
+                // $("#appoint_date").val(res.appoint_date);
+            }, 
+            error: function(error) {
+                console.log(error);
+            }
+        });
+    }
+
+    function clearData() {
+        $("#age").val('');
+        $("#bpSit_systolic").val('');
+        $("#bpSit_diastolic").val('');
+        $("#bpStand_systolic").val('');
+        $("#bpStand_diastolic").val('');
+        $("#weight").val('');
+        $("#height").val('');
+        $("#bmi").val('');
+        $("#grbs").val('');
+        $("#heart_rate").val('');
+        $("#temperature").val('');
+        $("#''").val('');
+        $("#spO2").val('');
+        $("#patient_overview").val('');
+        $("#patient_email").val('');
+        $("#appoint_unicode").val('');
+        $("#male").prop("checked", false);
+        $("#female").prop("checked", false);
+        $("#other").prop("checked", false);
+    }
+
 
     // time slots color changes
 
@@ -1168,27 +1367,122 @@ $SessionOrgId = $_SESSION['org_id'];
         });
 
     }
+    
 
     // New Patient Doctors Fee
     function GetDoctorFee() {
         var doctors_time_id = $("#doctor_name").val();
+        var validToDate = $("#validto").val();
+        var appointStatus = $("#appstatus").val();
+        var doctor = $("#doc").val();
+        var selectedDoc = $("#doctor_name").val();
+
+        var currentDate = new Date();
+        var formattedDate = currentDate.getFullYear() + '-' + 
+                        ('0' + (currentDate.getMonth() + 1)).slice(-2) + '-' + 
+                        ('0' + currentDate.getDate()).slice(-2);
+                        console.log(validToDate);
+                        console.log(formattedDate);
+
+        if(selectedDoc != doctor) {
+            getFeeByDoctor();
+            return;
+        }
+        if(selectedDoc == doctor && appointStatus == 1 && validToDate >= formattedDate) {            
+            $("#amount").val('0');
+            return;
+        }
+        $.ajax({
+            url: "ajax/AppointmentBooking/AppointmentDoctorFee.php",
+            type: 'POST',
+                data: { 
+                    doctors_time_id: doctors_time_id
+                },
+                dataType: 'json',
+            success: function (data) {
+                // console.log(data);
+                $("#amount").val(data);
+                // GetAppointment();
+            },
+            error: function (err) {
+                console.log(err);
+            }
+        });
+    }
+
+    function getFeeByDoctor() {
+        var name = $("#patient_name").val();
+        var mobile = $("#patient_mobile").val();
+        var doctor = $("#doctor_name").val();
 
         $.ajax({
-        url: "ajax/AppointmentBooking/AppointmentDoctorFee.php",
-        type: 'POST',
+            url: 'ajax/AppointmentBooking/getFeeByDoctor.php',
+            type: 'POST',
             data: { 
-                doctors_time_id: doctors_time_id
+                name: name,
+                mobile: mobile,
+                doctor: doctor,
             },
-            dataType: 'json',
-        success: function (data) {
-            // console.log(data);
-            $("#amount").val(data);
-            // GetAppointment();
-        },
-        error: function (err) {
-            console.log(err);
-        }
-        });
+            success: function(data) {
+                // console.log(data.length);
+                console.log(data);
+                if(data != 1) {
+                    var res = JSON.parse(data);
+                    $("#validto").val(res.valid_to);
+
+                } else {
+                    $.ajax({
+                        url: "ajax/AppointmentBooking/AppointmentDoctorFee.php",
+                        type: 'POST',
+                            data: { 
+                                doctors_time_id: doctor
+                            },
+                            dataType: 'json',
+                        success: function (data) {
+                            // console.log(data);
+                            $("#amount").val(data);
+                            // GetAppointment();
+                        },
+                        error: function (err) {
+                            console.log(err);
+                        }
+                    });
+                }
+                var appointStatus = res.appointment_status;
+                var validToDate = res.valid_to;                
+                var currentDate = new Date();
+                var formattedDate = currentDate.getFullYear() + '-' + 
+                        ('0' + (currentDate.getMonth() + 1)).slice(-2) + '-' + 
+                        ('0' + currentDate.getDate()).slice(-2);                        
+
+                if(appointStatus == 1 && validToDate >= formattedDate) {                            
+                    $("#amount").val('0');
+                    return;
+                } else {
+                    $.ajax({
+                        url: "ajax/AppointmentBooking/AppointmentDoctorFee.php",
+                        type: 'POST',
+                            data: { 
+                                doctors_time_id: doctor
+                            },
+                            dataType: 'json',
+                        success: function (data) {
+                            // console.log(data);
+                            $("#amount").val(data);
+                            // GetAppointment();
+                        },
+                        error: function (err) {
+                            console.log(err);
+                        }
+                    });
+                }
+                
+
+                
+                
+            }
+
+        })
     }
 
     // Get Date For Bill Id
@@ -1214,7 +1508,7 @@ $SessionOrgId = $_SESSION['org_id'];
         var patient_name = $("#patient_name").val();
         var appoint_unicode = $("#appoint_unicode").val();
         var gender = $("input[name='gender']:checked").val();
-        var mobile_number = $("#mobile_number").val();
+        var mobile_number = $("#patient_mobile").val();
         var organizations = $("#organizations").val();
         var patient_email = $("#patient_email").val();
         var age = $("#age").val();
@@ -1334,6 +1628,7 @@ $SessionOrgId = $_SESSION['org_id'];
         var amount_method = $("#amount_method1").val();
         var amount = $("#amount1").val();
         var bill_id = $("#billID1").val();
+        var validToDate = $("#validto").val();
 
 
        if(!patient_name && !mobile_number && !age && !gender && !appoint_date && !doctor_name && !amount) {
@@ -1347,7 +1642,7 @@ $SessionOrgId = $_SESSION['org_id'];
             return;
         }
 
-        if(!$('#mobile_number').val().match('[0-9]{10}'))  {
+        if(!$('#patient_mobile').val().match('[0-9]{10}'))  {
             swal('', 'Please Enter valid number','warning');
             return;
         }  
@@ -1387,7 +1682,21 @@ $SessionOrgId = $_SESSION['org_id'];
             return;
         }
 
-        
+        var vitals_status = (
+            bpSit_systolic || 
+            bpSit_diastolic || 
+            bpStand_systolic || 
+            bpStand_diastolic || 
+            weight || 
+            height || 
+            bmi || 
+            heart_rate || 
+            temperature || 
+            grbs || 
+            spO2 || 
+            respiration_rate
+        ) ? 1 : 0;
+    //   console.log(vitals_status);
 
         var subitem = {
             appoint_id1: appoint_id,
@@ -1418,7 +1727,9 @@ $SessionOrgId = $_SESSION['org_id'];
             end_time1: end_time,
             amount_method1: amount_method,
             amount1: amount,
-            billID1: bill_id
+            billID1: bill_id,
+            vitals_status: vitals_status,
+            validToDate: validToDate
         };
 
         console.log(subitem);
@@ -1563,7 +1874,7 @@ $SessionOrgId = $_SESSION['org_id'];
             $("#appointID").val(appointID);
             $("#patient_name").val(patient_name);
             $("#appoint_unicode").val(appoint_unicode);
-            $("#mobile_number").val(mobile_number);
+            $("#patient_mobile").val(mobile_number);
             $("#male").prop("checked", gender === "Male");
             $("#female").prop("checked", gender === "Female");
             $("#other").prop("checked", gender === "Others");
@@ -1708,11 +2019,11 @@ $SessionOrgId = $_SESSION['org_id'];
         return re.test(input)
     }
     setInterval(function() {
-        original = document.getElementById("mobile_number").value;
+        original = document.getElementById("patient_mobile").value;
         if (original.length > 10) {
             lastCharRemove =
                 original.slice(0, original.length - 1);
-            document.getElementById('mobile_number').value = lastCharRemove;
+            document.getElementById('patient_mobile').value = lastCharRemove;
         }
     },100);
 
@@ -1980,7 +2291,7 @@ $SessionOrgId = $_SESSION['org_id'];
             type: 'get',
             dataType: 'json',
             success: function(data) {
-                // console.log(data);
+                console.log(data);
                 $("#appoint_unicode").val(data);
             },
             error: function(err) {
@@ -2212,19 +2523,23 @@ $SessionOrgId = $_SESSION['org_id'];
     // Existing Patient Doctors Fee
     function GetExistingDoctorFee() {
         var doctors_time_id = $("#existing_doctor_name").val();
+        var mobile = $("#existing_patient_name option:selected").text();        
+        // alert(patient_name);
         // alert(doctors_time_id);
         $.ajax({
         url: "ajax/AppointmentBooking/AppointmentDoctorFee.php",
         type: 'POST',
-            data: { 
-                doctors_time_id: doctors_time_id
-            },
-            dataType: 'json',
-        success: function (data) {
-            // console.log(data);
-            $("#payment").val(data);
-            // GetAppointment();
+        data: { 
+            doctors_time_id: doctors_time_id,
+            mobile: mobile
         },
+            dataType: 'json',
+            success: function (data) {
+            console.log(data);
+            $("#payment").val(data);
+            // $("#appointment_status").val(data.appointment_status);
+        },
+
         error: function (err) {
             console.log(err);
         }
@@ -2278,7 +2593,9 @@ $SessionOrgId = $_SESSION['org_id'];
         // alert(appointDate);
         var atmt_id = $("#atmt_id").val();
         var AppointIDs = $("#AppointIDs").val();
-        var patient_name = $("#existing_patient_name").val();
+        // var patient_name = $("#existing_patient_name").val();
+        var patient_name = $("#existing_mobile_number option:selected").text();
+        alert(patient_name);
         var appoint_unicode = $("#existing_appoint_unicode").val();
         var appointID = $("#ExistingAppointID").val();
         var gender = $("input[name='gender']:checked").val();
@@ -2288,7 +2605,8 @@ $SessionOrgId = $_SESSION['org_id'];
         // var glucose_level = $("#existing_glucose_level").val();
         var age = $("#existing_age").val();
         // alert(age);
-        var mobile_number = $("#existing_mobile_number").val();
+        // var mobile_number = $("#existing_mobile_number").val();
+        var mobile_number = $("#existing_patient_name option:selected").text();
         var patient_email = $("#existing_patient_email").val();
         var appoint_date = $("#existing_appoint_date").val();
         var doctor_name = $("#existing_doctor_name").val();
@@ -2471,6 +2789,7 @@ $SessionOrgId = $_SESSION['org_id'];
             swal('', 'Please Select Time Slot','warning');
             return;
         }
+        
 
         var subitem = {
             appointDate2: appointDate,
@@ -2816,9 +3135,13 @@ $SessionOrgId = $_SESSION['org_id'];
     // 
     function GetName() {
         var selectElement = document.getElementById("existing_patient_name");
+        var patId = $("#existing_patient_name").val();        
+        $("#existing_mobile_number").val(patId).trigger('change');
+        // alert(patId);
+        // return;
 
-        var selectedOption = selectElement.options[selectElement.selectedIndex];
-        var customValue = selectedOption.getAttribute("data-custom-value");
+        // var selectedOption = selectElement.options[selectElement.selectedIndex];
+        var customValue = patId;
         // alert(customValue);
         // var patient_name = $('#existing_patient_name').val();
         var appointID = "";
@@ -2865,7 +3188,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     // alert(appoint_dateSelect);
 
                     // Clear existing options
-                    mobileNumberSelect.empty();
+                    // mobileNumberSelect.empty();
                     appointUnicodeSelect.empty();
                     AppointIDSelect.empty();
                     IDsSelect.empty();
@@ -2879,12 +3202,12 @@ $SessionOrgId = $_SESSION['org_id'];
                     // organizationsSelect.empty();
                     appoint_dateSelect.empty();
 
-                    $.each(data, function(_, val) {
-                        mobileNumberSelect.append($('<option>', {
-                            value: val.mobile_number,
-                            text: val.mobile_number
-                        }));
-                    });
+                    // $.each(data, function(_, val) {
+                    //     mobileNumberSelect.append($('<option>', {
+                    //         value: val.mobile_number,
+                    //         text: val.mobile_number
+                    //     }));
+                    // });
 
                     // $.each(data, function(_, val) {
                     //     PaymentMethodSelect.append($('<option>', {
@@ -2940,7 +3263,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     }
 
                     // Select the first option by default
-                    mobileNumberSelect.prop('selectedIndex', 0);
+                    // mobileNumberSelect.prop('selectedIndex', 0);
                     // PaymentMethodSelect.prop('selectedIndex', 0);
                     organizationsSelect.val();
 
