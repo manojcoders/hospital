@@ -112,12 +112,18 @@
         font-family: Arial, sans-serif; 
         font-size: 12px; 
         font-family: Arial;
-            }
-      page[size="A4"] {  
         width: <?= $width ?>;
-        height: <?= $height ?>; 
-        margin-top: <?= $top ?>;
-        margin-bottom: <?= $bottom ?>;
+      }
+      
+      @media print {
+        page[size="A4"] {
+          width: <?= $width ?>;
+          height: 20.0cm;
+          margin: 0;
+          padding: 0;
+          page-break-after: avoid;
+          overflow: hidden;
+        }
       }
 
       a {
@@ -136,7 +142,6 @@
       }
 
       #logo img {
-        width: 200px;
         float: left;
         margin-top: 0px;
         margin-left: 5px;
@@ -267,17 +272,27 @@
             $SessionUserId = $_SESSION['security_id'];
             $SessionRoleId = $_SESSION['role_id'];
             $SessionOrgId = $_SESSION['org_id'];
-
-            // $getOrgDetails = mysqli_query($conn, "SELECT address,organization_name FROM organization WHERE status='1' AND org_id='$resAppoint->org_id'");
-            // $resOrgDetails = mysqli_fetch_object($getOrgDetails);
-            
-
-            // if($SessionOrgId =="0"){
+            $uploadDir = __DIR__ . '/../../organisation_images/';
+            if ($SessionOrgId != "0") {
+                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'";
+                $result = mysqli_query($conn, $getLogoQuery);
+                
+                if ($result) {
+                    $org = mysqli_fetch_assoc($result);
+                    $logoFileName = $org['logo']; 
+                    if (!empty($logoFileName) && file_exists($uploadDir . $logoFileName)) {
+                        echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 30px;">';
+                    } else {
+                        echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
+                    }
+                } else {
+                    echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
+                }
+            } else {
+                echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
+            }
             ?>
-            <img alt="image" src="img/org.jpg" width="200px" height="150px" style="margin-top: 30px;">
-            <?php
-            // } else{}
-            ?>
+
           </div>
           <div id="company" class="clearfix">
           <table>
@@ -295,7 +310,7 @@
             </tr>
           </table>
       </div>
-      <div id="project" style="width: 310px; margin-left: 225px;" style="text-align: right;">
+      <div id="project" style="width: 310px; margin-left: 225px; text-align: right;">
         <!-- <img src="" alt=""> -->
           <h4 style="padding-top: 36px;"><?= $resOrgDetails->organization_name ?></h4>
           <p><?= $resOrgDetails->address ?></p>
@@ -326,67 +341,84 @@
                       $getservice = mysqli_query($conn, "SELECT * FROM services WHERE status='1' AND service_id='$resdoc->doctor_services'");
                       $resservice=mysqli_fetch_object($getservice);
               ?>
-            <table>
-              <thead>
-              <tr>
-                  <th class="service"><b>S.No </b></th>
-                  <th class="desc"><b>Date</b></th>
-                  <th><b>Test</b></th>
-                  <th><b>Gst</b></th>
-                  <th><b>Test Amount</b></th>
-              </tr>
-              </thead>
-              <tbody class="text-center" >  
-                                        <?php
-                                             $gettestgroup= mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$resuid->test_group_id'");
-                                            $restest=mysqli_fetch_object($gettestgroup);
-                                            $test_ids = $resuid->test_id;
-                                            $test_id_array = array_map('intval', explode(',', $test_ids));
-                                            $test_id_string = "'" . implode("','", $test_id_array) . "'";
-                                            $testprice = $restest->test_group_price;
-                                            $gettests =mysqli_query($conn,"SELECT * FROM tests WHERE test_id IN ($test_ids)") or die(mysqli_error($conn));
-                                            if (mysqli_num_rows($gettests) > 0) {
-                                                $total = 0;
-                                                $i = 1;
-                                                while ($res6 = mysqli_fetch_object($gettests)){
-                                                    $test = $res6->test_name;
-                                                    $PriceTD = "";
-                                                    $GSTTD = "";
-                                                    
-                                                    if ($testprice) { 
-                                                        if($i == 1) {
-                                                            $total = $testprice;
+           <table>
+            <thead>
+                <tr>
+                    <th class="service"><b>S.No</b></th>
+                    <th class="desc"><b>Date</b></th>
+                    <th><b>Test</b></th>
+                    <th><b>Gst</b></th>
+                    <th><b>Test Amount</b></th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <?php
+                // Get test group
+                $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$resuid->test_group_id'");
+                $restest = mysqli_fetch_object($gettestgroup);
 
-                                                            $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
-                                                            $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically" >Rs. ' . $restest->test_group_price .' /-</td>';
-                                                        }
-                                                    } else { 
+                // Decode test_id JSON string
+                $test_data_array = json_decode($resuid->test_id);
+                $test_id_array = [];
 
-                                                        $testprice1 = $res6->test_price;
-                                                        $testgst = $res6->test_gst;
+                if ($test_data_array && is_array($test_data_array)) {
+                    foreach ($test_data_array as $test_obj) {
+                        if (isset($test_obj->test_id)) {
+                            $test_id_array[] = intval($test_obj->test_id);
+                        }
+                    }
+                }
 
-                                                        $total += $testprice1*$res6->test_gst/100+$testprice1;
-                                                        
-                                                        $GSTTD = '<td>' . $testgst . '%</td>';
-                                                        $PriceTD = '<td class="center-vertically" >Rs. ' . $testprice1 . ' /- </td>';
-                                                    }
-                               
-                                         ?>               
-                                        <tr>
-                                            <td><?=$i++;?></td>
-                                            <td><?php echo $resuid->create_date  ?></td>
-                                            <td><?php echo $test ?></td>
-                                            <?=$GSTTD . $PriceTD?>
-                                        </tr>
-                                        <?php
-                                                }
-                                            } else {
-                                                // No records found
-                                                echo "<p>No tests found for these test IDs.</p>";
-                                            }
-                                        ?>
-                                    </tbody> 
-          </table>
+                // Prepare test_id string for SQL
+                if (!empty($test_id_array)) {
+                    $test_id_string = "'" . implode("','", $test_id_array) . "'";
+
+                    // Get all test data from DB
+                    $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
+
+                    if (mysqli_num_rows($gettests) > 0) {
+                        $total = 0;
+                        $i = 1;
+                        while ($res6 = mysqli_fetch_object($gettests)) {
+                            $test = $res6->test_name;
+                            $PriceTD = "";
+                            $GSTTD = "";
+
+                            // If test group has a fixed price
+                            if (!empty($restest->test_group_price)) {
+                                if ($i == 1) {
+                                    $total = $restest->test_group_price;
+                                    $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
+                                    $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically" >Rs. ' . $restest->test_group_price . ' /-</td>';
+                                }
+                            } else {
+                                $testprice1 = $res6->test_price;
+                                $testgst = $res6->test_gst;
+
+                                $total += $testprice1 * $testgst / 100 + $testprice1;
+
+                                $GSTTD = '<td>' . $testgst . '%</td>';
+                                $PriceTD = '<td class="center-vertically" >Rs. ' . $testprice1 . ' /- </td>';
+                            }
+                ?>
+                            <tr>
+                                <td><?= $i++; ?></td>
+                                <td><?= $resuid->create_date ?></td>
+                                <td><?= $test ?></td>
+                                <?= $GSTTD . $PriceTD ?>
+                            </tr>
+                <?php
+                        }
+                    } else {
+                        echo "<tr><td colspan='5'>No tests found for these test IDs.</td></tr>";
+                    }
+                } else {
+                    echo "<tr><td colspan='5'>Invalid test ID data.</td></tr>";
+                }
+                ?>
+            </tbody>
+        </table>
+
           <hr>
           <table>
               <tbody>

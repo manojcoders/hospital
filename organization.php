@@ -1,7 +1,13 @@
 <?php
 require_once("ajax/header.php");
+  $row = mysqli_fetch_assoc(
+    mysqli_query($conn, "SELECT MAX(org_id) AS lastid FROM organization")
+  );
+  $lastid = (isset($row['lastid']) ? (int)$row['lastid'] : 0) + 1;
+  
+  
+  ?>
 
-?>
 
 <style>
     .btn-group, .btn-group-vertical {
@@ -61,6 +67,7 @@ require_once("ajax/header.php");
                         <div class="row">
                             <div class="form-group col-lg-4 col-sm-12">
                                 <input type="hidden" name="org_id" id="org_id" value="">
+                                <input type="hidden" name="lastorg_id" id="lastorg_id" value="<?php echo $lastid; ?>">
                                 <label for="organization"> Organization Name<span class="text-danger">*</span> </label>
                                 <input class="form-control" name="organization_name" id="organization_name" value="" >
                             </div>
@@ -99,7 +106,10 @@ require_once("ajax/header.php");
                                 <label for="Latitude"> Latitude </label><span class="text-danger">*</span>
                                 <input type="text" class="form-control" name="latitude" id="latitude" value="">
                             </div>
-                            
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="Latitude"> Logo </label><span class="text-danger">*</span>
+                                <input type="file" class="form-control" name="logo" id="logo" accept=".jpg, .jpeg, .png" value="">
+                            </div>
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label for="address"> Address <span class="text-danger">*</span> </label>
                                 <textarea type="text" class="form-control" name="address" id="address" value="" ></textarea>
@@ -266,12 +276,12 @@ function GetOrganization() {
     });
 }
 
-// Insert And Update Data
-
-$("#FormId").submit(function() {
+$("#FormId").submit(function(event) {
     event.preventDefault();
 
+    // Step 1: Validation
     var org_id = $("#org_id").val();
+    var lastorgid = $("#lastorg_id").val();
     var organization_name = $("#organization_name").val().trim();
     var contact = $("#contact").val();
     var email = $("#email").val();
@@ -280,139 +290,143 @@ $("#FormId").submit(function() {
     var tanNumber = $("#tanNumber").val();
     var longitude = $("#longitude").val();
     var latitude = $("#latitude").val();
+    var logoFile = $("#logo")[0].files[0];
     var address = $("#address").val();
 
-    // if(! organization_name && !contact && !email && !description && !gstNumber && !tanNumber && !longitude && !latitude && !address){
-    //     swal('', 'All fields Required!','warning');
-    //     return; 
-    // }
-
-    if(! organization_name) {
-        swal('', 'Please Enter Your Organization Name!','warning');
+    if (!organization_name) {
+        swal('', 'Please Enter Your Organization Name!', 'warning');
         return;
     }
 
-    var contact = $("#contact").val();
-    if (contact == "") {
-        swal('', 'Please Enter Your Contact Number!','warning');
+    if (!contact || !contact.match('[0-9]{10}')) {
+        swal('', 'Please Enter A Valid Contact Number!', 'warning');
         return;
     }
 
-
-    if(!$('#contact').val().match('[0-9]{10}'))  {
-        swal('', 'Please Enter A Valid Contact Number!','warning');
-        return;
-    } 
-
-    var email = $("#email").val();
-    if (email == "") {
-        swal('', 'Please Enter Your Email!', 'warning');
-        return;
-    }
-
-    if(! description) {
-        swal('', 'Please Enter Your Description!','warning');
-        return;
-    }
-
-    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test($('#email').val())) {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         swal('', 'Please Enter A Valid Email!', 'warning');
         return;
     }
 
-    var gstNumber = $("#gstNumber").val();
-    if (gstNumber == "") {
-        swal('', 'Please Enter Your GST Number!', 'warning');
+    if (!description) {
+        swal('', 'Please Enter Your Description!', 'warning');
         return;
     }
 
-    var gstPattern = /^[a-zA-Z0-9]+$/;
-    var gstNumber = $('#gstNumber').val();
-
-    if (gstNumber.length < 15 || gstNumber.length > 17 || !gstPattern.test(gstNumber)) {
+    if (!gstNumber || gstNumber.length < 15 || gstNumber.length > 17 || !/^[a-zA-Z0-9]+$/.test(gstNumber)) {
         swal('', 'Please Enter A Valid GST number!', 'warning');
         return;
     }
 
-
-    var tanNumber = $("#tanNumber").val();
-    if (tanNumber == "") {
-        swal('', 'Please Enter Your TAN Number!', 'warning');
+    if (!tanNumber || tanNumber.length !== 10 || !/^[a-zA-Z0-9]+$/.test(tanNumber)) {
+        swal('', 'Please Enter A Valid TAN Number!', 'warning');
         return;
     }
 
-    var tenPattern = /^[a-zA-Z0-9]+$/;
-    var tanNumber = $('#tanNumber').val();
-    if (tanNumber.length !== 10 || !gstPattern.test(tanNumber)) {
-        swal('', 'Please Enter A Valid Tan Number!', 'warning');
+    if (!longitude) {
+        swal('', 'Please Enter Your Longitude!', 'warning');
         return;
     }
 
-    if(! longitude) {
-        swal('', 'Please Enter Your Longitude!','warning');
+    if (!latitude) {
+        swal('', 'Please Enter Your Latitude!', 'warning');
         return;
     }
 
-    if(! latitude) {
-        swal('', 'Please Enter Your Latitude!','warning');
+    if (!logoFile) {
+        swal('', 'Please Upload logo!', 'warning');
         return;
     }
 
-    if(! address) {
-        swal('', 'Please Enter Your Address!','warning');
+    if (!address) {
+        swal('', 'Please Enter Your Address!', 'warning');
         return;
     }
+
+    // Step 2: Upload logo first
+    var formData = new FormData();
+    formData.append("org_id", org_id);
+    formData.append("lastorg_id", lastorgid);
+    formData.append("logo", logoFile);
 
     $.ajax({
-        url: 'ajax/organization/AddModifyOrganization.php',
+        url: 'ajax/organization/UploadLogo.php',
         type: 'POST',
-        data: {
-            'org_id': org_id,
-            'organization_name': organization_name,
-            'contact': contact,
-            'email': email,
-            'description': description,
-            'gstNumber': gstNumber,
-            'tanNumber': tanNumber,
-            'longitude': longitude,
-            'latitude': latitude,
-            'address': address
-        },
-        success: function(data) {
-            console.log(data);
-            // $("#FormId")[0].reset();
-            if(data == 1) {
-                swal('', "\"" + organization_name + "\" Organization Record Added Successfully", 'success');
-                GetOrganization();
-                $("#org_id").val('');
-            }  else if(data == 2) {
-                swal('', " \"" + organization_name + "\" Organization Record Updated Successfully", 'success');
-                GetOrganization();
-                $("#org_id").val('');
-            } else if(data == 3) {
-                swal('', " Organization Data Already Exists!", 'warning');
-            } else if(data == 4) {
-                swal('', "Organization Name Already Exists!", 'warning');
-            }  else if(data == 5) {
-                swal('', "Contact Already Exists!", 'warning');
-            } else if(data == 6) {
-                swal('', "Email Already Exists!", 'warning');
-            } else if(data == 7) {
-                swal('', "GST Number Already Exists!", 'warning');
-            } else if(data == 8) {
-                swal('', "TAN Number Already Exists!", 'warning');
-            } else if(data == 0){
-                swal('', 'All fields Required!','warning');
-            } else {
-                console.log(data)
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function(response) {
+            let logoFileName = response.trim();
+
+            if (
+                logoFileName === "upload_error" ||
+                logoFileName === "db_error" ||
+                logoFileName === "no_id_or_file" ||
+                logoFileName === "Image Size Is Too Large" ||
+                logoFileName === "Invalid Image Extension"
+            ) {
+                swal('', 'Logo Upload Failed: ' + logoFileName, 'error');
+                return;
             }
+
+            // Step 3: Now submit the actual form with the uploaded file name
+            submitOrganizationForm(logoFileName);
         },
-        error: function(err)  {
-            console.log(err);
+        error: function(err) {
+            console.error("Logo Upload Error:", err);
+            swal('', 'Logo Upload Failed!', 'error');
         }
     });
-}) 
+
+    function submitOrganizationForm(uploadedLogo) {
+        $.ajax({
+            url: 'ajax/organization/AddModifyOrganization.php',
+            type: 'POST',
+            data: {
+                'org_id': org_id,
+                'organization_name': organization_name,
+                'contact': contact,
+                'email': email,
+                'description': description,
+                'gstNumber': gstNumber,
+                'tanNumber': tanNumber,
+                'longitude': longitude,
+                'latitude': latitude,
+                'logo': uploadedLogo,
+                'address': address
+            },
+            success: function(data) {
+                if (data == 1) {
+                    swal('', "\"" + organization_name + "\" Organization Record Added Successfully", 'success');
+                } else if (data == 2) {
+                    swal('', "\"" + organization_name + "\" Organization Record Updated Successfully", 'success');
+                } else if (data == 3) {
+                    swal('', "Organization Data Already Exists!", 'warning');
+                } else if (data == 4) {
+                    swal('', "Organization Name Already Exists!", 'warning');
+                } else if (data == 5) {
+                    swal('', "Contact Already Exists!", 'warning');
+                } else if (data == 6) {
+                    swal('', "Email Already Exists!", 'warning');
+                } else if (data == 7) {
+                    swal('', "GST Number Already Exists!", 'warning');
+                } else if (data == 8) {
+                    swal('', "TAN Number Already Exists!", 'warning');
+                } else {
+                    swal('', 'Unexpected Response: ' + data, 'error');
+                }
+
+                GetOrganization();
+                $("#org_id").val('');
+            },
+            error: function(err) {
+                console.log("Form Submit Error:", err);
+                swal('', 'Save Request Failed!', 'error');
+            }
+        });
+    }
+});
+
 
 function editOrganization(org_id, organization_name, contact, email, description, gstNumber, tanNumber, longitude, latitude, address) {
     $("#org_id").val(org_id);

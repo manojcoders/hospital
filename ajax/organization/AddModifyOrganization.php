@@ -14,6 +14,7 @@ $longitude = $_POST['longitude'];
 $latitude = $_POST['latitude'];
 $gstNumber = $_POST['gstNumber'];
 $tanNumber = $_POST['tanNumber'];
+$logo= $_POST['logo'];
 $address = $_POST['address'];
 
 
@@ -49,7 +50,7 @@ if($organization_name != "" && $contact != "" && $email != "" && $description !=
                         if ($resultByTAN > 0) {
                             $msg = 8;
                         } else {
-                            $UpdateOrganizationData = mysqli_query($conn, "UPDATE organization SET organization_name='$organization_name', contact='$contact', email='$email', description='$description', address='$address', longitude='$longitude', latitude='$latitude', gstNumber='$gstNumber', tanNumber='$tanNumber', modified_by='$SessionUserId' WHERE org_id='$org_id'") or die(mysqli_error($conn));
+                            $UpdateOrganizationData = mysqli_query($conn, "UPDATE organization SET organization_name='$organization_name', contact='$contact', email='$email', description='$description', address='$address', longitude='$longitude', latitude='$latitude', gstNumber='$gstNumber', tanNumber='$tanNumber', logo='$logo', modified_by='$SessionUserId' WHERE org_id='$org_id'") or die(mysqli_error($conn));
                             
                             if ($UpdateOrganizationData) {
                                 $msg = 2;
@@ -91,7 +92,7 @@ if($organization_name != "" && $contact != "" && $email != "" && $description !=
                         if ($resultByTAN > 0) {
                             $msg = 8;
                         } else {
-                            $InsertOrganizationData = mysqli_query($conn, "INSERT INTO organization(organization_name, contact, email, description, gstNumber, tanNumber, longitude, latitude, address, status, created_date_time, created_by, modified_by) VALUES ('$organization_name','$contact','$email','$description','$gstNumber','$tanNumber','$longitude','$latitude','$address', '1','$datetime','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
+                            $InsertOrganizationData = mysqli_query($conn, "INSERT INTO organization(organization_name, contact, email, description, gstNumber, tanNumber, longitude, latitude,logo, address, status, created_date_time, created_by, modified_by) VALUES ('$organization_name','$contact','$email','$description','$gstNumber','$tanNumber','$longitude','$latitude','$logo','$address', '1','$datetime','$SessionUserId', '$SessionUserId')") or die(mysqli_error($conn));
                             if($InsertOrganizationData) {
                                 $msg = 1;
                             }
