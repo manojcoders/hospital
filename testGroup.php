@@ -59,32 +59,43 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-6 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByTest()">
-                                    <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                                    ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
-                                    <?php
-                                    }
-                                    ?>
-                                </select>
+                           <div class="form-group col-lg-6 col-sm-12">
+                            <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-buildings-fill"></i>
+                                    </span>
+                                    <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByTest()">
+                                        <option value="">Select Organization</option>
+                                        <?php
+                                        $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                        while($ResOrganization = mysqli_fetch_object($GetOrganization)){
+                                        ?>
+                                            <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                        <?php
+                                        }
+                                        ?>
+                                    </select>
+                                </div>
                             </div>
+
                             <?php
                             }
                             ?> 
 
-                            <div class="form-group col-lg-6 col-sm-12">
+                            <div class="form-group col-lg-5 col-sm-12">
                                 <label for="test_group_name"> Package Name <span class="text-danger">*</span> </label>
-                                <input class="form-control" name="test_group_name" id="test_group_name" value=""/>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                     <i class="bi bi-box-fill"></i>
+                                    </span>
+                                    <input class="form-control" name="test_group_name" id="test_group_name" value=""/>
+                                </div>
                                 <!-- <span id="test_group_nameID"></span> -->
-                            </div>
+                            </div>
 
-                            <div class="form-group col-lg-6 col-sm-12" >
-                                <label for="test_name"> Test Name <span class="text-danger">*</span> </label>
+                            <div class="form-group col-lg-5 col-sm-12" >
+                                <label for="test_name"><i class="bi bi-prescription2"></i> Test Name <span class="text-danger">*</span> </label>
                                 <select class="form-control form-select tests" name="test_name" id="test_name" multiple>
                                     <?php
                                     if($SessionUserId == "1" && $SessionRoleId=="1"){
@@ -101,9 +112,15 @@ require_once("ajax/header.php");
                                 </select> 
                             </div>
                             <div class="form-group col-lg-6 col-sm-12">
-                                <label for="test_group_price"> Price <span class="text-danger">*</span> </label>
-                                <input class="form-control" name="test_group_price" id="test_group_price" value=""/>
+                                <label for="test_group_price">Price <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="test_group_price" id="test_group_price" value=""/>
+                                </div>
                             </div>
+
  
                         </div>
 

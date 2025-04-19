@@ -78,49 +78,8 @@ $SessionOrgId = $_SESSION['org_id'];
                             <i class="fa fa-ellipsis-v"></i>
                         </a>
                         <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" 
-                            class="dropdown-item has-icon edit-prescription"
-                            data-prescription='<?= json_encode([
-                                "prescription_id"     => $resAdminMenus->prescription_id,
-                                "organizations"       => $resAdminMenus->org_id,
-                                "patientIdName"       => $resAdminMenus->patient_name,
-                                "patientId"           => $resAdminMenus->patient_uid,
-                                "appoint_register_id" => $resAdminMenus->appoint_register_id,
-                                "age"                 => $resAdminMenus->age,
-                                "gender"              => $resAdminMenus->gender,
-                                "rx_id"               => $resAdminMenus->rx_id,
-                                "test_group_id"       => $resAdminMenus->test_group_id,
-                                "tests"               => $resAdminMenus->test_id,
-                                "medicines"           => $resAdminMenus->medicine_id,
-                                "prescriptiondate"    => $resAdminMenus->prescriptiondate,
-                                "patient_vitals"      => $resAdminMenus->patient_vitals,
-                                "finalDiagnosis"      => $resAdminMenus->finalDiagnosis,
-                                "chiefcomplaint"      => $resAdminMenus->chiefcomplaint,
-                                "pasthistory"         => $resAdminMenus->pasthistory,
-                                "reviewafter"         => $resAdminMenus->reviewafter,
-                                "reviewafterdate"     => $resAdminMenus->reviewafterdate,
-                                "bpSit_systolic"      => $resAdminMenus->bpSit_systolic,
-                                "bpSit_diastolic"     => $resAdminMenus->bpSit_diastolic,
-                                "bpStand_systolic"    => $resAdminMenus->bpStand_systolic,
-                                "bpStand_diastolic"   => $resAdminMenus->bpStand_diastolic,
-                                "weight"              => $resAdminMenus->weight,
-                                "height"              => $resAdminMenus->height,
-                                "bmi"                 => $resAdminMenus->bmi,
-                                "heart_rate"          => $resAdminMenus->heart_rate,
-                                "grbs"                => $resAdminMenus->grbs,
-                                "spO2"                => $resAdminMenus->spO2,
-                                "patient_overview"    => $resAdminMenus->patient_overview,
-                                "respiration_rate"    => $resAdminMenus->respiration_rate,
-                                "mobile_number"       => $resAdminMenus->mobile_number,
-                                "temperature"         => $resAdminMenus->temperature,
-                                "patient_overview"    => $resAdminMenus->patient_overview
-                            ]) ?>'
-                            >
-                            <i class="fa fa-edit"></i> Update
-                        </a>
-
-                            
-                            <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteP('<?=$resAdminMenus->prescription_id?>', '<?=$resAdminMenus->patientName ?>')"> <i class="fa fa-trash"></i> Delete</a>
+                        
+                        <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteP('<?=$resAdminMenus->prescription_id?>', '<?=$resAdminMenus->patientName ?>')"> <i class="fa fa-trash"></i> Delete</a>
                         </div>
                     </li>
                 </ul>

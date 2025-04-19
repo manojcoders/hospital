@@ -2,6 +2,7 @@
 require_once("ajax/header.php");
 
 ?>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
 
@@ -58,26 +59,55 @@ require_once("ajax/header.php");
                         <div class="row" id="remove">
                              <div class="form-group col-lg-4 col-sm-12 ">
                                     <label for="type"> Medicine Type <span class="text-danger" >*</span> </label>
-                                    <select class="form-control form-select " name="type[]" id="type">
-                                    </select>
+                                    <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                         <i class="bi bi-capsule"></i>
+                                        </div>
+                                      </div>
+                                        <select class="form-control form-select " name="type[]" id="type">
+                                        </select>
+                                    </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label for="medicienename"> Brand Name <span class="text-danger">*</span> </label>
-                                <input class="form-control" name="medicienename[]" id="medicienename" >
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="assets/img/brand.png" alt="unit Icon" width="17" height="17" classs = "fw-bold">
+                                        </div>
+                                    </div>
+                                        <input class="form-control" name="medicienename[]" id="medicienename" >
+                                </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label for="scientificname"> Composition Name <span class="text-danger">*</span> </label>
-                                <input class="form-control" name="scientificname[]" id="scientificname" >
+                                <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                         <i class="fas fa-capsules"></i>
+                                        </div>
+                                      </div>
+                                 <input class="form-control" name="scientificname[]" id="scientificname" >
+                                </div>
                             </div>
                             
                             <div class="form-group col-lg-4 col-sm-12">
-                                        <label for="dosage"> Unit <span class="text-danger">*</span> </label>
-                                         <input list="ice-cream-flavors" class="form-control" id="dosage" name="dosage[]">
-                                            <datalist id="ice-cream-flavors">
+                                <label for="dosage"> Unit <span class="text-danger">*</span> </label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="assets/img/unit.jpg" alt="unit Icon" width="17" height="17" classs = "fw-bold">
+                                        </div>
+                                    </div>
                                 
-                                            </datalist>
+                                   <input list="ice-cream-flavors" class="form-control" id="dosage" name="dosage[]">
+                                </div>
+                                <datalist id="ice-cream-flavors">
+                    
+                                </datalist>
                             </div>
                             <?php 
                             $SessionUserId = $_SESSION['security_id'];
@@ -86,15 +116,25 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations">
-                                </select>
+                        <div class="form-group col-lg-4 col-sm-12">
+                                <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-buildings-fill"></i>
+                                    </span>
+                                    <select class="form-control form-select" name="organizations" id="organizations">
+                                        <!-- Options will be dynamically populated -->
+                                    </select>
+                                </div>
                             </div>
-                            <div class="form-group col-lg-4  col-sm-12 w-35">
+
+                            <div class="form-group col-lg-4 col-sm-12 w-35">
                                 <label for="notes">Note</label>
-                                 <textarea class="form-control w-100"  name="notes[]" id="notes" maxlength="100" style="height: 100px"></textarea>
-                            </div>
+                                <div class="input-group">
+                                    <textarea class="form-control w-100" name="notes[]" id="notes" maxlength="100" style="height: 100px" placeholder="Enter your notes here..."></textarea>
+                                </div>
+                        </div>
+
                             <?php
                             } else{
                             ?>

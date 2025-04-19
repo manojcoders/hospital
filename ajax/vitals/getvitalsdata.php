@@ -85,26 +85,26 @@ $getVitals = mysqli_query($conn, "
                 <td> <?= $resVitals->VO2 ?? 'N/A' ?> </td>
                 <td> <?= $resVitals->Overviewofpatient ?? 'N/A' ?> </td>
                 <td class="text-center">
-                    <ul class="navbar-nav">
-                        <li class="dropdown">
-                            <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
+                    <!-- <ul class="navbar-nav">
+                        <li> -->
+                            <!-- <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
                                 <i class="fa fa-ellipsis-v"></i>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-center" style=" width:40px;">
-                                <a href="#" class="dropdown-item has-icon edit-vital"
+                            </a> -->
+                            <!-- <div class="dropdown-menu dropdown-menu-center" style=" width:40px;"> -->
+                                <a href="#" class="edit-vital"
                                 data-vital='<?= json_encode($resVitals) ?>'>
-                                <i class="fa fa-edit"></i> Update
+                                <i class="fa fa-edit"></i> 
                                 </a>
 
-                                <a class="dropdown-item has-icon delete-vital" 
+                                <a class="delete-vital text-danger" 
                                 data-deletevitalid="<?= $resVitals->vital_id ?>" 
                                 data-patientname="<?= $resVitals->patient_name ?>"  
                                 style="cursor:pointer;">
-                                <i class="fa fa-times"></i> Delete
+                                <i class="fa fa-trash"></i>
                                 </a>
-                            </div>
-                        </li>
-                    </ul>
+                            <!-- </div> -->
+                        <!-- </li> -->
+                    <!-- </ul> -->
                 </td>
             </tr>
         <?php } ?>

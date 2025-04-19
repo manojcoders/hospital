@@ -52,15 +52,25 @@ require_once("ajax/header.php");
                     <input type="hidden" name="service_id" id="service_id" value="" >
                     <div class="card-body">
                         <div class="row">
-                            <div class="form-group col-lg-4 col-sm-12">
+                        <div class="form-group col-lg-4 col-sm-12">
                                 <label >Service Name <span id="name" class="text-danger" >*</span></label>
-                                <input type="text" class="form-control" name="service_name" id="service_name" value="" >
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-briefcase-fill"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="service_name" id="service_name" value="" >
+                                </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label> Price <span class="text-danger"></span> </label>
-                                <input type="text" class="form-control" name="service_price" id="service_price" value=""  >
-                            </div>
+                                <label>Price <span class="text-danger"></span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="service_price" id="service_price" value="">
+                                </div>
+                            </div>
 
                             <div class="form-group  col-lg-4 col-sm-12 " >
                               <label for="Percent"> GST <span class="text-danger">*</span> </label>
@@ -76,20 +86,26 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                          <div class="form-group col-lg-4 col-sm-12">
+                            <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-buildings-fill"></i>
+                                </span>
                                 <select class="form-control form-select" name="organizations" id="organizations">
                                     <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                    <?php
+                                    $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                    while($ResOrganization = mysqli_fetch_object($GetOrganization)){
                                     ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
+                                        <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
                                     <?php
                                     }
                                     ?>
                                 </select>
                             </div>
+                        </div>
+
                             <?php
                             }
                             ?>

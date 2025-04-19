@@ -5,6 +5,7 @@
     $SessionRoleId = $_SESSION['role_id'];
     $SessionOrgId = $_SESSION['org_id'];
 ?>
+
 <table class="table" id="tableExport1" style="width:100%;">
     <thead class="text-center">
         <tr>
@@ -21,7 +22,7 @@
             
             <th> Name</th>
             <th>Doctors Available Date </th> 
-            <th>Time Slots</th>
+            <!-- <th>Time Slots</th> -->
             <th> Action </th>
         </tr>
     </thead>
@@ -34,6 +35,11 @@
             }
             $i = 1;
             while($resdoctor = mysqli_fetch_object($getdoctor)){
+                if($resdoctor->doctortime_type == 'Daily') {
+                    $type = 'Per-Day';
+                } else if($resdoctor->doctortime_type == 'Range') {
+                    $type = 'Range';
+                }
 
                 $doc_id=$resdoctor->doctorName_registrationNumber;
                 $qry = mysqli_query($conn, "SELECT DISTINCT * FROM doctors  WHERE status='1' AND doc_id='$doc_id'") or die(mysqli_error($conn));
@@ -47,7 +53,7 @@
         ?>
         <tr>
             <td> <?=$i++;?> </td>
-            <td> <?=$resdoctor->doctortime_type?> </td>
+            <td> <?= $type ?> </td>
             <?php
                 if($SessionUserId=="1"){
             ?>
@@ -58,32 +64,44 @@
             <td> <?=$res->doctor_name?>-<?=$res->doc_registration_number?></td>
             <td> <?=$resdoctor->available_date?> </td>
 
-            <td style="width: 100px;"> 
-                <a class="dropdown-item has-icon btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="cursor:pointer" onclick="viewdoctor(`<?=$resdoctor->doctors_time_id?>`,`<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, `<?=$resdoctor->available_date ?>`,`<?=$resdoctor->starting_Time?>`,`<?=$resdoctor->ending_Time?>`)"> Time Slot </a>
-            </td>
-            <td class="text-center">
-                <ul class="navbar-nav">
-                    <li class="dropdown">
-                        <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-left">
-                            <?php
-                            $type=$resdoctor->doctortime_type;
-                        if($type != "Range"){
-                            ?>
-                            <a href="#" class="dropdown-item has-icon" onclick='editdoctor(`<?=$resdoctor->doctors_time_id?>`,`<?=$resdoctor->doctorName_registrationNumber?>`, `<?=$resdoctor->available_date ?>`,`<?=$resdoctor->starting_Time?>`,`<?=$resdoctor->ending_Time?>`,`<?=$resdoctor->org_id?>`)'> <i class="fa fa-edit"></i> Update</a>
-                            <a class="dropdown-item has-icon" style="cursor:pointer" onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>','<?=$resmulti->multi_id?>','<?=$resdoctor->doctorName_registrationNumber?>')"> <i class="fa fa-trash"></i> Delete</a>
-                        <?php
-                        }else{
-                        ?>
-                        <a class="dropdown-item has-icon" style="cursor:pointer" onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>','<?=$resmulti->multi_id?>','<?=$resdoctor->doctorName_registrationNumber?>')"> <i class="fa fa-trash"></i> Delete</a>
-                        <?php
-                        }
-                        ?>
-                        </div>
-                    </li>
-                </ul>
+            <td style="width: 100px;">
+                <?php $type = $resdoctor->doctortime_type; ?>
+                
+                <a class="text-dark me-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="cursor:pointer;" 
+                    onclick="viewdoctor(`<?=$resdoctor->doctors_time_id?>`,
+                                        `<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, 
+                                        `<?=$resdoctor->available_date ?>`,
+                                        `<?=$resdoctor->starting_Time?>`,
+                                        `<?=$resdoctor->ending_Time?>`)">
+                    <i class="fas fa-eye"></i>
+                </a>
+
+                <?php if ($type != "Range") { ?>
+                    <a class="text-dark me-2" href="#" style="cursor:pointer;" 
+                        onclick='editdoctor(`<?=$resdoctor->doctors_time_id?>`,
+                                            `<?=$resdoctor->doctorName_registrationNumber?>`, 
+                                            `<?=$resdoctor->available_date ?>`,
+                                            `<?=$resdoctor->starting_Time?>`,
+                                            `<?=$resdoctor->ending_Time?>`,
+                                            `<?=$resdoctor->org_id?>`)'>
+                        <i class="fa fa-edit"></i>
+                    </a>
+                    <a class="text-danger" href="#" style="cursor:pointer;" 
+                        onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>',
+                                            '<?=$resmulti->multi_id?>',
+                                            '<?=$resdoctor->doctorName_registrationNumber?>')">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                <?php 
+                } else {
+                ?>
+                <a class="text-danger" href="#" style="cursor:pointer;" 
+                    onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>',
+                                        '<?=$resmulti->multi_id?>',
+                                        '<?=$resdoctor->doctorName_registrationNumber?>')">
+                    <i class="fa fa-trash"></i>
+                </a>
+                <?php } ?>
             </td>
         </tr>
         <?php } ?>

@@ -52,16 +52,30 @@ require_once("ajax/header.php");
                     <div class="card-body">
                         <div class="row">
 
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="department_name"> Department Name <span class="text-danger">*</span> </label>
-                                <input class="form-control" name="departmentName" id="departmentName" value="">
-                                <!-- <span id="departmentNameResult"></span> -->
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="departmentName">Department Name <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="material-icons">local_hospital</i>
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control" name="departmentName" id="departmentName" value=""/>
                             </div>
+                        </div>
 
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Description">  Description<span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="description" id="description" value="" >
-                            </div> 
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="description">Description <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="material-icons">description</i>
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control" name="description" id="description" value=""/>
+                            </div>
+                        </div>
+
 
                             <!-- <div class="form-group col-lg-6 col-sm-12">
                                 <label for="status">Department Status <span class="text-danger">*</span> </label>
@@ -87,20 +101,26 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations">
-                                    <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                                    ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
-                                    <?php
-                                    }
-                                    ?>
-                                </select>
+                          <div class="form-group col-lg-4 col-sm-12">
+                                <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-buildings-fill"></i>
+                                    </span>
+                                    <select class="form-control form-select" name="organizations" id="organizations">
+                                        <option value="">Select Organization</option>
+                                        <?php
+                                        $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                        while($ResOrganization = mysqli_fetch_object($GetOrganization)){
+                                        ?>
+                                            <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                        <?php
+                                        }
+                                        ?>
+                                    </select>
+                                </div>
                             </div>
+
                             <?php
                             }
                             ?>

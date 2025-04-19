@@ -19,7 +19,7 @@ $SessionOrgId = $_SESSION['org_id'];
             <th> Name</th>
             <th> From Date</th>
             <th> To date</th>
-            <th> Time Slots</th>
+            <!-- <th> Time Slots</th> -->
             <th> Action </th>
         </tr>
     </thead>
@@ -73,19 +73,36 @@ while($resmultidoctor = mysqli_fetch_object($getmultidoctor)){
         <td> <?=$res->doctor_name?>-<?=$res->doc_registration_number?></td>
         <td> <?=$resmultidoctor->from_date?> </td>
         <td> <?=$resmultidoctor->to_date?> </td>
-        <td style="width: 100px;"> <a class="dropdown-item has-icon btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop1" style="cursor:pointer" onclick="viewmultidoctor(`<?=$resmultidoctor->multi_id?>`,`<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, `<?=$resmultidoctor->from_date ?>`, `<?=$resmultidoctor->to_date ?>`,`<?=$resmulti->start_time?>`,`<?=$resmulti->end_time?>`)"> Time Slot </a></td>
-        <td class="text-center">
-            <ul class="navbar-nav">
-                <li class="dropdown">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" class="dropdown-item has-icon" onclick='editdoctorrange(`<?=$resmultidoctor->doctors_time_id ?>`,`<?=$resmultidoctor->available_date ?>`,`<?=$resmulti->multi_id ?>`,`<?=$resmultidoctor->doctorName_registrationNumber?>`,`<?=$resmultidoctor->from_date ?>`,`<?=$resmultidoctor->to_date ?>`,`<?=$resmultidoctor->selectedDays?>`,`<?=$resmulti->start_time?>`,`<?=$resmulti->end_time?>`,`<?=$resmultidoctor->org_id?>`)'><i class="fa fa-edit"></i> Update</a>
-                        <a class="dropdown-item has-icon" style="cursor:pointer" onclick="deleterange('<?=$resmultidoctor->multi_id?>','<?=$resmultidoctor->doctorName_registrationNumber?>')"> <i class="fa fa-trash"></i> Delete</a>
-                    </div>
-                </li>
-            </ul>
+        <td style="width: 100px;"> 
+            <a class="has-icon text-dark" data-bs-toggle="modal" data-bs-target="#staticBackdrop1" style="cursor:pointer" 
+                onclick="viewmultidoctor(`<?=$resmultidoctor->multi_id?>`,
+                                        `<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, 
+                                        `<?=$resmultidoctor->from_date ?>`, 
+                                        `<?=$resmultidoctor->to_date ?>`,
+                                        `<?=$resmulti->start_time?>`,
+                                        `<?=$resmulti->end_time?>`)"> 
+                <i class="fas fa-eye"></i> 
+            </a>
+
+            <a href="#" class="has-icon" style="cursor:pointer;"
+                onclick='editdoctorrange(`<?=$resmultidoctor->doctors_time_id ?>`,
+                                            `<?=$resmultidoctor->available_date ?>`,
+                                            `<?=$resmulti->multi_id ?>`,
+                                            `<?=$resmultidoctor->doctorName_registrationNumber?>`,
+                                            `<?=$resmultidoctor->from_date ?>`,
+                                            `<?=$resmultidoctor->to_date ?>`,
+                                            `<?=$resmultidoctor->selectedDays?>`,
+                                            `<?=$resmulti->start_time?>`,
+                                            `<?=$resmulti->end_time?>`,
+                                            `<?=$resmultidoctor->org_id?>`)'>
+                <i class="fa fa-edit"></i> 
+            </a>
+
+            <a class="has-icon text-danger" style="cursor:pointer" 
+                onclick="deleterange('<?=$resmultidoctor->multi_id?>',
+                                        '<?=$resmultidoctor->doctorName_registrationNumber?>')">
+                <i class="fa fa-trash"></i> 
+            </a>
         </td>
     </tr>
 <?php } ?>

@@ -49,22 +49,17 @@ if($SessionUserId == "1" && $SessionRoleId=="1"){
         <td> <?=$restaxes->sgstNumber?> </td>
         <td> <?=$restaxes->percentage?> </td>
         
-    
-        
         <td class="text-center">
-            <ul class="navbar-nav">
-                <li class="dropdown">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" class="dropdown-item has-icon" style="cursor:pointer;" onclick='edittaxes(`<?=$restaxes->tax_id?>`,`<?=$restaxes->cgstNumber?>`,`<?=$restaxes->sgstNumber?>`,`<?=$restaxes->percentage?>`,`<?=$restaxes->org_id?>`)'> 
-                        <i class="fa fa-edit"></i> Update</a>
-                        <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deletetaxes('<?=$restaxes->tax_id?>', '<?=$restaxes->cgstNumber?>')"> <i class="fa fa-trash"></i> Delete</a>
-                    </div>
-                </li>
-            </ul>
+            <a class="has-icon" style="cursor:pointer;"
+            onclick='edittaxes(`<?=$restaxes->tax_id?>`,`<?=$restaxes->cgstNumber?>`,`<?=$restaxes->sgstNumber?>`,`<?=$restaxes->percentage?>`,`<?=$restaxes->org_id?>`)'>
+                <i class="fa fa-edit"></i> 
+            </a>
+            <a class="has-icon text-danger" style="cursor:pointer;"
+            onclick="deletetaxes('<?=$restaxes->tax_id?>', '<?=$restaxes->cgstNumber?>')">
+                <i class="fa fa-trash"></i> 
+            </a>
         </td>
+
     </tr>
     <?php } ?>
 

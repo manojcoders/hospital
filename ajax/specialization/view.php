@@ -44,17 +44,14 @@ while($resAdminconsult = mysqli_fetch_object($getAdminconsult)){
         <td> <?=$resAdminconsult->specialtisname?> </td>
       
         <td class="text-center">
-            <ul class="navbar-nav">
-                <li class="dropdown">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" class="dropdown-item has-icon" onclick='edit(`<?=$resAdminconsult->specialtis_id?>`,`<?=$resAdminconsult->specialtisname ?>`,`<?=$resAdminconsult->org_id ?>`)'> <i class="fa fa-edit"></i> Update</a>
-                        <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deletespecialtis('<?=$resAdminconsult->specialtis_id?>', '<?=$resAdminconsult->specialtisname ?>')"> <i class="fa fa-trash"></i> Delete</a>
-                    </div>
-                </li>
-            </ul>
+            <a class="has-icon" style="cursor:pointer;"
+            onclick='edit(`<?=$resAdminconsult->specialtis_id?>`,`<?=$resAdminconsult->specialtisname ?>`,`<?=$resAdminconsult->org_id ?>`)'>
+                <i class="fa fa-edit"></i> 
+            </a>
+            <a class="has-icon text-danger" style="cursor:pointer;"
+            onclick="deletespecialtis('<?=$resAdminconsult->specialtis_id?>', '<?=$resAdminconsult->specialtisname ?>')">
+                <i class="fa fa-trash"></i>
+            </a>
         </td>
     </tr>
 <?php } ?>

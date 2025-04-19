@@ -64,22 +64,34 @@ require_once("ajax/header.php");
                     <div class="card-body">
                         <div class="row">
   
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="CGST Number"> CGST <span class="text-danger"></span></label>
-                                <span id="cgst"></span>
-                                <input type="text" class="form-control" name="cgstNumber" id="cgstNumber" value=""  maxlength="5" title="Please Enter Valid CGST Number" onkeyup="sum()" > 
+                        <div class="form-group col-lg-4 col-sm-12">
+                                <label for="cgstNumber">CGST <span class="text-danger"></span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="cgstNumber" id="cgstNumber" value="" maxlength="5" title="Please Enter Valid CGST Number" onkeyup="sum()" />
+                                    <div class="input-group-append">
+                                        <div class="input-group-text">%</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label for="SGST number">SGST <span class="text-danger"></span></label>
-                                <span id="sgst"></span>
-                                <input type="text" class="form-control" class="pan" name="sgstNumber" id="sgstNumber"  maxlength="5" value="" title="Please Enter Valid SGST Number" onkeyup="sum()" >
+                                <label for="sgstNumber">SGST <span class="text-danger"></span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="sgstNumber" id="sgstNumber" value="" maxlength="5" title="Please Enter Valid SGST Number" onkeyup="sum()" />
+                                    <div class="input-group-append">
+                                        <div class="input-group-text">%</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label for="percentage" class="percentage" id=>Percentage <span class="text-danger"></span></label>
-                                <span id="percen"></span>
-                                <input type="text" class="form-control" class="percentage" name="percentage" id="percentage" value="" step=".01" title="Please Enter Valid Percentage" onkeyup="sum()" disabled> 
+                                <label for="percentage">Percentage <span class="text-danger"></span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="percentage" id="percentage" value="" step=".01" title="Please Enter Valid Percentage" onkeyup="sum()" disabled />
+                                    <div class="input-group-append">
+                                        <div class="input-group-text">%</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <?php 
@@ -89,20 +101,26 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                           <div class="form-group col-lg-4 col-sm-12">
+                            <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-buildings-fill"></i>
+                                </span>
                                 <select class="form-control form-select" name="organizations" id="organizations">
                                     <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                    <?php
+                                    $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                    while($ResOrganization = mysqli_fetch_object($GetOrganization)){
                                     ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
+                                        <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
                                     <?php
                                     }
                                     ?>
                                 </select>
                             </div>
+                        </div>
+
                             <?php
                             }
                             ?> 

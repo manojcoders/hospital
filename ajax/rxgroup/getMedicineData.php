@@ -43,17 +43,8 @@ while($getAdminRx_group = mysqli_fetch_object($getAdminRx_groups)){
         ?>
         <td> <?=$getAdminRx_group->rx_group_name?> </td>
         <td class="text-center">
-            <ul class="navbar-nav">
-                <li class="dropdown">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" class="dropdown-item has-icon" onclick="editMedicine(`<?=$getAdminRx_group->rx_group_id?>`,`<?=$getAdminRx_group->rx_group_name?>`,`<?=$getAdminRx_group->org_id?>`)"><i class="fa fa-edit"></i> Update</a>
-                        <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteMedicine(`<?=$getAdminRx_group->rx_group_id?>`,`<?=$getAdminRx_group->rx_group_name?>`)"> <i class="fa fa-trash"></i> Delete</a>
-                    </div>
-                </li>
-            </ul>
+            <a class="has-icon" style="cursor:pointer;" onclick="editMedicine(`<?=$getAdminRx_group->rx_group_id?>`,`<?=$getAdminRx_group->rx_group_name?>`,`<?=$getAdminRx_group->org_id?>`)"><i class="fa fa-edit"></i> </a>
+            <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteMedicine(`<?=$getAdminRx_group->rx_group_id?>`,`<?=$getAdminRx_group->rx_group_name?>`)"> <i class="fa fa-trash"></i> </a>
         </td>
     </tr>
 <?php 

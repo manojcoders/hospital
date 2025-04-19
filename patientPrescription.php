@@ -20,6 +20,52 @@
   $Gender=$resUid->gender;
   $orgID=$resUid->org_id;
   $prescriptionData=$resUid->create_date;
+   
+
+  $patientvitalsID=$_Get['patient_vitals'];
+  
+ 
+  $app = mysqli_query($conn, "SELECT * FROM prescripition p INNER JOIN appointment_online a   ON p.appoint_register_id = a.appoint_register_id  WHERE p.patient_uid = '$patientID'") or die(mysqli_error($conn));
+  $appdata = mysqli_fetch_object($app);
+  $patientvitalsId = $appdata-> patient_vitals;
+  $BpSit = $appdata->systolic;
+  $Bpsit = $appdata->	diastolic;
+  $mobile = $appdata->mobile_number;
+  $weight = $appdata->weight;
+  $height = $appdata->height;
+  // echo"$patient_vitals";
+  // echo $weight;
+
+  $getallprescripitionData = [];
+
+  if (!empty($appdata->medicine_id)) {
+      $decodedMedicines = json_decode($appdata->medicine_id, true);
+  
+      if (is_array($decodedMedicines)) {
+          $getallprescripitionData = $decodedMedicines;
+      }
+  }
+ 
+
+foreach ($getallprescripitionData as $medicine) {
+  $id = $medicine['medicine_id'];
+  $name = $medicine['medicine_name'];
+  $type_text = $medicine['type_text'];  
+  $unit_id = $medicine['unit_id'];  
+  $unit_text = $medicine['unit_text'];
+  $duration_value = $medicine['duration_value'];
+  $duration = $medicine['duration'];
+  $notes = $medicine['notes'];
+  $timeText = $medicine['timeText'];
+  $dosageText = $medicine['dosageText'];
+  $WhenText = $medicine['WhenText'];
+
+  // echo $weight;
+  // echo"$id";
+  // echo"$name";
+}
+  
+
 
   $getAppointOnline = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_register_id='$Appointment_ID' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'") or die(mysqli_error($conn));
 
@@ -27,6 +73,7 @@
       $PatientName= $resAppoint->patient_name;
       $systolic= $resAppoint->systolic;
       $diastolic= $resAppoint->diastolic;
+      
   }
 
   $getAppointExisting = mysqli_query($conn, "SELECT * FROM appointment_existing WHERE appoint_register_id='$Appointment_ID' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'") or die(mysqli_error($conn));
@@ -97,7 +144,7 @@
         margin-top: <?= $top ?>;
         margin-bottom: <?= $bottom ?>;
       }
-
+   
 
 
       .clearfix:after {
@@ -225,6 +272,76 @@
         padding: 8px 0;
         text-align: center;
       }
+      .info-box {
+            border: 1px solid #000; 
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .col-half {
+            width: 50%;
+            padding: 5px 10px;
+            position: relative;
+        }
+        .col-half:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background-color: black; /* Continuous vertical separator */
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #02458B;
+            min-width: 100px;
+            font-size: 15px;
+        }
+        .info-value {
+            flex: 1;
+        }
+        .align-right {
+            text-align: right;
+        }
+        .vitals-container {
+            margin-top: 20px;
+        }
+        .vitals-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .vitals-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .vitals-table th, .vitals-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        .vitals-table th {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        th {
+            background-color: #ddd;
+        }
+        .border-box {
+            border: 1px solid black;
+            padding: 10px;
+            margin-bottom: 10px;
+            margin-left : -10px;
+        }
+        .section-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
     </style>
 
   </head>
@@ -245,212 +362,288 @@
         </div>
       </header>
       <main>
-        <table>
-          <thead>
-            <tr>
-              <th class="service" style="font-size: 18px;"><?= $prescriptionData; ?></th>
-              <th class="desc" style="font-size: 18px;"><?= $PatientName; ?></th>
-              <th></th>
-              <th></th>
-              <th></th>
-              <th style="font-size: 18px;"><?= $resUid->gender; ?>/<?= $resUid->age; ?></th>
-            </tr>
-            <tr>
-              <th class="service"><b>Medicine Name</b></th>
-              <th class="desc"><b>Dosage</b></th>
-              <th><b>In Take Period</b></th>
-              <th><b>Frequency</b></th>
-              <th><b>Quantity</b></th>
-              <th><b>Duration</b></th>
-            </tr>
-          </thead>
-          <tbody>
-          <?php
-
-              $id=$_GET['ItemId'];
-
-              $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
-              while($resPresMedic = mysqli_fetch_object($getPresMedicines)){
-                  
-                  $getMedicine=mysqli_query($conn,"SELECT medicine_name,scientific_name FROM medicines WHERE medicine_id='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
-                  $res1=mysqli_fetch_object($getMedicine);
-                  $medicineName=$res1->medicine_name;
-                  $scientific_name=$res1->scientific_name;
-
-                  $getFrequency= mysqli_query($conn,"SELECT freq_name FROM  frequency WHERE freq_id='$resPresMedic->frequency_ids'") or die(mysqli_error($conn));
-                  $res4=mysqli_fetch_object($getFrequency);
-                  $freq_name=$res4->freq_name;
-
-                  $getPrescription= mysqli_query($conn,"SELECT rx_id FROM  prescripition WHERE prescription_id='$resPresMedic->prescription_id'") or die(mysqli_error($conn));
-                  $resPres=mysqli_fetch_object($getPrescription);
-
-                  $getDosage= mysqli_query($conn,"SELECT dosages FROM  dosage WHERE dosage_id='$resPresMedic->dosage_id'") or die(mysqli_error($conn));
-                  $res2=mysqli_fetch_object($getDosage);
-                  $dosageName=$res2->dosages;
-
-                  $gettime_ids = $resPresMedic->intake_id; 
-
-                  $gettime_id_array = array_map('intval', explode(',', $gettime_ids));
-
-                  $gettime_id_string = "'" . implode("','", $gettime_id_array) . "'";
-
-                  $intake = "SELECT * FROM in_take_period WHERE intake_id IN ($gettime_id_string)";
-
-                  $gettime = mysqli_query($conn, $intake) or die(mysqli_error($conn));
-
-          ?>
-            <tr>
-              <td class="service">
-              <span class="medicine"><?php echo $medicineName?></span><br>
-              <span style="font-size: 11px;">(<?php echo $scientific_name ?>)</span>
-              </td>
-              <td class="desc"><?php  echo $dosageName?></td>
-              <td class="unit">
-              <?php
-                  $intake = array();
-
-                  if (mysqli_num_rows($gettime) > 0) {
-                      while ($res7 = mysqli_fetch_object($gettime)) {
-                          $intake[] = $res7->intake_name;
-                      }
-                      $doctorName_string = implode(',', $intake);
-                  } else {
-                      echo "<p>No tests found for these test IDs.</p>";
-                  }
-                      echo $doctorName_string ; 
-              ?>
-              </td>
-              <td class="qty"><?php echo $freq_name?></td>
-              <td class="total"><?= $resPresMedic->quantity?></td>
-              <td class="total"><?= $resPresMedic->duration?></td>
-            </tr>
-
-              <?php                     
-                  }
-              ?>
-
-          </tbody>
-        </table>
-
-          <?php
-              $id=$_GET['ItemId'];
-              $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
-              $resPresMedic = mysqli_fetch_object($getPresMedicines);
-                  $getPres= mysqli_query($conn,"SELECT * FROM  prescripition WHERE prescription_id='$resPresMedic->prescription_id'") or die(mysqli_error($conn));
-                  $res5=mysqli_fetch_object($getPres);
-                  $group_id=$res5->test_group_id;
-                  $testIDS=$res5->test_id;
-
-                  if($group_id !="0"){
-                      $GetTesGroupName=mysqli_query($conn, "SELECT test_group_name,test_group_price FROM test_group WHERE status='1' AND test_group_id='$group_id'") or die(mysqli_error($conn));
-                      while($getTestGroup=mysqli_fetch_object($GetTesGroupName)){
-          ?>
-                  <p><u><b>Package Name / Prices </b></u></p>
-                  <p><i><b><?php echo $getTestGroup->test_group_name ?></b> - Rs.<?php echo $getTestGroup->test_group_price ;?>/-</i></p>
-
-          <?php
-              }
-
-              $getTests=mysqli_query($conn,"SELECT * FROM  tests WHERE test_id='$testIDS'") or die(mysqli_error($conn));
-              $res6=mysqli_fetch_object($getTests);
-              $test=$res6->test_name; 
-
-              $test_id_array = array_map('intval', explode(',', $testIDS));
-
-              $test_id_string = "'" . implode("','", $test_id_array) . "'";
-
-              $query = "SELECT * FROM tests WHERE test_id IN ($test_id_string)";
-
-              $getTests = mysqli_query($conn, $query) or die(mysqli_error($conn));
-              $i = 1;
-              $firstDevTests = 0; 
-              $secondDevTests = 0;
-              $countOverall = mysqli_num_rows($getTests);
-              if ($countOverall > 0) {
-                $divCount = $countOverall/10;
-                $cls = 12;
-                if($divCount == 2) {
-                  $cls = 6;
-                } else if ($divCount > 2 && $divCount <= 3) {
-                  $cls = 4;
-                } else if ($divCount > 3) {
-                  $cls = 3;
-                }
-                
-                  echo "<div class='row' style='margin-left: 1px;'>";
+      <div class="d-flex flex-row align-items-center" style="column-gap: 20px;">
+              <div class="d-flex mt-2 align-items-center  ">
+                  <div class="form-group w-100">
+                    <label for="patient_name" class="mb-0 ms-4"><strong class="info-label">Name :</strong><?= $PatientName; ?></label>
+                  </div>
+                  <div class="form-group" style="width: 200px;">
+                    <p id="patient_name" class="mb-0"></p>
+                  </div>
+                </div>  
+              <div class="d-flex mt-2 align-items-center">
+                  <div class="form-group w-100">
+                    <label for="todaydate1" class="mb-0"><strong class="info-label">Date:</strong><?= $prescriptionData; ?></label>
+                  </div>
+                  <div class="form-group" style="width: 200px;">
+                  <p id="todaydate1" class="mb-0"></p>
+                  </div>
+                </div>
+                <div class="d-flex mt-2 align-items-center">
+                  <div class="form-group w-100">
+                    <label for="place"><strong class="info-label">Gender : </strong><?= $resUid->gender; ?></label>
+                  </div>
+                  <div class="form-group" style="width: 200px;">
+                  <p id="place" class="mb-0"></p>
                     
-                  while ($res6 = mysqli_fetch_object($getTests)) {
-                    $test = $res6->test_name;
-                    $test_price = $res6->test_price;
-                    
-                    echo "<div class='col-$cls'><p><b>$i. </b>$test.</p></div>";
-                    $i++;
-                  }
+                  </div>
+                </div>
+            </div>
+            <div class="row mt-2">
+              <div class="col-lg-12">
+                <div class="card shadow-none" style="border: none !important;">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="form-group col-lg-12">
+                        <div class="info-box">
+                          <div class="col-half">
+                            <div class="info-row">
+                                <div class="info-label"><strong>Age :</strong></div><h6><?=$resUid->age ?></h6>
+                                <div class="info-value" id="age_gender"></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label"><strong>Mobile :</strong></div><h6><?= $appdata->mobile_number;?></h6>
+                                <div class="info-value" id="mobile"></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label"><strong>Organisation :</strong></div><?= $resUid->org_id;?>
+                                <div class="info-value" id="organization"></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label"><strong>UMR No :</strong></div>
+                                <div class="info-value" id="umr_no"></div>
+                            </div>
+                          </div>
+                          <div class="col-half">
+                            <div class="info-row">
+                                <div class="info-label"><strong>Bill No :</strong></div><?= $appdata->bill_id;?>
+                                <div class="info-value" id="bill_no"></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label"><strong>Visit Dt
+                                  :</strong></div><?= $appdata->appoint_date;?>
+                                <div class="info-value" id="visit_dt"></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label"><strong>Bill Dt :</strong></div>
+                                <div class="info-value" id="bill_dt"></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label"><strong>Visit Type :</strong></div>
+                                <!-- <div class="info-value" id="visit_type">---</div> -->
+                            </div>
+                          </div>
+                        </div>     
+                        <?php if (
+                                  !empty($appdata->bpSit_systolic) ||
+                                  !empty($appdata->bpSit_diastolic) ||
+                                  !empty($appdata->bpStand_systolic) ||
+                                  !empty($appdata->bpStand_diastolic) ||
+                                  !empty($appdata->weight) ||
+                                  !empty($appdata->height) ||
+                                  !empty($appdata->grbs) ||
+                                  !empty($appdata->heart_rate) ||
+                                  !empty($appdata->spO2) ||
+                                  !empty($appdata->bmi)
+                              ) : ?>
+                                <div class="container-fluid section-title mb-1">Vitals :</div>
+                              <?php endif; ?>
+                        <div class="form-group col-lg-12">
+                          <table class="vitals-table">
+                            <thead>
+                              <tr>
+                              <?php if (!empty($appdata->bpSit_systolic) && !empty($appdata->bpSit_diastolic)) : ?>
+                                  <th>BP Sit</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->bpStand_systolic) || !empty($appdata->bpStand_diastolic)) : ?>
+                                  <th>BP Stand</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->weight)) : ?>
+                                  <th>Weight</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->height)) : ?>
+                                  <th>Height</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->grbs)) : ?>
+                                  <th>GRBS</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->heart_rate)) : ?>
+                                  <th>Heart Rate</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->spO2)) : ?>
+                                  <th>spO2</th>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->bmi)) : ?>
+                                  <th>BMI</th>
+                                <?php endif; ?>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                              <?php if (!empty($appdata->bpSit_systolic) && !empty($appdata->bpSit_diastolic)) : ?>
+                                <td><?= $appdata->bpSit_systolic;?>/<?= $appdata->bpSit_diastolic;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->bpStand_systolic) || !empty($appdata->bpStand_diastolic)) : ?>
+                                <td><?= $appdata->bpStand_systolic;?>/<?= $appdata->bpStand_diastolic;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->weight)) : ?>
+                                <td><?= $appdata->weight;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->height)) : ?>
+                                <td><?= $appdata->height;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->grbs)) : ?>
+                                <td><?= $appdata->grbs;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->heart_rate)) : ?>
+                                  <td><?= $appdata->heart_rate;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->spO2)) : ?>
+                                  <td><?= $appdata->spO2;?></td>
+                                <?php endif; ?>
+                                <?php if (!empty($appdata->bmi)) : ?>
+                                  <td><?= $appdata->bmi;?></td>
+                                <?php endif; ?>
+                              </tr>
+                            </tbody>
 
-                  echo "</div>";
-              } else {
-                  echo "<p>No tests found for these test IDs.</p>";
-              }
-              } else{
+                          </table>
+                        </div>
 
-                  $getTests=mysqli_query($conn,"SELECT * FROM  tests WHERE test_id='$testIDS'") or die(mysqli_error($conn));
-                  $res6=mysqli_fetch_object($getTests);
-                  $test=$res6->test_name;
+                              <?php if (
+                                  !empty($medicine_name) ||
+                                  !empty($type_text) ||
+                                  !empty($unit_id) ||
+                                  !empty($unit_text) ||
+                                  !empty($duration_value) ||
+                                  !empty($duration) ||
+                                  !empty($notes) ||
+                                  !empty($timeText) ||
+                                  !empty($dosageText) ||
+                                  !empty($WhenText)
+                              ) : ?>
+                                <div class="container-fluid section-title mb-1">Medicine:</div>
+                              <?php endif; ?>
+                        <div class="form-group col-lg-12">
+                          <table class="vitals-table">
+                            <thead>
+                              <tr>
+                              <?php if (!empty($medicine_name)) : ?>
+                                  <th>Medcine Name</th>
+                                <?php endif; ?>
+                                <?php if (!empty($type_text) ) : ?>
+                                  <th>Medcinie Type</th>
+                                <?php endif; ?>
+                                <?php if (!empty($unit_id)) : ?>
+                                  <th>Unit</th>
+                                  <?php if(!empty($unit_text)) : ?>
+                                    <th>Unit Text</th>    
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                                <?php if (!empty($duration_value)) : ?>
+                                  <th>Dosage</th>
+                                <?php endif; ?>
+                                <?php if (!empty($duration)) : ?>
+                                  <th>In-take-period</th>
+                                <?php endif; ?>
+                                <?php if (!empty($notes)) : ?>
+                                  <th>Time</th>
+                                <?php endif; ?>
+                                <?php if (!empty($timeText)) : ?>
+                                  <th>Duration</th>
+                                <?php endif; ?>
+                                <?php if (!empty($dosageText)) : ?>
+                                  <th>Dosage Text</th>
+                                <?php endif; ?>
+                                <?php if (!empty($WhenText)) : ?>
+                                  <th>When Text</th>
+                                <?php endif; ?>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <?php if (!empty($medicine_name)) : ?>
+                                  <td><?= $medicine_name; ?></td>
+                                <?php endif; ?>
 
-                  $test_id_array = array_map('intval', explode(',', $testIDS));
+                                <?php if (!empty($type_text)) : ?>
+                                  <td><?= $type_text; ?></td>
+                                <?php endif; ?>
 
-                  $test_id_string = "'" . implode("','", $test_id_array) . "'";
+                                <?php if (!empty($unit_id)) : ?>
+                                  <td><?= $unit_id; ?></td>
+                                <?php endif; ?>
 
-                  $query = "SELECT * FROM tests WHERE test_id IN ($test_id_string)";
+                                <?php if (!empty($unit_text)) : ?>
+                                  <td><?= $unit_text; ?></td>
+                                <?php endif; ?>
 
-                  $getTests = mysqli_query($conn, $query) or die(mysqli_error($conn));
-                  $i = 1;
-                  $firstDevTests = 0; 
-                  $secondDevTests = 0;
-          ?>
-              <p><u><b>Test Name / Prices. </b></u></p>
-          <?php
-                  if (mysqli_num_rows($getTests) > 0) {
-                      echo "<div class='row' style='margin-left: 1px;'>";
-                      echo "<div class='col-6'>";
-                      echo "<div class='row'>";
-                  
-                      while ($res6 = mysqli_fetch_object($getTests)) {
-                          $test = "$res6->test_name";
-                          $test_price = $res6->test_price;
-                          if ($firstDevTests < 5) {
-                              echo "<div class='col-6'><p><b>$i. </b>$test <b> - $test_price/-</b></p></div>";
-                          } elseif ($firstDevTests > 5) {
-                              echo "<div class='col-6'><p><b>$i. </b>$test <b> - $test_price/-</b></p></div>";
-                          }
-                          $firstDevTests++;
-                          $i++;
-                      }
+                                <?php if (!empty($duration_value)) : ?>
+                                  <td><?= $duration_value; ?></td>
+                                <?php endif; ?>
 
-                      echo "</div>";
-                      echo "</div>";
-                      echo "</div>";
-                  } else {
-                      echo "<p>No tests found for these test IDs.</p>";
-                  }
-              }
-          ?>
-        <div id="notices">
-          <?php
-            $GetNote=mysqli_query($conn, "SELECT * FROM bill_sizes WHERE status='1' AND pagetype='2' AND org_id='$resPresMedic->org_id' ORDER BY bill_size_id ASC") or die(mysqli_error($conn));
-            $resNote=mysqli_fetch_object($GetNote);
-            $Note =$resNote->note;
-            if($Note !=""){
-              $result= $Note;
-            } else{
-              $result= "";
-            }
+                                <?php if (!empty($duration)) : ?>
+                                  <td><?= $duration; ?></td>
+                                <?php endif; ?>
 
-          ?>
-        <div><b>ADVICE:</b></div>
+                                <?php if (!empty($notes)) : ?>
+                                  <td><?= $notes; ?></td>
+                                <?php endif; ?>
+
+                                <?php if (!empty($timeText)) : ?>
+                                  <td><?= $timeText; ?></td>
+                                <?php endif; ?>
+
+                                <?php if (!empty($dosageText)) : ?>
+                                  <td><?= $dosageText; ?></td>
+                                <?php endif; ?>
+
+                                <?php if (!empty($WhenText)) : ?>
+                                  <td><?= $WhenText; ?></td>
+                                <?php endif; ?>
+                              </tr>
+                            </tbody>
+
+                          </table>
+                        </div>
+                        <?php if (!empty($appdata->finalDiagnosis)) : ?>
+                          <div class="container-fluid">
+                            <p class="section-title mb-1">Final Diagnosis :</p>
+                            <div class="border-box">
+                              <div>
+                                <p><?= $appdata->finalDiagnosis; ?></p>
+                              </div>
+                            </div>
+                          </div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($appdata->chiefcomplaint)) : ?>
+                          <div class="container-fluid">
+                            <p class="section-title mb-1">Chief Complaint :</p>
+                            <div class="border-box">
+                              <div>
+                                <p><?= $appdata->chiefcomplaint; ?></p>
+                              </div>
+                            </div>
+                          </div>
+                        <?php endif; ?>
+                        <?php if (!empty($appdata->pasthistory)) : ?>
+                          <div class="container-fluid">
+                            <p class="section-title mb-1">Past History :</p>
+                            <div class="border-box">
+                              <div>
+                                <p><?= $appdata->pasthistory; ?></p>
+                              </div>
+                            </div>
+                          </div>
+                        <?php endif; ?>
+
+                   
+          
+        <!-- <div><b>ADVICE:</b></div>
         <div class="notice"><?php echo $result?></div>
       </div>
-      </main>
+      </main> -->
       <!-- <footer id="hai"></footer> -->
       <div class="row">
         <div class="col-10" ></div>

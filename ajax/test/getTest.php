@@ -46,17 +46,8 @@ while($resAdminTest = mysqli_fetch_object($getAdminTest)){
         <td> <?=$resAdminTest->test_price?> </td>
         <td> <?=$resAdminTest->test_gst?>% </td>
         <td class="text-center">
-            <ul class="navbar-nav">
-                <li class="dropdown">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" class="dropdown-item has-icon" onclick="editTest(`<?=$resAdminTest->test_id?>`, `<?=$resAdminTest->test_name?>`, `<?=$resAdminTest->test_price?>`, `<?=$resAdminTest->test_gst?>`, `<?=$resAdminTest->org_id?>`)"> <i class="fa fa-edit"></i> Update</a>
-                        <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteTest('<?=$resAdminTest->test_id?>', '<?=$resAdminTest->test_name ?>')"> <i class="fa fa-trash"></i> Delete</a>
-                    </div>
-                </li>
-            </ul>
+            <a class="has-icon" style="cursor:pointer;" onclick="editTest(`<?=$resAdminTest->test_id?>`, `<?=$resAdminTest->test_name?>`, `<?=$resAdminTest->test_price?>`, `<?=$resAdminTest->test_gst?>`, `<?=$resAdminTest->org_id?>`)"> <i class="fa fa-edit"></i> </a>
+            <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteTest('<?=$resAdminTest->test_id?>', '<?=$resAdminTest->test_name ?>')"> <i class="fa fa-trash"></i> </a>
         </td>
     </tr>
 <?php } ?>

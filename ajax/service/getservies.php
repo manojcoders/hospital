@@ -45,21 +45,10 @@ require_once("../../config/functions.php");
             <td> <?=$resAdminconsult->service_name?> </td>
             <td> <?=$resAdminconsult->price?> </td>
             <td> <?=$resAdminconsult->service_GST?> %</td>
-    
-        
 
             <td class="text-center">
-                <ul class="navbar-nav">
-                    <li class="dropdown">
-                        <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-left">
-                            <a href="#" class="dropdown-item has-icon" onclick='editservices(`<?=$resAdminconsult->service_id?>`,`<?=$resAdminconsult->service_name ?>`, `<?=$resAdminconsult->price?>`, `<?=$resAdminconsult->service_GST?>`,`<?=$resAdminconsult->org_id?>`)'> <i class="fa fa-edit"></i> Update</a>
-                            <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteservices('<?=$resAdminconsult->service_id?>', '<?=$resAdminconsult->service_name ?>')"> <i class="fa fa-trash"></i> Delete</a>
-                        </div>
-                    </li>
-                </ul>
+                <a href="#" class="has-icon" onclick='editservices(`<?=$resAdminconsult->service_id?>`,`<?=$resAdminconsult->service_name ?>`, `<?=$resAdminconsult->price?>`, `<?=$resAdminconsult->service_GST?>`,`<?=$resAdminconsult->org_id?>`)'> <i class="fa fa-edit"></i> </a>
+                <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteservices('<?=$resAdminconsult->service_id?>', '<?=$resAdminconsult->service_name ?>')"> <i class="fa fa-trash"></i> </a>
             </td>
         </tr>
     <?php } ?>

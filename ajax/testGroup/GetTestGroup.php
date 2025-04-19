@@ -60,17 +60,8 @@ require_once("../../config/functions.php");
             <td><?php echo $all_test_names;?></td>
             <td><?php echo $resAdminTestGroup->test_group_price?></td>
             <td class="text-center">
-                <ul class="navbar-nav">
-                    <li class="dropdown">
-                        <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-left">
-                            <a href="#" class="dropdown-item has-icon" onclick='editTestGroup(`<?=$resAdminTestGroup->test_group_id?>`, `<?=$resAdminTestGroup->test_group_name ?>`, `<?=$resAdminTestGroup->test_id?>`, `<?=$resAdminTestGroup->test_group_price ?>`, `<?=$resAdminTestGroup->org_id?>`)'> <i class="fa fa-edit"></i> Update</a>
-                            <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteTestGroup('<?=$resAdminTestGroup->test_group_id?>', '<?=$resAdminTestGroup->test_group_name ?>')"> <i class="fa fa-trash"></i> Delete</a>
-                        </div>
-                    </li>
-                </ul>
+                <a href="#" class="has-icon" style="cursor:pointer;" onclick='editTestGroup(`<?=$resAdminTestGroup->test_group_id?>`, `<?=$resAdminTestGroup->test_group_name ?>`, `<?=$resAdminTestGroup->test_id?>`, `<?=$resAdminTestGroup->test_group_price ?>`, `<?=$resAdminTestGroup->org_id?>`)'> <i class="fa fa-edit"></i> </a>
+                <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteTestGroup('<?=$resAdminTestGroup->test_group_id?>', '<?=$resAdminTestGroup->test_group_name ?>')"> <i class="fa fa-trash"></i> </a>
             </td>
         </tr>
         <?php } ?>

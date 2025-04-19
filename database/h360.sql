@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 14, 2025 at 02:40 PM
+-- Generation Time: Apr 19, 2025 at 02:15 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -644,8 +644,7 @@ INSERT INTO `appointment_online` (`appoint_id`, `bill_id`, `bill_date`, `appoint
 (529, 'BID000529', NULL, 'A202502010529', 'PAT0529', 'PADMAVATHI', 'Female', '', '', '', '', 0, '9703194053', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, ''),
 (530, 'BID000530', NULL, 'A202502010530', 'PAT0530', 'SRINIVAS', 'Male', '', '', '', '', 0, '7989123906', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, ''),
 (531, 'BID000531', NULL, 'A202502010531', 'PAT0531', 'VIJAY KUMAR', 'Male', '', '', '', '', 0, '9492561599', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, ''),
-(549, 'BID000532', NULL, 'A202504080001', 'PAT0532', 'Pavan Kumar', 'Male', '', '', '004', '', 22, '9635287410', 'pavan@gmail.com', '2025-04-11', 1, '16:58', '17:13', 0, '1', '1', 1, 2, 2, '2025-04-11 11:28:58', 'Cash', '0', '120', '100', '122', '110', '100', '101', '001', '003', '002', '006', '007', '005'),
-(550, 'BID000533', NULL, 'A202504140001', 'PAT0533', 'Pavan Kumar', 'Male', '', '', '1', '', 22, '9874563211', 'pavan@gmail.com', '2025-04-14', 1, '10:06', '10:21', 0, '1', '1', 1, 2, 2, '2025-04-14 03:52:11', 'Cash', '0', '1', '1', '1', '1', '1', '1', '11', '1', '1', '1', '1', '1');
+(552, 'BID000532', '2025-04-19', 'A202504190001', 'PAT0532', 'Pavan Kumar', 'Male', '', '', '1', '', 22, '7894561230', 'pavan@gmail.com', '2025-04-19', 1, '11:07', '11:22', 0, '1', '1', 1, 2, 2, '2025-04-19 10:34:57', 'Cash', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1');
 
 -- --------------------------------------------------------
 
@@ -696,6 +695,27 @@ CREATE TABLE `bill_sizes` (
 INSERT INTO `bill_sizes` (`bill_size_id`, `sizes`, `note`, `org_id`, `create_date_time`, `status`, `modify_by`, `created_by`, `pagetype`, `top`, `bottom`) VALUES
 (1, '11', '', 1, '2025-04-07 11:18:31', '1', 2, 2, 3, '', ''),
 (2, '12', '', 1, '2025-04-07 11:49:32', '1', 2, 2, 2, '', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cheifcomplaint_template`
+--
+
+CREATE TABLE `cheifcomplaint_template` (
+  `cc_id` int(11) NOT NULL,
+  `template_name` varchar(225) NOT NULL,
+  `template_data` varchar(225) NOT NULL,
+  `status` enum('0','1') NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `cheifcomplaint_template`
+--
+
+INSERT INTO `cheifcomplaint_template` (`cc_id`, `template_name`, `template_data`, `status`) VALUES
+(1, 'Test', 'Test', ''),
+(2, 'test data', 'Test data', '1');
 
 -- --------------------------------------------------------
 
@@ -786,7 +806,12 @@ INSERT INTO `doctors_time_slot` (`doctors_time_id`, `doctorName_registrationNumb
 (4, '1', '2025-04-08', 'Daily', '', '2', '2', 1, '2025-04-07 10:49:22', '1', 0),
 (5, '1', '2025-04-11', 'Daily', '', '2', '2', 1, '2025-04-11 11:28:25', '1', 0),
 (6, '1', '2025-04-14', 'Daily', '', '2', '2', 1, '2025-04-14 03:51:18', '1', 0),
-(7, '1', '2025-04-14', 'Daily', '', '2', '2', 1, '2025-04-14 12:18:06', '1', 0);
+(7, '1', '2025-04-14', 'Daily', '', '2', '2', 1, '2025-04-14 12:18:06', '1', 0),
+(8, '1', '2025-04-15', 'Daily', '', '2', '2', 1, '2025-04-15 05:01:04', '1', 0),
+(9, '1', '2025-04-16', 'Daily', '', '2', '2', 1, '2025-04-16 10:27:19', '1', 0),
+(10, '1', '2025-04-17', 'Daily', '', '2', '2', 1, '2025-04-17 09:29:15', '1', 0),
+(11, '1', '2025-04-18', 'Daily', '', '2', '2', 1, '2025-04-18 04:57:06', '1', 0),
+(12, '1', '2025-04-19', 'Daily', '', '2', '2', 1, '2025-04-19 03:53:12', '1', 0);
 
 -- --------------------------------------------------------
 
@@ -818,7 +843,12 @@ INSERT INTO `doctors_time_slot2` (`doctor_another_Time_Slot_id`, `doctors_time_i
 (5, 4, '12:08', '18:30', 2, 2, '1', '2025-04-08 06:38:08', 1, 0),
 (6, 5, '16:58', '18:00', 2, 2, '1', '2025-04-11 11:28:25', 1, 0),
 (7, 6, '09:21', '15:27', 2, 2, '1', '2025-04-14 03:51:18', 1, 0),
-(8, 7, '17:47', '20:51', 2, 2, '1', '2025-04-14 12:18:06', 1, 0);
+(8, 7, '17:47', '20:51', 2, 2, '1', '2025-04-14 12:18:06', 1, 0),
+(9, 8, '10:30', '23:30', 2, 2, '1', '2025-04-15 05:01:04', 1, 0),
+(10, 9, '15:57', '18:00', 2, 2, '1', '2025-04-16 10:27:19', 1, 0),
+(11, 10, '14:59', '18:00', 2, 2, '1', '2025-04-17 09:29:15', 1, 0),
+(12, 11, '10:26', '23:59', 2, 2, '1', '2025-04-18 04:57:06', 1, 0),
+(13, 12, '09:22', '23:00', 2, 2, '1', '2025-04-19 03:53:12', 1, 0);
 
 -- --------------------------------------------------------
 
@@ -930,6 +960,34 @@ INSERT INTO `dose` (`dose_id`, `morning`, `afternoon`, `evening`, `Status`, `cre
 (5, 1, 0, 1, '1', NULL),
 (6, 1, 1, 0, '1', NULL),
 (7, 1, 1, 1, '1', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `finaldiagnosis_template`
+--
+
+CREATE TABLE `finaldiagnosis_template` (
+  `fd_id` int(11) NOT NULL,
+  `template_name` varchar(225) NOT NULL,
+  `template_data` varchar(225) NOT NULL,
+  `status` enum('0','1') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `finaldiagnosis_template`
+--
+
+INSERT INTO `finaldiagnosis_template` (`fd_id`, `template_name`, `template_data`, `status`) VALUES
+(2, 'Test2', 'Test Data2', '1'),
+(3, 'Test1', 'Test Data 1', '1'),
+(4, 'Test3', 'Test Data3', '1'),
+(5, 'Test 6', 'Test Data 6', '1'),
+(6, 'Test 7', 'Test Data 7', ''),
+(7, 'Testing', 'Testing', '1'),
+(8, 'testinggg', 'testing', '1'),
+(9, 'Test data test', 'test data testing', '1'),
+(11, 'ok', 'ok', '');
 
 -- --------------------------------------------------------
 
@@ -1058,7 +1116,8 @@ INSERT INTO `madicine_type` (`type_id`, `type_name`, `c_d_t`, `status`) VALUES
 (2, 'Drug', '2023-09-02 10:08:53', '1'),
 (3, 'Syp', '2023-09-02 10:09:30', '1'),
 (4, 'Cap', '2023-09-02 10:09:30', '1'),
-(5, 'Inj', '2023-09-02 10:09:30', '1');
+(5, 'Inj', '2023-09-02 10:09:30', '1'),
+(11, 'Test Type', '2025-04-18 06:37:11', '1');
 
 -- --------------------------------------------------------
 
@@ -1153,7 +1212,8 @@ INSERT INTO `medicines` (`medicine_id`, `org_id`, `medicine_type`, `medicine_nam
 (66, 1, '1', 'CLOPILET - A', 'CLOPIDOGREL + ASPIRIN', '2.5MG', '', 0, '', '1', 1, 1, '2023-10-20 06:24:11'),
 (67, 1, '1', 'CLOPILET - A', 'CLOPIDOGREL + ASPIRIN', '2.5MG', '', 0, '', '1', 1, 1, '2023-10-20 06:24:11'),
 (68, 4, '1', 'CLOPILET - A', 'CLOPIDOGREL + ASPIRIN', '2.5MG', '', 0, '', '1', 6, 6, '2023-10-20 10:30:52'),
-(69, 4, '1', 'CLOPILET - B', 'CLOPIDOGREL', '2.5MG', '', 0, '', '1', 6, 6, '2023-10-20 10:31:56');
+(69, 4, '1', 'CLOPILET - B', 'CLOPIDOGREL', '2.5MG', '', 0, '', '1', 6, 6, '2023-10-20 10:31:56'),
+(75, 1, '11', 'TEST MEDICINE', 'TEST MEDICINE', 'Test Unit', '', 0, '', '1', 2, 2, '2025-04-18 06:37:11');
 
 -- --------------------------------------------------------
 
@@ -1365,7 +1425,7 @@ CREATE TABLE `organization` (
 --
 
 INSERT INTO `organization` (`org_id`, `organization_name`, `contact`, `email`, `description`, `gstNumber`, `tanNumber`, `longitude`, `latitude`, `address`, `logo`, `status`, `created_date_time`, `created_by`, `modified_by`) VALUES
-(1, 'Dr Pandas Heart Care', '8897355655', 'pandas@gmail.com', 'A single stop for complete heart care under a specialist, who has a skillset of cardiologist and a soul of physician. All your queries, problems and issues are dealt with utmost care, giving you the time you deserve.', '0', '0', 83.3041052, 17.7324576, 'Chambers 1 & 5, Sr Krishna Multispecialty Clinic, opposite Task Force Office, near A S Raja Circle, Sector 10, MVP Colony, Visakhapatnam, Andhra Pradesh 530017', '', '1', '2023-10-16 19:13:52', 1, 1),
+(1, 'Dr Pandas Heart Care', '8897355655', 'pandas@gmail.com', 'A single stop for complete heart care under a specialist, who has a skillset of cardiologist and a soul of physician. All your queries, problems and issues are dealt with utmost care, giving you the time you deserve.', '0', '0', 83.3041052, 17.7324576, 'Chambers 1 & 5, Sr Krishna Multispecialty Clinic, opposite Task Force Office, near A S Raja Circle, Sector 10, MVP Colony, Visakhapatnam, Andhra Pradesh 530017', '1.jpg', '1', '2023-10-16 19:13:52', 1, 1),
 (2, 'SV HEALTH CARE', '6302669660', 'sv@gmail.com', 'A dedicated service provider to the poor and needy who are in need of medical  help', 'SV12345678874563', 'SV12345677', 48.3, 47.3, 'GOPALAPATNAM\nVISAKHAPATNAM', '', '1', '2023-10-18 14:25:59', 1, 1),
 (3, 'Dr Jayas EXULT Aesthetic Clinic', '7095678678', 'drjayaderma@gmail.com', 'Exult Clinics were established in 2015, by Dr. M Srinivas Rao MS, M Ch -Plastic & Cosmetic Surgery, and Dr. Jayalakshmi MBBS DDVL- Dermatologist. In addition to M Ch, Dr. Srinivas has attained Diploma in AAAM (American Academy of Aesthetic Medicine) Cours', '37AAHCD4602R1Z8', 'VPND02136B', 83.3176291400227, 17.7239855337674, 'Dr Jaya’s Exult Aesthetic Clinic\n10-2-B2 Siri Puram Opp Dutt Island building lane besides Eleven Restaurant, ', '', '1', '2023-10-20 12:42:48', 1, 1),
 (4, 'userTest', '9553440369', 'hemanth13146@gmail.com', 'VulcanTechs develops and deploys B2B solutions to various customers/clients. We have a wide ranging clientele covering Schools, Hospitals, Pathology laboratories, Colleges, SMEs, Industries etc. We specialise in delivering customised solutions with quick ', '123456789123456w', 'JZCPK4491j', 17.73512, 83.3227729, 'simhachalam', '', '1', '2023-10-20 14:48:47', 1, 1);
@@ -1407,6 +1467,27 @@ INSERT INTO `pagessize` (`size_id`, `size_name`, `w_size`, `h_size`, `status`, `
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `pasthistory_template`
+--
+
+CREATE TABLE `pasthistory_template` (
+  `ph_id` int(11) NOT NULL,
+  `template_name` varchar(225) NOT NULL,
+  `template_data` varchar(225) NOT NULL,
+  `status` enum('0','1') NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `pasthistory_template`
+--
+
+INSERT INTO `pasthistory_template` (`ph_id`, `template_name`, `template_data`, `status`) VALUES
+(1, 'test', 'Test', '0'),
+(2, 'Test Past', 'Test past', '1');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `payment_method`
 --
 
@@ -1443,29 +1524,31 @@ CREATE TABLE `prescripition` (
   `gender` enum('Male','Female','Others') NOT NULL,
   `rx_id` int(11) NOT NULL,
   `test_group_id` int(11) NOT NULL,
-  `test_id` varchar(255) NOT NULL,
+  `test_id` longtext NOT NULL,
+  `medicine_id` longtext NOT NULL,
   `prescriptiondate` date DEFAULT NULL,
-  `place` varchar(250) NOT NULL,
-  `images` varchar(255) NOT NULL,
-  `Additional_Note` varchar(255) DEFAULT NULL,
   `patient_vitals` varchar(255) DEFAULT NULL,
-  `chiefcomplaint` varchar(250) NOT NULL,
-  `pasthistory` varchar(250) NOT NULL,
-  `systemicexam` varchar(250) NOT NULL,
-  `previousinvest` varchar(250) NOT NULL,
-  `review` varchar(250) NOT NULL,
-  `remarks` varchar(250) NOT NULL,
-  `transferdetails` varchar(250) NOT NULL,
+  `finalDiagnosis` longtext NOT NULL,
+  `chiefcomplaint` longtext NOT NULL,
+  `pasthistory` longtext NOT NULL,
   `reviewafter` varchar(250) NOT NULL,
   `reviewafterdate` varchar(30) NOT NULL,
-  `instructions` varchar(250) NOT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
+  `prescription_status` enum('N','R') NOT NULL DEFAULT 'N',
   `create_date_time` datetime NOT NULL DEFAULT current_timestamp(),
   `create_by` int(11) NOT NULL,
   `modify_by` int(11) NOT NULL,
   `org_id` int(11) NOT NULL,
   `create_date` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `prescripition`
+--
+
+INSERT INTO `prescripition` (`prescription_id`, `patient_name`, `appoint_register_id`, `patient_uid`, `age`, `gender`, `rx_id`, `test_group_id`, `test_id`, `medicine_id`, `prescriptiondate`, `patient_vitals`, `finalDiagnosis`, `chiefcomplaint`, `pasthistory`, `reviewafter`, `reviewafterdate`, `status`, `prescription_status`, `create_date_time`, `create_by`, `modify_by`, `org_id`, `create_date`) VALUES
+(1, 'Pavan Kumar', 'A202504190001', 'PAT0532', '22', 'Male', 0, 0, '[{\"test_id\":\"82\",\"test_name\":\"CYTOLOGY (PAP SMEAR) (LBC)\",\"instruction\":\"doing for 100\",\"doctor_price\":100,\"standard_price\":1200,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"84\",\"test_name\":\"ELECTROLYTES RANDOM URINE\",\"instruction\":\"\",\"doctor_price\":500,\"standard_price\":500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"85\",\"test_name\":\"FOLIC ACID SERUM\",\"instruction\":\"\",\"doctor_price\":1500,\"standard_price\":1500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"}]', '[{\"medicine_id\":\"1\",\"medicine_name\":\"APIGAT - (APIXABAN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"2\",\"when_id\":\"8\",\"time_id\":\"4\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-2PM-0\",\"dosageText\":\"0-1-0\",\"whenText\":\"After Food\"},{\"medicine_id\":\"6\",\"medicine_name\":\"DAPARYL - (DAPAGLIFLOZIN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"}]', '2025-04-19', 'A202504190001', 'Final diagnosis Testing', 'Chief Complaint', 'Test Past History ', '2 Weeks', '', '1', 'N', '2025-04-19 11:21:08', 2, 2, 1, '2025-04-19 05:51:08'),
+(3, 'Pavan Kumar', 'A202504190001', 'PAT0532', '22', 'Male', 0, 0, '[{\"test_id\":\"82\",\"test_name\":\"CYTOLOGY (PAP SMEAR) (LBC)\",\"instruction\":\"doing for 100\",\"doctor_price\":100,\"standard_price\":1200,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"84\",\"test_name\":\"ELECTROLYTES RANDOM URINE\",\"instruction\":\"\",\"doctor_price\":500,\"standard_price\":500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"85\",\"test_name\":\"FOLIC ACID SERUM\",\"instruction\":\"\",\"doctor_price\":1500,\"standard_price\":1500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"}]', '[{\"medicine_id\":\"1\",\"medicine_name\":\"APIGAT - (APIXABAN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"2\",\"when_id\":\"8\",\"time_id\":\"4\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-2PM-0\",\"dosageText\":\"0-1-0\",\"whenText\":\"After Food\"},{\"medicine_id\":\"6\",\"medicine_name\":\"DAPARYL - (DAPAGLIFLOZIN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"},{\"medicine_id\":\"5\",\"medicine_name\":\"DAPANORM TRIO - (DAPAGLIFLOZIN + SITAGLIPTIN + METFORMIN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"2\",\"duration\":\"Months\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"}]', '2025-04-19', 'A202504190001', 'Final diagnosis Testing', 'Chief Complaint', 'Test Past History ', '2 Weeks', '', '1', 'R', '2025-04-19 16:09:17', 2, 2, 1, '2025-04-19 10:39:17');
 
 -- --------------------------------------------------------
 
@@ -2062,7 +2145,7 @@ INSERT INTO `tests` (`test_id`, `test_name`, `test_price`, `test_gst`, `status`,
 (132, 'SERUM CREATINE', 300, '3', '0', 1, 1, '2023-10-18 16:03:20', 2),
 (133, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:44:58', 1),
 (134, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:45:34', 1),
-(135, 'Test 4', 300, '1', '1', 6, 6, '2023-10-20 15:56:10', 4);
+(141, 'NEW TEST', 100, '0', '1', 2, 2, '2025-04-18 12:07:11', 1);
 
 -- --------------------------------------------------------
 
@@ -2073,7 +2156,7 @@ INSERT INTO `tests` (`test_id`, `test_name`, `test_price`, `test_gst`, `status`,
 CREATE TABLE `test_group` (
   `test_group_id` int(11) NOT NULL,
   `test_group_name` varchar(255) NOT NULL,
-  `test_id` varchar(255) NOT NULL,
+  `test_id` longtext NOT NULL,
   `test_group_price` int(11) NOT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
   `created_by` int(11) NOT NULL,
@@ -2081,22 +2164,6 @@ CREATE TABLE `test_group` (
   `create_date_time` datetime NOT NULL,
   `org_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `test_group`
---
-
-INSERT INTO `test_group` (`test_group_id`, `test_group_name`, `test_id`, `test_group_price`, `status`, `created_by`, `modified_by`, `create_date_time`, `org_id`) VALUES
-(1, 'osteopaths', '31', 100, '0', 2, 2, '2023-10-18 15:28:30', 1),
-(2, 'CARDIO', '131,32,129', 1500, '1', 1, 1, '2023-10-18 16:06:26', 2),
-(3, 'THYROID', '130,109', 1500, '1', 1, 1, '2023-10-18 16:07:17', 2),
-(4, 'TOTAL BODY', '63,31,33,64,66,67,65,68,53,54,69,70,72,71,73,74,75,76,77,55,56,78,79,80,1,2,81,4,116,34,57,129,3,113,5,12,119,37,35,36,38,39,40,82,6,41,42,43,83,131,52,62,8,44,58,123,85,45,46,86,9,10,28,30,125,84,7,120,11,13,87,88,14,110,111,112,15,89,90,91,92', 15000, '1', 1, 1, '2023-10-18 16:24:36', 2),
-(5, 'TestGroup', '63', 100, '0', 1, 1, '2023-10-20 09:39:32', 1),
-(6, 'TOTAL BODY', '31', 100, '0', 1, 1, '2023-10-20 11:49:21', 1),
-(7, 'osteopaths', '31', 100, '0', 1, 1, '2023-10-20 11:49:50', 1),
-(8, 'osteopaths', '135', 100, '1', 6, 6, '2023-10-20 15:58:35', 4),
-(9, 'Test group 4', '135', 500, '1', 1, 1, '2023-11-04 18:26:54', 4),
-(10, 'Test1ing', '63,66,68,53,67', 2000, '1', 2, 2, '2025-02-15 11:23:36', 1);
 
 -- --------------------------------------------------------
 
@@ -2174,7 +2241,8 @@ INSERT INTO `units` (`unit_id`, `unit_name`, `status`, `create_by`, `create_date
 (21, '75/20MG', '1', 1, '2023-09-09 06:51:46', 1),
 (22, '40MG', '1', 1, '2023-09-09 06:51:46', 1),
 (23, '90MG', '1', 1, '2023-09-09 06:51:46', 1),
-(24, '40/5MG', '1', 1, '2023-09-09 06:51:46', 1);
+(24, '40/5MG', '1', 1, '2023-09-09 06:51:46', 1),
+(30, 'Test Unit', '1', 2, '2025-04-18 12:07:11', 1);
 
 -- --------------------------------------------------------
 
@@ -2289,6 +2357,12 @@ ALTER TABLE `bill_sizes`
   ADD PRIMARY KEY (`bill_size_id`);
 
 --
+-- Indexes for table `cheifcomplaint_template`
+--
+ALTER TABLE `cheifcomplaint_template`
+  ADD PRIMARY KEY (`cc_id`);
+
+--
 -- Indexes for table `department`
 --
 ALTER TABLE `department`
@@ -2329,6 +2403,12 @@ ALTER TABLE `dosageandtime`
 --
 ALTER TABLE `dose`
   ADD PRIMARY KEY (`dose_id`);
+
+--
+-- Indexes for table `finaldiagnosis_template`
+--
+ALTER TABLE `finaldiagnosis_template`
+  ADD PRIMARY KEY (`fd_id`);
 
 --
 -- Indexes for table `frequency`
@@ -2395,6 +2475,12 @@ ALTER TABLE `organization`
 --
 ALTER TABLE `pagessize`
   ADD PRIMARY KEY (`size_id`);
+
+--
+-- Indexes for table `pasthistory_template`
+--
+ALTER TABLE `pasthistory_template`
+  ADD PRIMARY KEY (`ph_id`);
 
 --
 -- Indexes for table `payment_method`
@@ -2536,7 +2622,7 @@ ALTER TABLE `appointment_existing`
 -- AUTO_INCREMENT for table `appointment_online`
 --
 ALTER TABLE `appointment_online`
-  MODIFY `appoint_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=551;
+  MODIFY `appoint_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=553;
 
 --
 -- AUTO_INCREMENT for table `bill_pages`
@@ -2549,6 +2635,12 @@ ALTER TABLE `bill_pages`
 --
 ALTER TABLE `bill_sizes`
   MODIFY `bill_size_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `cheifcomplaint_template`
+--
+ALTER TABLE `cheifcomplaint_template`
+  MODIFY `cc_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `department`
@@ -2566,13 +2658,13 @@ ALTER TABLE `doctors`
 -- AUTO_INCREMENT for table `doctors_time_slot`
 --
 ALTER TABLE `doctors_time_slot`
-  MODIFY `doctors_time_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `doctors_time_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `doctors_time_slot2`
 --
 ALTER TABLE `doctors_time_slot2`
-  MODIFY `doctor_another_Time_Slot_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `doctor_another_Time_Slot_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `dosage`
@@ -2585,6 +2677,12 @@ ALTER TABLE `dosage`
 --
 ALTER TABLE `dosageandtime`
   MODIFY `doseandtime_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+
+--
+-- AUTO_INCREMENT for table `finaldiagnosis_template`
+--
+ALTER TABLE `finaldiagnosis_template`
+  MODIFY `fd_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `frequency`
@@ -2602,13 +2700,13 @@ ALTER TABLE `in_take_period`
 -- AUTO_INCREMENT for table `madicine_type`
 --
 ALTER TABLE `madicine_type`
-  MODIFY `type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `medicines`
 --
 ALTER TABLE `medicines`
-  MODIFY `medicine_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
+  MODIFY `medicine_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
 
 --
 -- AUTO_INCREMENT for table `menus`
@@ -2647,6 +2745,12 @@ ALTER TABLE `pagessize`
   MODIFY `size_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
+-- AUTO_INCREMENT for table `pasthistory_template`
+--
+ALTER TABLE `pasthistory_template`
+  MODIFY `ph_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT for table `payment_method`
 --
 ALTER TABLE `payment_method`
@@ -2656,7 +2760,7 @@ ALTER TABLE `payment_method`
 -- AUTO_INCREMENT for table `prescripition`
 --
 ALTER TABLE `prescripition`
-  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `prescription_medicines`
@@ -2734,13 +2838,13 @@ ALTER TABLE `tb_user`
 -- AUTO_INCREMENT for table `tests`
 --
 ALTER TABLE `tests`
-  MODIFY `test_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=136;
+  MODIFY `test_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=142;
 
 --
 -- AUTO_INCREMENT for table `test_group`
 --
 ALTER TABLE `test_group`
-  MODIFY `test_group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `test_group_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `times`
@@ -2752,7 +2856,7 @@ ALTER TABLE `times`
 -- AUTO_INCREMENT for table `units`
 --
 ALTER TABLE `units`
-  MODIFY `unit_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `unit_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `users`

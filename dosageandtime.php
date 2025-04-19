@@ -54,7 +54,13 @@ require_once("ajax/header.php");
                         <div class="row">
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label >Dosage <span id="name" class="text-danger" >*</span></label>
-                                <select class="form-select" name="dosage" id="dosage" onchange="getintakeperiod(this.value);">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
+                                        </div>
+                                    </div>
+                                        <select class="form-select" name="dosage" id="dosage" onchange="getintakeperiod(this.value);">
                                     <option value="">-Select-</option>
                                     <?php
                                         $getMenus = mysqli_query($conn, "SELECT * FROM dose WHERE Status='1' ORDER BY dose_id ASC") or die(mysqli_error($conn));
@@ -64,21 +70,36 @@ require_once("ajax/header.php");
                                         <?php
                                         }
                                         ?>
-                                </select>
+                                 </select>
+                                </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label> In-take-Period <span class="text-danger">*</span> </label>
-                                <select class="form-select" name="Intake_period" id="Intake_period" onchange="gettime(this.value);">
-                                    <option value="">-Select-</option>
-                                </select>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
+                                        </div>
+                                    </div>
+                                    <select class="form-select" name="Intake_period" id="Intake_period" onchange="gettime(this.value);">
+                                        <option value="">-Select-</option>
+                                    </select>
+                                </div>
                             </div>
 
                             <div class="form-group  col-lg-4 col-sm-12 " >
                                 <label for="Percent"> Time <span class="text-danger">*</span> </label>
-                                <select class="form-select" name="time" id="time" >
-                                    <option value="">-Select-</option>
-                                </select>
+                                <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                         <i class="fas fa-clock"></i>
+                                        </div>
+                                      </div>
+                                    <select class="form-select" name="time" id="time" >
+                                        <option value="">-Select-</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -93,20 +114,26 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                        <div class="form-group col-lg-4 col-sm-12">
+                            <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-buildings-fill"></i>
+                                </span>
                                 <select class="form-control form-select" name="organizations" id="organizations">
                                     <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                    <?php
+                                    $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                    while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
                                     ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
+                                        <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
                                     <?php
                                     }
                                     ?>
                                 </select>
                             </div>
+                        </div>
+
                             <?php
                             }
                             ?>

@@ -9,6 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 <style>
     .select2 {
         width:100%!important;
@@ -89,14 +90,24 @@ $SessionOrgId = $_SESSION['org_id'];
     } */
 
     .input-wrapper {
-    display: flex;
-    align-items: center;
+        display: flex;
+        align-items: center;
     }
 
     .divider {
         margin: 0 5px;
         
     }
+    /* .bg1{
+      background: linear-gradient(skyblue,grey,black);
+    }
+    .btn-group .btn {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    .btn-group i {
+        font-size: 0.85rem;
+    } */
 
 </style>
 
@@ -177,13 +188,23 @@ $SessionOrgId = $_SESSION['org_id'];
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="Patient Name"> Name <span class="text-danger">*</span> </label>
-                                            <input type="text" class="form-control"  name="patient_name" id="patient_name"  value=""/>
+                                            <label for="patient_name">Name <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-person-fill"></i>
+                                                </span>
+                                                <input type="text" class="form-control" name="patient_name" id="patient_name" value="" />
+                                            </div>
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="mobileNumber"> Mobile Number <span class="text-danger">*</span> </label>
-                                            <input type="tel" class="form-control"  name="mobile_number" id="mobile_number"  value=""  required/>
+                                            <label for="mobile_number">Mobile Number <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-phone"></i>
+                                                </span>
+                                                <input type="tel" class="form-control" name="mobile_number" id="mobile_number" required />
+                                            </div>
                                         </div>
 
                                         <div class="form-group col-lg-1 col-sm-12">
@@ -192,23 +213,42 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
 
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="patient_gender" > Gender <span class="text-danger">*</span></label>
-                                            <br> 
-                                            <div class="">
-                                                <input type="radio" name="gender" id="male" value="Male"/> Male
-                                                <input type="radio" name="gender" id="female" value="Female" /> Female
-                                                <input type="radio" name="gender" id="other"  value="Others" /> Others 
-                                            </div>     
+                                            <label for="patient_gender">Gender <span class="text-danger">*</span></label>
+                                            <div class="selectgroup w-100 d-flex">
+                                                <label>
+                                                    <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
+                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
+                                                        <i class="bi bi-gender-male"></i>&nbsp;Male
+                                                    </span>
+                                                </label>                                        
+                                                <label>
+                                                    <input type="radio" name="gender" id="female" value="Female" class="selectgroup-input-radio" />
+                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
+                                                        <i class="bi bi-gender-female"></i>&nbsp;Female
+                                                    </span>
+                                                </label>
+                                                <label>
+                                                    <input type="radio" name="gender" id="others" value="Others" class="selectgroup-input-radio" />
+                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
+                                                        <i class="bi bi-gender-ambiguous"></i>Other
+                                                    </span>
+                                                </label>                     
+                                            </div>
                                         </div>
                                         
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="patient_email"> Email</label>
-                                            <input type="text" class="form-control"  name="patient_email" id="patient_email"  value=""/>
+                                            <label for="patient_email">Email</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-envelope-fill"></i>
+                                                </span>
+                                                <input type="email" class="form-control" name="patient_email" id="patient_email" />
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-lg-2 col-sm-12" >
-                                            <label for="patient_bp_sit" >BP<i class="fa-solid fa-wheelchair"></i>/mmHg</label>
+                                            <label for="patient_bp_sit" ><i class="material-icons fa-lg">airline_seat_recline_normal</i>BP/mmHg</label>
                                             <div class="input-wrapper">
                                                 <input type="text" class="form-control" name="bpSit_systolic" id="bpSit_systolic" value="">
                                                 <span class="divider">/</span>
@@ -216,7 +256,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                             </div>
                                         </div>
                                         <div class="form-group col-lg-2 col-sm-12" >
-                                            <label for="patient_bp_stand" >BP<i class="fa-solid fa-person"></i>/mmHg</label>
+                                            <label for="patient_bp_stand" ><i class="fa-solid fa-person"></i>BP/mmHg</label>
                                             <div class="input-wrapper">
                                                 <input type="text" class="form-control" name="bpStand_systolic" id="bpStand_systolic" value="">
                                                 <span class="divider">/</span>
@@ -298,8 +338,13 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="amount"> Amount <span class="text-danger">*</span> </label>
-                                            <input type="number" class="form-control amount"  name="amount" id="amount"  value="">
+                                            <label for="amount">Amount <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-currency-rupee"></i>
+                                                </span>
+                                                <input type="number" class="form-control amount" name="amount" id="amount" value="" />
+                                            </div>
                                         </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">

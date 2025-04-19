@@ -105,6 +105,9 @@ foreach ($investigation as &$item) {
     $doctor_price = trim($item['doctor_price'] ?? '');
     $standard_price = trim($item['standard_price'] ?? '');
     $test_status = trim($item['test_status'] ?? '');
+    $test_group_id = trim($item['test_group_id'] ?? ''); 
+    $test_group_name = trim($item['test_group_name'] ?? ''); 
+    $test_group_price = trim($item['test_group_price'] ?? '');
 
     $test_id = '';
     $test_query = "SELECT test_id FROM tests WHERE test_name = '$test_name' AND org_id = '$SessionOrgId' LIMIT 1";

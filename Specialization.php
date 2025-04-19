@@ -51,38 +51,53 @@ require_once("ajax/header.php");
                 <form method="POST" id="SpecializationFormId" action="" >
                     <input type="hidden" name="Specialization_id" id="Specialization_id" value="" >
                     <div class="card-body">
-                        <div class="row">
-                            <div class="form-group col-lg-6 col-sm-12">
-                                <label >Specializations <span  class="text-danger" >*</span></label>
-                                <input type="text" class="form-control" name="Specialization" id="Specialization" value="">
-                            </div>   
-                            <?php 
-                            $SessionUserId = $_SESSION['security_id'];
-                            $SessionRoleId = $_SESSION['role_id'];
-                            $SessionOrgId = $_SESSION['org_id'];
-
-                            if($SessionUserId == "1" && $SessionRoleId=="1"){
-
-                            ?>
-                            <div class="form-group col-lg-6 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations">
-                                    <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                                    ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
-                                    <?php
-                                    }
-                                    ?>
-                                </select>
-                            </div>
-                            <?php
-                            }
-                            ?>   
+    <div class="row">
+        <div class="form-group col-lg-6 col-sm-12">
+            <label for="Specialization">Specializations <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <div class="input-group-text">
+                        <i class="fa fa-stethoscope"></i> <!-- Stethoscope/hospital icon -->
                     </div>
-                    </div>  
+                </div>
+                <input type="text" class="form-control" name="Specialization" id="Specialization" value=""/>
+            </div>
+        </div>   
+
+        <?php 
+        $SessionUserId = $_SESSION['security_id'];
+        $SessionRoleId = $_SESSION['role_id'];
+        $SessionOrgId = $_SESSION['org_id'];
+
+        if($SessionUserId == "1" && $SessionRoleId=="1"){
+        ?>
+        <div class="form-group col-lg-6 col-sm-12">
+            <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <span class="input-group-text">
+                <i class="bi bi-buildings-fill"></i>
+                </span>
+                <select class="form-control form-select" name="organizations" id="organizations">
+                    <option value="">Select Organization</option>
+                    <?php
+                    $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                    while($ResOrganization = mysqli_fetch_object($GetOrganization)){
+                    ?>
+                        <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                    <?php
+                    }
+                    ?>
+                </select>
+            </div>
+        </div>
+
+        <?php
+        }
+        ?>   
+    </div>
+</div>
+<!-- 
+                    </div>   -->
                     <div class="card-footer text-center">
                         <button type="button" class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>
                     </div>

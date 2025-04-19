@@ -1,6 +1,7 @@
 <?php
 require_once("ajax/header.php");
 ?>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
  <style>
     .btn-group, .btn-group-vertical {
         position: relative;
@@ -56,72 +57,120 @@ require_once("ajax/header.php");
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                        <div class = row>
+
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="organizations" class="Organization">Organization <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-buildings-fill"></i>
+                                </span>
                                 <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByIdsautoincrement()">
                                     <option value="">Select Organization</option>
-                                     <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                    <?php
+                                    $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                    while($ResOrganization = mysqli_fetch_object($GetOrganization)){
                                     ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
+                                        <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
                                     <?php
                                     }
                                     ?>
                                 </select>
                             </div>
+                        </div>
+
+                        </div>
+
+
                             <?php
                             }
                             ?>   
-                        <div class="form-group col-lg-3 col-sm-12">
+                        <div class="form-group col-lg-2 col-sm-12">
                                 <label > Registration Number <span class="text-danger" id="number">*</span> </label>
                                 <input class="form-control doc_num" name="doc_num" id="doc_num"  value="" disabled>
                             </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label > Name <span class="text-danger" id="name">*</span> </label>
-                                <input class="form-control" name="doc_name" id="doc_name"  value="" >
-                            </div>
+                                <div class="form-group col-lg-3 col-sm-12">
+                                    <label for="doc_name">Name <span class="text-danger" id="name">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-person-fill"></i>
+                                        </span>
+                                        <input type="text" class="form-control" name="doc_name" id="doc_name" value="">
+                                    </div>
+                                </div>
+
 
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="menu_web_url" style="margin: 4px; margin-left: 20px;"> Gender <span class="text-danger">*</span></label>
-                                <br> 
-                                <div class="" style="margin: 5px; margin-left: 20px;">
-                                    <input  type="radio" name="gender" id="male" value="Male" /> 
-                                    <span style="margin-top: -100px;">Male</span>
-                                    <input type="radio" name="gender" id="female" value="Female"  /> Female
-                                    <input type="radio" name="gender" id="others"  value="Other"  /> Others 
+                                <label for="menu_web_url">Gender <span class="text-danger">*</span></label>
+                                <div class="selectgroup w-100 d-flex ">
+                                    <label>
+                                        <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
+                                        <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1 text-dark">
+                                            <b><i class="bi bi-gender-male"></i> Male</b>
+                                        </span>
+                                    </label>                                        
+                                    <label>
+                                        <input type="radio" name="gender" id="female" value="Female" class="selectgroup-input-radio" />
+                                        <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1 text-dark">
+                                        <b> <i class="bi bi-gender-female"></i> Female</b>
+                                        </span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="gender" id="others" value="Others" class="selectgroup-input-radio" />
+                                        <span class="selectgroup-button d-flex align-items-center justify-content-center  px-2 py-1 text-dark">
+                                        <b> <i class="bi bi-gender-ambiguous"></i> Other</b> 
+                                        </span>
+                                    </label>                     
                                 </div>
                             </div>
                             
+                          <!-- Phone Number -->
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label>Phone Number  <span class="text-danger"id="phpnenumbe">*</span> </label>
-                                <input type ="text" class="form-control " name="phonenumber" id="phonenumber">
-                           </div>
-                           <div class="form-group col-lg-3 col-sm-12">
-                                <label> Email <span class="text-danger"id="doc_Email">*</span> </label>
-                                <input type ="text" class="form-control " name="doc_email" id="doc_email">
-                           </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for=""> Departments<span class="text-danger">*</span> </label>
-                                <select  class="form-control form-select" name="departments" id="departments" value="">
-                                <option value="">Please Select Departments </option>
-                                  <?php
-                                    if($SessionUserId == "1" && $SessionRoleId=="1"){
-                                        $getMenus = mysqli_query($conn,"SELECT * FROM department WHERE status='1'ORDER BY dept_id DESC") or die(mysqli_error($conn));
-                                    } else{
-                                        $getMenus = mysqli_query($conn,"SELECT * FROM department WHERE status='1'AND org_id='$SessionOrgId' ORDER BY dept_id DESC") or die(mysqli_error($conn));
-                                    }
-                                        while ($resMenus = mysqli_fetch_object($getMenus)) {
-                                    ?>
-                                        <option value="<?=$resMenus->dept_id?>"> <?=$resMenus->departmentName?> </option>
-                                    <?php
-                                        }
-                                    ?>
-                                </select>
+                                <label for="phonenumber">Phone Number <span class="text-danger" id="phpnenumbe">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="phonenumber" id="phonenumber">
+                                </div>
                             </div>
+
+<!-- Email -->
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="doc_email">Email <span class="text-danger" id="doc_Email">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </span>
+                                    <input type="email" class="form-control" name="doc_email" id="doc_email">
+                                </div>
+                            </div>
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="departments">Departments <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                    <i class="material-icons">local_hospital</i>
+                                    </span>
+                                    <select class="form-control form-select" name="departments" id="departments">
+                                        <option value="">Please Select Departments</option>
+                                        <?php
+                                        if($SessionUserId == "1" && $SessionRoleId == "1"){
+                                            $getMenus = mysqli_query($conn,"SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC") or die(mysqli_error($conn));
+                                        } else {
+                                            $getMenus = mysqli_query($conn,"SELECT * FROM department WHERE status='1' AND org_id='$SessionOrgId' ORDER BY dept_id DESC") or die(mysqli_error($conn));
+                                        }
+                                        while ($resMenus = mysqli_fetch_object($getMenus)) {
+                                        ?>
+                                            <option value="<?=$resMenus->dept_id?>"><?=$resMenus->departmentName?></option>
+                                        <?php } ?>
+                                    </select>
+                                </div>
+                            </div>
+
                             
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="">Specialization <span class="text-danger">*</span></label>
+                                <label for=""><i class="fa fa-stethoscope"></i> Specialization <span class="text-danger">*</span></label>
                             
                                     <select  class="form-control " name="specialtis" id="specialtis" multiple>
                                     
@@ -141,7 +190,7 @@ require_once("ajax/header.php");
                             </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for=""> Services <span class="text-danger">*</span> </label>
+                                <label for=""><i class="bi bi-briefcase-fill"></i> Services <span class="text-danger">*</span> </label>
                                 <select  class="form-control form-select" name="doc_services" id="doc_services" multiple>
                                 <?php
                                 if($SessionUserId == "1" && $SessionRoleId=="1"){
@@ -159,15 +208,21 @@ require_once("ajax/header.php");
                             </div>
                           
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label> Fee  <span class="text-danger">*</span> </label>
-                                <input type ="text" class="form-control " name="price" id="price" >
+                                <label for="price">Fee <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                    <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="price" id="price" required />
+                                </div>
                             </div>
+
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label> Details  <span class="text-danger">*</span> </label>
                                 <textarea name="details" id="details" class="form-control"></textarea>
                             </div>
                             </div>
-                    </div>
+                       </div>
 
                     <div class="card-footer text-center">
                         <button class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>

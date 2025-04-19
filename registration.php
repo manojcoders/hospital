@@ -1,7 +1,7 @@
 <?php
 require_once("ajax/header.php");
 ?>
-
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 <style>
 
 .btn-group, .btn-group-vertical {
@@ -62,24 +62,53 @@ require_once("ajax/header.php");
                         <div class="form-group col-lg-4 col-sm-12">
                                 <label for="User Name"> User Name <span class="text-danger">*</span></label>
                                 <!-- <span id="lblError1"></span> -->
-                                <input type="text" class="form-control" name="admin_name" id="admin_name" value="" minlength="" maxlength="" title="Please Enter Valid User Name" > 
+                                <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                      </div>
+                                    <input type="text" class="form-control" name="admin_name" id="admin_name" value="" minlength="" maxlength="" title="Please Enter Valid User Name" > 
+                                </div>
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label for="Email">Email <span class="text-danger">*</span></label>
-                                <span id="lblError2"></span>
-                                <input type="text" class="form-control" name="email" id="email"  value="" title="Please Enter Valid Email" >
+                                <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                      </div>
+                                    <span id="lblError2"></span>
+                                    <input type="text" class="form-control" name="email" id="email"  value="" title="Please Enter Valid Email" >
+                                </div>
                             </div>
 
 
                             <div class="form-group col-lg-4 col-sm-12">
-                            <label for="Contact" class="contact">Contact <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" class="contact" name="contact" id="contact" value=""  >
+                              <label for="Contact" class="contact">Contact <span class="text-danger">*</span></label>
+                               <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class="bi bi-telephone-fill"></i>
+                                        </div>
+                                      </div>
+                                  <input type="text" class="form-control" class="contact" name="contact" id="contact" value=""  >
+                                </div>
+
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12 password-container" id="password_field" >
                             <label for="Password" class="password"> Password <span class="text-danger">*</span></label>
-                            <input type="Password" class="form-control" class="password" name="security_password" id="security_password" value="" title="Please Enter Valid password">
+                            <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                      </div>
+                              <input type="Password" class="form-control" class="password" name="security_password" id="security_password" value="" title="Please Enter Valid password">
+                            </div>
                             <div class="toggle-password">
                                 <img id="eyeIcon" class="eyeIcon" src="img/hidden.png" alt="Eye Icon">
                             </div>
@@ -87,16 +116,27 @@ require_once("ajax/header.php");
 
                             <div class="form-group col-lg-4 col-sm-12">
                             <label for="security" class="security"> Roles <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="security" id="security">
-                                </select>
+                               <div class = "input-group">
+                                      <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                      </div>
+                                   <select class="form-control form-select" name="security" id="security">
+                                   </select>
+                                </div>  
                             </div>
                             <?php 
                             if($SessionUserId == "1"){
                                 ?>
-                            <div class="form-group col-lg-4 col-sm-12">
-                            <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations">
-                                </select>
+                           <div class="form-group col-lg-4 col-sm-12">
+                                <label for="organizations">Organization <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-buildings-fill"></i></span>
+                                    <select class="form-control form-select" name="organizations" id="organizations">
+                                        <!-- Options go here -->
+                                    </select>
+                                </div>
                             </div>
                             <?php
                             }

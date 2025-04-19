@@ -16,17 +16,8 @@ while($resAdminMenus = mysqli_fetch_object($getAdminMenus)){
         <td> <?=$resAdminMenus->web_icon?> </td>
         <td> <?=getUserNameById($conn, $resAdminMenus->created_by)?> </td>
         <td class="text-center">
-            <ul class="navbar-nav">
-                <li class="dropdown">
-                    <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a href="#" class="dropdown-item has-icon" onclick='editMenus(`<?=$resAdminMenus->menu_id?>`, `<?=$resAdminMenus->menu_name ?>`, `<?=$resAdminMenus->menu_type ?>`, `<?=$resAdminMenus->menu_order ?>`, `<?=$resAdminMenus->menu_web_url ?>`, `<?=$resAdminMenus->parent_id ?>`, `<?=$resAdminMenus->web_class_name ?>`, `<?=$resAdminMenus->web_icon ?>`)'> <i class="fa fa-edit"></i> Update</a>
-                        <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteMenus('<?=$resAdminMenus->menu_id?>', '<?=$resAdminMenus->menu_name ?>')"> <i class="fa fa-trash"></i> Delete</a>
-                    </div>
-                </li>
-            </ul>
+            <a href="#" class="has-icon" onclick='editMenus(`<?=$resAdminMenus->menu_id?>`, `<?=$resAdminMenus->menu_name ?>`, `<?=$resAdminMenus->menu_type ?>`, `<?=$resAdminMenus->menu_order ?>`, `<?=$resAdminMenus->menu_web_url ?>`, `<?=$resAdminMenus->parent_id ?>`, `<?=$resAdminMenus->web_class_name ?>`, `<?=$resAdminMenus->web_icon ?>`)'> <i class="fa fa-edit"></i></a>
+            <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteMenus('<?=$resAdminMenus->menu_id?>', '<?=$resAdminMenus->menu_name ?>')"> <i class="fa fa-trash"></i></a>
         </td>
     </tr>
 <?php } ?>

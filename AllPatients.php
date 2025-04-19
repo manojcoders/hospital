@@ -50,7 +50,7 @@ require_once("ajax/header.php");
                     ?>
                     <div class="row">
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="Patient Name"> Patient Name <span class="text-danger">*</span> </label>
+                            <label for="Patient Name"><i class="bi bi-person-fill"></i> Patient Name <span class="text-danger">*</span> </label>
                             <select type="text" class="form-control form-select patient_name"  name="patient_name" id="patient_name"  placeholder="Select Patient Name" onchange="GetNameByNumber()">
                             <option value="" >Select Patient Name</option>
                             <?php
@@ -87,7 +87,7 @@ require_once("ajax/header.php");
                         </div>
 
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="mobileNumber"> Mobile <span class="text-danger">*</span> </label>
+                            <label for="mobileNumber"><i class="fas fa-phone"></i> Mobile <span class="text-danger">*</span> </label>
                             <select type="tel" class="form-control form-select mobile_number"  name="mobile_number" id="mobile_number" placeholder="Select Mobile Number" onchange="GetPatientNameAndNumberByID()">
                                 <option value="" >Select Mobile Number</option>
                                 <?php
@@ -104,7 +104,7 @@ require_once("ajax/header.php");
                         </div>
 
                         <div class="form-group col-lg-3 col-sm-12">
-                                <label for="appoint_unicode"> Patient ID <span class="text-danger">*</span> </label>
+                                <label for="appoint_unicode"><i class="bi bi-person-vcard"></i> Patient ID <span class="text-danger">*</span> </label>
                                 <select type="text" class="form-control form-select appoint_unicode"  name="appoint_unicode" id="appoint_unicode" onchange="GetNameAndNumberAndIDByID()">
                                     <option value="" >Select Patient ID</option>
                                     <?php
@@ -121,7 +121,7 @@ require_once("ajax/header.php");
                         </div>
                         
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="appoint_unicode"> Appointment ID <span class="text-danger">*</span> </label>
+                            <label for="appoint_unicode"><i class="bi bi-postcard-fill"></i> Appointment ID <span class="text-danger">*</span> </label>
                             <select type="text" class="form-control form-select appoint_register_id"  name="appoint_register_id" id="appoint_register_id">
                                 <option value="" >Select Appointment ID</option>
                                 <?php
@@ -138,7 +138,7 @@ require_once("ajax/header.php");
                         </div>
 
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="appoint_unicode"> Organization <span class="text-danger">*</span> </label>
+                            <label for="appoint_unicode"><i class="bi bi-buildings-fill"></i> Organization <span class="text-danger">*</span> </label>
                             <select type="text" class="form-control form-select Organization_id"  name="Organization_id" id="Organization_id">
                                 <option value="" >Select Organization</option>
                                 <?php
@@ -164,7 +164,7 @@ require_once("ajax/header.php");
                     ?>
                     <div class="row">
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="Patient Name"> Patient Name <span class="text-danger">*</span> </label>
+                            <label for="Patient Name"><i class="bi bi-person-fill"></i> Patient Name <span class="text-danger">*</span> </label>
                             <select type="text" class="form-control form-select patient_name"  name="patient_name" id="patient_name"  placeholder="Select Patient Name" onchange="GetNameByNumber()">
                             <option value="" >Select Patient Name</option>
                             <?php
@@ -201,7 +201,7 @@ require_once("ajax/header.php");
                         </div>
 
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="mobileNumber"> Mobile <span class="text-danger">*</span> </label>
+                            <label for="mobileNumber"><i class="fas fa-phone"></i> Mobile <span class="text-danger">*</span> </label>
                             <select type="tel" class="form-control form-select mobile_number"  name="mobile_number" id="mobile_number" placeholder="Select Mobile Number" onchange="GetPatientNameAndNumberByID()">
                                 <option value="" >Select Mobile Number</option>
                                 <?php
@@ -218,7 +218,7 @@ require_once("ajax/header.php");
                         </div>
 
                         <div class="form-group col-lg-3 col-sm-12">
-                                <label for="appoint_unicode"> Patient ID <span class="text-danger">*</span> </label>
+                                <label for="appoint_unicode"><i class="bi bi-person-vcard"></i> Patient ID <span class="text-danger">*</span> </label>
                                 <select type="text" class="form-control form-select appoint_unicode"  name="appoint_unicode" id="appoint_unicode" onchange="GetNameAndNumberAndIDByID()">
                                     <option value="" >Select Patient ID</option>
                                     <?php
@@ -235,7 +235,7 @@ require_once("ajax/header.php");
                         </div>
                         
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="appoint_unicode"> Appointment ID <span class="text-danger">*</span> </label>
+                            <label for="appoint_unicode"><i class="bi bi-postcard-fill"></i> Appointment ID <span class="text-danger">*</span> </label>
                             <select type="text" class="form-control form-select appoint_register_id"  name="appoint_register_id" id="appoint_register_id">
                                 <option value="" >Select Appointment ID</option>
                                 <?php
