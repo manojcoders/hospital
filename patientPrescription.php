@@ -541,7 +541,7 @@
                                     if (!empty($first['unit_text'])) echo "<th>Unit Text</th>";
                                     if (!empty($first['duration_value'])) echo "<th>Dosage</th>";
                                     if (!empty($first['duration'])) echo "<th>In-take-period</th>";
-                                    if (!empty($first['notes'])) echo "<th>Time</th>";
+                                    if (!empty($first['notes'])) echo "<th>When Text</th>";
                                     if (!empty($first['timeText'])) echo "<th>Duration</th>";
                                     // if (!empty($first['dosageText'])) echo "<th>Dosage Text</th>";
                                     // if (!empty($first['WhenText'])) echo "<th>When Text</th>";
