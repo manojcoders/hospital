@@ -3,6 +3,8 @@ require_once("ajax/header.php");
 
 ?>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
 .btn-group, .btn-group-vertical {
@@ -13,6 +15,9 @@ require_once("ajax/header.php");
     display: inline-flex;
     vertical-align: middle;
     margin-top: 20px;
+}
+.med, .invest{
+    display : none;
 }
 
 </style>
@@ -84,7 +89,124 @@ require_once("ajax/header.php");
                                     <a href="javascript:void(0)" class="add-more-form float-end btn btn-primary" id="addbtn_id"><i class=" fas fa-plus"></i>
                                     </a>
                                 </div>
-                        <div class="adding-new-record card-body">
+                                <div class="adding-new-record card-body">
+                                <hr>
+                                <h6 class="text-dark">Medication</h6>
+                                <div class="row mt-lg-3 mt-sm-3">
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="medicineName">Medicine Name <span class="text-danger med">*</span></label>
+                                        <div class = "input-group">
+                                            <div class= "input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="bi bi-capsule"></i>
+                                                </div>
+                                            </div>
+                                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName[]" oninput="this.value = this.value.toUpperCase();">
+                                                <datalist id="drugNameDatalist">
+                                                    <option value="">
+                                                </datalist>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="medicineType">Medicine Type <span class="text-danger med">*</span></label>
+                                        <div class = "input-group">
+                                            <div class= "input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fas fa-capsules"></i>
+                                                </div>
+                                            </div>
+                                            <input list="medicineTypeDatalist"  class="form-control medicinetype" name="medicineType[]" id="medicineType">
+                                                <datalist id="medicineTypeDatalist">
+                                                    <option value="">
+                                                </datalist>
+                                            <div id="typeDropdown" class="form-control dropdown-menu" type="hidden"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="unit"> Unit  <span class="text-danger med">*</span> </label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17" classs = "fw-bold">
+                                                </div>
+                                            </div>
+                                            <input list="unitDatalist" class="form-control unit" id="unit" name="unit[]">
+                                            <datalist id="unitDatalist">
+                                                <option value="">
+                                            </datalist>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="dosage"> Dosage <span class="text-danger med">*</span> </label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
+                                                </div>
+                                            </div>
+                                            <select class="form-control form-select dosage" name="dosage[]" id="dosage" onchange="handleDosageChange(this.value,'')">
+                                                <option value="">Select Dosage</option>
+                                            
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-4 col-sm-12 ">
+                                        <label for="when"> In-take-period <span class="text-danger med">*</span> </label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
+                                                </div>
+                                            </div>
+                                            <select class="form-control form-select" name="when[]" id="when">
+                                                <option value=""> Select In-take-period </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="time"> Time <span class="text-danger med">*</span> </label>
+                                        <div class = "input-group">
+                                            <div class= "input-group-prepend">
+                                                <div class="input-group-text">
+                                                <i class="fas fa-clock"></i>
+                                                </div>
+                                            </div>
+                                            <select class="form-control form-select" name="time[]" id="time">
+                                                <option value="">Select Time</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="dosage"> Duration <span class="text-danger med">*</span> </label>
+                                        <div class = "input-group">
+                                            <div class= "input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="material-icons">date_range</i>
+                                                </div>
+                                            </div>
+                                            <input type="text" class="form-control " name="duration_value[]" id="duration_value"  value="" >
+                                            <select class="form-control" name="duration[]" id="duration">
+                                                <option value="Days">Days</option>
+                                                <option value="Weeks">Weeks</option>
+                                                <option value="Months">Months</option>
+                                                <option value="Till Further Advice">Till Further Advice</option>
+                                            </select>
+                                            
+                                        </div>
+                                </div>
+                                <div class="form-group col-lg-9  col-sm-12 w-35">
+                                        <label for="notes">Notes</label><span class="text-danger"></span>
+                                        <textarea class="form-control w-100"  name="notes[]"  id="notes" value=""></textarea>
+                                    </div>
+                            </div>
+                        <!-- <div class="adding-new-record card-body">
                             <div class="row ">
                                 <div class="form-group col-lg-6 col-sm-12">
                                     <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>
@@ -120,7 +242,7 @@ require_once("ajax/header.php");
                                     <label for="time"> Time <span class="text-danger">*</span> </label>
                                     <select class="form-control form-select time" name="time[]" id="time" >
                                     </select>
-                                </div>-->
+                                </div>
                                 <div class="form-group col-lg-3 col-sm-12">
                                     <label for="frequency">  Frequency <span class="text-danger">*</span> </label>
                                     <select class="form-control form-select frequency"  name="frequency[]" id="frequency" >
@@ -133,13 +255,13 @@ require_once("ajax/header.php");
                                 <div class="form-group col-lg-3 col-sm-12">
                                     <label for="quantity"> Quantity <span class="text-danger">*</span> </label>
                                     <input class="form-control" name="quantity[]" id="quantity" value="">
-                                </div>
+                                </div> 
                                 <div class="form-group col-lg-9  col-sm-12 w-35">
                                     <label for="notes">Notes</label><span class="text-danger"></span>
                                     <textarea class="form-control w-100"  name="notes[]"  id="notes" value=""></textarea>
                                 </div>
                             </div>
-                        </div>
+                        </div>-->
 
                         </div>
                             <div class="card-footer text-center">
@@ -180,24 +302,55 @@ var NewInputsCount = 1;
 $("document").ready(function() {
     $('.medicine').select2();
     $('.type').select2();
-    $('.unit').select2();
-    $('.dosage').select2();
+    // $('.unit').select2();
+    // $('.dosage').select2();
     //$('.time').select2();
     $('.frequency').select2();
     getRxGroup();
-    getMedicine('');
+    getMedichines('');
     getMedicineType('');
-    getMedicineUnit('');
+    getUnit('');
     getDosages('');
-    //getInTake('');
-    //getTimes('');
-    getFrequency('');
-    getDuration('');
-    getQuantity('');
-    getNote('');
-    durartin();
+    getInTakePeriod('');
     quantity();
+    getNote('');
+    
+
+    $('#drugName').on('input', toggleMedSpans);
+    $('#investigation').on('input', toggleTestSpans);
+
+    toggleMedSpans();
+    toggleTestSpans();
 });
+
+function toggleMedSpans() {
+      var drugName = $('#drugName').val().trim();
+      if (drugName === '') {
+        $('.med').hide();
+      } else {
+        $('.med').show();
+      }
+    }
+    function toggleTestSpans() {
+      var drugName = $('#investigation').val().trim();
+      if (drugName === '') {
+        $('.invest').hide();
+      } else {
+        $('.invest').show();
+      }
+    }
+
+    $(document).on('change', '#duration', function() {
+        if(($('#duration').val()) == 'Till Further Advice'){
+            $('#duration_value').val('0');
+        }
+    });
+
+    $(document).on('input', '#duration_value', function() {
+        if(($('#duration').val()) == 'Till Further Advice'){
+            $('#duration_value').val('0');
+        }
+    });
 
 //   // Add event listener to the input field
 //   $('#rx_group_name').on('blur', function() {
@@ -321,221 +474,232 @@ $(document).on('change', '.dosage', function() {
     });
 });
 // Changes
-
-// medicine getting
-function getMedicine(id, value=null) { 
-    var org_id = $("#organizations").val();
-    $.ajax({
-        url: 'ajax/rxgroup/getMedicine.php',
-        type: 'post',
-        data: {
-            'org_id': org_id
-        },
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value=""> Select Medicine Name</option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.medicine_id + '"> ' + val.medicine_name + '-( ' + val.scientific_name + ') </option>';
-            });
-            $("#medicine" + id).html(optionData);
-            if(value) {
-                $("#medicine" + id).val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
-
-// medicine type
-function getMedicineType(id, value=null) {
-    $.ajax({
-        url: 'ajax/rxgroup/getMedicineType.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value=""> Select Medicine Type </option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.type_id + '"> ' + val.type_name + ' </option>';
-            });
-            $("#type" + id).html(optionData);
-            if(value) {
-                $("#type" + id).val(value).trigger('change');;
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
-
-// get unit getting data
-function getMedicineUnit(id, value=null) {
-    $.ajax({
-        url: 'ajax/rxgroup/getMedicineUnit.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value=""> Select Medicine Unit </option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.unit_id + '"> ' + val.unit_name + ' </option>';
-            });
-            $("#unit" + id).html(optionData);
-            if(value) {
-                $("#unit" + id).val(value).trigger('change');
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
+function handleDosageChange(doseId, id) {
+    if (doseId !== "") {
+        getTimeForDose(doseId, id);
+    } else {
+        $("#time" + id).html('<option value="">Select Time</option>');
+    }
 }
 
 
-// get dosages
-function getDosages(id, value=null) {
-    $.ajax({
-        url: 'ajax/rxgroup/getdosage.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value=""> Select Dosage </option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.doseandtime_id + '"> ' + val.dose_schedule + ' </option>';
-            });
-            $("#dosage" + id).html(optionData);
-            console.log(data);
-            if(value) {
-                $("#dosage" + id).val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+var medicineList = [];
 
-// in Take
-function getInTake(id, values = null) {
-    $.ajax({
-        url: 'ajax/rxgroup/getInTake.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.intake_id + '"> ' + val.intake_name + ' </option>';
-            });
-            $("#when" + id).html(optionData);
-            if(values) {
-                values = values.split(',')
-                $("#when" + id).val(values);
-            }
-            var Timing = new Choices('#when' + id, {
-                removeItemButton: true,
-            }); 
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+    // get medicine name
+    function getMedichines(id, value) {
+        // var id = '';
+        var org_id = $("#organizations").val();
+        $.ajax({
+            url: 'ajax/Wprescripation/getMedichines.php',
+            type: 'post',
+            data: {
+                'org_id': org_id
+            },
+            dataType: 'json',
+            success: function(data) {
+                // console.log(data);
+                var optionData = '';
+                $.each(data, function(index, val) {
+                    var displayName = val.medicine_name + ' - (' + val.scientific_name + ')';
 
-// get times
-function getTimes(id, value=null) { 
-    $.ajax({
-        url: 'ajax/rxgroup/getTimes.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value=""> Select Times </option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.time_id + '"> ' + val.time + ' </option>';
-            });
-            $("#time" + id).html(optionData);
-            // console.log(data);
-            if(value) {
-                $("#time" + id).val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+                    medicineList.push({
+                        medicine_id: val.medicine_id, 
+                        name: displayName
+                    });
 
-// get Frequency
-function getFrequency(id, value=null) {
-    $.ajax({
-        url: 'ajax/rxgroup/getFrequency.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value=""> Select frequency </option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.freq_id + '"> ' + val.freq_name + ' </option>';
-            });
-            $("#frequency" + id).html(optionData);
-            if(value) {
-                $("#frequency" + id).val(value).trigger('change');
+                    optionData += '<option value="' + displayName + '"></option>';
+                });
+
+                var $datalist = $("#drugName" + id);
+                if ($datalist.length === 0) {
+                    console.log("No element found matching the selector");
+                } else {
+                    $datalist.html(optionData);
+                    $("#drugNameDatalist"+ id).html(optionData);
+                }
+
+                if (value) {
+                    $("#drugName" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
             }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+        });
+    }
+
+    // Global array to store medicine types
+    var medicineTypeList = [];
+
+    // Function to fetch and populate medicine types
+    function getMedicineType(id, value) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getMedicineType.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                medicineTypeList = []; 
+                var optionData = '';
+                $.each(data, function(index, val) {
+                    medicineTypeList.push({
+                        type_id: val.type_id,
+                        type_name: val.type_name
+                    });
+                    optionData += '<option value="' + val.type_name + '">';
+                });
+
+                
+                $("#medicineType" + id).html(optionData);
+                $("#medicineTypeDatalist" + id).html(optionData);
+
+                if (value) {
+                    $("#medicineType" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log("Error fetching medicine types:", err);
+            }
+        });
+    }
+
+    var unitList = [];
+
+    // get unit 
+    function getUnit(id, value) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getUnit.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                unitList = [];
+                var optionData = '';
+                $.each(data, function(key, val) {
+                    unitList.push({
+                        unit_id: val.unit_id,
+                        unit_name: val.unit_name
+                    });
+                    optionData += '<option value="' + val.unit_name + '">';
+                });
+                $("#unit" + id + ", #unitDatalist" + id + "").html(optionData);
+                if (value) {
+                    $("#unit" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
 
 
-// get Duration
-function getDuration(id, value=null) { 
-    $.ajax({
-        url: 'ajax/rxgroup/getDuration.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            console.log(data);
-            var optionData = '';
-            $.each(data, function(key, val) {
-                optionData += '' + val.duration + '';
-            });
-            $("#duration" + id).html(optionData);
-            if(value) {
-                $("#duration" + id).val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+    function getDosages(id, value) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getDosages.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '<option value="">Select Dosages</option>';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.dosage_id + '">' + val.dosages + '</option>';
+                });
 
-// get quantity
-function getQuantity(id, value=null) { 
-    $.ajax({
-        url: 'ajax/rxgroup/getQuantity.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            console.log(data);
-            var optionData = '';
-            $.each(data, function(key, val) {
-                optionData += '' + val.quantity + '';
-            });
-            $("#quantity" + id).html(optionData);
-            if(value) {
-                $("#quantity" + id).val(value);
+                // Update both main and modal select elements
+                $("#dosage" + id).html(optionData);
+                $("#edit_dosage").html(optionData);
+
+                if (value) {
+                    $("#dosage" + id).val(value);
+                    $("#edit_dosage").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
             }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+        });
+    }
+   
+
+        
+    function getInTakePeriod(id, value) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getInTakePeriod.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '<option value="">Select Intake Period</option>';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.intake_id + '">' + val.intake_name + '</option>';
+                });
+
+                // Update both main and modal select elements
+                $("#when" + id).html(optionData);
+                $("#edit_when").html(optionData);
+
+                if (value) {
+                    $("#when" + id).val(value);
+                    $("#edit_when").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+
+    function getTimeForDose(doseId, id,value) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#time" + id).html(timeOptions).trigger('change');
+                if (value) {
+                    $("#time" + id).val(value);
+                    $("#edit_time").val(value);
+                }
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
+
+
+    function getmodalTimeForDose(doseId) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#edit_time").html(timeOptions);
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
 
 // get note
-function getNote(id, value=null) { 
+function getNote(id, value) { 
     $.ajax({
         url: 'ajax/rxgroup/getNote.php',
         type: 'get',
@@ -557,247 +721,205 @@ function getNote(id, value=null) {
     });
 }
 
-$("#FormId").submit(function() {
+function getDuration(id, value) { 
+    $.ajax({
+        url: 'ajax/rxgroup/getDuration.php',
+        type: 'get',
+        dataType: 'json',
+        success: function(data) {
+            console.log(data);
+
+            // Populate duration select if needed (currently not done here)
+
+            if (value) {
+                // Split the value: e.g., "5 Days" → ["5", "Days"]
+                console.log(value);
+                let parts = value.trim().split(" ");
+                let durationVal = parts[0]; // "5"
+                console.log(durationVal);
+                let durationUnit = parts.slice(1).join(" "); // "Days" or "Till Further Advice"
+
+                $("#duration_value"+ id).val(durationVal);
+                $("#duration"+ id).val(durationUnit);
+            }
+        },
+        error: function(err) {
+            console.log(err);
+        }
+    });
+}
+
+
+$("#FormId").submit(function(event) {
     event.preventDefault();
 
-    var duration_array=[];
-    var quantity_array=[];
-    var notes_array=[];
+    var duration_array = [];
+    var quantity_array = [];
+    var notes_array = [];
     var rx_group_id = $("#rx_group_id").val();  
     var rx_group_name = $("#rx_group_name").val().trim();
     var organizations = $("#organizations").val(); 
 
-    
-
     var medicine = [];
-    $("select[name='medicine[]']").each(function() {
-        medicine.push($(this).val());
+    $("input[name='drugName[]']").each(function() {
+        medicine.push($(this).val().trim());
     });
 
     var type = [];
-    $("select[name='type[]']").each(function() {
-        type.push($(this).val());
+    $("input[name='medicineType[]']").each(function() {
+        type.push($(this).val().trim());
     });
 
     var unit = [];
-    $("select[name='unit[]']").each(function() {
-        unit.push($(this).val());
+    $("input[name='unit[]']").each(function() {
+        unit.push($(this).val().trim());
     });
 
     var dosage = [];
     $("select[name='dosage[]']").each(function() {
-        dosage.push($(this).val());
+        dosage.push($(this).val().trim());
     });
 
-    /*var when = [];
-    $("select[name='when[]']").each(function() {
-        when.push($(this).val());
+    var when = [];
+    $("select[name='when[]']").each(function(index) {
+        var val = $(this).val()?.trim();
+        console.log(`when[${index}] = ${val}`);
+        when.push(val);
     });
 
     var time = [];
     $("select[name='time[]']").each(function() {
-        time.push($(this).val());
-    });*/
+        time.push($(this).val().trim());
+    });
 
-    var frequency = [];
-    $("select[name='frequency[]']").each(function() {
-        frequency.push($(this).val());
+    var duration_input = [];
+    $("select[name='duration[]']").each(function() {
+        duration_input.push($(this).val().trim());
+    });
+
+    var durationvalue = [];
+    $("input[name='duration_value[]']").each(function() {
+        durationvalue.push($(this).val().trim());
     });
 
 
-    if(rx_group_name == "" ) {
+    if(rx_group_name == "") {
         swal('warning', 'Please Enter RX-Group Name !', 'warning');
         return;
     }
 
-
-    let medicine_elements = document.getElementsByName("medicine[]");
-        for (var i = 0; i < medicine_elements.length; i++) {
-        var medicine_val = medicine_elements[i].value;
-
-            if(medicine_val == "" ) {
-                swal('warning', 'Please Select medicine!', 'warning');
-                return;
-            }
+    let medicine_elements = document.getElementsByName("drugName[]");
+    for (var i = 0; i < medicine_elements.length; i++) {
+        if(medicine_elements[i].value.trim() == "") {
+            swal('warning', 'Please enter medicine!', 'warning');
+            return;
         }
-        
-    let type_elements = document.getElementsByName("type[]");
-        for (var i = 0; i < type_elements.length; i++) {
-        var type_val = type_elements[i].value;
-
-            if(type_val == "" ) {
-                swal('warning', 'Please Select medicine Type!', 'warning');
-                return;
-            }
-        }
-
-    let unit_elements = document.getElementsByName("unit[]");
-        for (var i = 0; i < unit_elements.length; i++) {
-        var unit_val = unit_elements[i].value;
-
-            if(unit_val == "" ) {
-                swal('warning', 'Please Select Unit!', 'warning');
-                return;
-            }
-        }
-
-    let dosage_elements = document.getElementsByName("dosage[]");
-        for (var i = 0; i < dosage_elements.length; i++) {
-            var dosage_val = dosage_elements[i].value;
-
-            if(dosage_val == "" ) {
-                swal('warning', 'Please Select Dosage!', 'warning');
-                return;
-            }
-
-        }
-
-    /*let when_elements = document.getElementsByName("when[]");
-        for (var i = 0; i < when_elements.length; i++) {
-        var when_val = when_elements[i].value;
-
-            if(when_val == "" ) {
-                swal('warning', 'Please Select In Take Period!', 'warning');
-                return;
-            }
-
-        }
-
-    let time_elements = document.getElementsByName("time[]");
-        for (var i = 0; i < time_elements.length; i++) {
-        var time_val = time_elements[i].value;
-
-            if(time_val == "" ) {
-                swal('warning', 'Please Select Time!', 'warning');
-                return;
-            }
-        }*/
-
-    let frequency_elements = document.getElementsByName("frequency[]");
-        for (var i = 0; i < frequency_elements.length; i++) {
-        var frequency_val = frequency_elements[i].value;
-            
-            if(frequency_val == "" ) {
-                swal('warning', 'Please Select frequency !', 'warning');
-                return;
-             }
-        }
-
-
-    var notes_element =  document.getElementsByName("notes[]");
-
-    var duration_element = document.getElementsByName("duration[]");
-    for (var i = 0; i < duration_element.length; i++) {
-        var duration_val = duration_element[i].value;
-            
-                if(duration_val == "" ) {
-                    swal('warning', 'Please Select duration !', 'warning');
-                    return;
-                }
-        }
-
-var quantity_element = document.getElementsByName("quantity[]");
-
-for (var i = 0; i < quantity_element.length; i++) {
-    var quantity_val = quantity_element[i].value;
-        
-            if(quantity_val == "" ) {
-                swal('warning', 'Please Select quantity !', 'warning');
-                return;
-            }
-        }
-
-
-    for (var i = 0; i < notes_element.length; i++) {
-    var notes = notes_element[i].value;
-    notes_array.push(notes);
-    var quantity = quantity_element[i].value;
-    quantity_array.push(quantity); 
-    var duration = duration_element[i].value;
-    duration_array.push(duration);
-
-
-    if( quantity == "" || duration == "") {
-                swal('', 'All fields Required','warning')
-                return false; 
-            }
     }
 
-    var subitem = {};
-        subitem['rx_group_id'] = rx_group_id;
-        subitem['rx_group_name'] = rx_group_name;
-        subitem['organizations'] = organizations;
-        subitem['medicine'] = medicine;
-        subitem['type'] = type;
-        subitem['unit'] = unit;
-        subitem['dosage'] = dosage;
-        //subitem['when'] = when;
-        //subitem['time'] = time;
-        subitem['frequency'] = frequency;
-        subitem['duration'] = duration_array;
-        subitem['quantity'] = quantity_array;
-        subitem['notes'] = notes_array;
+    let type_elements = document.getElementsByName("medicineType[]");
+    for (var i = 0; i < type_elements.length; i++) {
+        if(type_elements[i].value.trim() == "") {
+            swal('warning', 'Please enter medicine type!', 'warning');
+            return;
+        }
+    }
+
+    let unit_elements = document.getElementsByName("unit[]");
+    for (var i = 0; i < unit_elements.length; i++) {
+        if(unit_elements[i].value.trim() == "") {
+            swal('warning', 'Please enter unit!', 'warning');
+            return;
+        }
+    }
+
+    let dosage_elements = document.getElementsByName("dosage[]");
+    for (var i = 0; i < dosage_elements.length; i++) {
+        if(dosage_elements[i].value.trim() == "") {
+            swal('warning', 'Please enter dosage!', 'warning');
+            return;
+        }
+    }
 
 
+    var notes_element = document.getElementsByName("notes[]");
+    var duration_element = document.getElementsByName("duration[]");
 
-        console.log(subitem);
+    for (var i = 0; i < notes_element.length; i++) {
+        var notes = notes_element[i].value.trim();
+
+        notes_array.push(notes); 
+    }
+
+    var duration_array = [];
+        $("input[name='duration_value[]']").each(function(index) {
+            var value = $(this).val().trim();
+            var unit = $("select[name='duration[]']").eq(index).val().trim();
+            if (value !== "" && unit !== "") {
+                duration_array.push(value + " " + unit); // Add space between value and unit
+            } else {
+                duration_array.push(""); // Push empty if either is missing
+            }
+        });
+
+    var subitem = {
+        rx_group_id: rx_group_id,
+        rx_group_name: rx_group_name,
+        organizations: organizations,
+        medicine: medicine,
+        type: type,
+        unit: unit,
+        dosage: dosage,
+        when: when,
+        time: time,
+        duration: duration_array,
+        notes: notes_array
+    };
+
+    console.log(subitem);
+
     $.ajax({
         url: 'ajax/rxgroup/AddModifyRxGroup.php',
         type: 'POST',
         data: subitem,
         dataType: 'json',
         success: function(data) {
-
-            console.log("data" +data);
             if(data == 1) {
                 swal({
-                    title: '',
                     text:'Rx-Group Record Added Successfully',
                     icon: 'success',
                     buttons: {
                         ok: {
                             text: 'OK',
-                            value: true,
-                            visible: true,
                             className: 'btn btn-primary'
                         }
-                    },
-                    allowOutsideClick: false
+                    }
                 }).then(function() {
                     $("#rx_group_id").val('');
                     getRxGroup();
-                    location.reload(); // Refresh the page
+                    location.reload();
                 });
             } else if(data == 2) {
-
                 swal({
-                    title: '',
                     text:'Rx-Group Record Updated Successfully',
                     icon: 'success',
                     buttons: {
                         ok: {
                             text: 'OK',
-                            value: true,
-                            visible: true,
                             className: 'btn btn-primary'
                         }
-                    },
-                    allowOutsideClick: false
+                    }
                 }).then(function() {
                     $("#rx_group_id").val('');
                     getRxGroup();
-                    location.reload(); // Refresh the page
+                    location.reload();
                 });
             } else if(data == 3){
-                swal('','Group Name Already Exists', 'warning');
-            }else if(data == 0){
-                swal('','All Field Required', 'warning');
+                swal('', 'Group Name Already Exists', 'warning');
+            } else if(data == 0){
+                swal('', 'All Fields Required', 'warning');
             }
-
-            // $("#FormId").load('rxgroup.php');
         },
-        // document.forms[0].load();
-        error: function(err)  {
+        error: function(err) {
             console.log(err);
         }
     });
@@ -858,54 +980,127 @@ function deleteMedicine(rx_group_id,rx_group_name) {
             <div class="form-group col-sm-1  col-sm-12">\
                 <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
             </div>\
-            <div class="row ">\
-                <div class="form-group col-lg-6 col-sm-12">\
-                    <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>\
-                    <select class="form-control form-select medicine"  name="medicine[]" id="medicine' + NewInputsCount + '" >\
-                    </select>\
-                </div>\
-                <div class="form-group col-lg-3 col-sm-12 ">\
-                    <label for="type"> Medicine Type <span class="text-danger" >*</span> </label>\
-                    <select class="form-control form-select type" name="type[]" id="type' + NewInputsCount + '">\
-                    </select>\
-                </div>\
-                <div class="form-group col-lg-3 col-sm-12 ">\
-                    <label for="dose_d"> Unit  <span class="text-danger">*</span> </label>\
-                    <select class="form-control form-select unit" name="unit[]" id="unit' + NewInputsCount + '" >\
-                    </select>\
-                </div>\
-                <div class="form-group col-lg-6 col-sm-12 ">\
-                <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
-                    <select class="form-control form-select" name="dosage[]" id="dosage' + NewInputsCount + '" >\
-                    </select>\
-                </div> \
+            <div class="row">\
                 <div class="form-group col-lg-3 col-sm-12">\
-                    <label for="frequency">  Frequency <span class="text-danger">*</span> </label>\
-                    <select class="form-control form-select"  name="frequency[]" id="frequency' + NewInputsCount + '" >\
-                    </select>\
+                    <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <i class="bi bi-capsule"></i>\
+                            </div>\
+                        </div>\
+                        <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();">\
+                        <datalist id="drugNameDatalist">\
+                            <option value="">\
+                        </datalist>\
+                    </div>\
                 </div>\
                 <div class="form-group col-lg-3 col-sm-12">\
-                    <label for="duration"> Duration <span class="text-danger">*</span> </label>\
-                    <input class="form-control" name="duration[]" id="duration' + NewInputsCount + '" value="">\
+                    <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <i class="fas fa-capsules"></i>\
+                            </div>\
+                        </div>\
+                        <input list="medicineTypeDatalist" class="form-control medicinetype" name="medicineType[]" id="medicineType' + NewInputsCount + '">\
+                        <datalist id="medicineTypeDatalist">\
+                            <option value="">\
+                        </datalist>\
+                        <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
+                    </div>\
+                </div>\
+                <div class="form-group col-lg-2 col-sm-12">\
+                    <label for="unit' + NewInputsCount + '">Unit <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17">\
+                            </div>\
+                        </div>\
+                        <input list="unitDatalist" class="form-control unit" id="unit' + NewInputsCount + '" name="unit[]">\
+                        <datalist id="unitDatalist">\
+                            <option value="">\
+                        </datalist>\
+                    </div>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="dosage' + NewInputsCount + '">Dosage <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                            </div>\
+                        </div>\
+                        <select class="form-control form-select dosage" name="dosage[]" id="dosage' + NewInputsCount + '" onchange="handleDosageChange(this.value, ' + NewInputsCount + ')">\
+                            <option value="">Select Dosage</option>\
+                        </select>\
+                    </div>\
+                </div>\
+                <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="when' + NewInputsCount + '">In-take-period <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                            </div>\
+                        </div>\
+                        <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '">\
+                            <option value="">Select In-take-period</option>\
+                        </select>\
+                    </div>\
                 </div>\
                 <div class="form-group col-lg-3 col-sm-12">\
-                    <label for="quantity"> Quantity <span class="text-danger">*</span> </label>\
-                    <input class="form-control" name="quantity[]" id="quantity' + NewInputsCount + '" value="">\
+                    <label for="time' + NewInputsCount + '">Time <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <i class="fas fa-clock"></i>\
+                            </div>\
+                        </div>\
+                        <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
+                            <option value="">Select Time</option>\
+                        </select>\
+                    </div>\
                 </div>\
-                <div class="form-group col-lg-9  col-sm-12 w-35">\
-                    <label for="notes">Notes</label>\
-                    <textarea class="form-control w-100"  name="notes[]"  id="notes' + NewInputsCount + '" value=""></textarea>\
+                <div class="form-group col-lg-4 col-sm-12">\
+                    <label for="duration_value' + NewInputsCount + '">Duration <span class="text-danger med">*</span></label>\
+                    <div class="input-group">\
+                        <div class="input-group-prepend">\
+                            <div class="input-group-text">\
+                                <i class="material-icons">date_range</i>\
+                            </div>\
+                        </div>\
+                        <input type="text" class="form-control" name="duration_value[]" id="duration_value' + NewInputsCount + '" value="">\
+                        <select class="form-control" name="duration[]" id="duration' + NewInputsCount + '">\
+                            <option value="Days">Days</option>\
+                            <option value="Weeks">Weeks</option>\
+                            <option value="Months">Months</option>\
+                            <option value="Till Further Advice">Till Further Advice</option>\
+                        </select>\
+                    </div>\
+                </div>\
+                <div class="form-group col-lg-9 col-sm-12 w-35">\
+                    <label for="notes' + NewInputsCount + '">Notes</label>\
+                    <textarea class="form-control w-100" name="notes[]" id="notes' + NewInputsCount + '"></textarea>\
                 </div>\
         </div>');
-        getMedicine(NewInputsCount);
+        getMedichines(NewInputsCount);
         getMedicineType(NewInputsCount);
-        getMedicineUnit(NewInputsCount);
+        getUnit(NewInputsCount);
         getDosages(NewInputsCount);
-        //getInTake(NewInputsCount);
-        //getTimes(NewInputsCount);
-        getFrequency(NewInputsCount);
-        durartin(NewInputsCount);
+        getInTakePeriod(NewInputsCount);
         quantity(NewInputsCount);
+        getNote(NewInputsCount);
+        // getMedicine(NewInputsCount);
+        // getMedicineType(NewInputsCount);
+        // getMedicineUnit(NewInputsCount);
+        // getDosages(NewInputsCount);
+        // //getInTake(NewInputsCount);
+        // //getTimes(NewInputsCount);
+        // getFrequency(NewInputsCount);
+        // durartin(NewInputsCount);
+        // quantity(NewInputsCount);
         NewInputsCount++;
     }
 
@@ -930,58 +1125,132 @@ function getPresRx(rx_group_id) {
                 <div class="form-group col-sm-1  col-sm-12">\
                     <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
                 </div>\
-                <div class="row ">\
-                    <div class="form-group col-lg-6 col-sm-12">\
-                        <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>\
-                        <select class="form-control form-select medicine"  name="medicine[]" id="medicine' + NewInputsCount + '" >\
-                        </select>\
-                    </div>\
-                    <div class="form-group col-lg-3 col-sm-12 ">\
-                        <label for="type"> Medicine Type <span class="text-danger" >*</span> </label>\
-                        <select class="form-control form-select type" name="type[]" id="type' + NewInputsCount + '">\
-                        </select>\
-                    </div>\
-                    <div class="form-group col-lg-3 col-sm-12 ">\
-                        <label for="dose_d"> Unit  <span class="text-danger">*</span> </label>\
-                        <select class="form-control form-select unit" name="unit[]" id="unit' + NewInputsCount + '" >\
-                        </select>\
-                    </div>\
-                    <div class="form-group col-lg-6 col-sm-12 ">\
-                    <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
-                        <select class="form-control form-select" name="dosage[]" id="dosage' + NewInputsCount + '" >\
-                        </select>\
-                    </div> \
+                <div class="row">\
                     <div class="form-group col-lg-3 col-sm-12">\
-                        <label for="frequency">  Frequency <span class="text-danger">*</span> </label>\
-                        <select class="form-control form-select"  name="frequency[]" id="frequency' + NewInputsCount + '" >\
-                        </select>\
+                        <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="bi bi-capsule"></i>\
+                                </div>\
+                            </div>\
+                            <input list="drugNameDatalist' + NewInputsCount + '" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();">\
+                            <datalist id="drugNameDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
+                        </div>\
                     </div>\
                     <div class="form-group col-lg-3 col-sm-12">\
-                        <label for="duration"> Duration <span class="text-danger">*</span> </label>\
-                        <input class="form-control" name="duration[]" id="duration' + NewInputsCount + '" value="">\
+                        <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="fas fa-capsules"></i>\
+                                </div>\
+                            </div>\
+                            <input list="medicineTypeDatalist' + NewInputsCount + '" class="form-control medicinetype" name="medicineType[]" id="medicineType' + NewInputsCount + '">\
+                            <datalist id="medicineTypeDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
+                            <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
+                        </div>\
+                    </div>\
+                    <div class="form-group col-lg-2 col-sm-12">\
+                        <label for="unit' + NewInputsCount + '">Unit <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17">\
+                                </div>\
+                            </div>\
+                            <input list="unitDatalist' + NewInputsCount + '" class="form-control unit" id="unit' + NewInputsCount + '" name="unit[]">\
+                            <datalist id="unitDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
+                        </div>\
+                    </div>\
+                    <div class="form-group col-lg-4 col-sm-12">\
+                        <label for="dosage' + NewInputsCount + '">Dosage <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                                </div>\
+                            </div>\
+                            <select class="form-control form-select dosage" name="dosage[]" id="dosage' + NewInputsCount + '" onchange="handleDosageChange(this.value, ' + NewInputsCount + ')">\
+                                <option value="">Select Dosage</option>\
+                            </select>\
+                        </div>\
+                    </div>\
+                    <div class="form-group col-lg-4 col-sm-12">\
+                        <label for="when' + NewInputsCount + '">In-take-period <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                                </div>\
+                            </div>\
+                            <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '">\
+                                <option value="">Select In-take-period</option>\
+                            </select>\
+                        </div>\
                     </div>\
                     <div class="form-group col-lg-3 col-sm-12">\
-                        <label for="quantity"> Quantity <span class="text-danger">*</span> </label>\
-                        <input class="form-control" name="quantity[]" id="quantity' + NewInputsCount + '" value="">\
+                        <label for="time' + NewInputsCount + '">Time <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="fas fa-clock"></i>\
+                                </div>\
+                            </div>\
+                            <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
+                                <option value="">Select Time</option>\
+                            </select>\
+                        </div>\
                     </div>\
-                    <div class="form-group col-lg-9  col-sm-12 w-35">\
-                        <label for="notes">Notes</label>\
-                        <textarea class="form-control w-100"  name="notes[]"  id="notes' + NewInputsCount + '" value=""></textarea>\
+                    <div class="form-group col-lg-4 col-sm-12">\
+                        <label for="duration_value' + NewInputsCount + '">Duration <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="material-icons">date_range</i>\
+                                </div>\
+                            </div>\
+                            <input type="text" class="form-control" name="duration_value[]" id="duration_value' + NewInputsCount + '"  value="">\
+                            <select class="form-control" name="duration[]" id="duration' + NewInputsCount + '">\
+                                <option value="Days">Days</option>\
+                                <option value="Weeks">Weeks</option>\
+                                <option value="Months">Months</option>\
+                                <option value="Till Further Advice">Till Further Advice</option>\
+                            </select>\
+                        </div>\
+                    </div>\
+                    <div class="form-group col-lg-9 col-sm-12 w-35">\
+                        <label for="notes' + NewInputsCount + '">Notes</label>\
+                        <textarea class="form-control w-100" name="notes[]" id="notes' + NewInputsCount + '"></textarea>\
                     </div>\
                 </div>'); 
-                $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
-                getMedicine(NewInputsCount, val.medicine_name);
+                // $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
+                getMedichines(NewInputsCount, val.medicine_name);
                 getMedicineType(NewInputsCount, val.medicine_type);
-                getMedicineUnit(NewInputsCount, val.unit);
+                getUnit(NewInputsCount, val.unit);
                 getDosages(NewInputsCount, val.dosage);
-                //getInTake(NewInputsCount, val.in_time_period);
-                //getTimes(NewInputsCount, val.timing);
-                getFrequency(NewInputsCount, val.frequency);
-                getDuration(NewInputsCount, val.duration);
-                getQuantity(NewInputsCount, val.quantity);
+                getInTakePeriod(NewInputsCount, val.in_time_period);
+                getTimeForDose(val.dosage, NewInputsCount,val.timing);
+                quantity(NewInputsCount, val.quantity);
                 getNote(NewInputsCount, val.notes);
-                durartin(NewInputsCount);
-                quantity(NewInputsCount);
+                // getMedicine(NewInputsCount, val.medicine_name);
+                // getMedicineType(NewInputsCount, val.medicine_type);
+                // getMedicineUnit(NewInputsCount, val.unit);
+                // getDosages(NewInputsCount, val.dosage);
+                // getInTake(NewInputsCount, val.in_time_period);
+                // getTimes(NewInputsCount, val.timing);
+                // getFrequency(NewInputsCount, val.frequency);
+                getDuration(NewInputsCount, val.duration);
+                // getQuantity(NewInputsCount, val.quantity);
+                // getNote(NewInputsCount, val.notes);
+                // durartin(NewInputsCount);
+                // quantity(NewInputsCount);
                 NewInputsCount++;
 
             });
@@ -1006,56 +1275,132 @@ $(document).on('click', '.add-more-form', function () {
         <div class="form-group col-sm-1  col-sm-12">\
             <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
         </div>\
-        <div class="row ">\
-            <div class="form-group col-lg-6 col-sm-12">\
-                <label for="depart">  Medicine <span class="text-danger" onchange="gettype(id)">*</span> </label>\
-                <select class="form-control form-select medicine"  name="medicine[]" id="medicine' + NewInputsCount + '" >\
-                </select>\
-            </div>\
-            <div class="form-group col-lg-3 col-sm-12 ">\
-                <label for="type"> Medicine Type <span class="text-danger" >*</span> </label>\
-                <select class="form-control form-select type" name="type[]" id="type' + NewInputsCount + '">\
-                </select>\
-            </div>\
-            <div class="form-group col-lg-3 col-sm-12 ">\
-                <label for="dose_d"> Unit  <span class="text-danger">*</span> </label>\
-                <select class="form-control form-select unit" name="unit[]" id="unit' + NewInputsCount + '" >\
-                </select>\
-            </div>\
-            <div class="form-group col-lg-6 col-sm-12 ">\
-            <label for="dosage"> Dosage <span class="text-danger">*</span> </label>\
-                <select class="form-control form-select" name="dosage[]" id="dosage' + NewInputsCount + '" >\
-                </select>\
-            </div> \
+        <div class="row">\
             <div class="form-group col-lg-3 col-sm-12">\
-                <label for="frequency">  Frequency <span class="text-danger">*</span> </label>\
-                <select class="form-control form-select"  name="frequency[]" id="frequency' + NewInputsCount + '" >\
-                </select>\
+                <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <i class="bi bi-capsule"></i>\
+                        </div>\
+                    </div>\
+                    <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();">\
+                    <datalist id="drugNameDatalist">\
+                        <option value="">\
+                    </datalist>\
+                </div>\
             </div>\
             <div class="form-group col-lg-3 col-sm-12">\
-                <label for="duration"> Duration <span class="text-danger">*</span> </label>\
-                <input class="form-control" name="duration[]" id="duration' + NewInputsCount + '" value="">\
+                <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <i class="fas fa-capsules"></i>\
+                        </div>\
+                    </div>\
+                    <input list="medicineTypeDatalist" class="form-control medicinetype" name="medicineType[]" id="medicineType' + NewInputsCount + '">\
+                    <datalist id="medicineTypeDatalist">\
+                        <option value="">\
+                    </datalist>\
+                    <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
+                </div>\
+            </div>\
+            <div class="form-group col-lg-2 col-sm-12">\
+                <label for="unit' + NewInputsCount + '">Unit <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17">\
+                        </div>\
+                    </div>\
+                    <input list="unitDatalist" class="form-control unit" id="unit' + NewInputsCount + '" name="unit[]">\
+                    <datalist id="unitDatalist">\
+                        <option value="">\
+                    </datalist>\
+                </div>\
+            </div>\
+            <div class="form-group col-lg-4 col-sm-12">\
+                <label for="dosage' + NewInputsCount + '">Dosage <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                        </div>\
+                    </div>\
+                    <select class="form-control form-select dosage" name="dosage[]" id="dosage' + NewInputsCount + '" onchange="handleDosageChange(this.value, ' + NewInputsCount + ')">\
+                        <option value="">Select Dosage</option>\
+                    </select>\
+                </div>\
+            </div>\
+            <div class="form-group col-lg-4 col-sm-12">\
+                <label for="when' + NewInputsCount + '">In-take-period <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                        </div>\
+                    </div>\
+                    <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '">\
+                        <option value="">Select In-take-period</option>\
+                    </select>\
+                </div>\
             </div>\
             <div class="form-group col-lg-3 col-sm-12">\
-                <label for="quantity"> Quantity <span class="text-danger">*</span> </label>\
-                <input class="form-control" name="quantity[]" id="quantity' + NewInputsCount + '" value="">\
+                <label for="time' + NewInputsCount + '">Time <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <i class="fas fa-clock"></i>\
+                        </div>\
+                    </div>\
+                    <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
+                        <option value="">Select Time</option>\
+                    </select>\
+                </div>\
             </div>\
-            <div class="form-group col-lg-9  col-sm-12 w-35">\
-                <label for="notes">Notes</label>\
-                <textarea class="form-control w-100"  name="notes[]"  id="notes' + NewInputsCount + '" value=""></textarea>\
+            <div class="form-group col-lg-4 col-sm-12">\
+                <label for="duration_value' + NewInputsCount + '">Duration <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <i class="material-icons">date_range</i>\
+                        </div>\
+                    </div>\
+                    <input type="text" class="form-control" name="duration_value[]" id="duration_value' + NewInputsCount + '"  value="">\
+                    <select class="form-control" name="duration[]" id="duration' + NewInputsCount + '">\
+                        <option value="Days">Days</option>\
+                        <option value="Weeks">Weeks</option>\
+                        <option value="Months">Months</option>\
+                        <option value="Till Further Advice">Till Further Advice</option>\
+                    </select>\
+                </div>\
+            </div>\
+            <div class="form-group col-lg-9 col-sm-12 w-35">\
+                <label for="notes' + NewInputsCount + '">Notes</label>\
+                <textarea class="form-control w-100" name="notes[]" id="notes' + NewInputsCount + '"></textarea>\
             </div>\
         </div>');
         // getRxGroup();
-        $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
-        getMedicine(NewInputsCount);
+        // $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
+        getMedichines(NewInputsCount);
         getMedicineType(NewInputsCount);
-        getMedicineUnit(NewInputsCount);
+        getUnit(NewInputsCount);
         getDosages(NewInputsCount);
-        //getInTake(NewInputsCount);
-        //getTimes(NewInputsCount);
-        getFrequency(NewInputsCount);
-        durartin(NewInputsCount);
+        getInTakePeriod(NewInputsCount);
         quantity(NewInputsCount);
+        getNote(NewInputsCount);
+        // getMedicine(NewInputsCount, val.medicine_name);
+        // getMedicineType(NewInputsCount, val.medicine_type);
+        // getMedicineUnit(NewInputsCount, val.unit);
+        // getDosages(NewInputsCount, val.dosage);
+        // getInTake(NewInputsCount, val.in_time_period);
+        // getTimes(NewInputsCount, val.timing);
+        // getFrequency(NewInputsCount, val.frequency);
+        // getDuration(NewInputsCount, val.duration);
+        // getQuantity(NewInputsCount, val.quantity);
+        // getNote(NewInputsCount, val.notes);
+        // durartin(NewInputsCount);
+        // quantity(NewInputsCount);
         NewInputsCount++;
 
     });
