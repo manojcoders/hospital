@@ -18,9 +18,14 @@ if (
     exit;
 }
 
+
 $template_name = mysqli_real_escape_string($conn, $input['template_name']);
+$organizations = mysqli_real_escape_string($conn, $input['organizations']);
 $template_data = mysqli_real_escape_string($conn, json_encode($input['tests']));
 $total_price = floatval($input['total_price']);
+
+
+$organizations = ($SessionUserId == "1") ? $organizations : $SessionOrgId;
 
 $qry = mysqli_query($conn,"INSERT INTO test_group (test_group_name, test_id, test_group_price, status, created_by, modified_by, create_date_time,org_id) VALUES ('$template_name','$template_data', '$total_price', '1', '$SessionUserId', '$SessionUserId','$datetime','$organizations')") or die(mysqli_error($conn));
 

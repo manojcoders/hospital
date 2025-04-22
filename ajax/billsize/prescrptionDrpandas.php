@@ -574,7 +574,7 @@
                             <?php if (!empty($testsArray)) : ?>
                               <ul>
                                 <?php foreach ($testsArray as $test) : ?>
-                                  <li><?= htmlspecialchars($test['test_name']) ?> - ₹<?= htmlspecialchars($test['test_price']) ?></li>
+                                  <li><?= htmlspecialchars($test['test_name']) ?> - <i class="bi bi-currency-rupee"></i><?= htmlspecialchars($test['test_price']) ?></li>
                                 <?php endforeach; ?>
                               </ul>
                             <?php else : ?>

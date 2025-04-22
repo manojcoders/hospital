@@ -687,7 +687,7 @@ require_once("ajax/header.php");
                                 <label for="test_price">Price<span class="text-danger invest">*</span></label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
-                                            <div class="input-group-text">₹</div>
+                                            <div class="input-group-text"><i class="bi bi-currency-rupee"></i></div>
                                         </div>
                                         <input type="text" class="form-control currency" name="test_price" id="test_price" value="">
                                     </div>
@@ -974,7 +974,7 @@ require_once("ajax/header.php");
           <label for="totalPrice" class="form-label">Total Price</label>
           <div class="input-group">
             <div class="input-group-prepend">
-                <div class="input-group-text">₹</div>
+                <div class="input-group-text"><i class="bi bi-currency-rupee"></i></div>
             </div>
             <input type="number" class="form-control" id="totalPrice" placeholder="Enter total price">
           </div>
@@ -1044,18 +1044,38 @@ require_once("ajax/header.php");
       }
     }
 
-    $(document).on('change', '#duration', function() {
-        if(($('#duration').val()) == 'Till Further Advice'){
-            $('#duration_value').val('0');
-        }
+    // $(document).on('change', '#duration', function() {
+    //     if(($('#duration').val()) == 'Till Further Advice'){
+    //         $('#duration_value').val('0');
+    //     }
+    // });
+
+    // $(document).on('input', '#duration_value', function() {
+    //     if(($('#duration').val()) == 'Till Further Advice'){
+    //         $('#duration_value').val('0');
+    //     }
+    // });
+    $('#duration_value').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
     });
 
-    $(document).on('input', '#duration_value', function() {
-        if(($('#duration').val()) == 'Till Further Advice'){
-            $('#duration_value').val('0');
+    $('#duration').on('change', function () {
+        if ($(this).val() === 'Till Further Advice') {
+            $('#duration_value').val('0').prop('disabled', true);
+        } else {
+            $('#duration_value').prop('disabled', false);
         }
     });
+    $('#totalPrice').on('input', function () {
+        let value = $(this).val();
+        value = value.replace(/[^0-9.]/g, '');           
+        value = value.replace(/(\..?)\../g, '$1');    
+        $(this).val(value);
+    });
 
+    $('#reviewInput').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
 
 
     var $reviewInput = $('#reviewInput');
@@ -2590,13 +2610,13 @@ require_once("ajax/header.php");
     });
 
 
+
     // delete functionality
 
     function deleteP(prescription_id, patientName) {
-        return;
         swal({
             title: "Are you sure?",
-            text: "Do you really want to Delete Prescripition Record?",
+            text: "Do you really want to Delete Prescription Record?",
             icon: "warning",
             buttons: true,
             dangerMode: true,
@@ -2610,21 +2630,19 @@ require_once("ajax/header.php");
                     },
                     success: function(data) {
                         if(data == 1) {
-                            swal('',  ' Deleted Successfully', 'success');
+                            swal('',  'Deleted Successfully', 'success');
                             getpriscription();
                             clearData();
+                            $('#deleteID').val(prescription_id);
+                            $('#deleteFormId').submit();
                         } else {
-                            swal('error','Error occured. Please try again', 'error')
+                            swal('Error','Error occurred. Please try again', 'error');
                         }
                     },
                     error: function(err)  {
                         console.log(err);
+                        swal('Error', 'AJAX error occurred. Check console for details.', 'error');
                     }
-                });
-                
-                $('#deleteID').val(prescription_id);
-                swal('',' Deleted Successfully', 'success').then((result) => {
-                    $('#deleteFormId').submit();
                 });
             }
         });
@@ -3690,6 +3708,8 @@ function GetNameByAgeGender() {
         const templateName = $('#investigationtemplateName').val().trim();
         const totalPrice = $('#totalPrice').val().trim();
 
+        const org_id = $('#organizations').val();
+
         if (!templateName || !totalPrice) {
             Swal.fire({
                 icon: 'warning',
@@ -3711,7 +3731,8 @@ function GetNameByAgeGender() {
         const data = {
             template_name: templateName,
             total_price: totalPrice,
-            tests: investigationArray
+            tests: investigationArray,
+            organizations: org_id
         };
 
         $.ajax({

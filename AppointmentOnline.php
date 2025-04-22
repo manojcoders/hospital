@@ -153,7 +153,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         ?>
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByIds();GetOrgByDoctor()">
+                                            <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByIds();GetOrgByDoctor(); fetchPatientNameMobile()">
                                                 <option value="">Select Organization</option>
                                                 <?php
                                                 $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -166,6 +166,10 @@ $SessionOrgId = $_SESSION['org_id'];
                                             </select>
                                         </div>
                                         <?php
+                                        } else {
+                                        ?>
+                                        <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
+                                        <?php 
                                         }
                                         ?>
                                         <div class="form-group col-lg-3 col-sm-12">
@@ -196,7 +200,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <label for="patient_mobile">Mobile</label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
-                                                    <i class="bi bi-phone-fill"></i>
+                                                    <i class="bi bi-telephone-fill"></i>
                                                 </span>
                                                 <input type="text" list="patient_mobileDatalist" id="patient_mobile" name="patient_mobile" class="form-control">
                                                 <datalist id="patient_mobileDatalist"></datalist>
@@ -1047,32 +1051,17 @@ $SessionOrgId = $_SESSION['org_id'];
         $('#existing_appoint_unicode').val('');
         });
 
-        $.ajax({
-            url: "ajax/AppointmentBooking/fetch_patient_names.php",
-            method: "GET",
-            dataType: "json",
-            success: function (data) {
-                patientList = data;
-                console.log(patientList);
-                
-
-                const nameList = $("#patient_nameDatalist");
-                const mobileList = $("#patient_mobileDatalist");
-
-                nameList.empty();
-                mobileList.empty();
-
-                data.forEach(function (patient) {
-                    const nameMobile = `${patient.name} - ${patient.mobile}`;
-                    const mobileName = `${patient.mobile} - ${patient.name}`;
-
-                    nameList.append(`<option value="${nameMobile}">`);
-                    mobileList.append(`<option value="${mobileName}">`);
-                });
-            }
-        });
+        fetchPatientNameMobile();
 
         $("#patient_name").on("change", function () {
+            var genderSelect = $("input[name='gender']");
+            genderSelect.prop('checked', false);
+            $("#patient_email").val('');
+            $("#respiration_rate").val('');
+            $("#spO2").val('');
+            $("#patient_overview").val('');
+            $("#doctor_name").val('');
+
             const value = $(this).val();
             let name = value.trim();
             let mobile = "";
@@ -1108,6 +1097,35 @@ $SessionOrgId = $_SESSION['org_id'];
         });        
 
     });
+
+    function fetchPatientNameMobile() {
+        var orgId = $("#organizations").val();        
+        $.ajax({
+            url: "ajax/AppointmentBooking/fetch_patient_names.php",
+            method: "GET",
+            dataType: "json",
+            data: { org_id: orgId },
+            success: function (data) {
+                patientList = data;
+                console.log(patientList);
+                
+
+                const nameList = $("#patient_nameDatalist");
+                const mobileList = $("#patient_mobileDatalist");
+
+                nameList.empty();
+                mobileList.empty();
+
+                data.forEach(function (patient) {
+                    const nameMobile = `${patient.name} - ${patient.mobile}`;
+                    const mobileName = `${patient.mobile} - ${patient.name}`;
+
+                    nameList.append(`<option value="${nameMobile}">`);
+                    mobileList.append(`<option value="${mobileName}">`);
+                });
+            }
+        });
+    }
 
     function checkIfPatientExists(name, mobile) {                
         $.ajax({

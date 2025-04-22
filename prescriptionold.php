@@ -681,7 +681,7 @@ require_once("ajax/header.php");
                                 <label for="test_price">Price<span class="text-danger invest">*</span></label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
-                                            <div class="input-group-text">₹</div>
+                                            <div class="input-group-text"><i class="bi bi-currency-rupee"></i></div>
                                         </div>
                                         <input type="text" class="form-control currency" name="test_price" id="test_price" value="">
                                     </div>
@@ -965,7 +965,7 @@ require_once("ajax/header.php");
           <label for="totalPrice" class="form-label">Total Price</label>
           <div class="input-group">
             <div class="input-group-prepend">
-                <div class="input-group-text">₹</div>
+                <div class="input-group-text"><i class="bi bi-currency-rupee"></i></div>
             </div>
             <input type="number" class="form-control" id="totalPrice" placeholder="Enter total price">
           </div>
