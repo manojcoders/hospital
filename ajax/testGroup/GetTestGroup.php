@@ -102,23 +102,43 @@ $SessionOrgId = $_SESSION['org_id'];
 </table>
 
 <script>
-// When Edit button clicked
-$(document).on('click', '.editTestGroupBtn', function() {
-    var test_group_id = $(this).data('testgroupid');
-    var test_group_name = $(this).data('testgroupname');
-    var test_names = $(this).data('testnames');
-    var test_group_price = $(this).data('testgroupprice');
-    var organizations = $(this).data('orgid');
+    $(document).on('click', '.editTestGroupBtn', function() {
+        $("#test_group_id").val('');
+        $("#test_group_name").val('');
+        $("#test_name").val('');  
+        $("#test_group_price").val('');
+        $("#organizations").val('');
 
-    console.log("Editing Group:", test_group_name, test_names);
+        var test_group_id = $(this).data('testgroupid');
+        var test_group_name = $(this).data('testgroupname');
+        var test_names = $(this).data('testnames');
+        var test_group_price = $(this).data('testgroupprice');
+        var organizations = $(this).data('orgid');
 
-    $("#test_group_id").val(test_group_id);
-    $("#test_group_name").val(test_group_name);
-    $("#test_name").val(test_names);
-    if (typeof Tests !== 'undefined' && typeof Tests.setChoiceByValue === 'function') {
-        Tests.setChoiceByValue(test_names.split(',').map(function(name) { return name.trim(); }));
-    }
-    $("#test_group_price").val(test_group_price);
-    $("#organizations").val(organizations);
-});
+        console.log("Editing Group:", test_group_name, test_names);
+
+        $("#test_group_id").val(test_group_id);
+        $("#test_group_name").val(test_group_name);
+        $("#test_name").val(test_names);
+
+        var $testNameSelect = $("#test_name");
+        $testNameSelect.empty(); 
+
+        var testNamesArray = test_names.split(',').map(function(name) {
+            return name.trim();  
+        });
+
+        testNamesArray.forEach(function(name) {
+            $testNameSelect.append(new Option(name, name, true, true));  
+        });
+
+        if (typeof Tests !== 'undefined' && typeof Tests.setChoiceByValue === 'function') {
+            Tests.removeActiveItems();
+            Tests.setChoiceByValue(testNamesArray);
+        }
+
+        $("#test_group_price").val(test_group_price);
+        $("#organizations").val(organizations);
+    });
+
 </script>
