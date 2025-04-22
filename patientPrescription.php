@@ -8,11 +8,11 @@
   
   $id=$_GET['ItemId'];
 
-  $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
-  $resPresMedic = mysqli_fetch_object($getPresMedicines);
-  $prescriptionID=$resPresMedic->prescription_id;
+  // $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
+  // $resPresMedic = mysqli_fetch_object($getPresMedicines);
+  // $prescriptionID=$resPresMedic->prescription_id;
 
-  $getUid=mysqli_query($conn,"SELECT * FROM prescripition WHERE prescription_id='$prescriptionID'") or die(mysqli_error($conn));
+  $getUid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND prescription_id='$id'") or die(mysqli_error($conn));
   $resUid=mysqli_fetch_object($getUid);
   $patientID=$resUid->patient_uid;
   $Appointment_ID=$resUid->appoint_register_id;
@@ -87,19 +87,19 @@
   $resSingleData = mysqli_fetch_object($getSingleSize);
   
   $width = '21cm';
-  $height = '29.7cm';
+  // $height = '29.7cm';
   
   if (!empty($resSingleData->w_size)) {
       $width = $resSingleData->w_size;
   }
   
-  if (!empty($resSingleData->h_size)) {
-      $height = $resSingleData->h_size;
-  }
+  // if (!empty($resSingleData->h_size)) {
+  //     $height = $resSingleData->h_size;
+  // }
   $hasMedicine = !empty($getallprescripitionData);
 ?>
 
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
   <head>
     <meta charset="utf-8">

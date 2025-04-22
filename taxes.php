@@ -323,7 +323,9 @@ setInterval(function() {
   
     // edit ajax start
 
-function edittaxes(tax_id, cgstNumber, sgstNumber, percentage, organizations) {
+    function edittaxes(tax_id, cgstNumber, sgstNumber, percentage, organizations) {
+        window.scrollTo(0,0);
+
         $("#taxes_hid_id").val(tax_id);
         $("#cgstNumber").val(cgstNumber);
         $("#sgstNumber").val(sgstNumber);

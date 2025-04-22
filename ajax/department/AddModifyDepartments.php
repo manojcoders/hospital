@@ -18,19 +18,20 @@ $type = $_POST['type'];
 $addorgid= " AND org_id='$SessionOrgId'";
 
 if($SessionUserId == "1"){
-$addorgid=" AND org_id='$organizations'";
+    $addorgid=" AND org_id='$organizations'";
 }
 
 // if($SessionUserId == ""){
-// $msg = 4;
-// return;
+//     $msg = 4;
+//     return;
 // }
-
 
 if($departmentName != "" && $description != "" && $type != "" ) {
     if($dept_id != "") {
-        $getAdminDepartment = mysqli_query($conn, "SELECT departmentName FROM department WHERE status='1' AND departmentName='$departmentName' AND modified_by='$SessionUserId' AND dept_id='$dept_id' $addorgid") or die(mysqli_error($conn));
-        $result=mysqli_num_rows($getAdminDepartment);
+        // —— UPDATED DUPLICATE CHECK —— 
+        // changed dept_id match to dept_id != to exclude the current row
+        $getAdminDepartment = mysqli_query($conn, "SELECT departmentName FROM department WHERE status='1' AND departmentName='$departmentName' AND modified_by='$SessionUserId' AND dept_id!='$dept_id' $addorgid") or die(mysqli_error($conn));
+        $result = mysqli_num_rows($getAdminDepartment);
         if ($result > 0) {
             $msg = 3;
         } else{
@@ -49,7 +50,7 @@ if($departmentName != "" && $description != "" && $type != "" ) {
             }
         }
     } else {
-        $getAdminDepartment = mysqli_query($conn, "SELECT departmentName FROM department WHERE status='1' AND departmentName LIKE '$departmentName' $addorgid ") or die(mysqli_error($conn));
+        $getAdminDepartment = mysqli_query($conn, "SELECT departmentName FROM department WHERE status='1' AND departmentName LIKE '$departmentName' $addorgid") or die(mysqli_error($conn));
         $result=mysqli_num_rows($getAdminDepartment);
         
         if ($result > 0) {
@@ -63,7 +64,6 @@ if($departmentName != "" && $description != "" && $type != "" ) {
                     }
                 }
             } else{
-                
                 $InsertDepartment = mysqli_query($conn, "INSERT INTO department(departmentName, description, status, type, created_by, modified_by, org_id) VALUES ('$departmentName', '$description', '1', '$type','$SessionUserId', '$SessionUserId','$SessionOrgId')") or die(mysqli_error($conn));
                 if($InsertDepartment) {
                     $msg = 1;

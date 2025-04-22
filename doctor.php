@@ -558,7 +558,9 @@ require_once("ajax/header.php");
 
    
 
-    function editdoctor(doc_id,doc_num, doc_name,gender,phonenumber,doc_email,departments,specialtis,doc_services,doctor_fee,organizations) {
+    function editdoctor(doc_id,doc_num, doc_name,gender,phonenumber,doc_email,departments,specialtis,doc_services,doctor_fee,details,organizations) {
+        window.scrollTo(0,0);
+        
         $("#doc_id").val(doc_id);
         $("#doc_num").val(doc_num);
         $("#doc_name").val(doc_name);
@@ -571,6 +573,7 @@ require_once("ajax/header.php");
         $("#doc_services").val(doc_services);
         $("#departments").val(departments);
         $("#price").val(doctor_fee);
+        $("#details").val(details);
         $("#organizations").val(organizations);
         Specialization.removeActiveItems();
         Specialization.setChoiceByValue(specialtis.split(','));

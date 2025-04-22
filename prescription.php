@@ -52,6 +52,13 @@ require_once("ajax/header.php");
 .med, .invest{
     display : none;
 }
+
+.bpicon{
+    position:relative;
+    top:4px;
+    font-size:21px;
+}
+
 </style>
 
 <!-- Main Content -->
@@ -322,16 +329,16 @@ require_once("ajax/header.php");
                                 <div class="row">
                                     <h6 class="text-dark">Vitals</h6>
                                     <div class="form-group col-lg-2 col-sm-12">
-                                        <label for="existing_bpSit_systolic">BP <i class="fa-solid fa-wheelchair"></i> /mmHg</label>
+                                        <label for="patient_bp_sit" ><i class="material-icons bpicon">airline_seat_recline_normal</i>BP/mmHg</label>
                                         <div class="input-wrapper">
                                             <input type="text" class="form-control" name="existing_bpSit_systolic" id="existing_bpSit_systolic" value="">
                                             <span class="divider">/</span>
                                             <input type="text" class="form-control" name="existing_bpSit_diastolic" id="existing_bpSit_diastolic" value="">
                                         </div>
-                                    </div>
+                                    </div> 
 
                                     <div class="form-group col-lg-2 col-sm-12">
-                                        <label for="existing_bpStand_systolic">BP <i class="fa-solid fa-person"></i> /mmHg</label>
+                                        <label for="patient_bp_stand" ><i class="fa-solid fa-person bpicon"></i>BP/mmHg</label>
                                         <div class="input-wrapper">
                                             <input type="text" class="form-control" name="existing_bpStand_systolic" id="existing_bpStand_systolic" value="">
                                             <span class="divider">/</span>
@@ -609,7 +616,7 @@ require_once("ajax/header.php");
                                             <i class="material-icons">date_range</i>
                                         </div>
                                     </div>
-                                    <input type="text" class="form-control " name="duration_value" id="duration_value" >
+                                    <input type="number" class="form-control " name="duration_value" id="duration_value" >
                                     <select class="form-control" name="duration" id="duration">
                                         <option value="Days">Days</option>
                                         <option value="Weeks">Weeks</option>
@@ -638,7 +645,7 @@ require_once("ajax/header.php");
                             <div class="form-group col-lg-6 col-sm-12">
                                 <label for="reviewInput">Review After</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control" id="reviewInput" >
+                                    <input type="number" class="form-control" id="reviewInput" >
                                     <select class="form-control" id="reviewSelect">
                                         <option value="Days">Days</option>
                                         <option value="Weeks">Weeks</option>
@@ -871,6 +878,7 @@ require_once("ajax/header.php");
       </div>
       <div class="modal-body">
         <form id="templateForm">
+          <input type="hidden" id="templateId" name="templateId">
           <div class="mb-2">
             <label for="templateName" class="form-label">Template Name</label>
             <input type="text" class="form-control" id="templateName" name="templateName" required>
@@ -899,6 +907,7 @@ require_once("ajax/header.php");
       </div>
       <div class="modal-body">
         <form id="cheiftemplateForm">
+          <input type="hidden" id="cheiftemplateId" name="cheiftemplateId">
           <div class="mb-2">
             <label for="cheiftemplateName" class="form-label">Template Name</label>
             <input type="text" class="form-control" id="cheiftemplateName" name="cheiftemplateName" required>
@@ -1100,7 +1109,6 @@ require_once("ajax/header.php");
             url: 'ajax/Wprescripation/GetMenu.php',
             type: 'GET',
             success: function(data) {
-                console.log(data);
                 if(data) {
                     $("#showPData").html(data);
                     document.getElementById("FormId").reset();
@@ -1438,8 +1446,6 @@ require_once("ajax/header.php");
         appendInvestigationRow(display, investigationArray.length - 1);
         $('#investigation, #testnotes, #test_price').val('');
         toggleTestSpans();
-
-        console.log(investigationArray);
     });
 
     function appendInvestigationRow(data, index) {
@@ -2285,8 +2291,6 @@ require_once("ajax/header.php");
             patient_overview
         };
 
-        console.log(postData);
-
         $.ajax({
             url: 'ajax/Wprescripation/addpatient.php',
             type: 'POST',
@@ -2350,8 +2354,6 @@ require_once("ajax/header.php");
                     reviewafter,
                     reviewafterdate
                 ) {
-
-                    console.log(medicines);
         // $("#prescription_id").val(prescription_id);
         // $("#organizations").val(organizations).trigger('change');
         // setTimeout(function() {
@@ -2372,6 +2374,7 @@ require_once("ajax/header.php");
         // $("#male").prop("checked", gender === "Male");
         // $("#female").prop("checked", gender === "Female");
         // $("#others").prop("checked", gender === "Other");
+        window.scrollTo(0,0);
 
     }
 
@@ -2399,7 +2402,7 @@ require_once("ajax/header.php");
         $('#existing_bpSit_systolic').val(data.bpSit_systolic);
         $('#existing_bpSit_diastolic').val(data.bpSit_diastolic);
         $('#existing_bpStand_systolic').val(data.bpStand_systolic);
-        $('#existing_bpStand_diastolic').val(data.bpStand_diastolic);
+        $('#existing_bpStand_diastolic').val(data.bpStand_diastolic); 
         $('#existing_temperature').val(data.temperature);
         $('#existing_patient_overview').val(data.patient_overview);
 
@@ -2579,8 +2582,6 @@ require_once("ajax/header.php");
     // delete functionality
 
     function deleteP(prescription_id, patientName) {
-
-        console.log(medicineArray);
         return;
         swal({
             title: "Are you sure?",
@@ -2872,253 +2873,299 @@ function GetNameByAgeGender() {
     });
 }
 
-// Org Id by Patient Names
-function OrgIdByPatientNames(){
-    var org_id = $('#organizations').val();
+    // Org Id by Patient Names
+    function OrgIdByPatientNames(){
+        var org_id = $('#organizations').val();
 
-    var organizations = $("#organizations").val();
+        var organizations = $("#organizations").val();
 
-    if (!organizations) {
-        Swal.fire({
-            text: 'Please select the Organization. In case, please login again.',
-            confirmButtonText: 'OK'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                location.reload();
-            }
-        });
-        return;
-    }
-    $.ajax({
-        url: 'ajax/Wprescripation/GetOrgIdByPatients.php',
-        type: 'POST',
-        data: { org_id: org_id },
-        dataType: 'json',
-        success: function(data) {
-            var optionDataT = ''; 
-            var optionDataPN = '<option value=""> Select Name </option>';
-            var optionDataRX = '<option value=""> Select RX Group </option>';
-            var optionDataTG = '<option value=""> Select Test Groups </option>';
-            var optionDataMN = '<option value=""> Select Medicine Name </option>';
-            $.each(data, function(key, val) {
-
-                for(var i = 0; i < (val.patients).length; i++ ) {
-                    optionDataPN +='<option value="'+ val.patients[i] +'">'+ val.patients[i] +'</option>';  
+        if (!organizations) {
+            Swal.fire({
+                text: 'Please select the Organization. In case, please login again.',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload();
                 }
-                
-                $.each(val.rx_groups, function(key1, val1){
-                    optionDataRX +='<option value="'+ val1.rx_group_id +'">'+ val1.rx_group_name +'</option>';  
-                })
-                
-                $.each(val.test_groups, function(key1, val1){
-                    optionDataTG +='<option value="'+ val1.test_group_id +'">'+ val1.test_group_name +'</option>';  
-                })
-                
-                $.each(val.tests, function(key1, val1){
-                    optionDataT +='<option value="'+ val1.test_id +'">'+ val1.test_name +'</option>';  
-                })
-                
-                $.each(val.medicines, function(key1, val1){
-                    optionDataMN +='<option value="'+ val1.medicine_id +'">'+ val1.medicine_name +'</option>';  
-                })
-               
             });
-            
-            // console.log(data);
-
-            $("#patientIdName").html(optionDataPN);
-            $("#RX_Group_Id").html(optionDataRX);
-            $("#test_group_id").html(optionDataTG);
-            Timing.destroy();
-            $("#tests").html(optionDataT);
-            $(".medicine").html(optionDataMN);
-            Timing = new Choices('#tests', {
-                removeItemButton: true,
-            }); 
-            // GetNameByIds();
-        },
-        error: function(err) {
-            console.log(err);
+            return;
         }
-    });
-}
+        $.ajax({
+            url: 'ajax/Wprescripation/GetOrgIdByPatients.php',
+            type: 'POST',
+            data: { org_id: org_id },
+            dataType: 'json',
+            success: function(data) {
+                var optionDataT = ''; 
+                var optionDataPN = '<option value=""> Select Name </option>';
+                var optionDataRX = '<option value=""> Select RX Group </option>';
+                var optionDataTG = '<option value=""> Select Test Groups </option>';
+                var optionDataMN = '<option value=""> Select Medicine Name </option>';
+                $.each(data, function(key, val) {
 
-function GetPatientNameAndIDByNumber() {
-    var patient_number = $('#mobile_number').val();
+                    for(var i = 0; i < (val.patients).length; i++ ) {
+                        optionDataPN +='<option value="'+ val.patients[i] +'">'+ val.patients[i] +'</option>';  
+                    }
+                    
+                    $.each(val.rx_groups, function(key1, val1){
+                        optionDataRX +='<option value="'+ val1.rx_group_id +'">'+ val1.rx_group_name +'</option>';  
+                    })
+                    
+                    $.each(val.test_groups, function(key1, val1){
+                        optionDataTG +='<option value="'+ val1.test_group_id +'">'+ val1.test_group_name +'</option>';  
+                    })
+                    
+                    $.each(val.tests, function(key1, val1){
+                        optionDataT +='<option value="'+ val1.test_id +'">'+ val1.test_name +'</option>';  
+                    })
+                    
+                    $.each(val.medicines, function(key1, val1){
+                        optionDataMN +='<option value="'+ val1.medicine_id +'">'+ val1.medicine_name +'</option>';  
+                    })
+                
+                });
+                
+                // console.log(data);
 
-    var organizations = $("#organizations").val();
-
-    if (!organizations) {
-        Swal.fire({
-            text: 'Please select the Organization. In case, please login again.',
-            confirmButtonText: 'OK'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                location.reload();
+                $("#patientIdName").html(optionDataPN);
+                $("#RX_Group_Id").html(optionDataRX);
+                $("#test_group_id").html(optionDataTG);
+                Timing.destroy();
+                $("#tests").html(optionDataT);
+                $(".medicine").html(optionDataMN);
+                Timing = new Choices('#tests', {
+                    removeItemButton: true,
+                }); 
+                // GetNameByIds();
+            },
+            error: function(err) {
+                console.log(err);
             }
         });
-        return;
     }
-    $.ajax({
-        url: 'ajax/Wprescripation/getPatientNameAndIdByNumber.php',
-        type: 'POST',
-        data: {
-            patient_number: patient_number
-        },
-        dataType: 'json',
-        success: function(data) {
-            var appointUnicodeSelect = $("#patientId");
-            var PatientNameSelect = $("#patientIdName");
-            var AppointNumberSelect = $("#appoint_register_id");
 
-            appointUnicodeSelect.empty();
-            PatientNameSelect.empty();
-            AppointNumberSelect.empty();
+    function GetPatientNameAndIDByNumber() {
+        var patient_number = $('#mobile_number').val();
 
-            $.each(data, function(_, val) {
-                appointUnicodeSelect.append($('<option>', {
-                    value: val.appoint_unicode,
-                    text: val.appoint_unicode
-                }));
+        var organizations = $("#organizations").val();
 
-                PatientNameSelect.append($('<option>', {
-                    value: val.patient_name,
-                    text: val.patient_name
-                }));
-
-                AppointNumberSelect.append($('<option>', {
-                    value: val.appoint_register_id,
-                    text: val.appoint_register_id
-                }));
-
-                getvitalid(val.appoint_register_id);
+        if (!organizations) {
+            Swal.fire({
+                text: 'Please select the Organization. In case, please login again.',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload();
+                }
             });
-
-            // Select the first option by default
-            appointUnicodeSelect.prop('selectedIndex', 0);
-            PatientNameSelect.prop('selectedIndex', 0);
-            AppointNumberSelect.prop('selectedIndex', 0);
-        },
-        error: function(xhr, status, error) {
-            console.log("AJAX Error:", error);
+            return;
         }
-    });
-}
-function GetNumberANDIdByName(){
-    var patient_name = $('#patientIdName').val();
-    var organizations = $("#organizations").val();
+        $.ajax({
+            url: 'ajax/Wprescripation/getPatientNameAndIdByNumber.php',
+            type: 'POST',
+            data: {
+                patient_number: patient_number
+            },
+            dataType: 'json',
+            success: function(data) {
+                var appointUnicodeSelect = $("#patientId");
+                var PatientNameSelect = $("#patientIdName");
+                var AppointNumberSelect = $("#appoint_register_id");
 
-    if (!organizations) {
-        Swal.fire({
-            text: 'Please select the Organization. In case, please login again.',
-            confirmButtonText: 'OK'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                location.reload();
+                appointUnicodeSelect.empty();
+                PatientNameSelect.empty();
+                AppointNumberSelect.empty();
+
+                $.each(data, function(_, val) {
+                    appointUnicodeSelect.append($('<option>', {
+                        value: val.appoint_unicode,
+                        text: val.appoint_unicode
+                    }));
+
+                    PatientNameSelect.append($('<option>', {
+                        value: val.patient_name,
+                        text: val.patient_name
+                    }));
+
+                    AppointNumberSelect.append($('<option>', {
+                        value: val.appoint_register_id,
+                        text: val.appoint_register_id
+                    }));
+
+                    getvitalid(val.appoint_register_id);
+                });
+
+                // Select the first option by default
+                appointUnicodeSelect.prop('selectedIndex', 0);
+                PatientNameSelect.prop('selectedIndex', 0);
+                AppointNumberSelect.prop('selectedIndex', 0);
+            },
+            error: function(xhr, status, error) {
+                console.log("AJAX Error:", error);
             }
         });
-        return;
     }
-    $.ajax({
-        url: 'ajax/Wprescripation/getPatientNumberAndIdByName.php',
-        type: 'POST',
-        data: {
-            patient_name: patient_name
-        },
-        dataType: 'json',
-        success: function(data) {
-            console.log(data);
-            var appointUnicodeSelect = $("#patientId");
-            var PatientNumberSelect = $("#mobile_number");
-            var AppointNumberSelect = $("#appoint_register_id");
+    function GetNumberANDIdByName(){
+        var patient_name = $('#patientIdName').val();
+        var organizations = $("#organizations").val();
 
-            appointUnicodeSelect.empty();
-            PatientNumberSelect.empty();
-            AppointNumberSelect.empty();
-
-            $.each(data, function(_, val) {
-                appointUnicodeSelect.append($('<option>', {
-                    value: val.appoint_unicode,
-                    text: val.appoint_unicode
-                }));
-
-                PatientNumberSelect.append($('<option>', {
-                    value: val.mobile_number,
-                    text: val.mobile_number
-                }));
-
-                AppointNumberSelect.append($('<option>', {
-                    value: val.appoint_register_id,
-                    text: val.appoint_register_id
-                }));
-                getvitalid(val.appoint_register_id);
+        if (!organizations) {
+            Swal.fire({
+                text: 'Please select the Organization. In case, please login again.',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload();
+                }
             });
-
-            // Select the first option by default
-            appointUnicodeSelect.prop('selectedIndex', 0);
-            PatientNumberSelect.prop('selectedIndex', 0);
-            AppointNumberSelect.prop('selectedIndex', 0);
-        },
-        error: function(xhr, status, error) {
-            console.log("AJAX Error:", error);
+            return;
         }
-    }); 
-}
+        $.ajax({
+            url: 'ajax/Wprescripation/getPatientNumberAndIdByName.php',
+            type: 'POST',
+            data: {
+                patient_name: patient_name
+            },
+            dataType: 'json',
+            success: function(data) {
+                var appointUnicodeSelect = $("#patientId");
+                var PatientNumberSelect = $("#mobile_number");
+                var AppointNumberSelect = $("#appoint_register_id");
 
-$('#templateForm').on('submit', function(e) {
+                appointUnicodeSelect.empty();
+                PatientNumberSelect.empty();
+                AppointNumberSelect.empty();
+
+                $.each(data, function(_, val) {
+                    appointUnicodeSelect.append($('<option>', {
+                        value: val.appoint_unicode,
+                        text: val.appoint_unicode
+                    }));
+
+                    PatientNumberSelect.append($('<option>', {
+                        value: val.mobile_number,
+                        text: val.mobile_number
+                    }));
+
+                    AppointNumberSelect.append($('<option>', {
+                        value: val.appoint_register_id,
+                        text: val.appoint_register_id
+                    }));
+                    getvitalid(val.appoint_register_id);
+                });
+
+                // Select the first option by default
+                appointUnicodeSelect.prop('selectedIndex', 0);
+                PatientNumberSelect.prop('selectedIndex', 0);
+                AppointNumberSelect.prop('selectedIndex', 0);
+            },
+            error: function(xhr, status, error) {
+                console.log("AJAX Error:", error);
+            }
+        }); 
+    }
+
+    $('#templateForm').on('submit', function(e) {
         e.preventDefault();
 
-        const templateName = $('#templateName').val().trim();
-        const finalDiagnosis = $('#finalDiagnosis').val().trim();
+        var fd_id = $("#templateId").val();
+        var templateName = $('#templateName').val().trim();
+        var finaldiagnosis = $('#readonlyDiagnosis').val().trim();
 
-        if (!templateName || !finalDiagnosis) {
+        if (!templateName || !finaldiagnosis) {
             alert("Both Template Name and Final Diagnosis are required.");
             return;
         }
 
-        $.ajax({
-            url: 'ajax/Wprescripation/addfinaldiagnosis.php',
-            type: 'POST',
-            dataType: 'json',
-            data: {
-            template_name: templateName,
-            diagnosis_data: finalDiagnosis
-            },
-            success: function(response) {
-                console.log(response);
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Template Saved!',
-                        text: 'Your final diagnosis template was saved successfully.',
-                        confirmButtonText: 'OK'
-                    });
-                    $('#templateForm')[0].reset();
-                    $('#finalDiagnosis').val('');
-                    $('#templateModal').modal('hide');
-                } else {
-                    console.log("Failed to save template: " + (response.error || 'Unknown error'));
+        if(fd_id != ''){
+            $.ajax({
+                url: 'ajax/Wprescripation/updatefinaldiagnosis.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    fd_id: fd_id,
+                    template_name: templateName,
+                    diagnosis_data: finaldiagnosis
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Template Updated!',
+                            text: 'Your Final Diagnosis template was updated successfully.',
+                            confirmButtonText: 'OK'
+                        });
+                        $('#templateForm')[0].reset();
+                        $('#finalDiagnosis').val('');
+                        $('#templateModal').modal('hide');
+                        var modal = bootstrap.Modal.getInstance(document.getElementById('templateModal'));
+                        modal.hide();
+                    } else {
+                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
                 }
-            },
-            error: function(err) {
-                console.error(err);
-            }
-        });
+            });
+        }else{
+            $.ajax({
+                url: 'ajax/Wprescripation/addfinaldiagnosis.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                template_name: templateName,
+                diagnosis_data: finaldiagnosis
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Template Saved!',
+                            text: 'Your Final Diagnosistemplate was saved successfully.',
+                            confirmButtonText: 'OK'
+                        });
+                        $('#templateForm')[0].reset();
+                        $('#finalDiagnosis').val('');
+                        $('#templateModal').modal('hide');
+                        var modal = bootstrap.Modal.getInstance(document.getElementById('templateModal'));
+                        modal.hide();
+                    } else {
+                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
+                }
+            });
+        }
     });
 
     $(document).on('click', '.template-option', function(e) {
-        if ($(e.target).hasClass('delete-template')) return;
+        if ($(e.target).hasClass('FDdelete-template')) return;
 
-        const templateText = decodeURIComponent($(this).data('content'));
+        const templateText = decodeURIComponent($(this).data('content')).trim();
         const $textarea = $('#finalDiagnosis');
-        const existingText = $textarea.val().trim();
+        const currentText = $textarea.val().trim();
 
-        const newText = existingText ? `${existingText}\n${templateText}` : templateText;
+        const regex = new RegExp(`\\b${templateText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
+        if (regex.test(currentText)) {
+            return;
+        }
+
+        const newText = currentText ? `${currentText} ${templateText}` : templateText;
         $textarea.val(newText);
+
+        $(this).addClass('disabled-template');
+        $(this).css({
+            'pointer-events': 'none',
+            'opacity': 0.6,
+            'background-color': '#f0f0f0'
+        });
     });
 
-    $(document).on('click', '.delete-template', function(e) {
-        e.stopPropagation(); // Prevent textarea update
+    $(document).on('click', '.FDdelete-template', function(e) {
+        e.stopPropagation();
 
         const templateId = $(this).data('id');
         const $templateDiv = $(this).closest('.template-option');
@@ -3169,11 +3216,14 @@ $('#templateForm').on('submit', function(e) {
                 templates.forEach(template => {
                     optionsHtml += `
                         <div class="template-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start" style="cursor:pointer;" data-content="${encodeURIComponent(template.template_data)}">
-                        <div>
-                            <strong>${template.template_name}</strong>
-                            <p class="mb-0">${template.template_data}</p>
-                        </div>
-                        <i class="fas fa-trash-alt text-danger delete-template" data-id="${template.fd_id}" style="cursor:pointer;" title="Delete Template"></i>
+                            <div>
+                                <strong>${template.template_name}</strong>
+                                <p class="mb-0">${template.template_data}</p>
+                            </div>
+                            <div class="d-flex flex-column align-items-center ms-2">
+                                <i class="fas fa-edit edit-template mb-2" style="cursor:pointer;" title="Edit Template" onclick="gettemplatedata('${template.fd_id}');"></i>
+                                <i class="fas fa-trash-alt text-danger FDdelete-template" data-id="${template.fd_id}" style="cursor:pointer;" title="Delete Template"></i>
+                            </div>
                         </div>
                     `;
                 });
@@ -3201,6 +3251,36 @@ $('#templateForm').on('submit', function(e) {
 
         $('#templateModal').modal('show');
     });
+
+    function gettemplatedata(id) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTemplatesbyID.php',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                id: id
+            },
+            success: function(response) {
+                console.log(response);
+                if (response.success) {
+                    $('#templateName').val(response.template_name);
+                    $('#readonlyDiagnosis').val(response.template_data).prop('readonly', false);
+
+                    $('#templateModalLabel').text('Edit Template');
+
+                    $('button[type="submit"][form="templateForm"]').text('Update Template');
+                    $('#templateId').val(id);
+
+                    $('#templateModal').modal('show');
+                }
+
+            },
+            error: function(err) {
+                console.error('AJAX error:', err);
+                alert('Something went wrong while fetching the template.');
+            }
+        });
+    }
 
     //cheif Complaint
     $('#addCheifTemplateBtn').on('click', function () {
@@ -3240,7 +3320,6 @@ $('#templateForm').on('submit', function(e) {
             diagnosis_data: chiefComplaint
             },
             success: function(response) {
-                console.log(response);
                 if (response.success) {
                     Swal.fire({
                         icon: 'success',
@@ -3280,11 +3359,14 @@ $('#templateForm').on('submit', function(e) {
                 templates.forEach(template => {
                     optionsHtml += `
                         <div class="cheiftemplate-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start" style="cursor:pointer;" data-content="${encodeURIComponent(template.template_data)}">
-                        <div>
-                            <strong>${template.template_name}</strong>
-                            <p class="mb-0">${template.template_data}</p>
-                        </div>
-                        <i class="fas fa-trash-alt text-danger cheifdelete-template" data-id="${template.cc_id}" style="cursor:pointer;" title="Delete Template"></i>
+                            <div>
+                                <strong>${template.template_name}</strong>
+                                <p class="mb-0">${template.template_data}</p>
+                            </div>
+                            <div class="d-flex flex-column align-items-center ms-2">
+                                <i class="fas fa-edit edit-template mb-2" style="cursor:pointer;" title="Edit Template" onclick="getcheiftemplatedata('${template.cc_id}');"></i>
+                                <i class="fas fa-trash-alt text-danger cheifdelete-template" data-id="${template.cc_id}" style="cursor:pointer;" title="Delete Template"></i>
+                            </div>
                         </div>
                     `;
                 });
@@ -3299,13 +3381,21 @@ $('#templateForm').on('submit', function(e) {
     $(document).on('click', '.cheiftemplate-option', function(e) {
         if ($(e.target).hasClass('cheifdelete-template')) return;
 
-        const templateText = decodeURIComponent($(this).data('content'));
+        const templateText = decodeURIComponent($(this).data('content')).trim();
         const $textarea = $('#chiefComplaint');
         const existingText = $textarea.val().trim();
 
-        const newText = existingText ? `${existingText}\n${templateText}` : templateText;
-        $textarea.val(newText);
+        // Check if templateText is already added
+        if (!existingText.includes(templateText)) {
+            const newText = existingText ? `${existingText}\n${templateText}` : templateText;
+            $textarea.val(newText);
+        }
     });
+
+    function getcheiftemplatedata(id){
+        alert(id);
+    }
+
 
     $(document).on('click', '.cheifdelete-template', function(e) {
         e.stopPropagation(); // Prevent textarea update
@@ -3377,7 +3467,6 @@ $('#templateForm').on('submit', function(e) {
             diagnosis_data: pastHistory
             },
             success: function(response) {
-                console.log(response);
                 if (response.success) {
                     Swal.fire({
                         icon: 'success',
@@ -3465,7 +3554,6 @@ $('#templateForm').on('submit', function(e) {
                     type: 'POST',
                     data: { id: templateId },
                     success: function(response) {
-                        console.log(response);
                         Swal.fire('Deleted!', 'Template has been deleted.', 'success');
                         $templateDiv.remove(); 
                     },
@@ -3556,7 +3644,6 @@ $('#templateForm').on('submit', function(e) {
             method: 'GET',
             dataType: 'json',
             success: function (response) {
-                console.log(response);
                 const $dropdown = $('#investigationtemplateDropdown');
                 $dropdown.empty();
 
@@ -3590,7 +3677,7 @@ $('#templateForm').on('submit', function(e) {
 
     $('.investgationhistory').on('click', loadInvestigationTemplates);
 
-    var testSerial = 1; // renamed to reflect per-test numbering
+    var testSerial = 1;
 
     $(document).on('click', '.investigationtemplatename', function () {
         const $li = $(this).closest('li');

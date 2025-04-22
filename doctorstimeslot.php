@@ -1114,6 +1114,8 @@ $(function(){
 
 
     function editdoctor(Timeslot_id, doc_name, available_date, available_start_time, available_ending_time,organizations) {
+        window.scrollTo(0,0);
+        
         $("#Timeslot_id").val(Timeslot_id);
         $("#doc_name").val(doc_name);
         $("#available_date").val(available_date);

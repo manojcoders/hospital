@@ -92,7 +92,7 @@ require_once("ajax/header.php");
                                     <input class="form-control" name="test_group_name" id="test_group_name" value=""/>
                                 </div>
                                 <!-- <span id="test_group_nameID"></span> -->
-                            </div>
+                            </div>
 
                             <div class="form-group col-lg-5 col-sm-12" >
                                 <label for="test_name"><i class="bi bi-prescription2"></i> Test Name <span class="text-danger">*</span> </label>
@@ -105,7 +105,7 @@ require_once("ajax/header.php");
                                     }
                                         while($row=mysqli_fetch_object($getTestGroup)) {
                                     ?>
-                                    <option value="<?= $row->test_id ?>" > <?= $row->test_name ?> </option>
+                                    <option value="<?= $row->test_name ?>" > <?= $row->test_name ?> </option>
                                     <?php 
                                     } 
                                     ?>
@@ -219,7 +219,7 @@ require_once("ajax/header.php");
                                         columns: buttons_array
                                         },
                                     },
-                                    ],
+                                ],
 
                     });
                 }
@@ -233,87 +233,127 @@ require_once("ajax/header.php");
 
     // insert and update
 
-    $("#FormId").submit(function() {
-        event.preventDefault();
+    $("#FormId").submit(function(event) {
+    event.preventDefault();
 
-        var test_group_id = $("#test_group_id").val();
-        var test_group_name = $("#test_group_name").val().trim();
-        var test_name = $("#test_name").val();
-        var test_group_price = $("#test_group_price").val().trim();
-        // alert(test_group_price);
-        var organizations = $("#organizations").val();
+    var test_group_id    = $("#test_group_id").val();
+var test_group_name  = $("#test_group_name").val().trim();
+var test_name        = $("#test_name").val(); // Can be single or multiple (array)
+var test_price       = $("#test_group_price").val();
+var organizations    = $("#organizations").val();
+const investigationItems = [];
 
-        // if(! test_group_name && test_name == "" && !test_group_price && !organizations) {
-        //     swal('', 'All fields Required !','warning');
-        //     return;
-        // }
+// Check if multiple test_name values
+if (Array.isArray(test_name)) {
+    // If multiple
+    test_name.forEach(function (singleTestName) {
+        investigationItems.push({
+            // test_id: test_group_id,
+            investigation: singleTestName,  // Single test name in each object
+            instruction: '',
+           price: test_price || '',
+            // doctor_price: '',
+            test_group_id: '',
+            test_group_name: test_group_name || '', 
 
-        if('<?= $SessionUserId?>' =='1'){
-            if(!organizations) {
-                swal('', 'Please Select Organization Name!','warning');
-                return;
-            }
-        }
-
-        if(! test_group_name) {
-            swal('', 'Please Enter Your Test Package Name!','warning');
-            return;
-        }
-
-        if(test_name == "") {
-            swal('', 'Please Select Test Name!','warning');
-            return;
-        }
-
-        if(! test_group_price) {
-            swal('', 'Please Enter Your Test Package Price!','warning');
-            return;
-        }
-
-
-        $.ajax({
-            url: 'ajax/testGroup/AddModifyTestGroup.php',
-            type: 'POST',
-            data: {
-                'test_group_id': test_group_id,
-                'test_group_name': test_group_name,
-                'test_name': test_name.toString(),
-                'test_group_price': test_group_price,
-                'organizations': organizations
-            },
-            success: function(data) {
-                if(data == 1) {
-                    swal('', "\""+ test_group_name +'\"Test Added Successfully', 'success');
-                    GetTestGroup();
-                    $("#test_group_id").val('');
-                } else if(data == 2) {
-                    swal('', "\""+ test_group_name +'\" Updated Successfully', 'success');
-                    GetTestGroup();
-                    $("#test_group_id").val('');
-                }else if(data == 0) {
-                    swal('', 'All fields Required !','warning');
-                }else if(data == 3) {
-                    swal('', " Test Group Name Already Exists !", 'warning');
-                }  else {
-                    swal('','Error occured. Please try again', 'error')
-                }
-            },
-            error: function(err)  {
-                console.log(err);
-            }
+            // standard_price: '',
+            // test_status: '1',
+            // test_group_id: '', 
+            test_group_price: ''
+            
         });
+    });
+} else {
+    // If only one selected
+    investigationItems.push({
+            // test_id: test_group_id,
+            investigation: singleTestName,  // Single test name in each object
+            instruction: '',
+           price: test_price || '',
+            // doctor_price: '',
+            test_group_id: '',
+            test_group_name: test_group_name || '', 
 
-    })
+            // standard_price: '',
+            // test_status: '1',
+            // test_group_id: '', 
+            test_group_price: ''
+    });
+}
+
+
+    var test_group_price = $("#test_group_price").val().trim();
+
+    if('<?= $SessionUserId?>' == '1') {
+        if(!organizations) {
+            swal('', 'Please Select Organization Name!', 'warning');
+            return;
+        }
+    }
+
+    if(!test_group_name) {
+        swal('', 'Please Enter Your Test Package Name!', 'warning');
+        return;
+    }
+
+    if(test_name == "") {
+        swal('', 'Please Select Test Name!', 'warning');
+        return;
+    }
+
+    if(!test_group_price) {
+        swal('', 'Please Enter Your Test Package Price!', 'warning');
+        return;
+    }
+
+    $.ajax({
+        url: 'ajax/testGroup/AddModifyTestGroup.php',
+        type: 'POST',
+        data: {
+            'test_group_id'    : test_group_id,
+            'test_group_name'  : test_group_name,
+            'test_name'        : JSON.stringify(investigationItems), // 🛠️ Corrected here
+            'test_group_price' : test_group_price,
+            'organizations'    : organizations
+        },
+        success: function(data) {
+            if(data == 1) {
+                swal('', "\"" + test_group_name + "\" Test Added Successfully", 'success');
+                GetTestGroup();
+                $("#test_group_id").val('');
+            } else if(data == 2) {
+                swal('', "\"" + test_group_name + "\" Updated Successfully", 'success');
+                GetTestGroup();
+                $("#test_group_id").val('');
+            } else if(data == 0) {
+                swal('', 'All fields Required !', 'warning');
+            } else if(data == 3) {
+                swal('', "Test Group Name Already Exists!", 'warning');
+            } else {
+                swal('', 'Error occurred. Please try again', 'error');
+            }
+        },
+        error: function(err) {
+            console.log(err);
+        }
+    });
+});
+
+
 
     // onclick edit functionality
     function editTestGroup(test_group_id, test_group_name, test_name, test_group_price, organizations) {
-        $("#test_group_id").val(test_group_id);
-        $("#test_group_name").val(test_group_name);
-        $("#test_name").val(test_name).toString();    
-        Tests.setChoiceByValue(test_name.split(','));
-        $("#test_group_price").val(test_group_price);
-        $("#organizations").val(organizations);
-    }
+    // alert("Test Name: " + test_name + "\nTest Group Name: " + test_group_name);
+    window.scrollTo(0,0);
+    $("#test_group_id").val(test_group_id);
+    $("#test_group_name").val(test_group_name);
+    $("#test_name").val(test_name);  // no need to .toString()
+    
+    Tests.setChoiceByValue(test_name.split(','));  // Assuming 'Tests' is a Choices.js object
+    $("#test_group_price").val(test_group_price);
+    $("#organizations").val(organizations);
+}
+
 
     function GetAutoTest() {
         var test_name = $('#test_name').val();
@@ -385,8 +425,8 @@ require_once("ajax/header.php");
                 $("#test_group_nameID").html("Only Alphabets and Number!");
             }
             return isValid;
-        });
-    });
+        });
+    });
 
 $(function () {
     $("#test_group_name").keyup(function () {
@@ -408,8 +448,8 @@ $(function () {
                 $("#test_nameID").html("Only Alphabets !");
             }
             return isValid;
-        });
-    });
+        });
+    });
 
 $(function () {
     $("#test_name").keyup(function () {
@@ -433,8 +473,8 @@ $(function () {
                 $("#test_group_priceID").html("Only Alphabets and Number!");
             }
             return isValid;
-        });
-    });
+        });
+    });
 
 $(function () {
     $("#test_group_price").keyup(function () {

@@ -1,74 +1,124 @@
 <?php
 require_once("../../config/functions.php");
 
-    $SessionUserId = $_SESSION['security_id'];
-    $SessionRoleId = $_SESSION['role_id'];
-    $SessionOrgId = $_SESSION['org_id'];
+$SessionUserId = $_SESSION['security_id'];
+$SessionRoleId = $_SESSION['role_id'];
+$SessionOrgId = $_SESSION['org_id'];
 ?>
+
 <table class="table" id="tableExport1" style="width:100%;">
     <thead class="text-center">
         <tr>
-            <th> S.No </th>
-            <?php
-                if($SessionUserId=="1"){
-            ?>
-            <th> Organization Name </th>
-            <?php
-                }
-            ?>
-            <th> Package Name </th>
-            <th> Test Name </th>
-            <th> Price </th>
-            <th> Action </th>
+            <th>S.No</th>
+            <?php if ($SessionUserId == "1") { ?>
+                <th>Organization Name</th>
+            <?php } ?>
+            <th>Package Name</th>
+            <th>Test Names</th>
+            <th>Price</th>
+            <th>Action</th>
         </tr>
     </thead>
     <tbody class="text-center">
         <?php
-        if($SessionUserId == "1" && $SessionRoleId=="1"){
-            $getAdminTestGroup = mysqli_query($conn, "SELECT * FROM test_group WHERE status='1' ORDER BY test_group_id  DESC") or die(mysqli_error($conn));
-        } else{
-            $getAdminTestGroup = mysqli_query($conn, "SELECT * FROM test_group WHERE status='1' AND org_id='$SessionOrgId' ORDER BY test_group_id  DESC") or die(mysqli_error($conn));
+        if ($SessionUserId == "1" && $SessionRoleId == "1") {
+            $getAdminTestGroup = mysqli_query($conn, "SELECT * FROM test_group WHERE status='1' ORDER BY test_group_id DESC") or die(mysqli_error($conn));
+        } else {
+            $getAdminTestGroup = mysqli_query($conn, "SELECT * FROM test_group WHERE status='1' AND org_id='$SessionOrgId' ORDER BY test_group_id DESC") or die(mysqli_error($conn));
         }
 
         $i = 1;
-        while($resAdminTestGroup = mysqli_fetch_object($getAdminTestGroup)){
-            $test_name = $resAdminTestGroup->test_id;
-            $ids = explode(',', $test_name);
-            $test_id = array_map(function($id) use ($conn) {
-                return mysqli_real_escape_string($conn, trim($id));
-            }, $ids);
-            $ids_str = implode(',', $test_id);
-            $sql = "SELECT test_name FROM tests WHERE test_id IN ($ids_str)";
-            $testData = mysqli_query($conn, $sql) or die(mysqli_error($conn));
-            $GetTest = array();
-            while ($res1 = mysqli_fetch_object($testData)) {
-                $test_name = $res1->test_name;
-                $GetTest[] = $test_name;
-            }
-            $all_test_names = implode(', ', $GetTest);
-        ?>
-        <tr>
-            <td> <?=$i++;?> </td>
-            <?php
-                if($SessionUserId=="1"){
-            ?>
-            <td> <?=getUserNameByOrgId($conn, $resAdminTestGroup->org_id)?> </td>
-            <?php
+        $alreadyDisplayed = [];
+
+        while ($resAdminTestGroup = mysqli_fetch_object($getAdminTestGroup)) {
+            $test_json = $resAdminTestGroup->test_id;
+            $test_group_name = $resAdminTestGroup->test_group_name;
+            $org_id = $resAdminTestGroup->org_id;
+            $test_group_id = $resAdminTestGroup->test_group_id;
+            $investigationData = [];
+
+            if (!empty($test_json) && substr(trim($test_json), 0, 1) == "[") {
+                $decodedTests = json_decode($test_json, true);
+                if (json_last_error() === JSON_ERROR_NONE) {
+                    $investigationData = $decodedTests;
                 }
-            ?>
-            <td> <?=$resAdminTestGroup->test_group_name?> </td>
-            <td><?php echo $all_test_names;?></td>
-            <td><?php echo $resAdminTestGroup->test_group_price?></td>
-            <td class="text-center">
-                <a href="#" class="has-icon" style="cursor:pointer;" onclick='editTestGroup(`<?=$resAdminTestGroup->test_group_id?>`, `<?=$resAdminTestGroup->test_group_name ?>`, `<?=$resAdminTestGroup->test_id?>`, `<?=$resAdminTestGroup->test_group_price ?>`, `<?=$resAdminTestGroup->org_id?>`)'> <i class="fa fa-edit"></i> </a>
-                <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteTestGroup('<?=$resAdminTestGroup->test_group_id?>', '<?=$resAdminTestGroup->test_group_name ?>')"> <i class="fa fa-trash"></i> </a>
-            </td>
-        </tr>
-        <?php } ?>
-    </tbody>                            
+            }
+
+            // Check if package name already displayed
+            if (in_array($test_group_name, $alreadyDisplayed)) {
+                continue;
+            }
+            $alreadyDisplayed[] = $test_group_name;
+
+            if (!empty($investigationData)) {
+                $testNames = [];
+                $price = $investigationData[0]['price'] ?? '';
+
+                foreach ($investigationData as $inv) {
+                    $testNames[] = $inv['investigation'];
+                }
+
+                // Escape everything properly
+                $safe_test_group_name = htmlspecialchars($test_group_name, ENT_QUOTES);
+                $safe_test_names = htmlspecialchars(implode(", ", $testNames), ENT_QUOTES);
+                $safe_price = htmlspecialchars($price, ENT_QUOTES);
+                $safe_org_id = htmlspecialchars($org_id, ENT_QUOTES);
+
+                ?>
+                <tr>
+                    <td> <?= $i++; ?> </td>
+                    <?php if ($SessionUserId == "1") { ?>
+                        <td> <?= getUserNameByOrgId($conn, $org_id) ?> </td>
+                    <?php } ?>
+                    <td> <?= $safe_test_group_name ?> </td>
+                    <td> <?= $safe_test_names ?> </td>
+                    <td> <?= $safe_price ?> </td>
+                    <td class="text-center">
+                        <a href="#" class="has-icon editTestGroupBtn"
+                           data-testgroupid="<?= $test_group_id ?>"
+                           data-testgroupname="<?= $safe_test_group_name ?>"
+                           data-testnames="<?= $safe_test_names ?>"
+                           data-testgroupprice="<?= $safe_price ?>"
+                           data-orgid="<?= $safe_org_id ?>">
+                            <i class="fa fa-edit"></i>
+                        </a>
+                        <a class="has-icon text-danger"
+                           onclick="deleteTestGroup('<?= $test_group_id ?>', '<?= $safe_test_group_name ?>')">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                <?php
+            } else {
+                ?>
+                <tr>
+                    <td colspan="6">No Investigation Tests Found</td>
+                </tr>
+                <?php
+            }
+        }
+        ?>
+    </tbody>
 </table>
 
+<script>
+// When Edit button clicked
+$(document).on('click', '.editTestGroupBtn', function() {
+    var test_group_id = $(this).data('testgroupid');
+    var test_group_name = $(this).data('testgroupname');
+    var test_names = $(this).data('testnames');
+    var test_group_price = $(this).data('testgroupprice');
+    var organizations = $(this).data('orgid');
 
+    console.log("Editing Group:", test_group_name, test_names);
 
-
-
+    $("#test_group_id").val(test_group_id);
+    $("#test_group_name").val(test_group_name);
+    $("#test_name").val(test_names);
+    if (typeof Tests !== 'undefined' && typeof Tests.setChoiceByValue === 'function') {
+        Tests.setChoiceByValue(test_names.split(',').map(function(name) { return name.trim(); }));
+    }
+    $("#test_group_price").val(test_group_price);
+    $("#organizations").val(organizations);
+});
+</script>

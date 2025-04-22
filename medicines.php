@@ -99,7 +99,7 @@ require_once("ajax/header.php");
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">
-                                            <img src="assets/img/unit.jpg" alt="unit Icon" width="17" height="17" classs = "fw-bold">
+                                            <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17" classs = "fw-bold">
                                         </div>
                                     </div>
                                 
@@ -480,6 +480,8 @@ function arrayinsert(value){
 };
 
 function editmedicine(medicine_id, type, medicienename, scientificname, dosage, notes, organizations) {
+    window.scrollTo(0,0);
+    
     $("#medicine_id").val(medicine_id);
     $("#type").val(type);
     $("#medicienename").val(medicienename);

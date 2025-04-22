@@ -287,6 +287,7 @@ require_once("ajax/header.php");
     });
 
     function editDepartment(dept_id, departmentName, description, type, organizations) {
+        window.scrollTo(0,0);
         // alert();
         $("#dept_id").val(dept_id);
         $("#organizations").val(organizations);
@@ -332,27 +333,27 @@ require_once("ajax/header.php");
         });
     }
 
-// department name 
+    // department name 
+        $(function () {
+            $("#departmentName").keypress(function (e) {
+                var keyCode = e.keyCode || e.which;
+                $("#departmentNameResult").html("");
+                var regex = /^[A-Za-z ]+$/;
+                var isValid = regex.test(String.fromCharCode(keyCode));
+                if (!isValid) {
+                    $("#departmentNameResult").html("Only Alphabets Allowed.");
+                }
+                return isValid;
+         });
+        });
     $(function () {
-        $("#departmentName").keypress(function (e) {
-            var keyCode = e.keyCode || e.which;
-            $("#departmentNameResult").html("");
-            var regex = /^[A-Za-z ]+$/;
-            var isValid = regex.test(String.fromCharCode(keyCode));
-            if (!isValid) {
-                $("#departmentNameResult").html("Only Alphabets Allowed.");
+        $("#departmentName").keyup(function () {
+            var organizationName = $(this).val();
+            if (!organizationName.trim()) {
+            $(this).val('');
             }
-            return isValid;
-        });
-    });
-$(function () {
-    $("#departmentName").keyup(function () {
-        var organizationName = $(this).val();
-        if (!organizationName.trim()) {
-        $(this).val('');
-        }
+        });
     });
-});
 
     
 </script>

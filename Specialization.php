@@ -279,6 +279,8 @@ require_once("ajax/header.php");
     })
 
     function edit(Specialization_id, Specialization, organizations) {
+        window.scrollTo(0,0);
+        
         $("#Specialization_id").val(Specialization_id);
         $("#Specialization").val(Specialization);
         $("#organizations").val(organizations);

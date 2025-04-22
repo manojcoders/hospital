@@ -77,7 +77,7 @@
                 </a>
 
                 <?php if ($type != "Range") { ?>
-                    <a class="text-dark me-2" href="#" style="cursor:pointer;" 
+                    <a class=" me-2" href="#" style="cursor:pointer;" 
                         onclick='editdoctor(`<?=$resdoctor->doctors_time_id?>`,
                                             `<?=$resdoctor->doctorName_registrationNumber?>`, 
                                             `<?=$resdoctor->available_date ?>`,

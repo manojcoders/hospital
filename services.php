@@ -384,6 +384,8 @@ require_once("ajax/header.php");
     })
 
     function editservices(service_id, service_name, service_price, services_gst, organizations) {
+        window.scrollTo(0,0);
+        
         $("#service_id").val(service_id);
         $("#service_name").val(service_name);
         $("#service_price").val(service_price);

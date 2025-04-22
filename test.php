@@ -299,6 +299,8 @@ require_once("ajax/header.php");
     // update data
 
     function editTest(test_id, test_name, test_price, test_gst ,organizations) {
+        window.scrollTo(0,0);
+        
         $("#test_id").val(test_id);
         $("#test_name").val(test_name);
         $("#test_price").val(test_price);

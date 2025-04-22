@@ -70,7 +70,7 @@ while($resdoctor = mysqli_fetch_object($getdoctor)){
                         <a class="dropdown-item has-icon" style="cursor:pointer" onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>','<?=$resmulti->multi_id?>','<?=$resdoctor->doctorName_registrationNumber?>')"> <i class="fa fa-trash"></i> Delete</a>
                     </div>
                 </li>
-            </ul>
+            </ul> 
         </td>
     </tr>
 <?php } ?>

@@ -52,6 +52,12 @@ $valid_to_date = $_POST['validToDate'];
 
 }
 
+if($bpSit_diastolic || $bpSit_systolic || $bpStand_diastolic || $bpStand_systolic || $weight || $height || $bmi || $grbs || $heart_rate || $temperature || $respiration_rate || $spO2 || $patient_overview) {
+    $appointmentStatus = 1;
+} else {
+    $appointmentStatus = 0;
+}
+
 
 
 if (
@@ -91,7 +97,8 @@ if (
                         start_time='$start_time',
                         end_time='$end_time',
                         modified_by='$SessionUserId',
-                        org_id='$organizations'
+                        org_id='$organizations',
+                        appointment_status='$appointmentStatus'
                     WHERE appoint_id='$appoint_id'
                 ") or die(mysqli_error($conn));
                 if ($UpdateAppointmentData) {
@@ -128,7 +135,8 @@ if (
                     doctor_name='$doctor_name',
                     start_time='$start_time',
                     end_time='$end_time',
-                    modified_by='$SessionUserId'
+                    modified_by='$SessionUserId',
+                    appointment_status='$appointmentStatus'
                 WHERE appoint_id='$appoint_id'
             ") or die(mysqli_error($conn));
             if ($UpdateAppointmentData) {

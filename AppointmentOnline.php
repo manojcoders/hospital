@@ -356,7 +356,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                         <img src="assets/img/spo2.jpg" alt="SpO2 Icon" width="22" height="22" classs = "fw-bold">
                                                     </div>
                                                 </div>
-                                                <input type="text" class="form-control" name="spo2" id="spo2" value=""/>
+                                                <input type="text" class="form-control" name="spO2" id="spO2" value=""/>
                                             </div>
                                         </div>
 
@@ -1052,7 +1052,9 @@ $SessionOrgId = $_SESSION['org_id'];
             method: "GET",
             dataType: "json",
             success: function (data) {
-                patientList = data; // Save the full data
+                patientList = data;
+                console.log(patientList);
+                
 
                 const nameList = $("#patient_nameDatalist");
                 const mobileList = $("#patient_mobileDatalist");
@@ -1117,7 +1119,7 @@ $SessionOrgId = $_SESSION['org_id'];
             },
             success: function(data) {
                 // console.log(data.length);
-                console.log(data);                
+                // console.log(data);            
 
                 if(data != 1) {
                     var res = JSON.parse(data);
@@ -1237,7 +1239,7 @@ $SessionOrgId = $_SESSION['org_id'];
             },
             dataType: 'json',
             success: function(data) {
-                console.log(data);
+                // console.log(data);
                 var optionData = '<option value=""> Select Doctor Name</option>';
                 $.each(data, function(key, val) {
                     optionData += '<option value="'+ val.doctorName_registrationNumber +'"> ' + val.doctor_name + ' </option>';
@@ -1268,7 +1270,7 @@ $SessionOrgId = $_SESSION['org_id'];
         type: 'post',
         data: item,
         success: function (data) {
-            console.log(data);
+            // console.log(data);
             $("#showTimeSlot").html(data);
             GetAppointment();
             // $("#Myform")[0].reset();
@@ -1367,6 +1369,8 @@ $SessionOrgId = $_SESSION['org_id'];
 
     // New Patient Doctors Fee
     function GetDoctorFee() {
+        var appointDate = $("#appoint_date").val();
+        // alert(appointDate);
         var doctors_time_id = $("#doctor_name").val();
         var validToDate = $("#validto").val();
         var appointStatus = $("#appstatus").val();
@@ -1377,14 +1381,14 @@ $SessionOrgId = $_SESSION['org_id'];
         var formattedDate = currentDate.getFullYear() + '-' + 
                         ('0' + (currentDate.getMonth() + 1)).slice(-2) + '-' + 
                         ('0' + currentDate.getDate()).slice(-2);
-                        console.log(validToDate);
-                        console.log(formattedDate);
+                        // console.log(validToDate);
+                        // console.log(formattedDate);
 
         if(selectedDoc != doctor) {
             getFeeByDoctor();
             return;
         }
-        if(selectedDoc == doctor && appointStatus == 1 && validToDate >= formattedDate) {            
+        if(selectedDoc == doctor && appointStatus == 1 && validToDate >= formattedDate && appointDate <= validToDate) {              
             $("#amount").val('0');
             return;
         }
@@ -1410,6 +1414,7 @@ $SessionOrgId = $_SESSION['org_id'];
         var name = $("#patient_name").val();
         var mobile = $("#patient_mobile").val();
         var doctor = $("#doctor_name").val();
+        var appointDate = $("#appoint_date").val();
 
         $.ajax({
             url: 'ajax/AppointmentBooking/getFeeByDoctor.php',
@@ -1421,7 +1426,7 @@ $SessionOrgId = $_SESSION['org_id'];
             },
             success: function(data) {
                 // console.log(data.length);
-                console.log(data);
+                // console.log(data);
                 if(data != 1) {
                     var res = JSON.parse(data);
                     $("#validto").val(res.valid_to);
@@ -1451,7 +1456,7 @@ $SessionOrgId = $_SESSION['org_id'];
                         ('0' + (currentDate.getMonth() + 1)).slice(-2) + '-' + 
                         ('0' + currentDate.getDate()).slice(-2);                        
 
-                if(appointStatus == 1 && validToDate >= formattedDate) {                            
+                if(appointStatus == 1 && validToDate >= formattedDate && appointDate <= validToDate) {                            
                     $("#amount").val('0');
                     return;
                 } else {
@@ -1779,7 +1784,7 @@ $SessionOrgId = $_SESSION['org_id'];
             type: 'POST',
             data: subitem,
             success: function(data) {
-                console.log(data)
+                // console.log(data)
                 if(data == 1) {
                     swal({
                         title: '',
@@ -1856,11 +1861,10 @@ $SessionOrgId = $_SESSION['org_id'];
         function editAppointment(
             organizations, amount, amount_method, bill_id, appoint_id, appointID, patient_name, appoint_unicode,
             mobile_number, gender, systolic, diastolic, temperature, glucose_level, age, patient_email, appoint_date,
-            doctor_name, start_time, end_time, doctor_fee,
-
-            bpSit_systolic, bpSit_diastolic, bpStand_systolic, bpStand_diastolic,
+            doctor_name, start_time, end_time, doctor_fee, bpSit_systolic, bpSit_diastolic, bpStand_systolic, bpStand_diastolic,
             weight, height, bmi, heart_rate, temperature2, grbs, spO2, patient_overview, respiration_rate
         ) {
+            window.scrollTo(0,0);
             $("#organizations").val(organizations);
             $("#appoint_date").val(appoint_date).trigger('change');
             $("#amount_method").val(amount_method);
@@ -1882,6 +1886,8 @@ $SessionOrgId = $_SESSION['org_id'];
             $("#patient_email").val(patient_email);
             $("#start_time").val(start_time);
             $("#end_time").val(end_time);
+            $("#amount").val(amount);
+
 
             $("#bpSit_systolic").val(bpSit_systolic);
             $("#bpSit_diastolic").val(bpSit_diastolic);
@@ -2590,8 +2596,7 @@ $SessionOrgId = $_SESSION['org_id'];
         var atmt_id = $("#atmt_id").val();
         var AppointIDs = $("#AppointIDs").val();
         // var patient_name = $("#existing_patient_name").val();
-        var patient_name = $("#existing_mobile_number option:selected").text();
-        alert(patient_name);
+        var patient_name = $("#existing_mobile_number option:selected").text();        
         var appoint_unicode = $("#existing_appoint_unicode").val();
         var appointID = $("#ExistingAppointID").val();
         var gender = $("input[name='gender']:checked").val();
