@@ -936,6 +936,7 @@ require_once("ajax/header.php");
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
+        <input type="hidden" id="pasttemplateId" name="pasttemplateId">
         <form id="pasttemplateForm">
           <div class="mb-2">
             <label for="pasttemplateName" class="form-label">Template Name</label>
@@ -1410,11 +1411,20 @@ require_once("ajax/header.php");
         investigationArray.push(data);
 
         if (!investigationTableCreated) {
+            let tableWrapper = $(`
+                <div id="investigationTableContainer" style="position:relative;">
+                    <i class="fas fa-times text-danger" id="closeInvestigationTable"
+                    style="position:absolute; top:-10px; right:-10px; background:white; border-radius:50%; padding:4px; border:1px solid #ccc; cursor:pointer;"
+                    title="Remove Table"></i>
+                </div>
+            `);
+
             let table = $('<table id="investigationTable"></table>').css({
                 'font-size': '12px',
                 'width': '100%',
                 'border-collapse': 'collapse',
                 'border': '1px solid #ccc',
+                'text-align': 'center',
                 'margin-top': '10px'
             });
 
@@ -1423,7 +1433,7 @@ require_once("ajax/header.php");
                     $('<th>S.No</th>'),
                     $('<th>Investigation</th>'),
                     $('<th>Instruction</th>'),
-                    $('<th>Price</th>'),
+                    $('<th>Template Price</th>'),
                     $('<th>Action</th>')
                 )
             );
@@ -1439,7 +1449,8 @@ require_once("ajax/header.php");
             let tbody = $('<tbody></tbody>').css({ 'padding': '2px', 'margin': '0' });
 
             table.append(thead).append(tbody);
-            $('#investigationTableWrapper').append(table);
+            tableWrapper.append(table);
+            $('#investigationTableWrapper').append(tableWrapper);
             investigationTableCreated = true;
         }
 
@@ -3065,6 +3076,8 @@ function GetNameByAgeGender() {
         }); 
     }
 
+    //final diagnosis
+
     $('#templateForm').on('submit', function(e) {
         e.preventDefault();
 
@@ -3283,6 +3296,7 @@ function GetNameByAgeGender() {
     }
 
     //cheif Complaint
+
     $('#addCheifTemplateBtn').on('click', function () {
         const chiefComplaint = $('#chiefComplaint').val().trim();
 
@@ -3303,41 +3317,76 @@ function GetNameByAgeGender() {
     $('#cheiftemplateForm').on('submit', function(e) {
         e.preventDefault();
 
-        const templateName = $('#cheiftemplateName').val().trim();
-        const chiefComplaint = $('#chiefComplaint').val().trim();
+        var cc_id = $("#cheiftemplateId").val();
+        var templateName = $('#cheiftemplateName').val().trim();
+        var chiefComplaint = $('#readonlyComplaint').val().trim();
 
         if (!templateName || !chiefComplaint) {
             alert("Both Template Name and Chief Complaint are required.");
             return;
         }
 
-        $.ajax({
-            url: 'ajax/Wprescripation/addchiefComplaint.php',
-            type: 'POST',
-            dataType: 'json',
-            data: {
-            template_name: templateName,
-            diagnosis_data: chiefComplaint
-            },
-            success: function(response) {
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Template Saved!',
-                        text: 'Your Chief Complaint template was saved successfully.',
-                        confirmButtonText: 'OK'
-                    });
-                    $('#cheiftemplateForm')[0].reset();
-                    $('#chiefComplaint').val('');
-                    $('#cheiftemplateModal').modal('hide');
-                } else {
-                    console.log("Failed to save template: " + (response.error || 'Unknown error'));
+        if(cc_id != ''){
+            $.ajax({
+                url: 'ajax/Wprescripation/updatechiefComplaint.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    cc_id: cc_id,
+                    template_name: templateName,
+                    diagnosis_data: chiefComplaint
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Template Updated!',
+                            text: 'Your Chief Complaint template was updated successfully.',
+                            confirmButtonText: 'OK'
+                        });
+                        $('#cheiftemplateForm')[0].reset();
+                        $('#chiefComplaint').val('');
+                        $('#cheiftemplateModal').modal('hide');
+                        var modal = bootstrap.Modal.getInstance(document.getElementById('cheiftemplateModal'));
+                        modal.hide();
+                    } else {
+                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
                 }
-            },
-            error: function(err) {
-                console.error(err);
-            }
-        });
+            });
+        }else{
+            $.ajax({
+                url: 'ajax/Wprescripation/addchiefComplaint.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                template_name: templateName,
+                diagnosis_data: chiefComplaint
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Template Saved!',
+                            text: 'Your Chief Complaint template was saved successfully.',
+                            confirmButtonText: 'OK'
+                        });
+                        $('#cheiftemplateForm')[0].reset();
+                        $('#chiefComplaint').val('');
+                        $('#cheiftemplateModal').modal('hide');
+                    } else {
+                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
+                }
+            });
+        }
+            
     });
 
     $(document).on('click', '.cheifhistory', function(){
@@ -3393,9 +3442,34 @@ function GetNameByAgeGender() {
     });
 
     function getcheiftemplatedata(id){
-        alert(id);
-    }
+        $.ajax({
+            url: 'ajax/Wprescripation/getcheifTemplatesbyID.php',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                id: id
+            },
+            success: function(response) {
+                console.log(response);
+                if (response.success) {
+                    $('#cheiftemplateName').val(response.template_name);
+                    $('#readonlyComplaint').val(response.template_data).prop('readonly', false);
 
+                    $('#cheiftemplateModalLabel').text('Edit Template');
+
+                    $('button[type="submit"][form="cheiftemplateForm"]').text('Update Template');
+                    $('#cheiftemplateId').val(id);
+
+                    $('#cheiftemplateModal').modal('show');
+                }
+
+            },
+            error: function(err) {
+                console.error('AJAX error:', err);
+                alert('Something went wrong while fetching the template.');
+            }
+        });
+    }
 
     $(document).on('click', '.cheifdelete-template', function(e) {
         e.stopPropagation(); // Prevent textarea update
@@ -3450,41 +3524,73 @@ function GetNameByAgeGender() {
     $('#pasttemplateForm').on('submit', function(e) {
         e.preventDefault();
 
-        const templateName = $('#pasttemplateName').val().trim();
-        const pastHistory = $('#pastHistory').val().trim();
+        var ph_id = $("#pasttemplateId").val();
+        var templateName = $('#pasttemplateName').val().trim();
+        var pastHistory = $('#readonlyPast').val().trim();
 
         if (!templateName || !pastHistory) {
             alert("Both Template Name and Past History are required.");
             return;
         }
 
-        $.ajax({
-            url: 'ajax/Wprescripation/addpastHistory.php',
-            type: 'POST',
-            dataType: 'json',
-            data: {
-            template_name: templateName,
-            diagnosis_data: pastHistory
-            },
-            success: function(response) {
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Template Saved!',
-                        text: 'Your Past History template was saved successfully.',
-                        confirmButtonText: 'OK'
-                    });
-                    $('#pasttemplateForm')[0].reset();
-                    $('#pastHistory').val('');
-                    $('#pasttemplateModal').modal('hide');
-                } else {
-                    console.log("Failed to save template: " + (response.error || 'Unknown error'));
+        if(ph_id !=''){
+            $.ajax({
+                url: 'ajax/Wprescripation/updatepastHistory.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    ph_id: ph_id,
+                    template_name: templateName,
+                    diagnosis_data: pastHistory
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Template Updated!',
+                            text: 'Your Past History template was updated successfully.',
+                            confirmButtonText: 'OK'
+                        });
+                        $('#pasttemplateForm')[0].reset();
+                        $('#pastHistory').val('');
+                        $('#pasttemplateModal').modal('hide');
+                    } else {
+                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
                 }
-            },
-            error: function(err) {
-                console.error(err);
-            }
-        });
+            }); 
+        }else{
+            $.ajax({
+                url: 'ajax/Wprescripation/addpastHistory.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    template_name: templateName,
+                    diagnosis_data: pastHistory
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Template Saved!',
+                            text: 'Your Past History template was saved successfully.',
+                            confirmButtonText: 'OK'
+                        });
+                        $('#pasttemplateForm')[0].reset();
+                        $('#pastHistory').val('');
+                        $('#pasttemplateModal').modal('hide');
+                    } else {
+                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
+                }
+            });
+        }
     });
 
     $(document).on('click', '.pasthistory', function(){
@@ -3506,11 +3612,14 @@ function GetNameByAgeGender() {
                 templates.forEach(template => {
                     optionsHtml += `
                         <div class="pasttemplate-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start" style="cursor:pointer;" data-content="${encodeURIComponent(template.template_data)}">
-                        <div>
-                            <strong>${template.template_name}</strong>
-                            <p class="mb-0">${template.template_data}</p>
-                        </div>
-                        <i class="fas fa-trash-alt text-danger pastdelete-template" data-id="${template.ph_id}" style="cursor:pointer;" title="Delete Template"></i>
+                            <div>
+                                <strong>${template.template_name}</strong>
+                                <p class="mb-0">${template.template_data}</p>
+                            </div>
+                            <div class="d-flex flex-column align-items-center ms-2">
+                                <i class="fas fa-edit edit-template mb-2" style="cursor:pointer;" title="Edit Template" onclick="getpasttemplatedata('${template.ph_id}');"></i>
+                                <i class="fas fa-trash-alt text-danger pastdelete-template" data-id="${template.ph_id}" style="cursor:pointer;" title="Delete Template"></i>
+                            </div>
                         </div>
                     `;
                 });
@@ -3525,12 +3634,15 @@ function GetNameByAgeGender() {
     $(document).on('click', '.pasttemplate-option', function(e) {
         if ($(e.target).hasClass('pastdelete-template')) return;
 
-        const templateText = decodeURIComponent($(this).data('content'));
+        const templateText = decodeURIComponent($(this).data('content')).trim();
         const $textarea = $('#pastHistory');
         const existingText = $textarea.val().trim();
 
-        const newText = existingText ? `${existingText}\n${templateText}` : templateText;
-        $textarea.val(newText);
+        // Check if templateText is already present
+        if (!existingText.includes(templateText)) {
+            const newText = existingText ? `${existingText}\n${templateText}` : templateText;
+            $textarea.val(newText);
+        }
     });
 
     $(document).on('click', '.pastdelete-template', function(e) {
@@ -3644,29 +3756,42 @@ function GetNameByAgeGender() {
             method: 'GET',
             dataType: 'json',
             success: function (response) {
-                const $dropdown = $('#investigationtemplateDropdown');
-                $dropdown.empty();
+                const $container = $('#investigationtemplateDropdown');
+                $container.empty();
 
                 if (response.success && response.templates.length > 0) {
                     response.templates.forEach(template => {
-                        const item = $(`
-                            <li class="d-flex justify-content-between align-items-center template-item"
+                        const $templateDiv = $(`
+                            <div class="template-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start investigationtemplatename" 
+                                style="cursor:pointer;" 
                                 data-tests='${JSON.stringify(template.test_id)}'
                                 data-group-id="${template.test_group_id}"
                                 data-group-name="${template.test_group_name}"
                                 data-group-price="${template.test_group_price}">
-                                <span class="investigationtemplatename" style="cursor:pointer;">
-                                    ${template.test_group_name}
-                                </span>
-                                <i class="fa fa-trash text-danger delete-template"
-                                data-id="${template.test_group_id}"
-                                style="cursor:pointer;"></i>
-                            </li>
+
+                                <div>
+                                    <strong>${template.test_group_name}</strong>
+                                    <p class="mb-0">${Array.isArray(template.test_id) ? template.test_id.map(t => t.investigation).join(', ') : ''}</p>
+                                </div>
+
+                                <div class="d-flex flex-column align-items-center ms-2">
+                                    <i class="fas fa-edit mb-2 text-primary edit-template" 
+                                    style="cursor:pointer;" 
+                                    title="Edit Template"
+                                    onclick="gettemplatedata('${template.test_group_id}');"></i>
+
+                                    <i class="fas fa-trash-alt text-danger delete-template" 
+                                    data-id="${template.test_group_id}" 
+                                    style="cursor:pointer;" 
+                                    title="Delete Template"></i>
+                                </div>
+                            </div>
                         `);
-                        $dropdown.append(item);
+
+                        $container.append($templateDiv);
                     });
                 } else {
-                    $dropdown.html('<li>No templates found.</li>');
+                    $container.html('<div>No templates found.</div>');
                 }
             },
             error: function (xhr, status, error) {
@@ -3675,38 +3800,49 @@ function GetNameByAgeGender() {
         });
     }
 
+
     $('.investgationhistory').on('click', loadInvestigationTemplates);
 
     var testSerial = 1;
 
-    $(document).on('click', '.investigationtemplatename', function () {
-        const $li = $(this).closest('li');
-        const dataTests = $li.attr('data-tests');
-        const test_group_id = $li.data('group-id');
-        const test_group_name = $li.data('group-name');
-        const test_group_price = $li.data('group-price');
+    $(document).on('click', '.investigationtemplatename', function (e) {
+        // Prevent triggering edit/delete when those icons are clicked
+        if ($(e.target).hasClass('edit-template') || $(e.target).hasClass('delete-template')) return;
+
+        const $div = $(this).closest('.template-option');
+        const dataTests = $div.attr('data-tests');
+        const test_group_id = $div.data('group-id');
+        const test_group_name = $div.data('group-name');
+        const test_group_price = $div.data('group-price');
 
         let testList = [];
         try {
             testList = typeof dataTests === 'string' ? JSON.parse(dataTests) : dataTests;
         } catch (e) {
-            Swal.fire({ icon: 'error', title: 'Invalid Data', text: 'Error parsing template data.' });
-            return;
+            return; // Exit silently if JSON fails
         }
 
-        if (!testList || testList.length === 0) {
-            Swal.fire({
-                icon: 'error',
-                title: 'No Tests Found',
-                text: 'This template has no associated tests.',
-            });
-            return;
-        }
+        if (!testList || testList.length === 0) return;
 
         const tableId = '#investigationTable';
 
+        // Check if template already added using data-group-id
+        const isDuplicate = $(`${tableId} tbody tr`).filter(function () {
+            return $(this).data('group-id') === test_group_id;
+        }).length > 0;
+
+        if (isDuplicate) return;
+
         // Create table if it doesn't exist
         if (!investigationTableCreated) {
+            let tableWrapper = $(`
+                <div id="investigationTableContainer" style="position:relative;">
+                    <i class="fas fa-times text-danger" id="closeInvestigationTable"
+                    style="position:absolute; top:-10px; right:-10px; background:white; border-radius:50%; padding:4px; border:1px solid #ccc; cursor:pointer;"
+                    title="Remove Table"></i>
+                </div>
+            `);
+
             let table = $('<table id="investigationTable"></table>').css({
                 'font-size': '12px',
                 'width': '100%',
@@ -3737,19 +3873,18 @@ function GetNameByAgeGender() {
             let tbody = $('<tbody></tbody>').css({ 'padding': '2px', 'margin': '0' });
 
             table.append(thead).append(tbody);
-            $('#investigationTableWrapper').append(table);
+            tableWrapper.append(table);
+            $('#investigationTableWrapper').append(tableWrapper);
             investigationTableCreated = true;
         }
 
-        // Get latest test serial number
+        // Update serial number
         const existingSnoCells = $(`${tableId} tbody td:first-child`);
         if (existingSnoCells.length > 0) {
             let lastSNo = 0;
             existingSnoCells.each(function () {
                 const sno = parseInt($(this).text());
-                if (!isNaN(sno) && sno > lastSNo) {
-                    lastSNo = sno;
-                }
+                if (!isNaN(sno) && sno > lastSNo) lastSNo = sno;
             });
             testSerial = lastSNo + 1;
         }
@@ -3768,21 +3903,17 @@ function GetNameByAgeGender() {
 
             investigationArray.push(testData);
 
-            const $row = $('<tr></tr>');
+            const $row = $('<tr></tr>').attr('data-group-id', test_group_id); // Attach group ID
 
-            // S.No for every test
             $row.append($('<td></td>').text(testSerial++));
-
             $row.append($('<td></td>').text(testData.investigation));
             $row.append($('<td></td>').text(testData.instruction));
 
-            // Only once per test group for price and action
             if (index === 0) {
                 $row.append($('<td rowspan="' + testList.length + '"></td>').text(test_group_price));
                 $row.append($('<td rowspan="' + testList.length + '"></td>').html(''));
             }
 
-            // Style cells
             $row.children('td').css({
                 'padding': '2px 4px',
                 'border': '1px solid #ccc',
@@ -3822,4 +3953,42 @@ function GetNameByAgeGender() {
             }
         });
     });
+
+    function getpasttemplatedata(id){
+        $.ajax({
+            url: 'ajax/Wprescripation/getpastTemplatesbyID.php',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                id: id
+            },
+            success: function(response) {
+                console.log(response);
+                if (response.success) {
+                    $('#pasttemplateName').val(response.template_name);
+                    $('#readonlyPast').val(response.template_data).prop('readonly', false);
+
+                    $('#pasttemplateModalLabel').text('Edit Template');
+
+                    $('button[type="submit"][form="pasttemplateForm"]').text('Update Template');
+                    $('#pasttemplateId').val(id);
+
+                    $('#pasttemplateModal').modal('show');
+                }
+
+            },
+            error: function(err) {
+                console.error('AJAX error:', err);
+                alert('Something went wrong while fetching the template.');
+            }
+        });
+    }
+
+    $(document).on('click', '#closeInvestigationTable', function () {
+        $('#investigationTableContainer').remove();
+        investigationTableCreated = false;
+        investigationArray = [];
+        testSerial = 1;
+    });
+
 </script>
