@@ -62,6 +62,12 @@ $SessionOrgId = $_SESSION['org_id'];
         overflow: hidden;
         height: 187px;
     }
+    .file-preview {
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    display: inline-block;
+}     
 </style>
 
 <div class="row border-bottom  border-primary">
@@ -79,11 +85,21 @@ $SessionOrgId = $_SESSION['org_id'];
             if($SessionUserId=="1"){
                 // echo "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'";
                 $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
+                // $resPrescriptionData->test_id = json_decode($resPrescriptionData->test_id);
+                // echo json_encode($resPrescriptionData->test_id);
+
+                if ($resPrescriptionData) {
+                    $resPrescriptionData->test_id = json_decode($resPrescriptionData->test_id);
+                    echo json_encode($resPrescriptionData->test_id);
+                } else {
+                    echo json_encode(['error' => 'No prescription data found.']);
+                    exit;
+                }
             } else{
                 $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
             }
                 $resPrescriptionData=mysqli_fetch_object($getPrescriptionData);
-
+             
                 $getAppointmentData=mysqli_query($conn,"SELECT * FROM appointment_online WHERE appoint_unicode='$resPrescriptionData->patient_uid' AND appoint_register_id='$resPrescriptionData->appoint_register_id' AND org_id='$resPrescriptionData->org_id'") or die(mysqli_error($conn));
 
                 $resAppointmentData=mysqli_fetch_object($getAppointmentData);
@@ -106,9 +122,30 @@ $SessionOrgId = $_SESSION['org_id'];
         </div>  
     </div>
     <div class="form-group col-lg-6 col-sm-12" style="padding-left:100px">
-        <h1>
-            <b>LOGO</b>
-        </h1>
+    <?php
+            $SessionUserId = $_SESSION['security_id'];
+            $SessionRoleId = $_SESSION['role_id'];
+            $SessionOrgId = $_SESSION['org_id'];
+            $uploadDir = __DIR__ . '/../../organisation_images/';
+            if ($SessionOrgId != "0") {
+                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'";
+                $result = mysqli_query($conn, $getLogoQuery);
+                
+                if ($result) {
+                    $org = mysqli_fetch_assoc($result);
+                    $logoFileName = $org['logo']; 
+                    if (!empty($logoFileName) && file_exists($uploadDir . $logoFileName)) {
+                        echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 20px;">';
+                    } else {
+                        echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
+                    }
+                } else {
+                    echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
+                }
+            } else {
+                echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px;width: 100px; margin-right: 20px;">';
+            }
+            ?>
     </div>
 </div> 
 
@@ -128,75 +165,79 @@ $SessionOrgId = $_SESSION['org_id'];
     <table class="table" style="width: 100%;">
         <thead class="text-center">
             <tr>
-                <th>S.No</th>
-                <th>Medicine Name</th>
-                <th>Dosage</th>
-                <th>In Take Period</th>
-                <th>Frequency</th>
-                <th>Quantity</th>
-                <th>Duration</th>
+            <th class="service"><b>S.No</b></th>
+                    <th class="desc"><b>Date</b></th>
+                    <th><b>Test</b></th>
+                    <th><b>Gst</b></th>
+                    <th><b>Test Amount</b></th>
             </tr>
         </thead>
         <tbody class="text-center">
-            <?php
-                $i=1;
+        <?php
 
-                    $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$resPrescriptionData->prescription_id'") or die(mysqli_error($conn));
+                        $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$appoint_register_id'");
+                        $restest = mysqli_fetch_object($gettestgroup);                   
+                        $test_data_array = json_decode($resPrescriptionData->test_id);
+                        $test_id_array = [];
 
-                    while($resPresMedic = mysqli_fetch_object($getPresMedicines)){
-
-                        $getMedicine=mysqli_query($conn, "SELECT medicine_name FROM medicines WHERE medicine_id='$resPresMedic->medicine_id'") or die(mysqli_error($conn));
-                        $res1=mysqli_fetch_object($getMedicine);
-                        $MedicineName=$res1->medicine_name;
-
-                        $getDosage= mysqli_query($conn,"SELECT dosages FROM  dosage WHERE dosage_id='$resPresMedic->dosage_id'") or die(mysqli_error($conn));
-                        $res2=mysqli_fetch_object($getDosage);
-                        $dosageName=$res2->dosages;
-
-                        $gettime_ids = $resPresMedic->intake_id; 
-                        $gettime_id_array = array_map('intval', explode(',', $gettime_ids));
-                        $gettime_id_string = "'" . implode("','", $gettime_id_array) . "'";
-                        $intake = "SELECT * FROM in_take_period WHERE intake_id IN ($gettime_id_string)";
-                        $gettime = mysqli_query($conn, $intake) or die(mysqli_error($conn));
-
-                        $getFrequency= mysqli_query($conn,"SELECT freq_name FROM  frequency WHERE freq_id='$resPresMedic->frequency_ids'") or die(mysqli_error($conn));
-                        $res4=mysqli_fetch_object($getFrequency);
-                        $freq_name=$res4->freq_name;
-
-            ?>
-
-            <tr>
-                <td><?= $i++?></td>
-                <td><?= $MedicineName?></td>
-                <td><?= $dosageName?></td>
-                <td>
-                    <?php
-                    $intake = array();
-
-                    if (mysqli_num_rows($gettime) > 0) {
-                        while ($res7 = mysqli_fetch_object($gettime)) {
-                            $intake[] = $res7->intake_name;
+                        if ($test_data_array && is_array($test_data_array)) {
+                            foreach ($test_data_array as $test_obj) {
+                                if (isset($test_obj->test_id)) {
+                                    $test_id_array[] = intval($test_obj->test_id);
+                                }
+                            }
                         }
-                        $doctorName_string = implode(',', $intake);
-                    } else {
-                        echo "<p>No tests found for these test IDs.</p>";
-                    }
-                    ?> 
-                    <?php  echo $doctorName_string ; ?>
-                </td>
-                <td><?= $freq_name?></td>
-                <td><?= $resPresMedic->quantity?></td>
-                <td><?= $resPresMedic->duration?></td>
-            </tr>
+
+                        // 3. Prepare and fetch tests
+                        if (!empty($test_id_array)) {
+                            $test_id_string = "'" . implode("','", $test_id_array) . "'";
+                            $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
+
+                            if (mysqli_num_rows($gettests) > 0) {
+                                $total = 0;
+                                $i = 1;
+                                while ($res6 = mysqli_fetch_object($gettests)) {
+                                    $test = $res6->test_name;
+                                    $PriceTD = "";
+                                    $GSTTD = "";
+
+                                    if (!empty($restest->test_group_price)) {
+                                        if ($i == 1) {
+                                            $total = $restest->test_group_price;
+                                            $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
+                                            $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically">Rs. ' . $restest->test_group_price . ' /-</td>';
+                                        }
+                                    } else {
+                                        $testprice1 = $res6->test_price;
+                                        $testgst = $res6->test_gst;
+
+                                        $total += $testprice1 * $testgst / 100 + $testprice1;
+                                        $GSTTD = '<td>' . $testgst . '%</td>';
+                                        $PriceTD = '<td class="center-vertically">Rs. ' . $testprice1 . ' /- </td>';
+                                    }
+                        ?>
+                                    <tr>
+                                        <td><?= $i++; ?></td>
+                                        <td><?= $resPrescriptionData->create_date ?></td><!-- Ensure $resuid is defined -->
+                                        <td><?= $test ?></td>
+                                        <?= $GSTTD . $PriceTD ?>
+                                    </tr>
+                        <?php
+                                }
+                            } else {
+                                echo "<tr><td colspan='5'>No tests found for these test IDs.</td></tr>";
+                            }
+                        } else {
+                            echo "<tr><td colspan='5'>Invalid test ID data.</td></tr>";
+                        }
+                        ?>
                     
-            <?php
-            }
-            ?>
+            
 
         </tbody>
     </table>
 
-    <h6 class="mt-3 mb-3"><b>TESTS</b></h6>
+    <h6 class="mt-3 mb-3"><b>Reports Upload</b></h6>
     <form action="" method="POST" enctype="multipart/form-data" id="MyForm">
     <input type="hidden" name="appoint_register_id1" id="appoint_register_id1" value="<?= $appoint_register_id ?>" />
         <div  iv class="row">
@@ -242,12 +283,13 @@ $SessionOrgId = $_SESSION['org_id'];
                 }
                 ?>
                 <input type="file" name="uploadfile[]" id="uploadfile" value="" multiple/>
+                <div id="previewContainer"></div>
             </div>
 
         </div> 
         <div class="row">
             <div class="col-12 mb-5 mt-5" style="text-align: center;">
-                <input type="submit" class="btn btn-primary" name="submit" id="submit" value="UpLoad" />
+                <input type="submit" class="btn btn-primary" name="submit" id="submit" value="UPLOAD" />
             </div>
         </div>
         <div  iv class="row">   
@@ -268,16 +310,11 @@ $SessionOrgId = $_SESSION['org_id'];
                 foreach ($images as $image) {
                     if (!empty($image)) {
             ?>
-            
-            <div class="col-3 mb-3 mt-5">
-                <p><?php $i++ ?></p>
-                <embed src="<?php echo $ipdomain . 'TestReportsFiles/' . $image; ?>" alt="" class="reportsFile">
-                <a class="btn btn-secondary viewReports" href="<?php echo $ipdomain . 'TestReportsFiles/' . $image; ?>" target="_blank">Preview</a>
-            </div>
             <?php
                     }
                 }
             ?>
+            <div id="preview" style="margin-top: 20px;"></div>
         </div>
     </form>
 
@@ -286,12 +323,14 @@ $SessionOrgId = $_SESSION['org_id'];
         <div class="card-footer text-center" style=" height: 20px">
             <!-- <span>END</span> -->
         <div>
-    </div>
+    </div>  
 </div>
 
 
 
 
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
 
 <script>
 
@@ -311,6 +350,67 @@ $(document).ready(function() {
     pdf.addImage(imgData, 'JPEG', 10, 10, 180, 180 * (imgElement.height / imgElement.width));
     pdf.save('sample.pdf');
 });
+
+
+document.getElementById('uploadfile').addEventListener('change', function(event) {
+    const files = event.target.files;  // Get all selected files
+    const previewContainer = document.getElementById('previewContainer');
+    
+    previewContainer.innerHTML = '';  // Clear previous previews
+
+    Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        const fileType = file.type.split('/')[0]; // Extract main type (e.g., image, application)
+
+        reader.onload = function(e) {
+            const filePreview = document.createElement('div');
+            filePreview.classList.add('file-preview'); // Optional: Add a class for styling
+
+            if (fileType === 'image') {
+                // Image Preview
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.maxWidth = '200px';
+                // img.style.justify ='center'; // Limit image size
+                filePreview.appendChild(img);
+            } else if (fileType === 'application' && file.name.endsWith('.pdf')) {
+                // PDF Preview
+                const iframe = document.createElement('iframe');
+                iframe.src = e.target.result;
+                iframe.style.width = '200px';
+                iframe.style.height = '300px';
+                filePreview.appendChild(iframe);
+            } else if (fileType === 'text') {
+                // Text Preview (for .txt, .json, .csv, etc.)
+                const pre = document.createElement('pre');
+                pre.textContent = e.target.result;
+                filePreview.appendChild(pre);
+            } else if (fileType === 'audio') {
+                // Audio Preview
+                const audio = document.createElement('audio');
+                audio.controls = true;
+                audio.src = e.target.result;
+                filePreview.appendChild(audio);
+            } else if (fileType === 'video') {
+                // Video Preview
+                const video = document.createElement('video');
+                video.controls = true;
+                video.src = e.target.result;
+                filePreview.appendChild(video);
+            } else {
+                // For any other file type, show basic information
+                filePreview.innerHTML = `<p>Preview not available for this file type. <br/> File Name: ${file.name}, File Size: ${file.size} bytes</p>`;
+            }
+
+            previewContainer.appendChild(filePreview);
+        };
+
+        reader.readAsDataURL(file); // Read each file as a data URL
+    });
+});
+
+
+
 
 
 

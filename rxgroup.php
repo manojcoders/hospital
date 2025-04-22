@@ -101,7 +101,7 @@ require_once("ajax/header.php");
                                                     <i class="bi bi-capsule"></i>
                                                 </div>
                                             </div>
-                                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName[]" oninput="this.value = this.value.toUpperCase();">
+                                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
                                                 <datalist id="drugNameDatalist">
                                                     <option value="">
                                                 </datalist>
@@ -507,7 +507,7 @@ var medicineList = [];
                         name: displayName
                     });
 
-                    optionData += '<option value="' + displayName + '"></option>';
+                    optionData += '<option value="' + displayName + '" data-id="' + val.medicine_id + '">' + displayName + '</option>';
                 });
 
                 var $datalist = $("#drugName" + id);
@@ -532,35 +532,29 @@ var medicineList = [];
     var medicineTypeList = [];
 
     // Function to fetch and populate medicine types
-    function getMedicineType(id, value) {
-        $.ajax({
-            url: 'ajax/Wprescripation/getMedicineType.php',
-            type: 'get',
-            dataType: 'json',
-            success: function(data) {
-                medicineTypeList = []; 
-                var optionData = '';
-                $.each(data, function(index, val) {
-                    medicineTypeList.push({
-                        type_id: val.type_id,
-                        type_name: val.type_name
-                    });
-                    optionData += '<option value="' + val.type_name + '">';
-                });
-
-                
-                $("#medicineType" + id).html(optionData);
-                $("#medicineTypeDatalist" + id).html(optionData);
-
-                if (value) {
-                    $("#medicineType" + id).val(value);
-                }
-            },
-            error: function(err) {
-                console.log("Error fetching medicine types:", err);
+    
+function getMedicineTypeById(typeId, callback) {
+    $.ajax({
+        url: 'ajax/Wprescripation/getMedicineType.php',
+        type: 'GET',
+        dataType: 'json',
+        success: function(data) {
+            const match = data.find(item => item.type_id == typeId);
+            if (match) {
+                callback(match.type_name);
+            } else {
+                callback(null);
             }
-        });
-    }
+        },
+        error: function(err) {
+            console.log("Error fetching medicine types:", err);
+            callback(null);
+        }
+    });
+}
+
+
+
 
     var unitList = [];
 
@@ -748,6 +742,53 @@ function getDuration(id, value) {
         }
     });
 }
+
+
+
+
+
+function getmedicinetypeandunit(input,id) {
+    const selectedValue = input.value;
+
+    // Get the selected option and its data-id
+    const option = [...document.querySelectorAll('#drugNameDatalist option')]
+        .find(opt => opt.value === selectedValue);
+
+    if (!option || !option.dataset.id) {
+        console.warn("Medicine ID not found for selected value.");
+        return;
+    }
+
+    const medicine_id = option.dataset.id;
+
+    // Find the current row from the input element
+    let currentRow = $(input).closest('.row');
+
+    $.ajax({
+        url: 'ajax/rxgroup/getMedicineDetails.php',
+        type: 'POST',
+        data: { medicine_id: medicine_id },
+        dataType: 'json',
+        success: function(results) {
+            console.log(results);
+
+            // Set and disable medicine type
+            if (results.type_name) {
+                currentRow.find('.medicinetype').val(results.type_name).prop('disabled', true).trigger('change');
+            }
+
+            // Set and disable unit
+            if (results.dosage !== '0' && results.dosage !== '') {
+                currentRow.find('.unit').val(results.dosage).prop('disabled', true).trigger('change');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error("AJAX Error: ", error);
+        }
+    });
+}
+
+
 
 
 $("#FormId").submit(function(event) {
@@ -989,7 +1030,7 @@ function deleteMedicine(rx_group_id,rx_group_name) {
                                 <i class="bi bi-capsule"></i>\
                             </div>\
                         </div>\
-                        <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();">\
+                        <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();"  onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
                         <datalist id="drugNameDatalist">\
                             <option value="">\
                         </datalist>\
@@ -1086,7 +1127,7 @@ function deleteMedicine(rx_group_id,rx_group_name) {
                 </div>\
         </div>');
         getMedichines(NewInputsCount);
-        getMedicineType(NewInputsCount);
+        // getMedicineType(NewInputsCount);
         getUnit(NewInputsCount);
         getDosages(NewInputsCount);
         getInTakePeriod(NewInputsCount);
@@ -1134,7 +1175,7 @@ function getPresRx(rx_group_id) {
                                     <i class="bi bi-capsule"></i>\
                                 </div>\
                             </div>\
-                            <input list="drugNameDatalist' + NewInputsCount + '" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();">\
+                            <input list="drugNameDatalist' + NewInputsCount + '" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
                             <datalist id="drugNameDatalist' + NewInputsCount + '">\
                                 <option value="">\
                             </datalist>\
@@ -1261,7 +1302,35 @@ function getPresRx(rx_group_id) {
         }
     });
 }
+function getMedicineType(id, value) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getMedicineType.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                medicineTypeList = []; 
+                var optionData = '';
+                $.each(data, function(index, val) {
+                    medicineTypeList.push({
+                        type_id: val.type_id,
+                        type_name: val.type_name
+                    });
+                    optionData += '<option value="' + val.type_name + '">';
+                });
 
+                
+                $("#medicineType" + id).html(optionData);
+                $("#medicineTypeDatalist" + id).html(optionData);
+
+                if (value) {
+                    $("#medicineType" + id).val(value);
+                }
+            },
+            error: function(err) {
+                console.log("Error fetching medicine types:", err);
+            }
+        });
+    }
 
 // adding rows
 $(document).on('click', '.remove-btn', function () {
@@ -1284,7 +1353,7 @@ $(document).on('click', '.add-more-form', function () {
                             <i class="bi bi-capsule"></i>\
                         </div>\
                     </div>\
-                    <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();">\
+                    <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
                     <datalist id="drugNameDatalist">\
                         <option value="">\
                     </datalist>\

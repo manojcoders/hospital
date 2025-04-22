@@ -348,89 +348,85 @@
                     <th class="desc"><b>Date</b></th>
                     <th><b>Test</b></th>
                     <th><b>Gst</b></th>
-                    <th><b>Test Amount</b></th>
+                    <th><b>Actual Test Amount</b></th>
+                    <th><b>Billed Amount</b></th>
                 </tr>
             </thead>
             <tbody class="text-center">
                 <?php
-                // Get test group
-                $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$resuid->test_group_id'");
-                $restest = mysqli_fetch_object($gettestgroup);
-
-                // Decode test_id JSON string
                 $test_data_array = json_decode($resuid->test_id);
-                $test_id_array = [];
+                $actual_total = 0;
+                $final_total = 0;
+                $i = 1;
 
                 if ($test_data_array && is_array($test_data_array)) {
-                    foreach ($test_data_array as $test_obj) {
-                        if (isset($test_obj->test_id)) {
-                            $test_id_array[] = intval($test_obj->test_id);
+                    foreach ($test_data_array as $res6) {
+                        $test = $res6->test_name;
+                        $doctor_price = isset($res6->doctor_price) ? $res6->doctor_price : 0;
+                        $standard_price = isset($res6->standard_price) ? $res6->standard_price : 0;
+                        $testgst = isset($res6->test_gst) ? $res6->test_gst : 0;
+
+                        $actual_total += $standard_price + ($standard_price * $testgst / 100);
+
+                        if ($doctor_price < $standard_price) {
+                            $billed_amount = $doctor_price + ($doctor_price * $testgst / 100);
+                            $displayPrice = '<td class="center-vertically">
+                                <span style="font-weight: bold;">Rs. ' . $doctor_price . ' /-</span>
+                            </td>';
+                        } else {
+                            $billed_amount = $standard_price + ($standard_price * $testgst / 100);
+                            $displayPrice = '<td class="center-vertically">Rs. ' . $standard_price . ' /-</td>';
                         }
-                    }
-                }
 
-                // Prepare test_id string for SQL
-                if (!empty($test_id_array)) {
-                    $test_id_string = "'" . implode("','", $test_id_array) . "'";
-
-                    // Get all test data from DB
-                    $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
-
-                    if (mysqli_num_rows($gettests) > 0) {
-                        $total = 0;
-                        $i = 1;
-                        while ($res6 = mysqli_fetch_object($gettests)) {
-                            $test = $res6->test_name;
-                            $PriceTD = "";
-                            $GSTTD = "";
-
-                            // If test group has a fixed price
-                            if (!empty($restest->test_group_price)) {
-                                if ($i == 1) {
-                                    $total = $restest->test_group_price;
-                                    $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
-                                    $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically" >Rs. ' . $restest->test_group_price . ' /-</td>';
-                                }
-                            } else {
-                                $testprice1 = $res6->test_price;
-                                $testgst = $res6->test_gst;
-
-                                $total += $testprice1 * $testgst / 100 + $testprice1;
-
-                                $GSTTD = '<td>' . $testgst . '%</td>';
-                                $PriceTD = '<td class="center-vertically" >Rs. ' . $testprice1 . ' /- </td>';
-                            }
+                        $final_total += $billed_amount;
+                        $GSTTD = '<td>' . $testgst . '%</td>';
                 ?>
-                            <tr>
-                                <td><?= $i++; ?></td>
-                                <td><?= $resuid->create_date ?></td>
-                                <td><?= $test ?></td>
-                                <?= $GSTTD . $PriceTD ?>
-                            </tr>
+                        <tr>
+                            <td><?= $i++; ?></td>
+                            <td><?= date('d-m-Y h:i:s A', strtotime($resuid->create_date)) ?></td>
+                            <td><?= $test ?></td>
+                            <?= $GSTTD ?>
+                            <td class="center-vertically">Rs. <?= $standard_price ?> /-</td>
+                            <?= $displayPrice ?>
+                        </tr>
                 <?php
-                        }
-                    } else {
-                        echo "<tr><td colspan='5'>No tests found for these test IDs.</td></tr>";
                     }
+                    ?>
+                    <tr>
+                            <td colspan="4"><b>Sub Total</b></td>
+                            <td><span style="text-decoration: line-through; color: #888;">
+                          Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                      </span></td>
+                      <td><span style="font-weight: bold;">
+                          Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                      </span></td>
+                        </tr>
+                        <?php
                 } else {
-                    echo "<tr><td colspan='5'>Invalid test ID data.</td></tr>";
+                    echo "<tr><td colspan='6'>No test data found.</td></tr>";
                 }
                 ?>
             </tbody>
         </table>
 
-          <hr>
-          <table>
-              <tbody>
-                  <tr>
-                      <td>In Words :</td>
-                      <td style="margin-right:20px"><?php echo convertNumber($total); ?></td>
-                      <td></td>
-                      <td>Total Amount </td>
-                      <td> Rs <?php  echo number_format($total, 2, '.', '');?> /-</td>
-                  </tr>
-              </tbody>
-          </table>
+        <hr>
+        <table>
+          <tbody>
+              <tr>
+                  <td><b>In Words:</b></td>
+                  <td style="margin-right:20px"><?= convertNumber($final_total); ?></td>
+
+                  <td><b>Total Amount:</b></td>
+                  <td>
+                      
+                      <span style="font-weight: bold;font-size: 15px;">
+                          Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                      </span>
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+
             <?php
               }
             ?>
