@@ -133,16 +133,16 @@ require_once("ajax/header.php");
                                             <option value="">Select Name</option>
                                             <?php
                                             if ($SessionUserId == "1") {
-                                                $query1 = "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1'";
+                                                $query1 = "SELECT DISTINCT(patient_name) FROM prescripition Where status='1'";
                                                 $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
 
-                                                $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1'";
+                                                $query2 = "SELECT DISTINCT(patient_name) FROM prescripition status='1'";
                                                 $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
                                             } else {
-                                                $query1 = "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId'";
+                                                $query1 = "SELECT DISTINCT(patient_name) FROM prescripition WHERE status='1' AND org_id='$SessionOrgId'";
                                                 $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
 
-                                                $query2 = "SELECT DISTINCT(patient_name) FROM appointment_existing WHERE appoint_status='1' AND org_id='$SessionOrgId'";
+                                                $query2 = "SELECT DISTINCT(patient_name) FROM prescripition WHERE status='1' AND  org_id='$SessionOrgId'";
                                                 $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
                                             }
 
@@ -183,15 +183,33 @@ require_once("ajax/header.php");
                                         <label for="mobileNumber"> Mobile <span class="text-danger">*</span> </label>
                                         <select type="tel" class="form-control form-select mobile_number"  name="mobile_number" id="mobile_number" placeholder="Select Mobile Number" onchange="GetPatientNameAndIDByNumber()">  
                                             <option value="" >Select Mobile Number</option>
+                                            
                                             <?php
-                                            if($SessionUserId=="1"){
-                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
-                                            } else{
-                                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(mobile_number) FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id DESC") or die(mysqli_error($conn));
-                                            }
-                                                while($row=mysqli_fetch_object($getTestGroup)) {
+                                                // Adjust query based on user type
+                                                if($SessionUserId == "1") {
+                                                    $query = "
+                                                        SELECT DISTINCT ao.mobile_number 
+                                                        FROM appointment_online ao 
+                                                        INNER JOIN prescripition p ON ao.appoint_register_id = p.appoint_register_id 
+                                                        WHERE ao.appoint_status = '1' AND p.status = '1'
+                                                        ORDER BY ao.appoint_id DESC
+                                                    ";
+                                                } else {
+                                                    $query = "
+                                                        SELECT DISTINCT ao.mobile_number 
+                                                        FROM appointment_online ao 
+                                                        INNER JOIN prescripition p ON ao.appoint_register_id = p.appoint_register_id 
+                                                        WHERE ao.appoint_status = '1' AND p.status = '1' AND ao.org_id = '$SessionOrgId' 
+                                                        ORDER BY ao.appoint_id DESC
+                                                    ";
+                                                }
+
+                                                $getMobileNumbers = mysqli_query($conn, $query) or die(mysqli_error($conn));
+
+                                                while($row = mysqli_fetch_object($getMobileNumbers)) {
+                                                    
                                             ?>
-                                            <option value="<?=$row->mobile_number ?>" > <?= $row->mobile_number ?> </option>
+                                                <option value="<?=$row->mobile_number ?>" > <?= $row->mobile_number ?> </option>
                                             <?php } ?>
                                         </select>
                                     </div>
@@ -201,19 +219,16 @@ require_once("ajax/header.php");
                                         <select class="form-control form-select patientId" name="patientId" id="patientId" onchange="GetNameByAgeGender()">
                                             <option value="">Select Id</option>
                                             <?php
-                                            if ($SessionUserId == "1" && $SessionRoleId == "1") {
-                                                $query1 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_online WHERE appoint_status='1'";
-                                                $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
-
-                                                $query2 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_existing WHERE appoint_status='1'";
-                                                $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
-                                            } else {
-                                                $query1 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId'";
-                                                $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
-
-                                                $query2 = "SELECT DISTINCT(appoint_unicode), appoint_id FROM appointment_existing WHERE appoint_status='1' AND org_id='$SessionOrgId'";
-                                                $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
-                                            }
+                                           if ($SessionUserId == "1" && $SessionRoleId == "1") {
+                                            $query2 = "SELECT DISTINCT(patient_uid), prescription_id FROM prescripition WHERE status='1'";
+                                            $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
+                                        } else {
+                                            $query1 = "SELECT DISTINCT(patient_uid) FROM prescripition WHERE status='1' AND org_id='$SessionOrgId'";
+                                            $result1 = mysqli_query($conn, $query1) or die(mysqli_error($conn));
+                                        
+                                            $query2 = "SELECT DISTINCT(patient_uid) FROM prescripition WHERE status='1' AND org_id='$SessionOrgId'";
+                                            $result2 = mysqli_query($conn, $query2) or die(mysqli_error($conn));
+                                        }
 
                                             $options = array();
 
@@ -229,8 +244,8 @@ require_once("ajax/header.php");
                                             $PatientNamesArray = array();
 
                                             foreach ($options as $option) {
-                                                $Keyvalue = $option['appoint_unicode'];
-                                                $Keyvalue2 = $option['appoint_id'];
+                                                $Keyvalue = $option['patient_uid'];
+                                                $Keyvalue2 = $option['precritpion_id'];
 
                                                 $PatientNamesArray[] = array(
                                                     'Keyvalue' => $Keyvalue,
@@ -965,7 +980,7 @@ require_once("ajax/header.php");
           <label for="totalPrice" class="form-label">Total Price</label>
           <div class="input-group">
             <div class="input-group-prepend">
-                <div class="input-group-text"><i class="bi bi-currency-rupee"></i></div>
+                <div class="input-group-text">₹</div>
             </div>
             <input type="number" class="form-control" id="totalPrice" placeholder="Enter total price">
           </div>
@@ -1044,6 +1059,10 @@ require_once("ajax/header.php");
         if(($('#duration').val()) == 'Till Further Advice'){
             $('#duration_value').val('0');
         }
+    });
+
+    $('#reviewInput').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
     });
 
 
@@ -1367,6 +1386,13 @@ require_once("ajax/header.php");
             $('#editVitalsModal').modal('hide');
             editingIndex = null;
         }
+    });
+
+    $('#test_price').on('input', function () {
+        let value = $(this).val();
+        value = value.replace(/[^0-9.]/g, ''); 
+        value = value.replace(/(\..*?)\..*/g, '$1'); 
+        $(this).val(value);
     });
 
     // Medicine One
