@@ -1107,7 +1107,7 @@ $SessionOrgId = $_SESSION['org_id'];
             data: { org_id: orgId },
             success: function (data) {
                 patientList = data;
-                console.log(patientList);
+                // console.log(patientList);
                 
 
                 const nameList = $("#patient_nameDatalist");
@@ -1127,13 +1127,16 @@ $SessionOrgId = $_SESSION['org_id'];
         });
     }
 
-    function checkIfPatientExists(name, mobile) {                
+    function checkIfPatientExists(name, mobile) {     
+        var organizations = $('#organizations').val();
+        
         $.ajax({
             url: 'ajax/AppointmentBooking/checkPatientExists.php',
             type: 'POST',
             data: { 
                 name: name,
-                mobile: mobile
+                mobile: mobile,
+                org_id: organizations
             },
             success: function(data) {
                 // console.log(data.length);
@@ -1142,28 +1145,28 @@ $SessionOrgId = $_SESSION['org_id'];
                 if(data != 1) {
                     var res = JSON.parse(data);
 
-                $("#age").val(res.age);
-                $("#bpSit_systolic").val(res.bpSit_systolic);
-                $("#bpSit_diastolic").val(res.bpSit_diastolic);
-                $("#bpStand_systolic").val(res.bpStand_systolic);
-                $("#bpStand_diastolic").val(res.bpStand_diastolic);
-                $("#weight").val(res.weight);
-                $("#height").val(res.height);
-                $("#bmi").val(res.bmi);
-                $("#grbs").val(res.grbs);
-                $("#heart_rate").val(res.heart_rate);
-                $("#temperature").val(res.temperature);
-                $("#respiration_rate").val(res.respiration_rate);
-                $("#spO2").val(res.spO2);
-                $("#patient_overview").val(res.patient_overview);
-                $("#patient_email").val(res.patient_email);
-                $("#appoint_unicode").val(res.appoint_unicode);
-                $("#male").prop("checked", res.gender === "Male");
-                $("#female").prop("checked", res.gender === "Female");
-                $("#other").prop("checked", res.gender === "Others");
-                $("#validto").val(res.valid_to);
-                $("#appstatus").val(res.appointment_status);
-                $("#doc").val(res.doctor_name);
+                    $("#age").val(res.age);
+                    $("#bpSit_systolic").val(res.bpSit_systolic);
+                    $("#bpSit_diastolic").val(res.bpSit_diastolic);
+                    $("#bpStand_systolic").val(res.bpStand_systolic);
+                    $("#bpStand_diastolic").val(res.bpStand_diastolic);
+                    $("#weight").val(res.weight);
+                    $("#height").val(res.height);
+                    $("#bmi").val(res.bmi);
+                    $("#grbs").val(res.grbs);
+                    $("#heart_rate").val(res.heart_rate);
+                    $("#temperature").val(res.temperature);
+                    $("#respiration_rate").val(res.respiration_rate);
+                    $("#spO2").val(res.spO2);
+                    $("#patient_overview").val(res.patient_overview);
+                    $("#patient_email").val(res.patient_email);
+                    $("#appoint_unicode").val(res.appoint_unicode);
+                    $("#male").prop("checked", res.gender === "Male");
+                    $("#female").prop("checked", res.gender === "Female");
+                    $("#other").prop("checked", res.gender === "Others");
+                    $("#validto").val(res.valid_to);
+                    $("#appstatus").val(res.appointment_status);
+                    $("#doc").val(res.doctor_name);
                 } else {                    
                     getPatientUniqueID();
                     getPatientIDUsingDate();
@@ -1190,7 +1193,7 @@ $SessionOrgId = $_SESSION['org_id'];
         $("#grbs").val('');
         $("#heart_rate").val('');
         $("#temperature").val('');
-        $("#''").val('');
+        // $("#''").val('');
         $("#spO2").val('');
         $("#patient_overview").val('');
         $("#patient_email").val('');
@@ -2290,9 +2293,12 @@ $SessionOrgId = $_SESSION['org_id'];
 
     // Get Date For Appointment Id
     function getPatientIDUsingDate(){
+        var organizations = $('#organizations').val();
+
         $.ajax({
             url: "ajax/AppointmentBooking/getdateforpatientid.php",
             type: 'get',
+            data: {org_id : organizations},
             dataType: 'json',
             success: function(data) {
                 // console.log(data);
@@ -2306,12 +2312,14 @@ $SessionOrgId = $_SESSION['org_id'];
 
     // Get Date For Unic Patient Id
     function getPatientUniqueID(){
+        var organizations = $('#organizations').val();
+
         $.ajax({
             url: "ajax/AppointmentBooking/GetPatientUnicodeID.php",
             type: 'get',
+            data: {org_id : organizations},
             dataType: 'json',
             success: function(data) {
-                console.log(data);
                 $("#appoint_unicode").val(data);
             },
             error: function(err) {

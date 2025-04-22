@@ -4,11 +4,14 @@
     $SessionRoleId = $_SESSION['role_id'];
     $SessionOrgId = $_SESSION['org_id'];
 
-    function generateNextID($conn, $SessionOrgId, $SessionUserId, $currentDate){
+    $orgId = isset($_GET['org_id']) && !empty($_GET['org_id']) ? $_GET['org_id'] : $SessionOrgId;
+
+
+    function generateNextID($conn, $orgId, $SessionUserId, $currentDate){
         $sql = "SELECT COUNT(*) FROM (
-            SELECT appoint_id FROM appointment_online WHERE appoint_date='$currentDate' AND org_id='$SessionOrgId'
+            SELECT appoint_id FROM appointment_online WHERE appoint_date='$currentDate' AND org_id='$orgId'
             UNION ALL
-            SELECT appoint_id FROM appointment_existing WHERE appoint_date='$currentDate' AND org_id='$SessionOrgId'
+            SELECT appoint_id FROM appointment_existing WHERE appoint_date='$currentDate' AND org_id='$orgId'
         ) AS combined_table";
 
     
@@ -31,10 +34,10 @@
 
     }
 
-    $id = generateNextID($conn, $SessionOrgId, $SessionUserId, $currentDate);
-    if ($SessionUserId == "1") {
-        $id = "";
-    }
+    $id = generateNextID($conn, $orgId, $SessionUserId, $currentDate);
+    // if ($SessionUserId == "1") {
+    //     $id = "";
+    // }
 
 echo json_encode($id);
 ?>
