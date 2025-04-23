@@ -29,7 +29,9 @@ $weekends3 = $_POST['selectedDaysIndex'];
 
 $weekends1 = join(" ",$weekends);
 
-if($SessionOrgId) {
+if($organizations) {
+    $organizations = $organizations;
+} else {
     $organizations = $SessionOrgId;
 }
 
@@ -146,11 +148,11 @@ if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
 
                     for($j=0;$j < count($available_date);$j++ ){ 
 
-                    $InserPrescSub = mysqli_query($conn, "INSERT INTO doctors_time_slot(doctorName_registrationNumber,available_date,doctortime_type,selectedDays,created_by,modify_by,status,org_id,multi_id) VALUES ('$doc_name','$available_date[$j]','$doctortime_type', '$weekends3[$j]','$SessionUserId', '$SessionUserId','1','$SessionOrgId','$multi_id')") or die(mysqli_error($conn));
+                    $InserPrescSub = mysqli_query($conn, "INSERT INTO doctors_time_slot(doctorName_registrationNumber,available_date,doctortime_type,selectedDays,created_by,modify_by,status,org_id,multi_id) VALUES ('$doc_name','$available_date[$j]','$doctortime_type', '$weekends3[$j]','$SessionUserId', '$SessionUserId','1','$organizations','$multi_id')") or die(mysqli_error($conn));
                     $doctortime_id=mysqli_insert_id($conn);
                     
                     for ($i=0; $i < count($available_start_time); $i++) {
-                        $InserPrescSub = mysqli_query($conn, "INSERT INTO doctors_time_slot2(doctors_time_id,starting_Time,ending_Time,created_by,modify_by,status,org_id,multi_id) VALUES ('$doctortime_id', '$available_start_time[$i]', '$available_ending_time[$i]','$SessionUserId', '$SessionUserId','1','$SessionOrgId','$multi_id')") or die(mysqli_error($conn));
+                        $InserPrescSub = mysqli_query($conn, "INSERT INTO doctors_time_slot2(doctors_time_id,starting_Time,ending_Time,created_by,modify_by,status,org_id,multi_id) VALUES ('$doctortime_id', '$available_start_time[$i]', '$available_ending_time[$i]','$SessionUserId', '$SessionUserId','1','$organizations','$multi_id')") or die(mysqli_error($conn));
                         $msg = 2;
                     }
                 }
@@ -220,10 +222,10 @@ if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
                         $multi_id1 = mysqli_insert_id($conn);
 
                         for($j=0;$j < count($available_date);$j++ ){     
-                        $InserPrescData = mysqli_query($conn, "INSERT INTO  doctors_time_slot(doctorName_registrationNumber,available_date,doctortime_type,selectedDays,modify_by,created_by,org_id,c_d_t,status,multi_id) VALUES ('$doc_name','$available_date[$j]','$doctortime_type','$weekends3[$j]','$SessionUserId','$SessionUserId','$SessionOrgId','$datetime','1','$multi_id1')") or die(mysqli_error($conn));
+                        $InserPrescData = mysqli_query($conn, "INSERT INTO  doctors_time_slot(doctorName_registrationNumber,available_date,doctortime_type,selectedDays,modify_by,created_by,org_id,c_d_t,status,multi_id) VALUES ('$doc_name','$available_date[$j]','$doctortime_type','$weekends3[$j]','$SessionUserId','$SessionUserId','$organizations','$datetime','1','$multi_id1')") or die(mysqli_error($conn));
                         $Timeslot_id1 = mysqli_insert_id($conn);
                         for ($k=0; $k < count($available_start_time); $k++) {
-                        $InserPrescSubData = mysqli_query($conn, "INSERT INTO doctors_time_slot2(doctors_time_id,starting_Time,ending_Time,created_by,modify_by,status,org_id,multi_id) VALUES ('$Timeslot_id1', '$available_start_time[$k]', '$available_ending_time[$k]','$SessionUserId','$SessionUserId','1','$SessionOrgId','$multi_id1')") or die(mysqli_error($conn));
+                        $InserPrescSubData = mysqli_query($conn, "INSERT INTO doctors_time_slot2(doctors_time_id,starting_Time,ending_Time,created_by,modify_by,status,org_id,multi_id) VALUES ('$Timeslot_id1', '$available_start_time[$k]', '$available_ending_time[$k]','$SessionUserId','$SessionUserId','1','$organizations','$multi_id1')") or die(mysqli_error($conn));
                         }
                         }   
                         for ($k=0; $k < count($available_start_time); $k++) {

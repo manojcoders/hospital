@@ -21,7 +21,9 @@ $endtime=json_encode($available_ending_time);
 $endtime2 = trim($endtime, '[]"');
 
 // echo $organizations;
-if($SessionOrgId) {
+if($organizations) {
+    $organizations = $organizations;
+} else {
     $organizations = $SessionOrgId;
 }
 // echo $organizations;

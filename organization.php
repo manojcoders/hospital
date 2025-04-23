@@ -543,64 +543,87 @@ $(function () {
 
 // GST number
 $(function () {
-    $("#gstNumber").keypress(function (e) {
+    $("#gstNumber").on("keypress", function (e) {
         var keyCode = e.keyCode || e.which;
-        $("#gstNumberId").html("");
-        var regex = /^[A-Za-z0-9]*$/;
-        var isValid = regex.test(String.fromCharCode(keyCode));
-        if (!isValid) {
-            $("#gstNumberId").html("Only Alphabets Allowed.");
+        var char = String.fromCharCode(keyCode);
+
+        var regex = /^[a-zA-Z0-9]+$/;
+        if (!regex.test(char)) {
+            $("#gstNumberId").html("Only Alphabets (A-Z) and Numbers (0-9) Allowed.");
+            return false;
+        } else {
+            $("#gstNumberId").html("");
         }
-        return isValid;
-    });
-});
-        setInterval(function() {
-            var original = document.getElementById("gstNumber").value;
-            if (original.length > 17) {
-                var lastCharRemove = original.slice(0, 17);
-                document.getElementById('gstNumber').value = lastCharRemove;
-            } else if (original.length < 15) {
-                var lastCharRemove = original.slice(0, 17);
-                document.getElementById('gstNumber').value = lastCharRemove;
-            }
-        }, 100);
 
-$(function () {
+        if (this.value.length >= 15) {
+            return false;
+        }
+    });
+
+    $("#gstNumber").on("input", function () {
+        var input = $(this).val();
+
+        input = input.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+        // Limit to 15 characters
+        if (input.length > 15) {
+            input = input.substring(0, 15);
+        }
+
+        $(this).val(input);
+    });
+
+    // On paste event
     $("#gstNumber").on("paste", function (e) {
-        var pastedData = e.originalEvent.clipboardData.getData("text/plain");
-        var cleanedValue = pastedData.replace(/[^A-Za-z0-9 ]/g, ""); // Remove non-alphabetic characters
-        document.execCommand("insertText", false, cleanedValue);
         e.preventDefault();
+        var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+
+        // Clean pasted data
+        pastedData = pastedData.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        pastedData = pastedData.substring(0, 15);
+
+        document.execCommand("insertText", false, pastedData);
     });
 });
 
-// // TEZ Number start
+
 $(function () {
     $("#tanNumber").keypress(function (e) {
         var keyCode = e.keyCode || e.which;
+        var char = String.fromCharCode(keyCode);
         $("#tanNumberId").html("");
-        var regex = /^[A-Za-z0-9]*$/;
-        var isValid = regex.test(String.fromCharCode(keyCode));
+        var regex = /^[a-zA-Z0-9]+$/;
+        var isValid = regex.test(char);
         if (!isValid) {
-            $("#tanNumberId").html("Only Alphabets Allowed.");
+            $("#tanNumberId").html("Only Alphabets and Numbers Allowed.");
+            return false;
         }
-        return isValid;
+        if (this.value.length >= 10) {
+            return false;
+        }
     });
-});
-setInterval(function() {
-original = document.getElementById("tanNumber").value;
-if (original.length > 10) {
-  lastCharRemove =
-    original.slice(0, original.length - 1);
-  document.getElementById('tanNumber').value = lastCharRemove;
-}
-}, 100);
-$(function () {
+
+    $("#tanNumber").on("input", function () {
+        var input = $(this).val();
+
+        input = input.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+        if (input.length > 10) {
+            input = input.substring(0, 10);
+        }
+
+        $(this).val(input); // Update value
+    });
+
+    // On paste
     $("#tanNumber").on("paste", function (e) {
-        var pastedData = e.originalEvent.clipboardData.getData("text/plain");
-        var cleanedValue = pastedData.replace(/[^A-Za-z0-9 ]/g, ""); // Remove non-alphabetic characters
-        document.execCommand("insertText", false, cleanedValue);
         e.preventDefault();
+        var pastedData = e.originalEvent.clipboardData.getData("text/plain");
+
+        pastedData = pastedData.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        pastedData = pastedData.substring(0, 10);
+
+        document.execCommand("insertText", false, pastedData);
     });
 });
 

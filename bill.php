@@ -62,7 +62,7 @@
                                 </div>
 
                                 <div class="form-group col-lg-3 col-sm-12">
-                                    <label for="mobileNumber"> <i class="fas fa-phone"></i> Mobile <span class="text-danger">*</span> </label>
+                                    <label for="mobileNumber"> <i class="bi bi-telephone-fill"></i> Mobile <span class="text-danger">*</span> </label>
                                     <select type="tel" class="form-control form-select mobile_number"  name="mobile_number" id="mobile_number" placeholder="Select Mobile Number" onchange="GetPatientNameAndNumberByID()">
                                         <option value="" >Select Mobile Number</option>
                                         <?php

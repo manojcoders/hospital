@@ -141,7 +141,8 @@ $updateQuery = "
         temperature = '$temperature',
         respiration_rate = '$respiration_rate',
         spO2 = '$spO2',
-        patient_overview = '$patient_overview'
+        patient_overview = '$patient_overview',
+        appointment_status = '1'
     WHERE appoint_id = (
         SELECT appoint_id FROM (
             SELECT appoint_id FROM appointment_online
@@ -153,6 +154,8 @@ $updateQuery = "
         ) AS subquery
     )
 ";
+
+mysqli_query($conn, $updateQuery) or die(mysqli_error($conn));
 
 $reviewafter = $reviewInput . ' ' . $reviewSelect;
 if (!empty($prescription_id)) {

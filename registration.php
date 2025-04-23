@@ -450,6 +450,8 @@ var org_id = '<?=$SessionOrgId ?>';
 }
 
     function editregis(security_id,admin_name,email,contact,security_password,security,organizations) {
+        window.scrollTo(0,0);
+        
         $("#regis_hid_id").val(security_id);
         $("#admin_name").val(admin_name);
         $("#email").val(email);
@@ -459,6 +461,8 @@ var org_id = '<?=$SessionOrgId ?>';
         $("#organizations").val(organizations);
 
         $("#password_field").hide();
+
+        
 
     }
 
@@ -574,7 +578,7 @@ $(function () {
     $("#lblError1").html("");
 
     // Regex for Valid Characters i.e. Alphabets.
-    var regex = /^[A-Za-z ]+$/;
+    var regex = /^[A-Za-z.\s]+$/;
 
     // Validate TextBox value against the Regex.
     var isValid = regex.test(String.fromCharCode(keyCode));

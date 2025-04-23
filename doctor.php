@@ -85,7 +85,7 @@ require_once("ajax/header.php");
                             <?php
                             }
                             ?>   
-                        <div class="form-group col-lg-2 col-sm-12">
+                        <div class="form-group col-lg-3 col-sm-12">
                                 <label > Registration Number <span class="text-danger" id="number">*</span> </label>
                                 <input class="form-control doc_num" name="doc_num" id="doc_num"  value="" disabled>
                             </div>
