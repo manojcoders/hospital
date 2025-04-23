@@ -38,7 +38,7 @@ require_once("../../config/functions.php");
                             <i class="fa fa-ellipsis-v"></i>
                         </a>
                         <div class="dropdown-menu dropdown-menu-left">
-                            <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="printPrescription('<?=$prescription->org_id?>', '<?=$prescription->appoint_register_id?>')">
+                            <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="printPrescription('<?=$prescription->prescription_id?>','<?=$prescription->org_id?>', '<?=$prescription->appoint_register_id?>')">
                                 <i class="fa fa-print"></i> Print
                             </a>
                             <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deletePrescription('<?=$prescription->prescription_id?>', '<?=$prescription->patient_name?>')">

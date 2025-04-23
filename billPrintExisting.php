@@ -250,14 +250,14 @@
                    if (!empty($logoFileName)) {
                        echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 30px;">';
                    } else {
-                       echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
-                   }
+                    echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
+                  }
                } else {
-                   echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
-               }
+                echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
+              }
            } else {
-               echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
-           }
+            echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
+          }
            ?>
       </div>
       <!-- <h1>INVOICE 3-2-1</h1> -->

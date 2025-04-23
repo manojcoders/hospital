@@ -78,7 +78,7 @@ $billID = $resAppoint->bill_id;
 
                                   if($SessionOrgId =="0"){
                                   ?>
-                                  <img alt="image" src="img/org.jpg" width="200px" height="150px" >
+                                  <img alt="image" src="assets/img/h360.png" width="200px" height="150px" >
                                   <?php
                                   } else{}
                                   ?>

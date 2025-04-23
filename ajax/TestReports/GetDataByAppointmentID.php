@@ -5,47 +5,6 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
-// if(isset($_POST['submit'])) {
-    
-//     $appoint_register_id =  $_POST['appoint_register_id1'];
-
-//     $GetData=mysqli_query($conn, "SELECT images,test_id FROM prescripition WHERE status='1' AND appoint_register_id='$appoint_register_id'") or die(mysqli_error($conn));
-//     $resData=mysqli_fetch_object($GetData);
-
-//     $images = explode(",", $resData->images);
-
-
-//     $file_names = $_FILES["uploadfile"]["name"];
-
-//     $name = json_encode($file_names);
-
-//     $absolute_destination = "TestReportsFiles/";
-
-//     $i = count($images);
-
-//     for ($img = 0; $img < count($file_names); $img++) {
-//         $ext = explode('.', $file_names[$img]);
-//         $file_name = $appoint_register_id . "_" . $i++ . "." . $ext[1];
-//         $extension = end(explode(".", $file_name));
-//         if($extension){
-//             $file_url = $file_name ;
-//         }else{
-//             $file_url = ''; 
-//         }
-        
-//         move_uploaded_file($_FILES["uploadfile"]["tmp_name"][$img], $absolute_destination . $file_url);
-//         array_push($images, $file_name);
-//     }
-
-//     $file_data_str = implode(',', $file_data);
-
-//     $imgudtqry = mysqli_query($conn, "UPDATE prescripition SET images = '$file_data_str' WHERE status='1' AND appoint_register_id='$appoint_register_id'") or die(mysqli_error($conn));
-//     if($imgudtqry) {
-//         echo "sussfully";
-//     }
-// }
-
-
 ?>
 
 <style>
@@ -67,7 +26,20 @@ $SessionOrgId = $_SESSION['org_id'];
     border: 1px solid #ccc;
     padding: 10px;
     display: inline-block;
-}     
+}    
+
+  .file-preview {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 200px;
+    position: relative;
+    min-height: 260px;
+    background-color: #f9f9f9;
+  }
+
+  
 </style>
 
 <div class="row border-bottom  border-primary">
@@ -231,9 +203,6 @@ $SessionOrgId = $_SESSION['org_id'];
                             echo "<tr><td colspan='5'>Invalid test ID data.</td></tr>";
                         }
                         ?>
-                    
-            
-
         </tbody>
     </table>
 
@@ -282,8 +251,14 @@ $SessionOrgId = $_SESSION['org_id'];
                     echo "<p>No tests found for these test IDs.</p>";
                 }
                 ?>
-                <input type="file" name="uploadfile[]" id="uploadfile" value="" multiple/>
-                <div id="previewContainer"></div>
+           <input type="file" id="uploadfile" multiple />
+                <div class="row">
+                <div class="col-12">
+                    <div id="previewContainer"></div>
+                    <p>Total Files: <span id="fileCount">0</span></p>
+                </div>
+                </div>
+
             </div>
 
         </div> 
@@ -292,30 +267,54 @@ $SessionOrgId = $_SESSION['org_id'];
                 <input type="submit" class="btn btn-primary" name="submit" id="submit" value="UPLOAD" />
             </div>
         </div>
-        <div  iv class="row">   
-            <?php
-            $i = 0;
-                $appoint_register_id=$_POST['appoint_register_id'];
-                $appoint_unicode=$_POST['appoint_unicode'];
-                if($SessionUserId=="1"){
+        <div class="row">
+        <div class="col-sm-12" style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <?php
+          $appoint_register_id = $_POST['appoint_register_id'];
+                $appoint_unicode = $_POST['appoint_unicode'];
+
+                if ($SessionUserId == "1") {
                     $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
-                } else{
+                } else {
                     $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
                 }
 
-                $res8 = mysqli_fetch_object($getPres);
+                // Create a combined array of all image names
+                $allImages = [];
 
-                $images = explode(',', $res8->images);
-
-                foreach ($images as $image) {
-                    if (!empty($image)) {
-            ?>
-            <?php
+                while ($row = mysqli_fetch_assoc($getPres)) {
+                    $imageList = explode(',', $row['images']);
+                    foreach ($imageList as $img) {
+                        $trimmed = trim($img);
+                        if (!empty($trimmed)) {
+                            $allImages[] = $trimmed;
+                        }
                     }
                 }
-            ?>
-            <div id="preview" style="margin-top: 20px;"></div>
-        </div>
+
+                // Remove duplicates if needed
+                $allImages = array_unique($allImages);
+
+                // Display in a scrollable row
+                echo '<div style="display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 10px;">';
+
+                foreach ($allImages as $image) {
+                    ?>
+                    <div style="min-width: 150px; max-height: 150px; border: 1px solid #ccc; padding: 5px;">
+                        <img src="ajax/Testimages/<?php echo htmlspecialchars($image); ?>"
+                            alt="Prescription Image"
+                            style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                    </div>
+                    <?php
+                }
+
+                echo '</div>';
+
+                ?>
+
+    </div>
+</div>
+
     </form>
 
     <div class="" style="padding-top:0px">
@@ -325,189 +324,136 @@ $SessionOrgId = $_SESSION['org_id'];
         <div>
     </div>  
 </div>
-
-
-
-
 <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
 
 <script>
-
-$(document).ready(function() {
-    let imgElement = $('.reportsFile')[0];
-
-    
-    let canvas = document.createElement('canvas');
-    let ctx = canvas.getContext('2d');
-    canvas.width = imgElement.width;
-    canvas.height = imgElement.height;
-    ctx.drawImage(imgElement, 0, 0);
-    let imgData = canvas.toDataURL('image/jpeg', 1.0);
-
-   
-    let pdf = new jsPDF('p', 'mm', 'a4'); 
-    pdf.addImage(imgData, 'JPEG', 10, 10, 180, 180 * (imgElement.height / imgElement.width));
-    pdf.save('sample.pdf');
-});
-
-
-document.getElementById('uploadfile').addEventListener('change', function(event) {
-    const files = event.target.files;  // Get all selected files
+// { images user uploading and previewing }
+document.getElementById('uploadfile').addEventListener('change', function (event) {
+    const files = event.target.files;
     const previewContainer = document.getElementById('previewContainer');
-    
-    previewContainer.innerHTML = '';  // Clear previous previews
+    const fileCountDisplay = document.getElementById('fileCount');
+    event.preventDefault();
 
-    Array.from(files).forEach(file => {
-        const reader = new FileReader();
-        const fileType = file.type.split('/')[0]; // Extract main type (e.g., image, application)
+  
+    previewContainer.style.display = 'flex';
+    previewContainer.style.flexWrap = 'nowrap';           
+    previewContainer.style.overflowX = 'auto';          
+    previewContainer.style.overflowY = 'hidden';         
+    previewContainer.style.width = '70vw';               
+    previewContainer.style.boxSizing = 'border-box';      
 
-        reader.onload = function(e) {
-            const filePreview = document.createElement('div');
-            filePreview.classList.add('file-preview'); // Optional: Add a class for styling
+    previewContainer.innerHTML = ''; 
+    fileCountDisplay.textContent = files.length; 
 
-            if (fileType === 'image') {
-                // Image Preview
-                const img = document.createElement('img');
-                img.src = e.target.result;
-                img.style.maxWidth = '200px';
-                // img.style.justify ='center'; // Limit image size
-                filePreview.appendChild(img);
-            } else if (fileType === 'application' && file.name.endsWith('.pdf')) {
-                // PDF Preview
-                const iframe = document.createElement('iframe');
-                iframe.src = e.target.result;
-                iframe.style.width = '200px';
-                iframe.style.height = '300px';
-                filePreview.appendChild(iframe);
-            } else if (fileType === 'text') {
-                // Text Preview (for .txt, .json, .csv, etc.)
-                const pre = document.createElement('pre');
-                pre.textContent = e.target.result;
-                filePreview.appendChild(pre);
-            } else if (fileType === 'audio') {
-                // Audio Preview
-                const audio = document.createElement('audio');
-                audio.controls = true;
-                audio.src = e.target.result;
-                filePreview.appendChild(audio);
-            } else if (fileType === 'video') {
-                // Video Preview
-                const video = document.createElement('video');
-                video.controls = true;
-                video.src = e.target.result;
-                filePreview.appendChild(video);
-            } else {
-                // For any other file type, show basic information
-                filePreview.innerHTML = `<p>Preview not available for this file type. <br/> File Name: ${file.name}, File Size: ${file.size} bytes</p>`;
-            }
+    Array.from(files).forEach((file, index) => {
+      const reader = new FileReader();
+      const fileType = file.type.split('/')[0];
 
-            previewContainer.appendChild(filePreview);
-        };
+      const filePreview = document.createElement('div');
+      filePreview.style.flex = '0 0 auto';                  
+      filePreview.style.width = '200px';                    
+      filePreview.style.boxSizing = 'border-box';           
+      filePreview.style.marginRight = '10px';
+      filePreview.style.padding = '10px';
+      filePreview.style.border = '1px solid #ccc';
+      filePreview.style.borderRadius = '10px';
+      filePreview.style.textAlign = 'center';
+      filePreview.style.backgroundColor = '#f9f9f9';
 
-        reader.readAsDataURL(file); // Read each file as a data URL
-    });
-});
+      const label = document.createElement('p');
+      label.textContent = `File ${index + 1}: ${file.name}`;
+      label.style.fontSize = '12px';
+      label.style.fontWeight = 'bold';
+      filePreview.appendChild(label);
 
-
-
-
-
-
-// $("#MyForm").submit(function (event) {
-//     event.preventDefault();
-
-//     var form = document.getElementById('MyForm');
-//     var appoint_register_id = document.getElementById('appoint_register_id1').value;
-//     var fileSelect = document.getElementById('uploadfile');
-//     var files = fileSelect.files;
-
-//     var allowedFormats = ['image/png', 'image/jpeg', 'application/pdf'];
-
-//     var formData = new FormData(form);
-//     formData.append('appoint_register_id1', appoint_register_id);
-
-//     for (var i = 0; i < files.length; i++) {
-//         var file = files[i];
-//         if (allowedFormats.indexOf(file.type) === -1) {
-//             swal('', 'Invalid file format for ' + file.name + '. Allowed formats: PNG, JPEG, PDF.', 'warning');
-//             return;
-//         }
-//     }
-    
-//     var xhr = new XMLHttpRequest();
-
-//     xhr.open('POST', 'ajax/TestReports/update.php', true);
-
-//     xhr.onload = function (response) {
-//         console.log(xhr.response);
-//         if (xhr.status === 200) {
-//             CheckNewEdit = true;
-//             console.log(xhr);
-//         }
-//         if (xhr.response == 2) {
-//             swal('', 'Updated Successfully', 'success');
-//             $('#MyForm')[0].reset();
-//         }else if (xhr.response == 3) {
-//             swal('', 'Please select a file before Upload.', 'warning');
-//         }
-//     };
-//     xhr.send(formData);
-// });
-
-    $('#MyForm').submit(function(){
-        event.preventDefault();
-        var form_data = new FormData();
-
-        /* Read selected files */
-        var appoint_register_id = document.getElementById('appoint_register_id1').value;
-        
-        form_data.append('appoint_register_id1', appoint_register_id);
-
-        var totalfiles = document.getElementById('uploadfile').files.length;
-        alert(totalfiles);
-        for (var index = 0; index < totalfiles; index++) {
-            form_data.append("uploadfile[]", document.getElementById('uploadfile').files[index]);
+      reader.onload = function (e) {
+        if (fileType === 'image') {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.style.maxWidth = '180px'; // Resize image for the preview
+          img.style.height = 'auto';
+          filePreview.appendChild(img);
+        } else if (fileType === 'application' && file.name.endsWith('.pdf')) {
+          const iframe = document.createElement('iframe');
+          iframe.src = e.target.result;
+          iframe.style.width = '180px';
+          iframe.style.height = '250px';
+          iframe.style.border = 'none';
+          filePreview.appendChild(iframe);
+        } else if (fileType === 'text') {
+          const pre = document.createElement('pre');
+          pre.textContent = e.target.result;
+          pre.style.maxHeight = '200px';
+          pre.style.overflowY = 'auto';
+          pre.style.textAlign = 'left';
+          pre.style.backgroundColor = '#f4f4f4';
+          pre.style.padding = '5px';
+          pre.style.fontSize = '12px';
+          filePreview.appendChild(pre);
+        } else {
+          const info = document.createElement('p');
+          info.innerHTML = `No preview available for this file.<br/>Name: ${file.name}`;
+          filePreview.appendChild(info);
         }
+      };
 
-        /* AJAX request */
-        // $.ajax({
-        //     url: 'ajax/TestReports/update.php', 
-        //     type: 'post',
-        //     data: form_data,
-        //     dataType: 'json',
-        //     contentType: false,
-        //     processData: false,
-        //     success: function (response) {
-        //         console.log(response);
-        //     },
-        //     error: function(err) {
-        //         console.log(err);
-        //     }
-        // });
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.open('POST', 'ajax/TestReports/update.php', true);
-
-        xhr.onload = function (response) {
-            console.log(xhr.response);
-            if (xhr.status === 200) {
-                CheckNewEdit = true;
-                console.log(xhr.response);
-            }
-            if (xhr.response == 2) {
-                swal('', 'Updated Successfully', 'success');
-                $('#MyForm')[0].reset();
-            }else if (xhr.response == 3) {
-                swal('', 'Please select a file before Upload.', 'warning');
-            }
-        };
-        xhr.send(form_data);
-
+      reader.readAsDataURL(file);
+      previewContainer.appendChild(filePreview);
     });
+  });
+// { form submit $ update}
 
+$('#MyForm').submit(function(event) {
+    event.preventDefault();
 
+    var form_data = new FormData();
+    var appoint_register_id = document.getElementById('appoint_register_id1').value;
+
+    // Ensure an ID is provided
+    if (!appoint_register_id) {
+        swal('', 'Appointment ID is missing.', 'warning');
+        return;
+    }
+
+    form_data.append('appoint_register_id1', appoint_register_id);
+
+    var uploadInput = document.getElementById('uploadfile');
+    var totalfiles = uploadInput.files.length;
+
+    if (totalfiles === 0) {
+        swal('', 'Please select at least one file to upload.', 'warning');
+        return;
+    }
+
+    for (var index = 0; index < totalfiles; index++) {
+        form_data.append("uploadfile[]", uploadInput.files[index]);
+    }
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'ajax/TestReports/update.php', true);
+
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            let response = xhr.responseText.trim(); // Trim to avoid extra whitespace
+            if (response == "2") {
+                swal('', 'Updated Successfully', 'success')
+                .then(() => {
+                    $('#MyForm')[0].reset();
+                    location.reload(); // Reload the page after success
+                });
+            } else if (response == "3") {
+                swal('', 'Please select a file before Upload.', 'warning');
+            } else {
+                swal('', 'Unexpected server response: ' + response, 'error');
+            }
+        } else {
+            swal('', 'Server error: ' + xhr.status, 'error');
+        }
+    };
+
+    xhr.send(form_data);
+});
 </script>
 
 

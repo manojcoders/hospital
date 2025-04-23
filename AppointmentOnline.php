@@ -1998,7 +1998,7 @@ $SessionOrgId = $_SESSION['org_id'];
         $("#patient_name").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
             $("#patient_nameID").html("");
-            var regex = /^[A-Za-z ]+$/;
+            var regex = /^[A-Za-z.\s]+$/;
             var isValid = regex.test(String.fromCharCode(keyCode));
             if (!isValid) {
                 $("#patient_nameID").html("Only Alphabets Allowed.");

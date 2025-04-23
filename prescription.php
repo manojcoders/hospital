@@ -526,7 +526,7 @@ require_once("ajax/header.php");
                                             <i class="bi bi-capsule"></i>
                                         </div>
                                     </div>
-                                        <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();">
+                                        <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)" >
                                         <datalist id="drugNameDatalist">
                                             <option value="">
                                         </datalist>
@@ -678,7 +678,7 @@ require_once("ajax/header.php");
                                         <i class="fas fa-plus-circle text-success" id="addinvestigationTemplateBtn" style="cursor:pointer;" title="Add Investigation Template"></i>
                                     </span>
                                 </label>
-                                <input list="investigationDatalist" class="form-control investigation" id="investigation" name="investigation" oninput="this.value = this.value.toUpperCase();">
+                                <input list="investigationDatalist" class="form-control investigation" id="investigation" name="investigation" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
                                 <datalist id="investigationDatalist">
                                     <option value="">
                                 </datalist>
@@ -756,7 +756,7 @@ require_once("ajax/header.php");
               <!-- Medicine Name -->
             <div class="form-group col-lg-12 col-sm-12">
               <label for="edit_drugName">Medicine Name <span class="text-danger">*</span></label>
-              <input list="edit_drugNameDatalist" class="form-control" id="edit_drugName" name="edit_drugName" oninput="this.value = this.value.toUpperCase();">
+              <input list="edit_drugNameDatalist" class="form-control" id="edit_drugName" name="edit_drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
               <datalist id="edit_drugNameDatalist">
                 <option value="">
               </datalist>
@@ -849,7 +849,7 @@ require_once("ajax/header.php");
       <div class="modal-body">
 
         <label>Investigation</label>
-        <input list="edit_investigationDatalist" class="form-control edit_investigation" id="edit_investigation" name="edit_investigation" oninput="this.value = this.value.toUpperCase();">
+        <input list="edit_investigationDatalist" class="form-control edit_investigation" id="edit_investigation" name="edit_investigation" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
         <datalist id="edit_investigationDatalist">
             <option value="">
         </datalist>
@@ -1833,8 +1833,8 @@ require_once("ajax/header.php");
     var medicineList = [];
 
     // get medicine name
-    function getMedichines(id, value = null) {
-        var id = '';
+    function getMedichines(id, value) {
+        // var id = '';
         var org_id = $("#organizations").val();
         $.ajax({
             url: 'ajax/Wprescripation/getMedichines.php',
@@ -1854,15 +1854,15 @@ require_once("ajax/header.php");
                         name: displayName
                     });
 
-                    optionData += '<option value="' + displayName + '"></option>';
+                    optionData += '<option value="' + displayName + '" data-id="' + val.medicine_id + '">' + displayName + '</option>';
                 });
 
-                var $datalist = $("#drugName" + id + "Datalist");
+                var $datalist = $("#drugName" + id);
                 if ($datalist.length === 0) {
                     console.log("No element found matching the selector");
                 } else {
                     $datalist.html(optionData);
-                    $("#edit_drugNameDatalist").html(optionData);
+                    $("#drugNameDatalist"+ id).html(optionData);
                 }
 
                 if (value) {
@@ -1874,6 +1874,48 @@ require_once("ajax/header.php");
             }
         });
     }
+
+    function getmedicinetypeandunit(input,id) {
+        const selectedValue = input.value;
+
+        // Get the selected option and its data-id
+        const option = [...document.querySelectorAll('#drugNameDatalist option')]
+        .find(opt => opt.value.trim().toUpperCase() === selectedValue.trim().toUpperCase());
+
+        if (!option || !option.dataset.id) {
+            console.warn("Medicine ID not found for selected value.");
+            return;
+        }
+
+        const medicine_id = option.dataset.id;
+        console.log(medicine_id);
+        // Find the current row from the input element
+        let currentRow = $(input).closest('.row');
+
+        $.ajax({
+            url: 'ajax/rxgroup/getMedicineDetails.php',
+            type: 'POST',
+            data: { medicine_id: medicine_id },
+            dataType: 'json',
+            success: function(results) {
+                console.log(results);
+
+                // Set and disable medicine type
+                if (results.type_name) {
+                    currentRow.find('.medicinetype').val(results.type_name).trigger('change');
+                }
+
+                // Set and disable unit
+                if (results.dosage !== '0' && results.dosage !== '') {
+                    currentRow.find('.unit').val(results.dosage).trigger('change');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX Error: ", error);
+            }
+        });
+    }
+
 
     // Global array to store medicine types
     var medicineTypeList = [];

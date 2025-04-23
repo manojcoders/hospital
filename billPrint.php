@@ -251,7 +251,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
               if($SessionOrgId =="0"){
               ?>
-              <img alt="image" src="img/org.jpg" >
+              <img alt="image" src="assets/img/h360.png" >
               <?php
               } else{}
               ?>

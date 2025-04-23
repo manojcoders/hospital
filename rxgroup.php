@@ -484,8 +484,6 @@ function handleDosageChange(doseId, id) {
 
 
 var medicineList = [];
-
-    // get medicine name
     function getMedichines(id, value) {
         // var id = '';
         var org_id = $("#organizations").val();
@@ -752,7 +750,7 @@ function getmedicinetypeandunit(input,id) {
 
     // Get the selected option and its data-id
     const option = [...document.querySelectorAll('#drugNameDatalist option')]
-        .find(opt => opt.value === selectedValue);
+    .find(opt => opt.value.trim().toUpperCase() === selectedValue.trim().toUpperCase());
 
     if (!option || !option.dataset.id) {
         console.warn("Medicine ID not found for selected value.");
@@ -760,7 +758,7 @@ function getmedicinetypeandunit(input,id) {
     }
 
     const medicine_id = option.dataset.id;
-
+    console.log(medicine_id);
     // Find the current row from the input element
     let currentRow = $(input).closest('.row');
 
@@ -774,12 +772,12 @@ function getmedicinetypeandunit(input,id) {
 
             // Set and disable medicine type
             if (results.type_name) {
-                currentRow.find('.medicinetype').val(results.type_name).prop('disabled', true).trigger('change');
+                currentRow.find('.medicinetype').val(results.type_name).trigger('change');
             }
 
             // Set and disable unit
             if (results.dosage !== '0' && results.dosage !== '') {
-                currentRow.find('.unit').val(results.dosage).prop('disabled', true).trigger('change');
+                currentRow.find('.unit').val(results.dosage).trigger('change');
             }
         },
         error: function(xhr, status, error) {

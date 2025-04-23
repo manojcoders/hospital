@@ -283,13 +283,13 @@
                     if (!empty($logoFileName) && file_exists($uploadDir . $logoFileName)) {
                         echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 30px;">';
                     } else {
-                        echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
+                        echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
                     }
                 } else {
-                    echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
+                    echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
                 }
             } else {
-                echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 30px;">';
+                echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
             }
             ?>
 
@@ -393,14 +393,25 @@
                     }
                     ?>
                     <tr>
-                            <td colspan="4"><b>Sub Total</b></td>
-                            <td><span style="text-decoration: line-through; color: #888;">
-                          Rs <?= number_format($actual_total, 2, '.', '') ?> /-
-                      </span></td>
-                      <td><span style="font-weight: bold;">
-                          Rs <?= number_format($final_total, 2, '.', '') ?> /-
-                      </span></td>
-                        </tr>
+                      <td colspan="4"><b>Sub Total</b></td>
+                      <td>
+                          <?php if ($actual_total != $final_total): ?>
+                              <span style="text-decoration: line-through; color: #888;">
+                                  Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                              </span>
+                          <?php else: ?>
+                              <span>
+                                  Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                              </span>
+                          <?php endif; ?>
+                      </td>
+                      <td>
+                          <span style="font-weight: bold;">
+                              Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                          </span>
+                      </td>
+                  </tr>
+
                         <?php
                 } else {
                     echo "<tr><td colspan='6'>No test data found.</td></tr>";
