@@ -599,7 +599,7 @@
                               </table>
                             </div>
                           <?php endif; ?>
-                          <!-- <?php if ($hasMedicine) : ?>
+                          <?php if ($hasTest) : ?>
                             <div class="section-title">Tests:</div>
                             <div class="form-group col-lg-12" style="text-weight: 800;font-size:14px;">
                               <table class="vitals-table">
@@ -607,63 +607,34 @@
                                   <tr>
                                     <?php
                                     // Use the first item to check available keys for header display
-                                    $first = $getallprescripitionData[0];
+                                    $first = $getallprescripitiontestData[0];
 
-                                    if (!empty($first['medicine_name'])) echo "<th>Medicine Name</th>";
-                                    if (!empty($first['type_text'])) echo "<th>Type</th>";
-                                    // if (!empty($first['unit_id'])) echo "<th>Unit</th>";
-                                    if (!empty($first['unit_text'])) echo "<th>Unit</th>";
-                                    if (!empty($first['duration_value'])) echo "<th>Dosage</th>";
-                                    if (!empty($first['duration'])) echo "<th>In-take-period</th>";
-                                    // if (!empty($first['notes'])) echo "<th>When Text</th>";
-                                    if (!empty($first['timeText'])) echo "<th>Duration</th>";
-                                    // if (!empty($first['dosageText'])) echo "<th>Dosage Text</th>";
-                                    // if (!empty($first['WhenText'])) echo "<th>When Text</th>";
+                                    if (!empty($first['test_name'])) echo "<th>Test Name</th>";
+                                    if (!empty($first['instruction'])) echo "<th>Instructions</th>";
+                                    if (!empty($first['doctor_price'])) echo "<th>Amount</th>";
                                     ?>
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <?php foreach ($getallprescripitionData as $medicine) : ?>
+                                  <?php foreach ($getallprescripitiontestData as $test) : ?>
                                     <tr>
-                                      <?php if (!empty($first['medicine_name'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['medicine_name']); ?></td>
+                                      <?php if (!empty($first['test_name'])) : ?>
+                                        <td><?= htmlspecialchars($test['test_name']); ?></td>
                                       <?php endif; ?>
 
-                                      <?php if (!empty($first['type_text'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['type_text']); ?></td>
+                                      <?php if (!empty($first['instruction'])) : ?>
+                                        <td><?= htmlspecialchars($test['instruction']); ?></td>
                                       <?php endif; ?>
 
-                                      <?php if (!empty($first['unit_id'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['unit_text']); ?></td>
+                                      <?php if (!empty($first['doctor_price'])) : ?>
+                                        <td><?= htmlspecialchars($test['doctor_price']); ?></td>
                                       <?php endif; ?>
-
-                                      <?php if (!empty($first['unit_text'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['unit_text']); ?></td>
-                                      <?php endif; ?> 
-                                      <?php if (!empty($first['timeText'])  || ! empty($first['dosageText'])) : ?>
-                                        <td><?= 
-                                          (!empty($medicine['timeText'])? htmlspecialchars($medicine['timeText']) . '<br>': '') .
-                                          (!empty($medicine['dosageText']) ?htmlspecialchars($medicine['dosageText']) : '')
-                                           ?></td>
-                                      <?php endif; ?>
-                                      <?php if (!empty($first['whenText'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['whenText']); ?></td>
-                                      <?php endif; ?>
-                                      <?php if (!empty($first['duration_value'])) : ?>
-                                          <td>
-                                              <?= (!empty($medicine['duration_value']) ? htmlspecialchars($medicine['duration_value']) . ' ' : '') .
-                                                  (!empty($medicine['duration']) ? htmlspecialchars($medicine['duration']) : '') ?>
-                                          </td>
-                                      <?php endif; ?>
-                                       <?php if (!empty($first['notes'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['notes']); ?></td>
-                                      <?php endif; ?> 
                                     </tr>
                                   <?php endforeach; ?>
                                 </tbody>
                               </table>
                             </div>
-                          <?php endif; ?> -->
+                          <?php endif; ?>
 
 
                       
