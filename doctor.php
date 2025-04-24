@@ -153,7 +153,7 @@ require_once("ajax/header.php");
                                     <i class="material-icons">local_hospital</i>
                                     </span>
                                     <select class="form-control form-select" name="departments" id="departments">
-                                        <option value="">Please Select Departments</option>
+                                        <option value="">Select Departments</option>
                                         <?php
                                         if($SessionUserId == "1" && $SessionRoleId == "1"){
                                             $getMenus = mysqli_query($conn,"SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC") or die(mysqli_error($conn));

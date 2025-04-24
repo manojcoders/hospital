@@ -90,8 +90,8 @@ require_once("ajax/header.php");
                                 <label for="">Patient Type <span class="text-danger">*</span> </label>
                                 <select class="form-control form-select" name="type" id="type" >
                                     <option value=""> Select </option>
-                                    <option value="Inside Patient"> Inside Patient </option>
-                                    <option value="Outside Patient"> Outside Patient </option>
+                                    <option value="Inside Patient"> In-Patient </option>
+                                    <option value="Outside Patient"> Out-Patient </option>
                                 </select>
                             </div>
                             <?php 

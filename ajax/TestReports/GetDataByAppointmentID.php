@@ -38,10 +38,69 @@ $SessionOrgId = $_SESSION['org_id'];
     min-height: 260px;
     background-color: #f9f9f9;
   }
+  .pages {
+  max-width: 700vw;       /* Fixed typo in property name */
+  margin-left: 200px;   
+  margin-right: 200px;    /* Adds left margin */
+  /* display: flex;          Required for justify-content to work */
+  /* justify-content: center; Centers the content horizontally */
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin-bottom: 20px;
+  }
 
+  table th,
+  table td {
+    text-align: left;
+  }
+
+  table th {
+    padding: 5px 20px;
+    color: #5D6975;
+    border-bottom: 1px solid #C1CED9;
+    white-space: nowrap;        
+    font-weight: normal;
+  }
+
+  table .service,
+  table .desc {
+    text-align: left;
+  }
+
+  table td {
+    padding: 20px;
+    text-align: left;
+  }
+
+  table td.service,
+  table td.desc {
+    vertical-align: top;
+  }
+
+  table td.unit,
+  table td.qty,
+  table td.total {
+    font-size: 1.2em;
+    text-align: center;
+  }
+
+  table td.grand {
+    border-top: 1px solid #5D6975;
+  }
+
+  .center-vertically {
+    vertical-align: middle;
+  }
+  .text{
+    margin-right: 600px
+  }
   
 </style>
 
+<div class="pages">
 <div class="row border-bottom  border-primary">
     <div class="form-group col-lg-6 col-sm-12 border_name" style="padding:40px">
         <?php
@@ -88,12 +147,10 @@ $SessionOrgId = $_SESSION['org_id'];
                 $resOrganizationAddress=mysqli_fetch_object($getOrganizationAddress);
 
         ?>
-        <div class="form-group col-lg-10 col-sm-12" style="padding-left:100px">
-            <h3 class="text-left"><b> DR. <?= $resDoctorName->doctor_name ?></b></h3>
-            <!-- <h4><?= $resOrganizationAddress->address ?></h4> -->
-        </div>  
-    </div>
-    <div class="form-group col-lg-6 col-sm-12" style="padding-left:100px">
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 col-lg-6">
     <?php
             $SessionUserId = $_SESSION['security_id'];
             $SessionRoleId = $_SESSION['role_id'];
@@ -119,23 +176,43 @@ $SessionOrgId = $_SESSION['org_id'];
             }
             ?>
     </div>
-</div> 
+        <div class="col-sm-12 col-lg-6">
+            <h3><b> DR. <?= $resDoctorName->doctor_name ?></b></h3>
+            <span><?= $resOrganizationAddress->address ?></span>
+        </div>  
+    </div>
 
-<div class="" style="padding-top: 20px ;">
-    <p><b>Appointment ID:- </b><?= $appoint_register_id ?></p>
-    <p> 
-        <span style="padding-right: 50px;"><b>Patient Name:-</b> <?= $resAppointmentData->patient_name; ?></span>
-        <span style="padding-right: 70px;"><b>Patient ID:-</b> <?= $resPrescriptionData->patient_uid; ?></span>
-        <span style="padding-right: 70px;"><b>Gender:-</b> <?= $resPrescriptionData->gender; ?></span> 
-        <span style="padding-right: 70px;"><b>Age:-</b> <?= $resPrescriptionData->age; ?></span>
-        <span style="padding-right: 60px;"><b>Date:-</b> <?= $resAppointmentData->appoint_date; ?></span>
-        <span ><b>Ph.No:-</b> <?= $resAppointmentData->mobile_number; ?></span>
-    </p>
+    <p class="mt-4"><b>Appointment ID:</b> <?= $appoint_register_id ?></p>
+    <div class="row mt-5">
+    <div class="col-4">
+    <p><b>Patient Name:</b> <?= $resAppointmentData->patient_name; ?></p>
+    </div>
+    <div class="col-4">
+    <p><b>Patient ID:</b> <?= $resPrescriptionData->patient_uid; ?></p>
+    </div>
+    <div class="col-4">
+    <p><b>Gender:</b> <?= $resPrescriptionData->gender; ?></p>
+    </div>
 </div>
 
+<div class="row">
+    <div class="col-4">
+    <p><b>Age:</b> <?= $resPrescriptionData->age; ?></p>
+    </div>
+    <div class="col-4">
+    <p><b>Date:</b> <?= $resAppointmentData->appoint_date; ?></p>
+    </div>
+    <div class="col-4">
+    <p><b>Ph. No:</b> <?= $resAppointmentData->mobile_number; ?></p>
+    </div>
+</div>
+
+
+
+
 <div class="row border-bottom">
-    <table class="table" style="width: 100%;">
-        <thead class="text-center">
+    <table style="width: 100%;">
+        <thead class="text-center" style="justfy-content: center;">
             <tr>
             <th class="service"><b>S.No</b></th>
                     <th class="desc"><b>Date</b></th>
@@ -205,8 +282,58 @@ $SessionOrgId = $_SESSION['org_id'];
                         ?>
         </tbody>
     </table>
+</div>
+</div>
 
-    <h6 class="mt-3 mb-3"><b>Reports Upload</b></h6>
+<div class="row mt-5">
+        <div class="col-sm-12" style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <?php
+          $appoint_register_id = $_POST['appoint_register_id'];
+                $appoint_unicode = $_POST['appoint_unicode'];
+
+                if ($SessionUserId == "1") {
+                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
+                } else {
+                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
+                }
+
+                // Create a combined array of all image names
+                $allImages = [];
+
+                while ($row = mysqli_fetch_assoc($getPres)) {
+                    $imageList = explode(',', $row['images']);
+                    foreach ($imageList as $img) {
+                        $trimmed = trim($img);
+                        if (!empty($trimmed)) {
+                            $allImages[] = $trimmed;
+                        }
+                    }
+                }
+
+                // Remove duplicates if needed
+                $allImages = array_unique($allImages);
+
+                // Display in a scrollable row
+                echo '<div style="display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 10px;">';
+
+                foreach ($allImages as $image) {
+                    ?>
+                    <div style="min-width: 150px; max-height: 150px; border: 1px solid #ccc; padding: 5px;">
+                        <img src="ajax/Testimages/<?php echo htmlspecialchars($image); ?>"
+                            alt="Prescription Image"
+                            style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                    </div>
+                    <?php
+                }
+
+                // echo '</div>';
+
+                ?>
+
+    </div>
+</div>
+ 
+    <h6 class="mt-5 mb-4"><b>Reports Upload</b></h6>
     <form action="" method="POST" enctype="multipart/form-data" id="MyForm">
     <input type="hidden" name="appoint_register_id1" id="appoint_register_id1" value="<?= $appoint_register_id ?>" />
         <div  iv class="row">
@@ -267,55 +394,11 @@ $SessionOrgId = $_SESSION['org_id'];
                 <input type="submit" class="btn btn-primary" name="submit" id="submit" value="UPLOAD" />
             </div>
         </div>
-        <div class="row">
-        <div class="col-sm-12" style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <?php
-          $appoint_register_id = $_POST['appoint_register_id'];
-                $appoint_unicode = $_POST['appoint_unicode'];
-
-                if ($SessionUserId == "1") {
-                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
-                } else {
-                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
-                }
-
-                // Create a combined array of all image names
-                $allImages = [];
-
-                while ($row = mysqli_fetch_assoc($getPres)) {
-                    $imageList = explode(',', $row['images']);
-                    foreach ($imageList as $img) {
-                        $trimmed = trim($img);
-                        if (!empty($trimmed)) {
-                            $allImages[] = $trimmed;
-                        }
-                    }
-                }
-
-                // Remove duplicates if needed
-                $allImages = array_unique($allImages);
-
-                // Display in a scrollable row
-                echo '<div style="display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 10px;">';
-
-                foreach ($allImages as $image) {
-                    ?>
-                    <div style="min-width: 150px; max-height: 150px; border: 1px solid #ccc; padding: 5px;">
-                        <img src="ajax/Testimages/<?php echo htmlspecialchars($image); ?>"
-                            alt="Prescription Image"
-                            style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                    </div>
-                    <?php
-                }
-
-                echo '</div>';
-
-                ?>
-
-    </div>
-</div>
+        
 
     </form>
+    </div>
+   </div>
 
     <div class="" style="padding-top:0px">
         <h5><?= $resPresMedic->address ?></h5>
@@ -323,11 +406,14 @@ $SessionOrgId = $_SESSION['org_id'];
             <!-- <span>END</span> -->
         <div>
     </div>  
-</div>
+
 <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
 
 <script>
+
+
+
 // { images user uploading and previewing }
 document.getElementById('uploadfile').addEventListener('change', function (event) {
     const files = event.target.files;
