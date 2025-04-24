@@ -219,31 +219,31 @@ $SessionOrgId = $_SESSION['org_id'];
                                             </div>
                                         </div>
 
-                                        <div class="form-group col-lg-4 col-sm-12">
+                                        <div class="form-group col-lg-3 col-sm-12">
                                             <label for="patient_gender">Gender <span class="text-danger">*</span></label>
                                             <div class="selectgroup w-100 d-flex">
                                                 <label>
                                                     <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
-                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
+                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center py-1">
                                                        <b> <i class="bi bi-gender-male"></i>&nbsp;Male</b>
                                                     </span>
                                                 </label>                                        
                                                 <label>
                                                     <input type="radio" name="gender" id="female" value="Female" class="selectgroup-input-radio" />
-                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
+                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center py-1">
                                                        <b><i class="bi bi-gender-female"></i>&nbsp;Female</b> 
                                                     </span>
                                                 </label>
                                                 <label>
                                                     <input type="radio" name="gender" id="others" value="Others" class="selectgroup-input-radio" />
-                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center px-2 py-1">
+                                                    <span class="selectgroup-button d-flex align-items-center justify-content-center py-1">
                                                       <b>  <i class="bi bi-gender-ambiguous"></i>&nbsp;Others</b>
                                                     </span>
                                                 </label>                     
                                             </div>
                                         </div>
                                         
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="form-group col-lg-2 col-sm-12">
                                             <label for="patient_email">Email</label>
                                             <div class="input-group">
                                                 <span class="input-group-text">

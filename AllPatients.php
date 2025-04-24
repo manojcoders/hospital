@@ -111,7 +111,7 @@ require_once("ajax/header.php");
 
 <!-- Prescription Modal -->
 <div class="modal fade" id="prescriptionModal" tabindex="-1" aria-labelledby="prescriptionModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="prescriptionModalLabel">Prescription Details</h5>
@@ -147,7 +147,7 @@ require_once("ajax/header.php");
         const organization_id = $('#organizations').val(); 
 
         $.ajax({
-            url: 'ajax/Allpatientreports_new/patientinfo.php',
+            url: 'ajax/Allpatientreports/patientinfo.php',
             type: 'POST',
             data: {
                 organization_id,
@@ -189,7 +189,7 @@ require_once("ajax/header.php");
 
         if(orgId){
             $.ajax({
-                url: "ajax/Allpatientreports_new/fetchpatientdetails.php",
+                url: "ajax/Allpatientreports/fetchpatientdetails.php",
                 method: "GET",
                 dataType: "json",
                 data: { org_id: orgId },
@@ -260,7 +260,7 @@ require_once("ajax/header.php");
         }
 
         $.ajax({
-            url: 'ajax/Allpatientreports_new/patienttimeline.php',
+            url: 'ajax/Allpatientreports/patienttimeline.php',
             type: 'GET',
             data: {
                 patient_uid:patient_uid,
@@ -278,21 +278,20 @@ require_once("ajax/header.php");
 
 
     function viewprescription(ids){
-        // alert(ids);
-
         $('#prescriptionModalBody').html('<p>Loading...</p>');
+        var organizations = $('#organizations').val(); 
 
-        // $.ajax({
-        //     url: 'get_prescription.php',
-        //     type: 'POST',
-        //     data: { ids: ids },
-        //     success: function (response) {
-        //         $('#prescriptionModalBody').html(response);
-        //     },
-        //     error: function () {
-        //         $('#prescriptionModalBody').html('<p class="text-danger">Failed to fetch prescription details.</p>');
-        //     }
-        // });
+        $.ajax({
+            url: 'ajax/Allpatientreports/getprescriptions.php',
+            type: 'POST',
+            data: { ids: ids, org_id: organizations },
+            success: function (response) {
+                $('#prescriptionModalBody').html(response);
+            },
+            error: function () {
+                $('#prescriptionModalBody').html('<p class="text-danger">Failed to fetch prescription details.</p>');
+            }
+        });
 
         $('#prescriptionModal').modal('show');
     };

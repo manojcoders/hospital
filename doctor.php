@@ -153,7 +153,7 @@ require_once("ajax/header.php");
                                     <i class="material-icons">local_hospital</i>
                                     </span>
                                     <select class="form-control form-select" name="departments" id="departments">
-                                        <option value="">Select Departments</option>
+                                        <option value=""> Select Departments</option>
                                         <?php
                                         if($SessionUserId == "1" && $SessionRoleId == "1"){
                                             $getMenus = mysqli_query($conn,"SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC") or die(mysqli_error($conn));
@@ -205,6 +205,11 @@ require_once("ajax/header.php");
                                     }
                                 ?>
                                 </select>
+                            </div>
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="dpic"> Doctor Picture </label><span class="text-danger">*</span>
+                                <input type="file" class="form-control" name="dpic" id="dpic" accept=".jpg, .jpeg, .png" value="">
                             </div>
                           
                             <div class="form-group col-lg-3 col-sm-12">
@@ -492,8 +497,13 @@ require_once("ajax/header.php");
         var doctor_fee = $("#price").val();
         var organizations = $("#organizations").val();
         var details = $("#details").val();
-            // alert(doc_email);organizations
+        var dpicFile = $("#dpic")[0].files[0];
 
+            // alert(doc_email);organizations
+            if (!dpicFile) {
+                swal('', 'Please Upload logo!', 'warning');
+                return;
+            }
                     
             if(!$('#phonenumber').val().match('[0-9]{10}'))  {
                 swal('warning', 'Please Enter 10 digit mobile number!','warning');
@@ -508,6 +518,43 @@ require_once("ajax/header.php");
 
         
         if(doc_name != "" || Gender != "" || phonenumber != "" || specialtis != "" || doctor_fee != "" || organizations != "" ) {
+
+            var formData = new FormData();
+            formData.append("dpic", dpicFile);
+
+            $.ajax({
+                url: 'ajax/doctors/Upload_dpic.php',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    let dpicFileName = response.trim();
+                    console.log(dpicFileName);
+
+
+                    if (
+                        dpicFileName === "upload_error" ||
+                        dpicFileName === "db_error" ||
+                        dpicFileName === "no_id_or_file" ||
+                        dpicFileName === "Image Size Is Too Large" ||
+                        dpicFileName === "Invalid Image Extension"
+                    ) {
+                        swal('', 'Doctor picture Upload Failed: ' + dpicFileName, 'error');
+                        return;
+                    }
+
+                    // Step 3: Now submit the actual form with the uploaded file name
+                    submitOrganizationForm(dpicFileName);
+                },
+                error: function(err) {
+                    console.error("Doctor picture Upload Error:", err);
+                    swal('', 'Doctor picture Upload Failed!', 'error');
+                }
+            });
+
+            function submitOrganizationForm(uploadedLogo) {
+
            
             $.ajax({
                 url: 'ajax/doctors/adddoctor.php',
@@ -524,7 +571,8 @@ require_once("ajax/header.php");
                     'departments':departments,
                     'doctor_fee': doctor_fee,
                     'organizations': organizations,
-                    'details':details
+                    'details':details,
+                    'doc_img' : uploadedLogo
                 },
                 
                 success: function(data) {
@@ -553,6 +601,7 @@ require_once("ajax/header.php");
                     console.log(err);
                 }
             });
+        }
         }
     })
 

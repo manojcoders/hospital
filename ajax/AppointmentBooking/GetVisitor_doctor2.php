@@ -2,25 +2,39 @@
 require_once("../../config/functions.php");
 
 $appoint_id = $_POST['appoint_id'];
-$visitorStatus = 0;
 
-$getAppointmentData = mysqli_query($conn, "SELECT visitor_status FROM appointment_online WHERE org_id='$SessionOrgId' AND appoint_id='$appoint_id'") or die(mysqli_error($conn));
-$resAppointmentData = mysqli_fetch_object($getAppointmentData);
-$currentVisitorStatus = $resAppointmentData->visitor_status;
+// Get current visitor_status of the clicked appointment
+$getCurrent = mysqli_query($conn, "SELECT visitor_status FROM appointment_online WHERE appoint_id = '$appoint_id'");
+$row = mysqli_fetch_assoc($getCurrent);
+$currentStatus = $row['visitor_status'];
 
-if ($currentVisitorStatus == 1) {
-    $visitorStatus = 2 ;
-    $AppointmentQryUpdate = mysqli_query($conn, "UPDATE appointment_online SET visitor_status='$visitorStatus' WHERE appoint_id='$appoint_id'") or die(mysqli_error($conn));
+if ($currentStatus == 1) {
+    // Step 1: If pending, make this one active
+    mysqli_query($conn, "UPDATE appointment_online SET visitor_status = '2' WHERE appoint_id = '$appoint_id'");
 
-    $AppointmentQryUpdate = mysqli_query($conn, "UPDATE appointment_online SET visitor_status='0' WHERE appoint_id!='$appoint_id' AND visitor_status='2'") or die(mysqli_error($conn));
+    // Step 2: Deactivate any previously active (in case of missed reset)
+    mysqli_query($conn, "UPDATE appointment_online SET visitor_status = '1' WHERE appoint_id != '$appoint_id' AND visitor_status = '2'");
 
-    if ($AppointmentQryUpdate) {
-        echo $visitorStatus; 
-    } else {
-        echo "Error updating visitor status";
+    echo "activated";
+} elseif ($currentStatus == 2) {
+    // Step 3: If already active, mark it completed
+    mysqli_query($conn, "UPDATE appointment_online SET visitor_status = '0' WHERE appoint_id = '$appoint_id'");
+
+    // Step 4: Activate next pending appointment
+    $getNext = mysqli_query($conn, "
+        SELECT appoint_id FROM appointment_online 
+        WHERE appoint_status = '1' AND visitor_status = '1' AND appoint_id > '$appoint_id'
+        ORDER BY appoint_id ASC LIMIT 1
+    ");
+
+    if (mysqli_num_rows($getNext) > 0) {
+        $next = mysqli_fetch_assoc($getNext);
+        $nextId = $next['appoint_id'];
+        mysqli_query($conn, "UPDATE appointment_online SET visitor_status = '2' WHERE appoint_id = '$nextId'");
     }
+
+    echo "completed";
 } else {
-    echo "Already 2";
+    echo "already_completed";
 }
 ?>
-

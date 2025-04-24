@@ -1638,6 +1638,7 @@ require_once("ajax/header.php");
                 $('#pastHistory').val('');
                 $('#finalDiagnosis').val('');
                 $('#reviewCalculatedDate').val('');
+                $('#prescription_id').val('');
 
                 medicineArray = [];
                 $('#medicineTableWrapper').empty();
@@ -3129,6 +3130,8 @@ function GetNameByAgeGender() {
                 appointUnicodeSelect.prop('selectedIndex', 0);
                 PatientNumberSelect.prop('selectedIndex', 0);
                 AppointNumberSelect.prop('selectedIndex', 0);
+                AppointNumberSelect.trigger('change');
+                
             },
             error: function(xhr, status, error) {
                 console.log("AJAX Error:", error);
