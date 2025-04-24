@@ -36,13 +36,18 @@
   // echo"$patient_vitals";
   // echo $weight;
   $getallprescripitionData = [];
+  $getallprescripitiontestData = [];
 
   if (!empty($appdata->medicine_id)) {
       $decodedMedicines = json_decode($appdata->medicine_id, true); // decode JSON string into array
+      $decodedTests = json_decode($appdata->test_id, true); // decode JSON string into array
   
       if (is_array($decodedMedicines)) {
           $getallprescripitionData = $decodedMedicines;
       }
+      if (is_array($decodedTests)) {
+        $getallprescripitiontestData = $decodedTests;
+    }
   }
   $ogd = mysqli_query($conn, "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgID'") or die(mysqli_error($conn));
   $resOrg = mysqli_fetch_object($ogd);
@@ -97,6 +102,7 @@
   //     $height = $resSingleData->h_size;
   // }
   $hasMedicine = !empty($getallprescripitionData);
+  $hasTest= !empty($getallprescripitiontestData);
 ?>
 
 <!DOCTYPE html> 
@@ -118,9 +124,9 @@
         margin-bottom: 0.5cm;
         /* box-shadow: 0 0 0.5cm rgba(0,0,0,0.5); */
         position: relative; 
-        font-family: Arial, sans-serif; 
+        font-family: "Gill Sans Extrabold", sans-serif;
         font-size: 12px; 
-        font-family: Arial;
+        /* font-family: Arial; */
             }
       page[size="A4"] {  
         width: <?= $width ?>;
@@ -276,16 +282,16 @@
             width: 2px;
             background-color: black; /* Continuous vertical separator */
         }
+        
         .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
+          display: flex;
+          align-items: center;
         }
         .info-label {
-            font-weight: bold;
-            color: #02458B;
-            min-width: 100px;
-            font-size: 15px;
+            /* font-weight: bold; */
+            color: #3462ca;
+            min-width: 130px;
+            font-size: 18px;
         }
         .info-value {
             flex: 1;
@@ -306,7 +312,7 @@
         }
         .vitals-table th, .vitals-table td {
             border: 1px solid #ccc;
-            padding: 8px;
+            padding: 0px;
             text-align: center;
         }
         .vitals-table th {
@@ -314,17 +320,21 @@
             font-size: 16px;
         }
         th {
-            background-color: #ddd;
+            /* background-color: #ddd; */
         }
         .border-box {
             border: 1px solid black;
             padding: 10px;
             margin-bottom: 10px;
-            margin-left : -10px;
+            margin-left : 0px;
         }
         .section-title {
             font-weight: bold;
-            font-size: 16px;
+            font-size: 17px;
+        }
+        .h6{
+          line-height: 0 !important;
+          margin-bottom: 0px !important;
         }
     </style>
 
@@ -346,34 +356,41 @@
         </div>
       </header>
       <main>
-      <div class="d-flex flex-row align-items-center" style="column-gap: 20px;">
-              <div class="d-flex mt-2 align-items-center  ">
-                  <div class="form-group w-100">
-                    <label for="patient_name" class="mb-0 ms-4"><strong class="info-label">Name :</strong><span style="font-weight: bold;"><?= $PatientName; ?></span></label>
-                  </div>
-                  <div class="form-group" style="width: 200px;">
-                    <p id="patient_name" class="mb-0"></p>
-                  </div>
-                </div>  
-              <div class="d-flex mt-2 align-items-center">
-                  <div class="form-group w-100">
-                    <label for="todaydate1" class="mb-0"><strong class="info-label">Date:</strong><span style="font-weight: bold;"><?= $prescriptionData; ?></span></label>
-                  </div>
-                  <div class="form-group" style="width: 200px;">
-                  <p id="todaydate1" class="mb-0"></p>
-                  </div>
-                </div>
-                <div class="d-flex mt-2 align-items-center">
-                  <div class="form-group w-100">
-                    <label for="place"><strong class="info-label">Gender : </strong><span style="font-weight: bold;"><?= $resUid->gender; ?></span></label>
-                  </div>
-                  <div class="form-group" style="width: 200px;">
-                  <p id="place" class="mb-0"></p>
-                    
-                  </div>
-                </div>
+      <div class="d-flex flex-row align-items-center flex-wrap" style="column-gap: 20px;font-size:16px;">
+  
+          <!-- Name (double width) -->
+          <div class="d-flex mt-2 align-items-center " style="flex-basis: 35%;">
+            <div class="form-group w-100">
+              <label for="patient_name" class="mb-0 ms-3" >
+                <strong class="info-label" style="font-size:18px;">Name:</strong>
+                <span style="font-weight: bold;"><?= strtoupper($PatientName); ?></span>
+              </label>
             </div>
-            <div class="row mt-2">
+          </div>
+
+          <!-- Date -->
+          <div class="d-flex mt-2 align-items-center " style="flex-basis: 24%;">
+            <div class="form-group w-100">
+              <label for="todaydate1" class="mb-0">
+                <strong class="info-label"  style="font-size:18px;">Date:</strong>
+                <span style="font-weight: bold;"><?= date("Y-m-d", strtotime($prescriptionData)); ?></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Gender/Age -->
+          <div class="d-flex mt-2 align-items-center " style="flex-basis: 35%;">
+            <div class="form-group w-100">
+              <label for="place" class="mb-0 ms-3">
+                <strong class="info-label"  style="font-size:18px;">Gender/Age:</strong>
+                <span style="font-weight: bold;"><?= strtoupper($resUid->gender) . " / " . $resUid->age ?> Y</span>
+              </label>
+            </div>
+          </div>
+          
+        </div>
+
+            <div class="row">
               <div class="col-lg-12">
                 <div class="card shadow-none" style="border: none !important;">
                   <div class="card-body">
@@ -382,38 +399,30 @@
                         <div class="info-box">
                           <div class="col-half">
                             <div class="info-row">
-                                <div class="info-label"><strong>Age :</strong></div><h6><?=$resUid->age ?></h6>
-                                <div class="info-value" id="age_gender"></div>
-                            </div>
-                            <div class="info-row">
-                                <div class="info-label"><strong>Mobile :</strong></div><h6><?= $appdata->mobile_number;?></h6>
+                                <div class="info-label"><strong>Mobile</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= $appdata->mobile_number;?></h6>
                                 <div class="info-value" id="mobile"></div>
                             </div>
                             <div class="info-row">
-                                <div class="info-label"><strong>Organisation :</strong></div><h6><?= $resOrg->organization_name;?></h6>
+                                <div class="info-label"><strong>Organisation</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px ;margin-bottom:0px !important;"><?= strtoupper($resOrg->organization_name);?></h6>
                                 <div class="info-value" id="organization"></div>
                             </div>
                             <div class="info-row">
-                                <div class="info-label"><strong>UMR No :</strong></div><h6><?= $appdata->patient_uid;?></h6>
+                                <div class="info-label"><strong>UMR No</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->patient_uid);?></h6>
                                 <div class="info-value" id="umr_no"></div>
                             </div>
                           </div>
                           <div class="col-half">
                             <div class="info-row">
-                                <div class="info-label"><strong>Bill No :</strong></div><h6><?= $appdata->bill_id;?></h6>
+                                <div class="info-label"><strong>Bill No</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->bill_id);?></h6>
                                 <div class="info-value" id="bill_no"></div>
                             </div>
                             <div class="info-row">
-                                <div class="info-label"><strong>Visit Dt:</strong></div><h6><?= $appdata->appoint_date;?></h6>
+                                <div class="info-label"><strong>Visit Dt</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->appoint_date);?></h6>
                                 <div class="info-value" id="visit_dt"></div>
                             </div>
                             <div class="info-row">
-                                <div class="info-label"><strong>Bill Dt :</strong></div><h6><?= $appdata->reviewafterdate;?></h6>
+                                <div class="info-label"><strong>Bill Dt</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->reviewafterdate);?></h6>
                                 <div class="info-value" id="bill_dt"></div>
-                            </div>
-                            <div class="info-row">
-                                <div class="info-label"><strong>Visit Type :</strong></div><h6><?= $appdata->visit_type;?></h6>
-                                <!-- <div class="info-value" id="visit_type">---</div> -->
                             </div>
                           </div>
                         </div>     
@@ -429,7 +438,7 @@
                                   !empty($appdata->spO2) ||
                                   !empty($appdata->bmi)
                               ) : ?>
-                                <div class="container-fluid section-title mb-1">Vitals :</div>
+                                <div class="section-title">Vitals :</div>
                               <?php endif; ?>
                         <div class="form-group col-lg-12">
                           <table class="vitals-table" >
@@ -495,53 +504,53 @@
 
                              
                         <?php if (!empty($appdata->finalDiagnosis)) : ?>
-                          <div class="container-fluid">
-                            <p class="section-title mb-1">Final Diagnosis :</p>
+                          <div class="">
+                            <p style="margin-bottom:0px;"><span class="section-title">Final Diagnosis :</span></p>
                             <div class="border-box">
                               <div>
-                                <p><?= $appdata->finalDiagnosis; ?></p>
+                                <p style="font-size:15px;"><?= strtoupper($appdata->finalDiagnosis); ?></p>
                               </div>
                             </div>
                           </div>
                         <?php endif; ?>
 
                         <?php if (!empty($appdata->chiefcomplaint)) : ?>
-                          <div class="container-fluid">
-                            <p class="section-title mb-1">Chief Complaint :</p>
+                          <div class="">
+                          <p style="margin-bottom:0px;"><span class="section-title">Chief Complaint :</span></p>
                             <div class="border-box">
                               <div>
-                                <p><?= $appdata->chiefcomplaint; ?></p>
+                                <p style="font-size:15px;"><?= strtoupper($appdata->chiefcomplaint);?></p>
                               </div>
                             </div>
                           </div>
                         <?php endif; ?>
                         <?php if (!empty($appdata->pasthistory)) : ?>
-                          <div class="container-fluid">
-                            <p class="section-title mb-1">Past History :</p>
+                          <div class="">
+                          <p style="margin-bottom:0px;"><span class="section-title">Past History :</span></p>
                             <div class="border-box">
                               <div>
-                                <p><?= $appdata->pasthistory; ?></p>
+                                <p  style="font-size:15px;"><?= strtoupper($appdata->pasthistory); ?></p>
                               </div>
                             </div>
                           </div>
                         <?php endif; ?>
                         <?php if ($hasMedicine) : ?>
-                            <div class="container-fluid section-title mb-1">Medicine:</div>
-                            <div class="form-group col-lg-12" style="text-weight: 800;">
+                            <div class="section-title">Medicine:</div>
+                            <div class="form-group col-lg-12" style="text-weight: 800;font-size:14px;">
                               <table class="vitals-table">
-                                <thead>
+                                <thead style=" background-color: #ddd;">
                                   <tr>
                                     <?php
                                     // Use the first item to check available keys for header display
                                     $first = $getallprescripitionData[0];
 
                                     if (!empty($first['medicine_name'])) echo "<th>Medicine Name</th>";
-                                    if (!empty($first['type_text'])) echo "<th>Medicine Type</th>";
+                                    if (!empty($first['type_text'])) echo "<th>Type</th>";
                                     // if (!empty($first['unit_id'])) echo "<th>Unit</th>";
-                                    if (!empty($first['unit_text'])) echo "<th>Unit Text</th>";
+                                    if (!empty($first['unit_text'])) echo "<th>Unit</th>";
                                     if (!empty($first['duration_value'])) echo "<th>Dosage</th>";
                                     if (!empty($first['duration'])) echo "<th>In-take-period</th>";
-                                    if (!empty($first['notes'])) echo "<th>When Text</th>";
+                                    // if (!empty($first['notes'])) echo "<th>When Text</th>";
                                     if (!empty($first['timeText'])) echo "<th>Duration</th>";
                                     // if (!empty($first['dosageText'])) echo "<th>Dosage Text</th>";
                                     // if (!empty($first['WhenText'])) echo "<th>When Text</th>";
@@ -560,39 +569,101 @@
                                       <?php endif; ?>
 
                                       <?php if (!empty($first['unit_id'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['unit_id']); ?></td>
+                                        <td><?= htmlspecialchars($medicine['unit_text']); ?></td>
                                       <?php endif; ?>
 
                                       <!-- <?php if (!empty($first['unit_text'])) : ?>
                                         <td><?= htmlspecialchars($medicine['unit_text']); ?></td>
                                       <?php endif; ?> -->
-
-                                      <?php if (!empty($first['duration_value'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['duration_value']); ?></td>
-                                      <?php endif; ?>
-
-                                      <?php if (!empty($first['duration'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['duration']); ?></td>
-                                      <?php endif; ?>
-
-                                      <?php if (!empty($first['notes'])) : ?>
-                                        <td><?= htmlspecialchars($medicine['notes']); ?></td>
-                                      <?php endif; ?>
-
                                       <?php if (!empty($first['timeText'])  || ! empty($first['dosageText'])) : ?>
                                         <td><?= 
                                           (!empty($medicine['timeText'])? htmlspecialchars($medicine['timeText']) . '<br>': '') .
                                           (!empty($medicine['dosageText']) ?htmlspecialchars($medicine['dosageText']) : '')
                                            ?></td>
                                       <?php endif; ?>
-
-
+                                      <?php if (!empty($first['whenText'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['whenText']); ?></td>
+                                      <?php endif; ?>
+                                      <?php if (!empty($first['duration_value'])) : ?>
+                                          <td>
+                                              <?= (!empty($medicine['duration_value']) ? htmlspecialchars($medicine['duration_value']) . ' ' : '') .
+                                                  (!empty($medicine['duration']) ? htmlspecialchars($medicine['duration']) : '') ?>
+                                          </td>
+                                      <?php endif; ?>
+                                      <!-- <?php if (!empty($first['notes'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['notes']); ?></td>
+                                      <?php endif; ?> -->
                                     </tr>
                                   <?php endforeach; ?>
                                 </tbody>
                               </table>
                             </div>
                           <?php endif; ?>
+                          <!-- <?php if ($hasMedicine) : ?>
+                            <div class="section-title">Tests:</div>
+                            <div class="form-group col-lg-12" style="text-weight: 800;font-size:14px;">
+                              <table class="vitals-table">
+                                <thead style=" background-color: #ddd;">
+                                  <tr>
+                                    <?php
+                                    // Use the first item to check available keys for header display
+                                    $first = $getallprescripitionData[0];
+
+                                    if (!empty($first['medicine_name'])) echo "<th>Medicine Name</th>";
+                                    if (!empty($first['type_text'])) echo "<th>Type</th>";
+                                    // if (!empty($first['unit_id'])) echo "<th>Unit</th>";
+                                    if (!empty($first['unit_text'])) echo "<th>Unit</th>";
+                                    if (!empty($first['duration_value'])) echo "<th>Dosage</th>";
+                                    if (!empty($first['duration'])) echo "<th>In-take-period</th>";
+                                    // if (!empty($first['notes'])) echo "<th>When Text</th>";
+                                    if (!empty($first['timeText'])) echo "<th>Duration</th>";
+                                    // if (!empty($first['dosageText'])) echo "<th>Dosage Text</th>";
+                                    // if (!empty($first['WhenText'])) echo "<th>When Text</th>";
+                                    ?>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <?php foreach ($getallprescripitionData as $medicine) : ?>
+                                    <tr>
+                                      <?php if (!empty($first['medicine_name'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['medicine_name']); ?></td>
+                                      <?php endif; ?>
+
+                                      <?php if (!empty($first['type_text'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['type_text']); ?></td>
+                                      <?php endif; ?>
+
+                                      <?php if (!empty($first['unit_id'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['unit_text']); ?></td>
+                                      <?php endif; ?>
+
+                                      <?php if (!empty($first['unit_text'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['unit_text']); ?></td>
+                                      <?php endif; ?> 
+                                      <?php if (!empty($first['timeText'])  || ! empty($first['dosageText'])) : ?>
+                                        <td><?= 
+                                          (!empty($medicine['timeText'])? htmlspecialchars($medicine['timeText']) . '<br>': '') .
+                                          (!empty($medicine['dosageText']) ?htmlspecialchars($medicine['dosageText']) : '')
+                                           ?></td>
+                                      <?php endif; ?>
+                                      <?php if (!empty($first['whenText'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['whenText']); ?></td>
+                                      <?php endif; ?>
+                                      <?php if (!empty($first['duration_value'])) : ?>
+                                          <td>
+                                              <?= (!empty($medicine['duration_value']) ? htmlspecialchars($medicine['duration_value']) . ' ' : '') .
+                                                  (!empty($medicine['duration']) ? htmlspecialchars($medicine['duration']) : '') ?>
+                                          </td>
+                                      <?php endif; ?>
+                                       <?php if (!empty($first['notes'])) : ?>
+                                        <td><?= htmlspecialchars($medicine['notes']); ?></td>
+                                      <?php endif; ?> 
+                                    </tr>
+                                  <?php endforeach; ?>
+                                </tbody>
+                              </table>
+                            </div>
+                          <?php endif; ?> -->
 
 
                       
