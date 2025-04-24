@@ -266,7 +266,7 @@ require_once("ajax/header.php");
         $("#doc_name").keypress(function (e) {
             var keyCode = e.keyCode || e.which;
             $("#nameId").html("");
-            var regex = /^[A-Za-z ]+$/;
+            var regex = /^[A-Za-z.\s]+$/;
             var isValid = regex.test(String.fromCharCode(keyCode));
             if (!isValid) {
                 $("#nameId").html("Only Alphabets Allowed.");

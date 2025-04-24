@@ -12,7 +12,7 @@ require_once("../../config/functions.php");
             <th> Age </th>
             <th> Gender </th>
             <th> Prescription Date </th>
-            <th> Place </th>
+            <th> Mobile Number </th>
             <th> Actions </th>
         </tr>
     </thead>
@@ -21,6 +21,10 @@ require_once("../../config/functions.php");
             $i = 1;
             $getPrescriptions = mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' ORDER BY 	prescription_id DESC") or die(mysqli_error($conn));
             while($prescription = mysqli_fetch_object($getPrescriptions)){
+                $patientID = $prescription->patient_uid;
+                $app = mysqli_query($conn, "SELECT * FROM prescripition p INNER JOIN appointment_online a   ON p.appoint_register_id = a.appoint_register_id  WHERE p.patient_uid = '$patientID'") or die(mysqli_error($conn));
+                $appdata = mysqli_fetch_object($app);
+                $mobile = $appdata->mobile_number;
         ?>
         <tr>            
             <td> <?= $i++ ;?> </td>
@@ -30,7 +34,7 @@ require_once("../../config/functions.php");
             <td><?= htmlspecialchars($prescription->age) ?></td>
             <td><?= htmlspecialchars($prescription->gender) ?></td>
             <td><?= htmlspecialchars($prescription->prescriptiondate) ?></td>
-            <td><?= htmlspecialchars($prescription->place) ?></td>
+            <td><?= htmlspecialchars($mobile) ?></td>
             <td class="text-center">
                 <ul class="navbar-nav">
                     <li class="dropdown">
