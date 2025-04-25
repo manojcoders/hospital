@@ -185,7 +185,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                     <div class="row">
                                         
                                             <div class="form-group col-lg-3 col-sm-12">
-                                                    <label for="patient_name">Patient Name</label>
+                                                    <label for="patient_name">Patient Name <span class="text-danger">*</span></label>
                                                     <div class="input-group">
                                                         <div class="input-group-prepend">
                                                             <span class="input-group-text">
@@ -197,7 +197,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                     </div>
                                             </div>
                                             <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="patient_mobile">Mobile</label>
+                                            <label for="patient_mobile">Mobile <span class="text-danger">*</span></label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
                                                     <i class="bi bi-telephone-fill"></i>
@@ -321,7 +321,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
                                        <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="heart_rate">Heart Rate/min <span class="text-danger">*</span></label>
+                                            <label for="heart_rate">Heart Rate/min</label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
                                                     <i class="fa-solid fa-heart-pulse"></i>
@@ -332,7 +332,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="temperature">Temp (°F) <span class="text-danger">*</span></label>
+                                            <label for="temperature">Temp (°F) </label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
                                                     <i class="bi bi-thermometer-half"></i>
@@ -343,7 +343,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
                                         <div class="form-group col-lg-2 col-sm-12">
-                                            <label for="respiration_rate">Resp / min <span class="text-danger">*</span></label>
+                                            <label for="respiration_rate">Resp / min </label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
                                                     <i class="bi bi-lungs-fill"></i>

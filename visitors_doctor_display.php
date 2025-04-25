@@ -130,9 +130,9 @@
   <div class="top">
     <div class="left">
       <div class="avatar">
-        <img src="organisation_images/1.jpg" alt="Doctor">
+        <img src="mg/noprofil.jpg" alt="Doctor">
       </div>
-      <div class="name-label">Dr. Placeholder</div>
+      <div class="name-label"></div>
     </div>
     <div class="right">
       <div class="patient-card ">

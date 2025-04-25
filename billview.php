@@ -227,33 +227,6 @@ $id=$_GET['ItemId'];
                               </div>
                             </div>
                           </div>
-                          <div class="form-group col-lg-5 col-sm-12">
-                            <div class="row">
-                              <div class="form-group col-lg-4 col-sm-12">
-                              </div>
-                              <div class="form-group col-lg-8 col-sm-12"></div>
-                            </div>
-                          </div>
-                        </div>
-
-
-                        <div class="row">
-                          <div class="form-group col-lg-7 col-sm-12 ">
-                            <div class="row">
-                              <div class="form-group col-lg-12 col-sm-12 " id="qrcode">
-                              <!-- <img src="img/barcode.png" alt="" style="width:250px; float:left"> -->
-                              <img src="./img/drpandasheartcare.png" alt="" width="150px" height="150px">
-                              </div>
-                            </div>
-                          </div>
-                          <div class="form-group col-lg-5 col-sm-12">
-                            <div class="row">
-                            <div class="form-group col-lg-12 col-sm-12" id="">
-                              <!-- <img src="img/barcode.png" alt="" style="width:250px; float:right"> -->
-                              </div>
-                              <div class="form-group col-lg-8 col-sm-12"></div>
-                            </div>
-                          </div>
                         </div>
                     </div>  
 
