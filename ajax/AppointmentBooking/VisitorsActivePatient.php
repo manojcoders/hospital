@@ -15,7 +15,7 @@ if($SessionUserId == "1" && $SessionRoleId=="1"){
 ?>
 
 <div class="card" >
-    <div class="card-body btn btn-primary">
+    <div class="card-body" style="background-color: blue; color:white;">
         <p> <b><?=$resAppointmentData->appoint_unicode?></b> </p>
         <p> <b><?=$resAppointmentData->patient_name?></b> </p>
         <p> <b></b> </p>

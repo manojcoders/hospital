@@ -40,13 +40,13 @@ if($doc_name != "" && $Gender != "" && $specialtis != "" && $doc_services != "" 
             }else{
                 if($SessionUserId == "1"){
                     if($organizations != ""){
-                        $UpdateMenuData = mysqli_query($conn,"UPDATE doctors SET doc_registration_number='$doc_num', doctor_name='$doc_name',gender='$Gender',phone_number='$phonenumber', email='$email', doctor_specialization='$specialtis',doctor_services='$doc_services',departments='$departments',doctor_fee='$doctor_fee', modified_by='$SessionUserId', org_id='$organizations', details='$details' WHERE doc_id='$doc_id'") or die(mysqli_error($conn));
+                        $UpdateMenuData = mysqli_query($conn,"UPDATE doctors SET doc_registration_number='$doc_num', doctor_name='$doc_name',gender='$Gender',phone_number='$phonenumber', email='$email', doctor_specialization='$specialtis',doctor_services='$doc_services',departments='$departments',doctor_fee='$doctor_fee', modified_by='$SessionUserId', org_id='$organizations', details='$details', doc_img='$doc_img' WHERE doc_id='$doc_id'") or die(mysqli_error($conn));
                         if($UpdateMenuData) {
                             $msg = 2;
                         }
                     }
                 } else{
-                    $UpdateMenuData = mysqli_query($conn,"UPDATE doctors SET doc_registration_number='$doc_num', doctor_name='$doc_name',gender='$Gender',phone_number='$phonenumber', email='$email', doctor_specialization='$specialtis',doctor_services='$doc_services',departments='$departments', details='$details', doctor_fee='$doctor_fee', modified_by='$SessionUserId' WHERE doc_id='$doc_id'") or die(mysqli_error($conn));
+                    $UpdateMenuData = mysqli_query($conn,"UPDATE doctors SET doc_registration_number='$doc_num', doctor_name='$doc_name',gender='$Gender',phone_number='$phonenumber', email='$email', doctor_specialization='$specialtis',doctor_services='$doc_services',departments='$departments', details='$details', doctor_fee='$doctor_fee', modified_by='$SessionUserId', doc_img='$doc_img' WHERE doc_id='$doc_id'") or die(mysqli_error($conn));
                     if($UpdateMenuData) {
                         $msg = 2;
                     }
