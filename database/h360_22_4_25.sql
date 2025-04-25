@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 19, 2025 at 03:23 PM
+-- Generation Time: Apr 22, 2025 at 03:14 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -646,8 +646,7 @@ INSERT INTO `appointment_online` (`appoint_id`, `bill_id`, `bill_date`, `appoint
 (528, 'BID000528', NULL, 'A202502010528', 'PAT0528', 'JAGADESWARI', 'Female', '', '', '', '', 0, '7995813169', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, '', NULL, NULL, '1'),
 (529, 'BID000529', NULL, 'A202502010529', 'PAT0529', 'PADMAVATHI', 'Female', '', '', '', '', 0, '9703194053', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, '', NULL, NULL, '1'),
 (530, 'BID000530', NULL, 'A202502010530', 'PAT0530', 'SRINIVAS', 'Male', '', '', '', '', 0, '7989123906', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, '', NULL, NULL, '1'),
-(531, 'BID000531', NULL, 'A202502010531', 'PAT0531', 'VIJAY KUMAR', 'Male', '', '', '', '', 0, '9492561599', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, '', NULL, NULL, '1'),
-(552, 'BID000532', '2025-04-19', 'A202504190001', 'PAT0532', 'Pavan Kumar', 'Male', '', '', '1', '', 22, '7894561230', 'pavan@gmail.com', '2025-04-19', 1, '11:07', '11:22', 0, '1', '1', 1, 2, 2, '2025-04-19 10:34:57', 'Cash', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', NULL, NULL, '1');
+(531, 'BID000531', NULL, 'A202502010531', 'PAT0531', 'VIJAY KUMAR', 'Male', '', '', '', '', 0, '9492561599', '', '2025-03-01', 1, '', '', 0, '1', '1', 1, 0, 0, '2025-03-18 05:31:49', '', '', '', '', '', '', '', '', '', '', '', '', NULL, '', NULL, NULL, '1');
 
 -- --------------------------------------------------------
 
@@ -691,14 +690,6 @@ CREATE TABLE `bill_sizes` (
   `bottom` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `bill_sizes`
---
-
-INSERT INTO `bill_sizes` (`bill_size_id`, `sizes`, `note`, `org_id`, `create_date_time`, `status`, `modify_by`, `created_by`, `pagetype`, `top`, `bottom`) VALUES
-(1, '11', '', 1, '2025-04-07 11:18:31', '1', 2, 2, 3, '', ''),
-(2, '12', '', 1, '2025-04-07 11:49:32', '1', 2, 2, 2, '', '');
-
 -- --------------------------------------------------------
 
 --
@@ -711,14 +702,6 @@ CREATE TABLE `cheifcomplaint_template` (
   `template_data` varchar(225) NOT NULL,
   `status` enum('0','1') NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `cheifcomplaint_template`
---
-
-INSERT INTO `cheifcomplaint_template` (`cc_id`, `template_name`, `template_data`, `status`) VALUES
-(1, 'Test', 'Test', ''),
-(2, 'test data', 'Test data', '1');
 
 -- --------------------------------------------------------
 
@@ -798,24 +781,6 @@ CREATE TABLE `doctors_time_slot` (
   `multi_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `doctors_time_slot`
---
-
-INSERT INTO `doctors_time_slot` (`doctors_time_id`, `doctorName_registrationNumber`, `available_date`, `doctortime_type`, `selectedDays`, `modify_by`, `created_by`, `org_id`, `c_d_t`, `status`, `multi_id`) VALUES
-(1, '1', '2025-03-21', 'Daily', '', '2', '2', 1, '2025-03-21 11:37:16', '1', 0),
-(2, '1', '2025-03-29', 'Daily', '', '2', '2', 1, '2025-03-29 07:15:14', '1', 0),
-(3, '1', '2025-04-07', 'Daily', '', '2', '2', 1, '2025-04-07 06:53:39', '1', 0),
-(4, '1', '2025-04-08', 'Daily', '', '2', '2', 1, '2025-04-07 10:49:22', '1', 0),
-(5, '1', '2025-04-11', 'Daily', '', '2', '2', 1, '2025-04-11 11:28:25', '1', 0),
-(6, '1', '2025-04-14', 'Daily', '', '2', '2', 1, '2025-04-14 03:51:18', '1', 0),
-(7, '1', '2025-04-14', 'Daily', '', '2', '2', 1, '2025-04-14 12:18:06', '1', 0),
-(8, '1', '2025-04-15', 'Daily', '', '2', '2', 1, '2025-04-15 05:01:04', '1', 0),
-(9, '1', '2025-04-16', 'Daily', '', '2', '2', 1, '2025-04-16 10:27:19', '1', 0),
-(10, '1', '2025-04-17', 'Daily', '', '2', '2', 1, '2025-04-17 09:29:15', '1', 0),
-(11, '1', '2025-04-18', 'Daily', '', '2', '2', 1, '2025-04-18 04:57:06', '1', 0),
-(12, '1', '2025-04-19', 'Daily', '', '2', '2', 1, '2025-04-19 03:53:12', '1', 0);
-
 -- --------------------------------------------------------
 
 --
@@ -834,24 +799,6 @@ CREATE TABLE `doctors_time_slot2` (
   `org_id` int(11) NOT NULL,
   `multi_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `doctors_time_slot2`
---
-
-INSERT INTO `doctors_time_slot2` (`doctor_another_Time_Slot_id`, `doctors_time_id`, `starting_Time`, `ending_Time`, `created_by`, `modify_by`, `status`, `create_date_time`, `org_id`, `multi_id`) VALUES
-(1, 1, '17:07', '20:10', 2, 2, '1', '2025-03-21 11:37:16', 1, 0),
-(2, 2, '12:44', '20:00', 2, 2, '1', '2025-03-29 07:15:14', 1, 0),
-(3, 3, '12:23', '18:29', 2, 2, '1', '2025-04-07 06:53:39', 1, 0),
-(5, 4, '12:08', '18:30', 2, 2, '1', '2025-04-08 06:38:08', 1, 0),
-(6, 5, '16:58', '18:00', 2, 2, '1', '2025-04-11 11:28:25', 1, 0),
-(7, 6, '09:21', '15:27', 2, 2, '1', '2025-04-14 03:51:18', 1, 0),
-(8, 7, '17:47', '20:51', 2, 2, '1', '2025-04-14 12:18:06', 1, 0),
-(9, 8, '10:30', '23:30', 2, 2, '1', '2025-04-15 05:01:04', 1, 0),
-(10, 9, '15:57', '18:00', 2, 2, '1', '2025-04-16 10:27:19', 1, 0),
-(11, 10, '14:59', '18:00', 2, 2, '1', '2025-04-17 09:29:15', 1, 0),
-(12, 11, '10:26', '23:59', 2, 2, '1', '2025-04-18 04:57:06', 1, 0),
-(13, 12, '09:22', '23:00', 2, 2, '1', '2025-04-19 03:53:12', 1, 0);
 
 -- --------------------------------------------------------
 
@@ -976,21 +923,6 @@ CREATE TABLE `finaldiagnosis_template` (
   `template_data` varchar(225) NOT NULL,
   `status` enum('0','1') NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `finaldiagnosis_template`
---
-
-INSERT INTO `finaldiagnosis_template` (`fd_id`, `template_name`, `template_data`, `status`) VALUES
-(2, 'Test2', 'Test Data2', '1'),
-(3, 'Test1', 'Test Data 1', '1'),
-(4, 'Test3', 'Test Data3', '1'),
-(5, 'Test 6', 'Test Data 6', '1'),
-(6, 'Test 7', 'Test Data 7', ''),
-(7, 'Testing', 'Testing', '1'),
-(8, 'testinggg', 'testing', '1'),
-(9, 'Test data test', 'test data testing', '1'),
-(11, 'ok', 'ok', '');
 
 -- --------------------------------------------------------
 
@@ -1119,8 +1051,7 @@ INSERT INTO `madicine_type` (`type_id`, `type_name`, `c_d_t`, `status`) VALUES
 (2, 'Drug', '2023-09-02 10:08:53', '1'),
 (3, 'Syp', '2023-09-02 10:09:30', '1'),
 (4, 'Cap', '2023-09-02 10:09:30', '1'),
-(5, 'Inj', '2023-09-02 10:09:30', '1'),
-(11, 'Test Type', '2025-04-18 06:37:11', '1');
+(5, 'Inj', '2023-09-02 10:09:30', '1');
 
 -- --------------------------------------------------------
 
@@ -1215,8 +1146,7 @@ INSERT INTO `medicines` (`medicine_id`, `org_id`, `medicine_type`, `medicine_nam
 (66, 1, '1', 'CLOPILET - A', 'CLOPIDOGREL + ASPIRIN', '2.5MG', '', 0, '', '1', 1, 1, '2023-10-20 06:24:11'),
 (67, 1, '1', 'CLOPILET - A', 'CLOPIDOGREL + ASPIRIN', '2.5MG', '', 0, '', '1', 1, 1, '2023-10-20 06:24:11'),
 (68, 4, '1', 'CLOPILET - A', 'CLOPIDOGREL + ASPIRIN', '2.5MG', '', 0, '', '1', 6, 6, '2023-10-20 10:30:52'),
-(69, 4, '1', 'CLOPILET - B', 'CLOPIDOGREL', '2.5MG', '', 0, '', '1', 6, 6, '2023-10-20 10:31:56'),
-(75, 1, '11', 'TEST MEDICINE', 'TEST MEDICINE', 'Test Unit', '', 0, '', '1', 2, 2, '2025-04-18 06:37:11');
+(69, 4, '1', 'CLOPILET - B', 'CLOPIDOGREL', '2.5MG', '', 0, '', '1', 6, 6, '2023-10-20 10:31:56');
 
 -- --------------------------------------------------------
 
@@ -1246,90 +1176,38 @@ CREATE TABLE `menus` (
 --
 
 INSERT INTO `menus` (`menu_id`, `menu_name`, `menu_type`, `menu_order`, `status`, `menu_web_url`, `parent_id`, `create_date_time`, `web_class_name`, `web_icon`, `created_by`, `modified_by`, `modified_date_time`, `org_id`) VALUES
-(1, 'Dashboard', 'p', 1, '1', 'dashboard.php', 0, '2023-02-18 10:35:24', '', 'home', 1, 1, '2023-10-28 09:50:53', 0),
-(2, 'Master', 'p', 4, '1', '', 0, '2023-02-18 10:35:31', 'menu-toggle has-dropdown', 'grid', 1, 1, '2023-07-18 06:54:19', 0),
-(3, 'Change Password', 's', 1, '1', 'change_passowrd.php', 50, '2023-02-18 10:35:31', '', '', 1, 1, '2023-06-26 03:50:56', 0),
-(4, 'Menus', 's', 2, '1', 'menus.php', 50, '2023-02-18 10:35:31', '', '', 1, 1, '2023-06-26 03:50:46', 0),
-(5, 'Roles', 's', 3, '0', 'roles.php', 2, '2023-02-18 10:35:31', NULL, '', 1, 0, '2023-05-22 06:44:40', 0),
-(6, 'TestMenu', 'p', 3, '0', 'test1.php', 0, '2023-02-18 07:59:18', '', '', 1, 1, '2023-05-22 06:44:34', 0),
-(7, 'TestMenu', 's', 4, '0', 'teesting.php', 2, '2023-02-18 15:59:41', '', '', 0, 0, '2023-05-22 06:44:28', 0),
-(8, 'Patients', 'p', 6, '0', '', 0, '2023-04-26 18:54:18', 'menu-toggle has-dropdown', 'users', 1, 1, '2023-05-22 06:44:21', 0),
-(9, 'Projects', 'p', 3, '0', '', 0, '2023-04-27 15:47:38', '', '', 1, 1, '2023-05-22 06:44:15', 0),
-(10, 'Services', 'p', 13, '0', 'services.php', 0, '2023-04-27 16:20:27', 'menu-toggle has-dropdown', '', 2, 1, '2023-05-22 06:44:08', 0),
-(11, 'Anesthesiology', 's', 1, '0', 'anesthesiology.php', 10, '2023-04-27 18:40:06', '', '', 1, 1, '2023-04-28 05:28:04', 0),
-(12, 'Cardiology', 's', 5, '0', 'cardiology.php', 10, '2023-04-27 18:40:36', '', '', 1, 1, '2023-05-01 10:21:07', 0),
-(13, 'Dermatology', 's', 3, '0', 'dermatology.php', 10, '2023-04-27 18:40:55', '', '', 1, 1, '2023-05-01 10:20:37', 0),
-(14, 'Gynecology', 's', 4, '0', 'gynecology.php', 10, '2023-04-27 18:41:40', '', '', 1, 1, '2023-05-01 10:20:48', 0),
-(15, 'Consultation', 's', 1, '0', 'consultation.php', 10, '2023-04-28 10:58:29', '', '', 1, 1, '2023-05-22 06:44:00', 0),
-(16, 'Medicine', 's', 2, '0', 'medicine.php', 10, '2023-04-28 12:11:39', '', '', 1, 1, '2023-05-22 06:43:51', 0),
-(17, 'Laboratory', 'p', 16, '0', '', 0, '2023-05-01 15:52:10', 'menu-toggle has-dropdown', '', 1, 1, '2023-05-22 06:43:42', 0),
-(18, 'Add Tests', 's', 1, '0', 'Laboratory.php', 17, '2023-05-01 15:52:51', '', '', 1, 1, '2023-05-22 06:43:35', 0),
-(19, 'O P Department', 'p', 2, '0', 'opd.php', 0, '2023-05-01 16:47:00', '', '', 1, 1, '2023-05-22 06:43:26', 0),
-(20, 'Doctors', 'p', 4, '0', '', 0, '2023-05-01 16:47:42', 'menu-toggle has-dropdown', '', 1, 1, '2023-05-22 06:43:19', 0),
-(21, 'Invoice', 'p', 17, '0', '', 0, '2023-05-01 16:51:40', 'menu-toggle has-dropdown', '', 1, 1, '2023-05-22 06:43:12', 0),
-(22, 'Create Invoice', 's', 1, '0', 'invoice.php', 21, '2023-05-01 16:52:24', '', '', 1, 1, '2023-05-22 06:43:05', 0),
-(23, 'Choose A Report', 'p', 2, '0', 'chooseReport.php', 0, '2023-05-08 16:28:40', '', '', 1, 1, '2023-06-26 03:53:35', 0),
-(24, 'Prescription_emr', 'p', 7, '0', 'prescription_emr.php', 0, '2023-05-09 12:00:11', '', '', 1, 1, '2023-05-09 06:46:38', 0),
-(25, 'Appointment', 'p', 7, '0', '', 0, '2023-05-09 12:06:10', 'menu-toggle has-dropdown', '', 1, 1, '2023-05-22 06:42:53', 0),
-(26, 'Booking Appointments', 's', 1, '0', 'Appointment_booking.php', 25, '2023-05-09 12:07:08', '', '', 1, 1, '2023-05-22 06:42:46', 0),
-(27, 'Approved Appointments', 's', 2, '0', 'ApprovadStastus.php', 25, '2023-05-09 12:08:03', '', '', 1, 1, '2023-05-22 06:42:38', 0),
-(28, 'Add Doctor', 's', 1, '0', 'doctor.php', 20, '2023-05-09 12:09:39', '', '', 1, 1, '2023-05-22 06:42:30', 0),
-(29, 'Doctors Calendar', 's', 2, '0', 'calendarview.php', 20, '2023-05-09 12:10:57', '', '', 1, 1, '2023-05-22 06:42:24', 0),
-(30, 'Prescription', 's', 3, '0', 'prescription_emr.php', 20, '2023-05-09 12:11:44', '', '', 1, 1, '2023-05-22 06:42:16', 0),
-(31, 'Prescription Report', 's', 5, '0', 'prescription_report.php', 20, '2023-05-09 12:12:14', '', '', 1, 1, '2023-05-22 06:42:08', 0),
-(32, 'Prescription W / A', 's', 4, '0', 'prescription.php', 20, '2023-05-09 12:13:06', '', '', 1, 1, '2023-05-22 06:42:01', 0),
-(33, 'Add Patient', 's', 1, '0', 'patients.php', 8, '2023-05-09 12:16:08', '', '', 1, 1, '2023-05-22 06:41:53', 0),
-(34, 'Physician', 'p', 5, '0', 'physician.php', 0, '2023-05-09 12:21:12', '', '', 1, 1, '2023-05-22 06:41:45', 0),
-(35, 'organisation report', 'p', 19, '0', 'org_reports.php', 0, '2023-05-09 12:33:33', '', '', 1, 1, '2023-05-22 06:41:37', 0),
-(36, 'Custom Report', 'p', 18, '0', 'custom.php', 0, '2023-05-09 12:54:07', '', '', 1, 1, '2023-05-22 06:41:28', 0),
-(37, 'Profile', 's', 2, '0', 'profile.php', 20, '2023-05-11 16:00:45', '', '', 1, 1, '2023-05-11 10:51:44', 0),
-(38, 'profile', 'p', 1, '0', 'profile.php', 0, '2023-05-11 18:12:19', '', '', 1, 1, '2023-05-15 08:46:22', 0),
-(39, 'Department', 's', 2, '1', 'department.php', 2, '2023-05-13 12:30:33', 'menu-toggle has-dropdown', '', 1, 1, '2023-06-26 04:28:07', 0),
-(40, 'Pending Appointments', 's', 3, '0', 'Pendingappointment.php', 25, '2023-05-18 15:02:04', '', '', 1, 1, '2023-05-22 06:41:16', 0),
-(41, 'Old Appointments', 's', 4, '0', 'Appointmentcompeleted.php', 25, '2023-05-18 15:05:30', '', '', 1, 1, '2023-05-22 06:41:10', 0),
-(42, 'Organization', 's', 1, '1', 'organization.php', 71, '2023-05-22 12:06:18', 'menu-toggle has-dropdown', '', 1, 1, '2023-07-11 09:58:33', 0),
-(43, 'mohan', 's', 1, '0', '', 0, '2023-05-24 12:04:19', 'menu-toggle has-dropdown', '', 1, 1, '2023-05-31 11:37:27', 0),
-(44, 'Medicines', 's', 4, '1', 'medicines.php', 67, '2023-05-25 18:12:16', '', '', 1, 1, '2023-07-11 06:57:48', 0),
-(45, 'Doctors', 's', 4, '1', 'doctor.php', 2, '2023-05-25 18:19:32', '', '', 1, 1, '2023-07-11 07:28:51', 0),
-(46, 'Prescription', 's', 2, '1', 'prescription.php', 69, '2023-05-25 18:22:22', '', '', 1, 1, '2023-07-11 06:59:05', 0),
-(47, 'Help & Support', 'p', 21, '0', 'help.php', 0, '2023-05-25 18:23:01', '', 'info', 1, 1, '2023-10-28 14:10:30', 0),
-(48, 'Add Services', 's', 1, '1', 'services.php', 67, '2023-05-25 18:23:51', '', '', 1, 1, '2023-07-11 07:30:09', 0),
-(49, 'RX Groups', 's', 5, '1', 'rxgroup.php', 67, '2023-05-25 18:26:17', '', '', 1, 1, '2023-07-11 07:29:57', 0),
-(50, 'Access Control', 'p', 3, '1', '', 0, '2023-05-26 09:47:50', 'menu-toggle has-dropdown', 'command', 1, 2, '2023-07-21 12:15:09', 0),
-(51, 'Roles', 's', 1, '0', 'role.php', 50, '2023-05-26 09:49:36', '', '', 1, 1, '2023-05-26 05:26:56', 0),
-(52, 'Users Registration', 's', 4, '1', 'registration.php', 50, '2023-05-26 09:50:36', '', '', 1, 1, '2023-06-26 03:50:00', 0),
-(53, 'Taxes', 's', 5, '1', 'taxes.php', 2, '2023-05-26 09:59:10', '', '', 1, 1, '2023-07-11 07:28:18', 0),
-(54, 'Roles', 's', 3, '1', 'roles.php', 50, '2023-05-26 10:58:58', '', '', 1, 1, '2023-06-26 03:49:52', 0),
-(55, 'Appointment', 's', 1, '1', 'AppointmentOnline.php', 66, '2023-05-30 13:04:55', '', '', 1, 1, '2025-03-01 09:12:49', 0),
-(56, 'Specialization', 's', 3, '1', 'Specialization.php', 2, '2023-05-30 15:57:28', '', '', 1, 1, '2023-06-26 04:28:30', 0),
-(57, 'Time Slots', 'p', 3, '0', 'timeSlot.php', 0, '2023-06-02 14:56:19', '', '', 1, 1, '2023-06-26 03:51:16', 0),
-(58, 'Doctors Time Slots', 's', 1, '1', 'doctorstimeslot.php', 69, '2023-06-02 16:31:26', '', '', 1, 1, '2023-07-11 06:58:50', 0),
-(59, 'Test Groups', 's', 3, '1', 'testGroup.php', 67, '2023-06-08 09:40:53', '', '', 1, 1, '2023-07-11 07:29:37', 0),
-(60, 'Basic Tests', 's', 1, '0', 'testGroup.php', 0, '2023-06-08 10:24:44', '', '', 1, 1, '2023-06-08 11:31:17', 0),
-(61, 'Choose A Report', 's', 2, '1', 'chooseReport.php', 68, '2023-06-26 09:24:31', '', '', 1, 1, '2023-07-11 06:54:03', 0),
-(62, 'Laboratory', 'p', 2, '0', 'patients.php', 0, '2023-06-26 09:24:45', '', '', 1, 1, '2023-06-26 03:55:32', 0),
-(63, 'Add Tests', 's', 2, '1', 'test.php', 67, '2023-06-26 10:00:04', '', '', 1, 1, '2023-07-11 07:29:20', 0),
-(64, 'Patient Reports', 's', 1, '0', 'PatientReport.php', 68, '2023-07-03 18:23:26', '', '', 1, 1, '2023-07-19 09:06:15', 0),
-(65, 'Test Billing', 's', 2, '1', 'bill.php', 66, '2023-07-11 11:38:49', '', '', 1, 1, '2023-07-11 06:56:10', 0),
-(66, 'Billing', 'p', 6, '1', '', 0, '2023-07-11 12:21:52', 'menu-toggle has-dropdown', 'clipboard', 1, 1, '2023-07-11 14:17:10', 0),
-(67, 'Services', 'p', 5, '1', '', 0, '2023-07-11 12:22:15', 'menu-toggle has-dropdown', 'plus-square', 1, 1, '2023-07-11 14:15:41', 0),
-(68, 'Reports', 'p', 8, '1', '', 0, '2023-07-11 12:22:34', 'menu-toggle has-dropdown', '', 1, 1, '2023-07-11 14:23:40', 0),
-(69, 'Doctor Menu', 'p', 7, '1', '', 0, '2023-07-11 12:23:04', 'menu-toggle has-dropdown', '', 1, 1, '2023-07-11 09:57:52', 0),
-(70, 'All Patients', 's', 6, '1', 'AllPatients.php', 68, '2023-07-11 15:08:53', '', '', 1, 1, '2023-07-15 08:34:25', 0),
-(71, 'Administrator', 'p', 2, '1', '', 0, '2023-07-11 15:22:57', 'menu-toggle has-dropdown', 'monitor', 1, 1, '2023-07-12 11:06:58', 0),
-(72, 'Visitors Doctor', 's', 4, '1', 'visitors_doctor.php', 69, '2023-07-11 15:30:53', '', '', 1, 1, '2025-03-18 06:41:10', 0),
-(73, 'Visitors Doctor Display', 's', 5, '1', 'visitors_doctor_display.php', 69, '2023-07-11 15:31:49', '', '', 1, 1, '2025-03-18 06:41:25', 0),
-(74, 'Dashboard-1', 's', 1, '0', 'dashboard.php', 1, '2023-07-18 17:25:25', '', '', 1, 1, '2023-10-28 09:50:09', 0),
-(75, 'Dashboard-2', 's', 2, '0', 'dashbord2.php', 1, '2023-07-18 17:26:57', '', '', 1, 1, '2023-10-28 09:38:39', 0),
-(76, 'Test Reports', 's', 3, '0', 'TestReport.php', 68, '2023-08-03 11:14:21', '', '', 1, 1, '2023-08-03 07:32:32', 0),
-(77, 'Test Reports', 's', 5, '1', 'TestReport.php', 68, '2023-08-03 15:15:24', '', '', 1, 1, '2023-08-03 09:45:24', 0),
-(78, 'TEST', 'p', 1, '0', '', 0, '2023-10-05 17:56:14', '', '', 6, 6, '2023-10-05 12:28:36', 0),
-(79, 'Feedback Report', 's', 3, '1', 'feedbackrepport.php', 68, '2023-10-14 14:39:36', 'menu-toggle has-dropdown', '', 1, 1, '2023-10-14 09:22:50', 0),
-(80, 'Settings', 'p', 8, '1', '', 0, '2023-10-26 18:53:49', 'menu-toggle has-dropdown', '', 1, 1, '2023-10-26 13:23:49', 0),
-(81, 'Print Sizes', 's', 1, '1', 'billsizes.php', 80, '2023-10-26 18:55:54', '', '', 1, 1, '2023-10-26 13:25:54', 0),
-(82, 'Dosage and Time', 's', 6, '1', 'dosageandtime.php', 67, '2025-02-01 10:20:37', NULL, '', 0, 0, '2025-02-01 09:24:43', 0),
-(83, 'Vitals', 's', 3, '1', 'vitals.php', 66, '2023-05-30 13:04:55', '', '', 1, 1, '2025-03-01 09:13:23', 0),
-(89, 'Prescription Reports', 's', 4, '1', 'prescriptionreports.php', 68, '2023-05-25 18:22:22', '', '', 1, 1, '2025-03-18 09:12:10', 0);
+(1, 'Dashboard', 'p', 1, '1', 'dashboard.php', 0, '2025-04-17 15:00:02', '', 'home', 1, 1, '2025-04-17 06:03:06', 0),
+(2, 'Administration', 'p', 2, '1', '', 0, '2025-04-17 15:06:56', 'menu-toggle has-dropdown', 'command', 1, 6, '2025-04-18 00:43:13', 0),
+(3, 'Roles', 's', 1, '1', 'roles.php', 2, '2025-04-17 15:09:55', '', '', 1, 1, '2025-04-17 04:09:55', 0),
+(4, 'User Registration', 's', 2, '1', 'registration.php', 2, '2025-04-17 15:20:26', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(5, 'Profile', 's', 3, '1', 'profile.php', 2, '2025-04-17 15:21:03', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(6, 'Master Data ', 'p', 3, '1', '', 0, '2025-04-17 15:23:03', 'menu-toggle has-dropdown', 'grid', 1, 6, '2025-04-17 06:10:35', 0),
+(7, 'Department', 's', 1, '1', 'department.php', 6, '2025-04-17 15:26:21', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(8, 'Specialization', 's', 2, '1', 'Specialization.php', 6, '2025-04-17 15:27:17', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(9, 'Doctors', 's', 3, '1', 'doctor.php', 6, '2025-04-17 15:27:56', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(10, 'Taxes', 's', 4, '1', 'taxes.php', 6, '2025-04-17 15:29:13', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(11, 'Service Management', 'p', 4, '1', '', 0, '2025-04-17 15:30:42', 'menu-toggle has-dropdown', 'plus-square', 1, 6, '2025-04-17 06:10:35', 0),
+(12, 'Add Services', 's', 1, '1', 'services.php', 11, '2025-04-17 15:31:52', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(13, 'Add Tests', 's', 2, '1', 'test.php', 11, '2025-04-17 15:32:43', '', '', 1, 6, '2025-04-17 06:10:35', 0),
+(14, 'Test Groups', 's', 3, '1', 'testGroup.php', 11, '2025-04-17 15:33:33', '', '', 6, 6, '2025-04-17 23:54:42', 0),
+(15, 'Medicines', 's', 4, '1', 'medicines.php', 11, '2025-04-17 15:34:20', '', '', 6, 6, '2025-04-17 04:34:20', 0),
+(16, 'RX Groups', 's', 5, '1', 'rxgroup.php', 11, '2025-04-17 15:35:07', '', '', 6, 6, '2025-04-17 04:35:07', 0),
+(17, 'Dosage  and Time ', 's', 6, '0', 'dosageandtime', 11, '2025-04-17 15:36:23', '', '', 6, 6, '2025-04-22 04:32:59', 0),
+(18, 'Appointments and Billing', 'p', 5, '1', '', 0, '2025-04-17 15:38:37', 'menu-toggle has-dropdown', 'clipboard', 6, 6, '2025-04-17 04:56:08', 0),
+(19, 'Appointments', 's', 1, '1', 'AppointmentOnline.php', 18, '2025-04-17 15:57:20', '', '', 6, 6, '2025-04-17 04:57:20', 0),
+(20, 'Test BIlling', 's', 2, '1', 'bill.php', 18, '2025-04-17 15:58:47', '', '', 6, 6, '2025-04-17 05:05:00', 0),
+(21, 'Doctor Portal', 'p', 6, '1', '', 0, '2025-04-17 16:10:09', 'menu-toggle has-dropdown', 'briefcase', 6, 6, '2025-04-17 05:19:35', 0),
+(22, 'Doctors Time Slots', 's', 1, '1', 'doctorstimeslot.php', 21, '2025-04-17 16:12:16', '', '', 6, 6, '2025-04-17 05:12:16', 0),
+(23, 'Prescription', 's', 2, '1', 'prescription.php', 21, '2025-04-17 16:13:01', '', '', 6, 6, '2025-04-17 05:13:01', 0),
+(24, 'Visitor Doctors', 's', 3, '1', 'visitors_doctor.php', 21, '2025-04-17 16:14:11', '', '', 6, 6, '2025-04-17 05:14:11', 0),
+(25, 'Visitor Doctors Display', 's', 4, '1', 'visitors_doctor_display.php', 21, '2025-04-17 16:15:09', '', '', 6, 6, '2025-04-17 05:15:09', 0),
+(26, 'Reports and Analytics ', 'p', 7, '1', '', 0, '2025-04-17 16:21:06', 'menu-toggle has-dropdown', 'briefcase', 6, 6, '2025-04-17 05:21:06', 0),
+(27, 'Feedback  Report', 's', 1, '1', 'feedbackrepport.php', 26, '2025-04-17 16:21:47', '', '', 6, 6, '2025-04-17 05:21:47', 0),
+(28, 'Prescription Report', 's', 2, '1', 'prescriptionreports.php', 26, '2025-04-17 16:22:52', '', '', 6, 6, '2025-04-17 05:22:52', 0),
+(29, 'Test Reports', 's', 3, '1', 'TestReport.php', 26, '2025-04-17 16:23:27', '', '', 6, 6, '2025-04-17 05:23:27', 0),
+(30, 'All Patients', 's', 4, '1', 'AllPatients.php', 26, '2025-04-17 16:24:07', '', '', 6, 6, '2025-04-17 05:24:07', 0),
+(31, 'Settings', 'p', 8, '1', '', 0, '2025-04-17 16:24:50', 'menu-toggle has-dropdown', 'briefcase', 6, 6, '2025-04-17 05:24:50', 0),
+(32, 'Print Sizes', 's', 1, '1', 'billsizes.php', 31, '2025-04-17 16:25:24', '', '', 6, 6, '2025-04-17 05:25:24', 0);
 
 -- --------------------------------------------------------
 
@@ -1430,8 +1308,7 @@ CREATE TABLE `organization` (
 INSERT INTO `organization` (`org_id`, `organization_name`, `contact`, `email`, `description`, `gstNumber`, `tanNumber`, `longitude`, `latitude`, `address`, `logo`, `status`, `created_date_time`, `created_by`, `modified_by`) VALUES
 (1, 'Dr Pandas Heart Care', '8897355655', 'pandas@gmail.com', 'A single stop for complete heart care under a specialist, who has a skillset of cardiologist and a soul of physician. All your queries, problems and issues are dealt with utmost care, giving you the time you deserve.', '0', '0', 83.3041052, 17.7324576, 'Chambers 1 & 5, Sr Krishna Multispecialty Clinic, opposite Task Force Office, near A S Raja Circle, Sector 10, MVP Colony, Visakhapatnam, Andhra Pradesh 530017', '1.jpg', '1', '2023-10-16 19:13:52', 1, 1),
 (2, 'SV HEALTH CARE', '6302669660', 'sv@gmail.com', 'A dedicated service provider to the poor and needy who are in need of medical  help', 'SV12345678874563', 'SV12345677', 48.3, 47.3, 'GOPALAPATNAM\nVISAKHAPATNAM', '', '1', '2023-10-18 14:25:59', 1, 1),
-(3, 'Dr Jayas EXULT Aesthetic Clinic', '7095678678', 'drjayaderma@gmail.com', 'Exult Clinics were established in 2015, by Dr. M Srinivas Rao MS, M Ch -Plastic & Cosmetic Surgery, and Dr. Jayalakshmi MBBS DDVL- Dermatologist. In addition to M Ch, Dr. Srinivas has attained Diploma in AAAM (American Academy of Aesthetic Medicine) Cours', '37AAHCD4602R1Z8', 'VPND02136B', 83.3176291400227, 17.7239855337674, 'Dr Jaya’s Exult Aesthetic Clinic\n10-2-B2 Siri Puram Opp Dutt Island building lane besides Eleven Restaurant, ', '', '1', '2023-10-20 12:42:48', 1, 1),
-(4, 'userTest', '9553440369', 'hemanth13146@gmail.com', 'VulcanTechs develops and deploys B2B solutions to various customers/clients. We have a wide ranging clientele covering Schools, Hospitals, Pathology laboratories, Colleges, SMEs, Industries etc. We specialise in delivering customised solutions with quick ', '123456789123456w', 'JZCPK4491j', 17.73512, 83.3227729, 'simhachalam', '', '1', '2023-10-20 14:48:47', 1, 1);
+(3, 'Dr Jayas EXULT Aesthetic Clinic', '7095678678', 'drjayaderma@gmail.com', 'Exult Clinics were established in 2015, by Dr. M Srinivas Rao MS, M Ch -Plastic & Cosmetic Surgery, and Dr. Jayalakshmi MBBS DDVL- Dermatologist. In addition to M Ch, Dr. Srinivas has attained Diploma in AAAM (American Academy of Aesthetic Medicine) Cours', '37AAHCD4602R1Z8', 'VPND02136B', 83.3176291400227, 17.7239855337674, 'Dr Jaya’s Exult Aesthetic Clinic\n10-2-B2 Siri Puram Opp Dutt Island building lane besides Eleven Restaurant, ', '', '1', '2023-10-20 12:42:48', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -1480,14 +1357,6 @@ CREATE TABLE `pasthistory_template` (
   `status` enum('0','1') NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `pasthistory_template`
---
-
-INSERT INTO `pasthistory_template` (`ph_id`, `template_name`, `template_data`, `status`) VALUES
-(1, 'test', 'Test', '0'),
-(2, 'Test Past', 'Test past', '1');
-
 -- --------------------------------------------------------
 
 --
@@ -1535,6 +1404,7 @@ CREATE TABLE `prescripition` (
   `chiefcomplaint` longtext NOT NULL,
   `pasthistory` longtext NOT NULL,
   `reviewafter` varchar(250) NOT NULL,
+  `images` longtext NOT NULL,
   `reviewafterdate` varchar(30) NOT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
   `prescription_status` enum('N','R') NOT NULL DEFAULT 'N',
@@ -1544,14 +1414,6 @@ CREATE TABLE `prescripition` (
   `org_id` int(11) NOT NULL,
   `create_date` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `prescripition`
---
-
-INSERT INTO `prescripition` (`prescription_id`, `patient_name`, `appoint_register_id`, `patient_uid`, `age`, `gender`, `rx_id`, `test_group_id`, `test_id`, `medicine_id`, `prescriptiondate`, `patient_vitals`, `finalDiagnosis`, `chiefcomplaint`, `pasthistory`, `reviewafter`, `reviewafterdate`, `status`, `prescription_status`, `create_date_time`, `create_by`, `modify_by`, `org_id`, `create_date`) VALUES
-(1, 'Pavan Kumar', 'A202504190001', 'PAT0532', '22', 'Male', 0, 0, '[{\"test_id\":\"82\",\"test_name\":\"CYTOLOGY (PAP SMEAR) (LBC)\",\"instruction\":\"doing for 100\",\"doctor_price\":100,\"standard_price\":1200,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"84\",\"test_name\":\"ELECTROLYTES RANDOM URINE\",\"instruction\":\"\",\"doctor_price\":500,\"standard_price\":500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"85\",\"test_name\":\"FOLIC ACID SERUM\",\"instruction\":\"\",\"doctor_price\":1500,\"standard_price\":1500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"}]', '[{\"medicine_id\":\"1\",\"medicine_name\":\"APIGAT - (APIXABAN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"2\",\"when_id\":\"8\",\"time_id\":\"4\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-2PM-0\",\"dosageText\":\"0-1-0\",\"whenText\":\"After Food\"},{\"medicine_id\":\"6\",\"medicine_name\":\"DAPARYL - (DAPAGLIFLOZIN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"}]', '2025-04-19', 'A202504190001', 'Final diagnosis Testing', 'Chief Complaint', 'Test Past History ', '2 Weeks', '', '1', 'N', '2025-04-19 11:21:08', 2, 2, 1, '2025-04-19 05:51:08'),
-(3, 'Pavan Kumar', 'A202504190001', 'PAT0532', '22', 'Male', 0, 0, '[{\"test_id\":\"82\",\"test_name\":\"CYTOLOGY (PAP SMEAR) (LBC)\",\"instruction\":\"doing for 100\",\"doctor_price\":100,\"standard_price\":1200,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"84\",\"test_name\":\"ELECTROLYTES RANDOM URINE\",\"instruction\":\"\",\"doctor_price\":500,\"standard_price\":500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"test_id\":\"85\",\"test_name\":\"FOLIC ACID SERUM\",\"instruction\":\"\",\"doctor_price\":1500,\"standard_price\":1500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"}]', '[{\"medicine_id\":\"1\",\"medicine_name\":\"APIGAT - (APIXABAN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"2\",\"when_id\":\"8\",\"time_id\":\"4\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-2PM-0\",\"dosageText\":\"0-1-0\",\"whenText\":\"After Food\"},{\"medicine_id\":\"6\",\"medicine_name\":\"DAPARYL - (DAPAGLIFLOZIN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"2\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"},{\"medicine_id\":\"5\",\"medicine_name\":\"DAPANORM TRIO - (DAPAGLIFLOZIN + SITAGLIPTIN + METFORMIN)\",\"type_id\":\"5\",\"type_text\":\"Inj\",\"unit_id\":\"5\",\"unit_text\":\"150MG\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"2\",\"duration\":\"Months\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"}]', '2025-04-19', 'A202504190001', 'Final diagnosis Testing', 'Chief Complaint', 'Test Past History ', '2 Weeks', '', '1', 'R', '2025-04-19 16:09:17', 2, 2, 1, '2025-04-19 10:39:17');
 
 -- --------------------------------------------------------
 
@@ -1582,14 +1444,6 @@ CREATE TABLE `prescription_medicines` (
   `modified_date_time` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `org_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `prescription_medicines`
---
-
-INSERT INTO `prescription_medicines` (`pm_id`, `prescription_id`, `medicine_id`, `type_id`, `unit_id`, `dosage_id`, `intake_id`, `time_id`, `frequency_ids`, `test_id`, `duration`, `quantity`, `note`, `Additional_Note`, `patient_vitals`, `status`, `created_by`, `create_date_time`, `modified_by`, `modified_date_time`, `org_id`) VALUES
-(2, 1, 2, 5, 1, 1, '1', 1, '1', 0, '1', '1', 'Test Notes', '', '', '1', 2, '2025-04-07 12:42:57', 2, '0000-00-00 00:00:00', 1),
-(4, 2, 1, 5, 1, 1, '1', 6, '1', 0, '1', '1', 'Test Notes', '', '', '1', 2, '2025-04-07 16:35:51', 2, '0000-00-00 00:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -1632,12 +1486,7 @@ CREATE TABLE `roles` (
 
 INSERT INTO `roles` (`role_id`, `role_name`, `created_by`, `created_date_time`, `status`, `modified_by`, `modified_date_time`, `org_id`) VALUES
 (1, 'Super Admin', 1, '2023-09-06 12:39:14', '1', 1, '2023-10-16 13:31:11', 0),
-(2, 'Admin', 1, '2023-09-06 12:46:01', '1', 0, '2023-10-16 13:31:03', 1),
-(3, 'USER', 1, '2023-10-18 14:29:58', '0', 1, '2023-10-28 13:48:16', 0),
-(4, 'Usertest', 1, '2023-10-20 14:49:58', '0', 1, '2023-10-28 13:48:12', 0),
-(5, 'user1', 6, '2023-10-20 15:29:00', '0', 6, '2023-10-28 13:48:08', 4),
-(6, 'user', 2, '2023-10-28 19:54:36', '1', 2, '2023-10-28 14:24:36', 1),
-(7, 'Professor ', 2, '2025-03-21 15:37:37', '1', 2, '2025-03-21 10:07:37', 1);
+(2, 'Admin', 1, '2023-09-06 12:46:01', '1', 0, '2023-10-16 13:31:03', 1);
 
 -- --------------------------------------------------------
 
@@ -1659,94 +1508,70 @@ CREATE TABLE `role_menus` (
 --
 
 INSERT INTO `role_menus` (`role_menus_id`, `role_id`, `menu_id`, `created_by`, `created_date_time`, `org_id`) VALUES
-(342, 1, 1, 1, '2023-10-26 13:26:18', 0),
-(343, 1, 74, 1, '2023-10-26 13:26:18', 0),
-(344, 1, 75, 1, '2023-10-26 13:26:18', 0),
-(345, 1, 71, 1, '2023-10-26 13:26:18', 0),
-(346, 1, 42, 1, '2023-10-26 13:26:18', 0),
-(347, 1, 50, 1, '2023-10-26 13:26:18', 0),
-(348, 1, 3, 1, '2023-10-26 13:26:18', 0),
-(349, 1, 4, 1, '2023-10-26 13:26:18', 0),
-(350, 1, 54, 1, '2023-10-26 13:26:18', 0),
-(351, 1, 52, 1, '2023-10-26 13:26:18', 0),
-(352, 1, 2, 1, '2023-10-26 13:26:18', 0),
-(353, 1, 39, 1, '2023-10-26 13:26:18', 0),
-(354, 1, 56, 1, '2023-10-26 13:26:18', 0),
-(355, 1, 45, 1, '2023-10-26 13:26:18', 0),
-(356, 1, 53, 1, '2023-10-26 13:26:18', 0),
-(357, 1, 67, 1, '2023-10-26 13:26:18', 0),
-(358, 1, 48, 1, '2023-10-26 13:26:18', 0),
-(359, 1, 63, 1, '2023-10-26 13:26:18', 0),
-(360, 1, 59, 1, '2023-10-26 13:26:18', 0),
-(361, 1, 44, 1, '2023-10-26 13:26:18', 0),
-(362, 1, 49, 1, '2023-10-26 13:26:18', 0),
-(363, 1, 66, 1, '2023-10-26 13:26:18', 0),
-(364, 1, 55, 1, '2023-10-26 13:26:18', 0),
-(365, 1, 65, 1, '2023-10-26 13:26:18', 0),
-(366, 1, 69, 1, '2023-10-26 13:26:18', 0),
-(367, 1, 58, 1, '2023-10-26 13:26:18', 0),
-(368, 1, 46, 1, '2023-10-26 13:26:18', 0),
-(369, 1, 72, 1, '2023-10-26 13:26:18', 0),
-(370, 1, 73, 1, '2023-10-26 13:26:18', 0),
-(371, 1, 68, 1, '2023-10-26 13:26:18', 0),
-(372, 1, 61, 1, '2023-10-26 13:26:18', 0),
-(373, 1, 79, 1, '2023-10-26 13:26:18', 0),
-(374, 1, 77, 1, '2023-10-26 13:26:18', 0),
-(375, 1, 70, 1, '2023-10-26 13:26:18', 0),
-(376, 1, 80, 1, '2023-10-26 13:26:18', 0),
-(377, 1, 81, 1, '2023-10-26 13:26:18', 0),
-(378, 1, 47, 1, '2023-10-26 13:26:18', 0),
-(379, 2, 1, 1, '2023-10-26 13:27:10', 0),
-(380, 2, 74, 1, '2023-10-26 13:27:10', 0),
-(381, 2, 50, 1, '2023-10-26 13:27:10', 0),
-(382, 2, 54, 1, '2023-10-26 13:27:10', 0),
-(383, 2, 52, 1, '2023-10-26 13:27:10', 0),
-(384, 2, 2, 1, '2023-10-26 13:27:10', 0),
-(385, 2, 39, 1, '2023-10-26 13:27:10', 0),
-(386, 2, 56, 1, '2023-10-26 13:27:10', 0),
-(387, 2, 45, 1, '2023-10-26 13:27:10', 0),
-(388, 2, 53, 1, '2023-10-26 13:27:10', 0),
-(389, 2, 67, 1, '2023-10-26 13:27:10', 0),
-(390, 2, 48, 1, '2023-10-26 13:27:10', 0),
-(391, 2, 63, 1, '2023-10-26 13:27:10', 0),
-(392, 2, 59, 1, '2023-10-26 13:27:10', 0),
-(393, 2, 44, 1, '2023-10-26 13:27:10', 0),
-(394, 2, 49, 1, '2023-10-26 13:27:10', 0),
-(395, 2, 66, 1, '2023-10-26 13:27:10', 0),
-(396, 2, 55, 1, '2023-10-26 13:27:10', 0),
-(397, 2, 65, 1, '2023-10-26 13:27:10', 0),
-(398, 2, 69, 1, '2023-10-26 13:27:10', 0),
-(399, 2, 58, 1, '2023-10-26 13:27:10', 0),
-(400, 2, 46, 1, '2023-10-26 13:27:10', 0),
-(401, 2, 72, 1, '2023-10-26 13:27:10', 0),
-(402, 2, 73, 1, '2023-10-26 13:27:10', 0),
-(403, 2, 68, 1, '2023-10-26 13:27:10', 0),
-(404, 2, 79, 1, '2023-10-26 13:27:10', 0),
-(405, 2, 77, 1, '2023-10-26 13:27:10', 0),
-(406, 2, 70, 1, '2023-10-26 13:27:10', 0),
-(407, 2, 80, 1, '2023-10-26 13:27:10', 0),
-(408, 2, 81, 1, '2023-10-26 13:27:10', 0),
-(409, 2, 47, 1, '2023-10-26 13:27:10', 0),
-(410, 6, 1, 2, '2023-10-28 14:24:36', 1),
-(411, 6, 66, 2, '2023-10-28 14:24:36', 1),
-(412, 6, 55, 2, '2023-10-28 14:24:36', 1),
-(413, 6, 65, 2, '2023-10-28 14:24:36', 1),
-(414, 1, 82, 0, '2025-02-01 09:26:10', 0),
-(415, 2, 82, 0, '2025-02-01 09:26:10', 0),
-(416, 2, 83, 1, '2023-10-26 13:27:10', 0),
-(417, 1, 83, 1, '2023-10-26 13:26:18', 0),
-(418, 2, 89, 1, '2023-10-26 13:27:10', 0),
-(419, 1, 89, 1, '2023-10-26 13:26:18', 0),
-(420, 7, 1, 2, '2025-03-21 10:07:37', 1),
-(421, 7, 66, 2, '2025-03-21 10:07:37', 1),
-(422, 7, 55, 2, '2025-03-21 10:07:37', 1),
-(423, 7, 65, 2, '2025-03-21 10:07:37', 1),
-(424, 7, 83, 2, '2025-03-21 10:07:37', 1),
-(425, 7, 69, 2, '2025-03-21 10:07:37', 1),
-(426, 7, 58, 2, '2025-03-21 10:07:37', 1),
-(427, 7, 46, 2, '2025-03-21 10:07:37', 1),
-(428, 7, 72, 2, '2025-03-21 10:07:37', 1),
-(429, 7, 73, 2, '2025-03-21 10:07:37', 1);
+(180, 2, 1, 1, '2025-04-18 00:11:50', 1),
+(181, 2, 2, 1, '2025-04-18 00:11:50', 1),
+(182, 2, 3, 1, '2025-04-18 00:11:50', 1),
+(183, 2, 4, 1, '2025-04-18 00:11:50', 1),
+(184, 2, 5, 1, '2025-04-18 00:11:50', 1),
+(185, 2, 6, 1, '2025-04-18 00:11:50', 1),
+(186, 2, 7, 1, '2025-04-18 00:11:50', 1),
+(187, 2, 8, 1, '2025-04-18 00:11:50', 1),
+(188, 2, 9, 1, '2025-04-18 00:11:50', 1),
+(189, 2, 10, 1, '2025-04-18 00:11:50', 1),
+(190, 2, 11, 1, '2025-04-18 00:11:50', 1),
+(191, 2, 12, 1, '2025-04-18 00:11:50', 1),
+(192, 2, 13, 1, '2025-04-18 00:11:50', 1),
+(193, 2, 14, 1, '2025-04-18 00:11:50', 1),
+(194, 2, 15, 1, '2025-04-18 00:11:50', 1),
+(195, 2, 16, 1, '2025-04-18 00:11:50', 1),
+(196, 2, 17, 1, '2025-04-18 00:11:50', 1),
+(197, 2, 18, 1, '2025-04-18 00:11:50', 1),
+(198, 2, 19, 1, '2025-04-18 00:11:50', 1),
+(199, 2, 20, 1, '2025-04-18 00:11:50', 1),
+(200, 2, 21, 1, '2025-04-18 00:11:50', 1),
+(201, 2, 22, 1, '2025-04-18 00:11:50', 1),
+(202, 2, 23, 1, '2025-04-18 00:11:50', 1),
+(203, 2, 24, 1, '2025-04-18 00:11:50', 1),
+(204, 2, 25, 1, '2025-04-18 00:11:50', 1),
+(205, 2, 26, 1, '2025-04-18 00:11:50', 1),
+(206, 2, 27, 1, '2025-04-18 00:11:50', 1),
+(207, 2, 28, 1, '2025-04-18 00:11:50', 1),
+(208, 2, 29, 1, '2025-04-18 00:11:50', 1),
+(209, 2, 30, 1, '2025-04-18 00:11:50', 1),
+(210, 2, 31, 1, '2025-04-18 00:11:50', 1),
+(211, 2, 32, 1, '2025-04-18 00:11:50', 1),
+(212, 1, 1, 1, '2025-04-18 00:12:04', 1),
+(213, 1, 2, 1, '2025-04-18 00:12:04', 1),
+(214, 1, 3, 1, '2025-04-18 00:12:04', 1),
+(215, 1, 4, 1, '2025-04-18 00:12:04', 1),
+(216, 1, 5, 1, '2025-04-18 00:12:04', 1),
+(217, 1, 6, 1, '2025-04-18 00:12:04', 1),
+(218, 1, 7, 1, '2025-04-18 00:12:04', 1),
+(219, 1, 8, 1, '2025-04-18 00:12:04', 1),
+(220, 1, 9, 1, '2025-04-18 00:12:04', 1),
+(221, 1, 10, 1, '2025-04-18 00:12:04', 1),
+(222, 1, 11, 1, '2025-04-18 00:12:04', 1),
+(223, 1, 12, 1, '2025-04-18 00:12:04', 1),
+(224, 1, 13, 1, '2025-04-18 00:12:04', 1),
+(225, 1, 14, 1, '2025-04-18 00:12:04', 1),
+(226, 1, 15, 1, '2025-04-18 00:12:04', 1),
+(227, 1, 16, 1, '2025-04-18 00:12:04', 1),
+(228, 1, 17, 1, '2025-04-18 00:12:04', 1),
+(229, 1, 18, 1, '2025-04-18 00:12:04', 1),
+(230, 1, 19, 1, '2025-04-18 00:12:04', 1),
+(231, 1, 20, 1, '2025-04-18 00:12:04', 1),
+(232, 1, 21, 1, '2025-04-18 00:12:04', 1),
+(233, 1, 22, 1, '2025-04-18 00:12:04', 1),
+(234, 1, 23, 1, '2025-04-18 00:12:04', 1),
+(235, 1, 24, 1, '2025-04-18 00:12:04', 1),
+(236, 1, 25, 1, '2025-04-18 00:12:04', 1),
+(237, 1, 26, 1, '2025-04-18 00:12:04', 1),
+(238, 1, 27, 1, '2025-04-18 00:12:04', 1),
+(239, 1, 28, 1, '2025-04-18 00:12:04', 1),
+(240, 1, 29, 1, '2025-04-18 00:12:04', 1),
+(241, 1, 30, 1, '2025-04-18 00:12:04', 1),
+(242, 1, 31, 1, '2025-04-18 00:12:04', 1),
+(243, 1, 32, 1, '2025-04-18 00:12:04', 1);
 
 -- --------------------------------------------------------
 
@@ -1818,11 +1643,10 @@ CREATE TABLE `security` (
 --
 
 INSERT INTO `security` (`security_id`, `admin_name`, `email`, `contact`, `security_password`, `image_url`, `role_id`, `org_id`, `created_by`, `modified_by`, `status`, `create_date_time`) VALUES
-(1, 'superadmin', 'superadmin@gmail.com', '9985460049', '827ccb0eea8a706c4c34a16891f84e7b', '', 1, 1, 0, 0, '1', '2025-02-22 06:37:07'),
-(2, 'Dr.Ashwin Kumar Panda', 'pandas@gmail.com', '8897355655', '827ccb0eea8a706c4c34a16891f84e7b', ' - 2025.04.14 - 09.54.13am.png', 2, 1, 1, 1, '1', '2025-04-14 04:24:13'),
+(1, 'superadmin', 'superadmin@gmail.com', '9985460049', '827ccb0eea8a706c4c34a16891f84e7b', ' - 2025.04.22 - 05.05.26pm.png', 1, 1, 0, 0, '1', '2025-04-22 11:35:26'),
+(2, 'Dr.Ashwin Kumar Panda', 'pandas@gmail.com', '8897355655', '827ccb0eea8a706c4c34a16891f84e7b', ' - 2025.04.22 - 05.04.50pm.png', 2, 1, 1, 1, '1', '2025-04-22 11:34:50'),
 (3, 'Dr Jayas', 'drjayaderma@gmail.com', '7095678678', '827ccb0eea8a706c4c34a16891f84e7b', ' - 2023.10.20 - 12.45.53pm.png', 2, 3, 1, 1, '1', '2023-11-03 16:28:09'),
-(4, 'Usha Mylapalli', 'ushasravani9121@gmail.com', '7569974256', '1136800ee86f59bf852cf15a32eae2c5', '', 6, 1, 2, 2, '1', '2023-11-03 16:28:14'),
-(5, 'Pavan', 'pavankumar@gmail.com', '1234567890', '827ccb0eea8a706c4c34a16891f84e7b', '', 7, 1, 2, 2, '1', '2025-03-21 10:08:01');
+(4, 'Usha Mylapalli', 'ushasravani9121@gmail.com', '7569974256', '1136800ee86f59bf852cf15a32eae2c5', '', 6, 1, 2, 2, '1', '2023-11-03 16:28:14');
 
 -- --------------------------------------------------------
 
@@ -1885,17 +1709,10 @@ INSERT INTO `specialtis` (`specialtis_id`, `specialtisname`, `status`, `created_
 (1, 'osteopaths', '0', 2, 2, 1, '2023-10-17 07:29:06'),
 (2, 'General surgeons', '0', 2, 2, 1, '2023-10-17 07:29:28'),
 (3, 'Ophthalmology', '0', 2, 2, 1, '2023-10-17 13:10:33'),
-(4, 'qdd', '0', 2, 2, 1, '2023-10-17 13:22:43'),
 (5, 'CARDIOLOGIST', '1', 1, 1, 2, '2023-10-18 09:02:39'),
 (6, 'GYNAECOLOGIST', '1', 1, 1, 2, '2023-10-18 09:02:46'),
 (7, 'ENT SPECIALIST', '1', 1, 1, 2, '2023-10-18 09:02:56'),
-(8, 'PATHOLOGIST', '1', 1, 1, 2, '2023-10-18 10:24:22'),
-(9, 'osteopaths', '0', 1, 1, 1, '2023-10-20 06:00:26'),
-(10, 'osteopaths', '0', 1, 1, 1, '2023-10-20 06:01:13'),
-(11, 'osteopaths', '0', 1, 1, 1, '2023-10-20 07:32:15'),
-(12, 'osteopaths', '1', 6, 1, 4, '2023-10-20 09:47:53'),
-(13, 'osteopaths', '1', 1, 1, 4, '2023-10-20 14:00:14'),
-(14, 'Cardiology', '1', 2, 2, 1, '2023-10-28 14:27:49');
+(8, 'PATHOLOGIST', '1', 1, 1, 2, '2023-10-18 10:24:22');
 
 -- --------------------------------------------------------
 
@@ -2147,8 +1964,7 @@ INSERT INTO `tests` (`test_id`, `test_name`, `test_price`, `test_gst`, `status`,
 (131, 'ECG', 150, '5', '1', 1, 1, '2023-10-18 16:02:42', 2),
 (132, 'SERUM CREATINE', 300, '3', '0', 1, 1, '2023-10-18 16:03:20', 2),
 (133, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:44:58', 1),
-(134, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:45:34', 1),
-(141, 'NEW TEST', 100, '0', '1', 2, 2, '2025-04-18 12:07:11', 1);
+(134, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:45:34', 1);
 
 -- --------------------------------------------------------
 
@@ -2167,13 +1983,6 @@ CREATE TABLE `test_group` (
   `create_date_time` datetime NOT NULL,
   `org_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `test_group`
---
-
-INSERT INTO `test_group` (`test_group_id`, `test_group_name`, `test_id`, `test_group_price`, `status`, `created_by`, `modified_by`, `create_date_time`, `org_id`) VALUES
-(1, 'Test Template', '[{\"investigation\":\"CYTOLOGY (PAP SMEAR) (LBC)\",\"instruction\":\"doing for 100\",\"price\":100,\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"investigation\":\"ELECTROLYTES RANDOM URINE\",\"instruction\":\"\",\"price\":500,\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"},{\"investigation\":\"FOLIC ACID SERUM\",\"instruction\":\"\",\"price\":1500,\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"}]', 2000, '1', 2, 2, '2025-04-19 18:27:51', 0);
 
 -- --------------------------------------------------------
 
@@ -2251,8 +2060,7 @@ INSERT INTO `units` (`unit_id`, `unit_name`, `status`, `create_by`, `create_date
 (21, '75/20MG', '1', 1, '2023-09-09 06:51:46', 1),
 (22, '40MG', '1', 1, '2023-09-09 06:51:46', 1),
 (23, '90MG', '1', 1, '2023-09-09 06:51:46', 1),
-(24, '40/5MG', '1', 1, '2023-09-09 06:51:46', 1),
-(30, 'Test Unit', '1', 2, '2025-04-18 12:07:11', 1);
+(24, '40/5MG', '1', 1, '2023-09-09 06:51:46', 1);
 
 -- --------------------------------------------------------
 
@@ -2328,15 +2136,6 @@ CREATE TABLE `vitals` (
   `createdatetime` timestamp NULL DEFAULT NULL,
   `modifydatetime` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `vitals`
---
-
-INSERT INTO `vitals` (`vital_id`, `BPsit`, `BPstand`, `weight`, `height`, `GRBS`, `heartrate`, `temperature`, `resp`, `sp02percent`, `bloodgroup`, `CPAP`, `HFNC`, `VO2`, `BMIvalue`, `Overviewofpatient`, `appointment_id`, `org_id`, `status`, `created_by`, `modified_by`, `createdatetime`, `modifydatetime`) VALUES
-(1, '1/1', '1/1', '1', '1', '1', '1', '1', '1', '1', 'A+', '11', '1', '1', '1-1', 'Testing Notes', 'A202503210001', 1, '1', 2, 2, '2025-03-21 11:39:04', '2025-03-21 11:39:04'),
-(2, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'A202504070001', 0, '1', 2, 2, '2025-04-07 06:58:40', '2025-04-07 06:58:40'),
-(3, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'A202504070001', 0, '1', 2, 2, '2025-04-07 07:07:30', '2025-04-07 07:07:30');
 
 --
 -- Indexes for dumped tables
@@ -2632,7 +2431,7 @@ ALTER TABLE `appointment_existing`
 -- AUTO_INCREMENT for table `appointment_online`
 --
 ALTER TABLE `appointment_online`
-  MODIFY `appoint_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=553;
+  MODIFY `appoint_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=554;
 
 --
 -- AUTO_INCREMENT for table `bill_pages`
@@ -2644,13 +2443,13 @@ ALTER TABLE `bill_pages`
 -- AUTO_INCREMENT for table `bill_sizes`
 --
 ALTER TABLE `bill_sizes`
-  MODIFY `bill_size_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `bill_size_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `cheifcomplaint_template`
 --
 ALTER TABLE `cheifcomplaint_template`
-  MODIFY `cc_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `cc_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `department`
@@ -2668,13 +2467,13 @@ ALTER TABLE `doctors`
 -- AUTO_INCREMENT for table `doctors_time_slot`
 --
 ALTER TABLE `doctors_time_slot`
-  MODIFY `doctors_time_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `doctors_time_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `doctors_time_slot2`
 --
 ALTER TABLE `doctors_time_slot2`
-  MODIFY `doctor_another_Time_Slot_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `doctor_another_Time_Slot_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `dosage`
@@ -2692,7 +2491,7 @@ ALTER TABLE `dosageandtime`
 -- AUTO_INCREMENT for table `finaldiagnosis_template`
 --
 ALTER TABLE `finaldiagnosis_template`
-  MODIFY `fd_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `fd_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `frequency`
@@ -2722,7 +2521,7 @@ ALTER TABLE `medicines`
 -- AUTO_INCREMENT for table `menus`
 --
 ALTER TABLE `menus`
-  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
+  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
 
 --
 -- AUTO_INCREMENT for table `meta`
@@ -2758,7 +2557,7 @@ ALTER TABLE `pagessize`
 -- AUTO_INCREMENT for table `pasthistory_template`
 --
 ALTER TABLE `pasthistory_template`
-  MODIFY `ph_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `ph_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `payment_method`
@@ -2770,13 +2569,13 @@ ALTER TABLE `payment_method`
 -- AUTO_INCREMENT for table `prescripition`
 --
 ALTER TABLE `prescripition`
-  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `prescription_medicines`
 --
 ALTER TABLE `prescription_medicines`
-  MODIFY `pm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `pm_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `prescription_test`
@@ -2794,7 +2593,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `role_menus`
 --
 ALTER TABLE `role_menus`
-  MODIFY `role_menus_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=430;
+  MODIFY `role_menus_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=244;
 
 --
 -- AUTO_INCREMENT for table `rx_groups`
@@ -2854,7 +2653,7 @@ ALTER TABLE `tests`
 -- AUTO_INCREMENT for table `test_group`
 --
 ALTER TABLE `test_group`
-  MODIFY `test_group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `test_group_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `times`
@@ -2884,7 +2683,7 @@ ALTER TABLE `view_patient_duration`
 -- AUTO_INCREMENT for table `vitals`
 --
 ALTER TABLE `vitals`
-  MODIFY `vital_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `vital_id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
