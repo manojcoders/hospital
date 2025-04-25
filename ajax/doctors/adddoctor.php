@@ -18,6 +18,7 @@ $departments=$_POST['departments'];
 $doctor_fee = $_POST['doctor_fee'];
 $organizations = $_POST['organizations'];
 $details = $_POST['details'];
+$doc_img = $_POST['doc_img'];
 
 $addorgid= "AND org_id='$SessionOrgId'";
 
@@ -81,14 +82,14 @@ if($doc_name != "" && $Gender != "" && $specialtis != "" && $doc_services != "" 
 
                 if($SessionUserId == "1"){
                     if($organizations != ""){
-                        $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by) VALUES ('$newDocNum','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$organizations', '$details', '1','$SessionUserId','$SessionUserId')") or die(mysqli_error($conn));
+                        $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by, doc_img) VALUES ('$newDocNum','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$organizations', '$details', '1','$SessionUserId','$SessionUserId', '$doc_img')") or die(mysqli_error($conn));
                         if($InserMenuData) {
                             $msg = 1;
                         }
                     }
                 } else{
                     if($SessionUserId != ""){
-                    $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by) VALUES ('$newDocNum','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$SessionOrgId', '$details','1','$SessionUserId','$SessionUserId')") or die(mysqli_error($conn));
+                    $InserMenuData = mysqli_query($conn, "INSERT INTO doctors(doc_registration_number,doctor_name,gender,phone_number, email, doctor_specialization, doctor_services,departments,doctor_fee,org_id,details,status,created_by, modified_by, doc_img) VALUES ('$newDocNum','$doc_name','$Gender','$phonenumber','$email','$specialtis', '$doc_services','$departments','$doctor_fee','$SessionOrgId', '$details','1','$SessionUserId','$SessionUserId', '$doc_img')") or die(mysqli_error($conn));
                     if($InserMenuData) {
                         $msg = 1;
                     }
