@@ -58,7 +58,7 @@ if (isset($_POST['ids']) && !empty($_POST['ids'])) {
                     </div>
                 </div>
 
-                <div class="row">
+                <div class="row mb-2">
                     <div class="col-md-4 col-sm-12">
                         <div class="info"><span class="head">Mobile : </span><?= !empty($appointment['mobile_number']) ? strtoupper($appointment['mobile_number']) : 'N/A' ?></div>                        
                     </div>
@@ -67,6 +67,18 @@ if (isset($_POST['ids']) && !empty($_POST['ids'])) {
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <div class="info"><span class="head">Organization : </span><?= !empty($orgname['organization_name']) ? strtoupper($orgname['organization_name']) : 'N/A' ?></div>                        
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-md-4 col-sm-12">
+                        <div class="info"><span class="head">UMR No. : </span><?= !empty($appointment['appoint_unicode']) ? strtoupper($appointment['appoint_unicode']) : 'N/A' ?></div>                        
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="info"><span class="head">Bill No. : </span><?= !empty($appointment['bill_id']) ? strtoupper($appointment['bill_id']) : 'N/A' ?></div>                        
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="info"><span class="head">Visit Date : </span><?= !empty($appointment['appoint_date']) ? strtoupper($appointment['appoint_date']) : 'N/A' ?></div>                        
                     </div>
                 </div>
 
