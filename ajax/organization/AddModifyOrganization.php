@@ -50,8 +50,17 @@ if($organization_name != "" && $contact != "" && $email != "" && $description !=
                         if ($resultByTAN > 0) {
                             $msg = 8;
                         } else {
-                            $UpdateOrganizationData = mysqli_query($conn, "UPDATE organization SET organization_name='$organization_name', contact='$contact', email='$email', description='$description', address='$address', longitude='$longitude', latitude='$latitude', gstNumber='$gstNumber', tanNumber='$tanNumber', logo='$logo', modified_by='$SessionUserId' WHERE org_id='$org_id'") or die(mysqli_error($conn));
+                            // $UpdateOrganizationData = mysqli_query($conn, "UPDATE organization SET organization_name='$organization_name', contact='$contact', email='$email', description='$description', address='$address', longitude='$longitude', latitude='$latitude', gstNumber='$gstNumber', tanNumber='$tanNumber', logo='$logo', modified_by='$SessionUserId' WHERE org_id='$org_id'") or die(mysqli_error($conn));
                             
+                                $updateQuery = "UPDATE organization SET organization_name='$organization_name', contact='$contact', email='$email', description='$description', address='$address', longitude='$longitude', latitude='$latitude', gstNumber='$gstNumber', tanNumber='$tanNumber',modified_by='$SessionUserId'";
+    
+                                if ($logo != "") {
+                                    $updateQuery .= ", logo='$logo'";
+                                }
+    
+                                $updateQuery .= " WHERE org_id='$org_id'";
+    
+                                $UpdateOrganizationData = mysqli_query($conn, $updateQuery) or die(mysqli_error($conn));
                             if ($UpdateOrganizationData) {
                                 $msg = 2;
                             }
