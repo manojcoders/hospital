@@ -150,7 +150,7 @@ require_once("ajax/header.php");
                                 <label for="departments">Departments <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text">
-                                    <i class="material-icons">local_hospital</i>
+                                    <i class="material-icons"></i>
                                     </span>
                                     <select class="form-control form-select" name="departments" id="departments">
                                         <option value=""> Select Departments</option>
