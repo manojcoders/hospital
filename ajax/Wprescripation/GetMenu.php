@@ -23,7 +23,7 @@ if ($SessionUserId == "1") {
         LEFT JOIN appointment_online ao 
             ON p.patient_vitals = ao.appoint_register_id
         WHERE p.status = '1' 
-        AND p.org_id = '$SessionOrgId'
+        AND p.org_id = '$SessionOrgId' AND ao.org_id = '$SessionOrgId'
         ORDER BY p.prescription_id DESC, ao.appoint_id DESC
     ";
 }
