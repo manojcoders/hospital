@@ -766,7 +766,7 @@ $SessionOrgId = $_SESSION['org_id'];
             <input type="hidden" name="start_time1" id="start_time1" value="">  
             <input type="hidden" name="end_time1" id="end_time1" value="">
             <input type="hidden" name="hidden111" id="hidden111" value="">
-            <input type="hidden" name="organizations" id="organizations" value="">
+            <input type="hidden" name="organizations1" id="organizations1" value="">
             <input type="hidden" name="amount_method1" id="amount_method1" value="">
             <input type="hidden" name="amount1" id="amount1" value="">
             <input type="hidden" name="billID1" id="billID1" value="">
@@ -1595,7 +1595,7 @@ $SessionOrgId = $_SESSION['org_id'];
         $("#doctor_name1").val(doctor_name);
         $("#start_time1").val(start_time);
         $("#end_time1").val(end_time);
-        $("#organizations").val(organizations);
+        $("#organizations1").val(organizations1);
         $("#amount_method1").val(amount_method);
         $("#amount1").val(amount);
         $("#billID1").val(bill_id);
@@ -1754,12 +1754,31 @@ $SessionOrgId = $_SESSION['org_id'];
             validToDate: validToDate
         };
 
-        console.log(subitem);
+        if (!organizations) {
+            swal({
+                title: '',
+                text: 'Organization needs to be selected!',
+                icon: 'warning',
+                buttons: {
+                    ok: {
+                        text: 'OK',
+                        value: true,
+                        visible: true,
+                        className: 'btn btn-primary'
+                    }
+                }
+            });
+
+            return;
+        }
+
+
+        // console.log(subitem);
         if (!appoint_id) {
             $.ajax({
                 url: 'ajax/AppointmentBooking/AppointIdVerify.php',
                 type: 'POST',
-                data: { appointID: appointID },
+                data: { appointID: appointID, organizations: organizations },
                 success: function(data) {
                     var verifiedAppointID = JSON.parse(data);
                     if (appointID !== verifiedAppointID) {
