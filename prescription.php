@@ -517,21 +517,9 @@ require_once("ajax/header.php");
                     <div class="adding-new-record card-body">
                         <hr>
                         <h6 class="text-dark">Medication</h6>
+
+                        
                         <div class="row mt-lg-3 mt-sm-3">
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="medicineName">Medicine Name <span class="text-danger med">*</span></label>
-                                <div class = "input-group">
-                                    <div class= "input-group-prepend">
-                                        <div class="input-group-text">
-                                            <i class="bi bi-capsule"></i>
-                                        </div>
-                                    </div>
-                                        <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)" >
-                                        <datalist id="drugNameDatalist">
-                                            <option value="">
-                                        </datalist>
-                                </div>
-                            </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="medicineType">Medicine Type <span class="text-danger med">*</span></label>
@@ -548,6 +536,21 @@ require_once("ajax/header.php");
                                     <div id="typeDropdown" class="form-control dropdown-menu" type="hidden"></div>
                                 </div>
                             </div>
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="medicineName">Medicine Name <span class="text-danger med">*</span></label>
+                                <div class = "input-group">
+                                    <div class= "input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class="bi bi-capsule"></i>
+                                        </div>
+                                    </div>
+                                        <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)" >
+                                        <datalist id="drugNameDatalist">
+                                            <option value="">
+                                        </datalist>
+                                </div>
+                            </div>   
                             
                             <div class="form-group col-lg-2 col-sm-12">
                                 <label for="unit"> Unit  <span class="text-danger med">*</span> </label>
@@ -573,7 +576,7 @@ require_once("ajax/header.php");
                                             <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
                                         </div>
                                     </div>
-                                    <select class="form-control form-select dosage" name="dosage" id="dosage" onchange="handleDosageChange(this.value)">
+                                    <select class="form-control form-select dosage" name="dosage" id="dosage" >
                                         <option value="">Select Dosage</option>
                                     
                                     </select>
@@ -601,9 +604,10 @@ require_once("ajax/header.php");
                                          <i class="fas fa-clock"></i>
                                         </div>
                                       </div>
-                                    <select class="form-control form-select" name="time" id="time">
+                                    <!-- <select class="form-control form-select" name="time" id="time">
                                         <option value="">Select Time</option>
-                                    </select>
+                                    </select> -->
+                                    <input type="text" class="form-control" name="time" id="time" />
                                 </div>
                             </div>
 
@@ -678,7 +682,7 @@ require_once("ajax/header.php");
                                         <i class="fas fa-plus-circle text-success" id="addinvestigationTemplateBtn" style="cursor:pointer;" title="Add Investigation Template"></i>
                                     </span>
                                 </label>
-                                <input list="investigationDatalist" class="form-control investigation" id="investigation" name="investigation" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
+                                <input list="investigationDatalist" class="form-control investigation" id="investigation" name="investigation" oninput="this.value = this.value.toUpperCase();">
                                 <datalist id="investigationDatalist">
                                     <option value="">
                                 </datalist>
@@ -785,7 +789,7 @@ require_once("ajax/header.php");
             <!-- Dosage -->
             <div class="form-group col-lg-4 col-sm-12">
               <label for="edit_dosage">Dosage <span class="text-danger">*</span></label>
-              <select class="form-control" id="edit_dosage" name="edit_dosage" onchange="getmodalTimeForDose(this.value)">
+              <select class="form-control" id="edit_dosage" name="edit_dosage">
                 <option value="">Select Dosage</option>
               </select>
             </div>
@@ -801,9 +805,7 @@ require_once("ajax/header.php");
             <!-- Time -->
             <div class="form-group col-lg-3 col-sm-12">
               <label for="edit_time">Time <span class="text-danger">*</span></label>
-              <select class="form-control" id="edit_time" name="edit_time">
-                <option value="">Select Time</option>
-              </select>
+              <input type="text" class="form-control" id="edit_time" name="edit_time" />
             </div>
 
             <!-- Duration -->
@@ -849,7 +851,7 @@ require_once("ajax/header.php");
       <div class="modal-body">
 
         <label>Investigation</label>
-        <input list="edit_investigationDatalist" class="form-control edit_investigation" id="edit_investigation" name="edit_investigation" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
+        <input list="edit_investigationDatalist" class="form-control edit_investigation" id="edit_investigation" name="edit_investigation" oninput="this.value = this.value.toUpperCase();">
         <datalist id="edit_investigationDatalist">
             <option value="">
         </datalist>
@@ -1196,8 +1198,8 @@ require_once("ajax/header.php");
         let whenId = $('#when').val();
         let whenText = $('#when option:selected').text();
 
-        let timeId = $('#time').val();
-        let timeText = $('#time option:selected').text();
+        let timeId = '0';
+        let timeText = $('#time').val();
 
         let duration_value = $('#duration_value').val();
         let duration = $('#duration').val();
@@ -1342,12 +1344,11 @@ require_once("ajax/header.php");
         $('#edit_medicineType').val(med.typeText);
         $('#edit_unit').val(med.unitText);
         $('#edit_dosage').val(med.dosageId);
-        getmodalTimeForDose(med.dosageId);
         $('#edit_when').val(med.whenId);
         $('#edit_duration_value').val(med.duration_value);
         $('#edit_duration').val(med.duration);
         $('#edit_notes').val(med.notes);
-        $('#edit_time').val(med.timeId);
+        $('#edit_time').val(med.timeText);
 
         $('#editVitalsModal').modal('show');
     });
@@ -1361,7 +1362,7 @@ require_once("ajax/header.php");
                 unitText: $('#edit_unit').val(),
                 dosageId: $('#edit_dosage').val(),
                 whenId: $('#edit_when').val(),
-                timeId: $('#edit_time').val(),
+                timeId: '0',
                 duration_value: $('#edit_duration_value').val(),
                 duration: $('#edit_duration').val(),
                 notes: $('#edit_notes').val()
@@ -1375,7 +1376,7 @@ require_once("ajax/header.php");
                 unitText: updated.unitText,
                 dosageText: $('#edit_dosage option:selected').text(),
                 whenText: $('#edit_when option:selected').text(),
-                timeText: $('#edit_time option:selected').text(),
+                timeText: $('#edit_time').val(),
                 duration_value: updated.duration_value,
                 duration: updated.duration,
                 shortNotes: updated.notes.length > 10 ? updated.notes.substring(0, 10) + "..." : updated.notes
@@ -1822,13 +1823,13 @@ require_once("ajax/header.php");
     };
 
 
-    function handleDosageChange(selectedDose) {
-        if (selectedDose !== "") {
-            getTimeForDose(selectedDose);
-        } else {
-            $("#time").html('<option value="">Select Time</option>');
-        }
-    };
+    // function handleDosageChange(selectedDose) {
+    //     if (selectedDose !== "") {
+    //         getTimeForDose(selectedDose);
+    //     } else {
+    //         $("#time").html('<option value="">Select Time</option>');
+    //     }
+    // };
 
 
     var medicineList = [];
@@ -1941,6 +1942,9 @@ require_once("ajax/header.php");
                 
                 $("#medicineType" + id + "Datalist").html(optionData);
                 $("#edit_medicineTypeDatalist").html(optionData);
+                setTimeout(() => {                    
+                    $("#medicineType").val('Tab');
+                }, 1000);
 
                 if (value) {
                     $("#medicineType" + id).val(value);
@@ -2037,51 +2041,51 @@ require_once("ajax/header.php");
     }
 
 
-    function getTimeForDose(doseId, id = '') {
-        $.ajax({
-            url: 'ajax/Wprescripation/getTime.php',
-            type: 'get',
-            data: { dose_id: doseId },
-            dataType: 'json',
-            success: function(data) {
-                var timeOptions = '';
-                if (data.length === 0) {
-                    timeOptions = '<option value="">No available time</option>';
-                } else {
-                    $.each(data, function(index, timeItem) {
-                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
-                    });
-                }
-                $("#time" + id).html(timeOptions).trigger('change');
-            },
-            error: function(err) {
-                console.error("Error retrieving time data", err);
-            }
-        });
-    }
+    // function getTimeForDose(doseId, id = '') {
+    //     $.ajax({
+    //         url: 'ajax/Wprescripation/getTime.php',
+    //         type: 'get',
+    //         data: { dose_id: doseId },
+    //         dataType: 'json',
+    //         success: function(data) {
+    //             var timeOptions = '';
+    //             if (data.length === 0) {
+    //                 timeOptions = '<option value="">No available time</option>';
+    //             } else {
+    //                 $.each(data, function(index, timeItem) {
+    //                     timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+    //                 });
+    //             }
+    //             $("#time" + id).html(timeOptions).trigger('change');
+    //         },
+    //         error: function(err) {
+    //             console.error("Error retrieving time data", err);
+    //         }
+    //     });
+    // }
 
-    function getmodalTimeForDose(doseId) {
-        $.ajax({
-            url: 'ajax/Wprescripation/getTime.php',
-            type: 'get',
-            data: { dose_id: doseId },
-            dataType: 'json',
-            success: function(data) {
-                var timeOptions = '';
-                if (data.length === 0) {
-                    timeOptions = '<option value="">No available time</option>';
-                } else {
-                    $.each(data, function(index, timeItem) {
-                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
-                    });
-                }
-                $("#edit_time").html(timeOptions);
-            },
-            error: function(err) {
-                console.error("Error retrieving time data", err);
-            }
-        });
-    }
+    // function getmodalTimeForDose(doseId) {
+    //     $.ajax({
+    //         url: 'ajax/Wprescripation/getTime.php',
+    //         type: 'get',
+    //         data: { dose_id: doseId },
+    //         dataType: 'json',
+    //         success: function(data) {
+    //             var timeOptions = '';
+    //             if (data.length === 0) {
+    //                 timeOptions = '<option value="">No available time</option>';
+    //             } else {
+    //                 $.each(data, function(index, timeItem) {
+    //                     timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+    //                 });
+    //             }
+    //             $("#edit_time").html(timeOptions);
+    //         },
+    //         error: function(err) {
+    //             console.error("Error retrieving time data", err);
+    //         }
+    //     });
+    // }
 
     var allTests = [];
 

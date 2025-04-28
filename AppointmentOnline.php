@@ -744,9 +744,8 @@ $SessionOrgId = $_SESSION['org_id'];
     <div class="modal-dialog" role="document">
     <div class="modal-content">
         <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel" style=" padding-left: 118px;">Appointment Confirmation</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="margin-top: -50px; margin-right: -16px;">*
-                <span aria-hidden="true">&times;</span>
+        <h5 class="modal-title" id="exampleModalLabel" >Appointment Confirmation</h5>
+            <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" >
             </button>
         </div>
         <div class="modal-body">
@@ -803,8 +802,11 @@ $SessionOrgId = $_SESSION['org_id'];
                 </div>
             </div>
             <div class="row">
-                <div class="col-12">
+                <div class="col-6">
                     <p> Name: - <b id="data2"></b></p>
+                </div>
+                <div class="col-6">
+                    <p>Blood Pressure <i class="fa-solid fa-person"></i>: - <b id="data17"></b>/<b id="data18"></b></p>
                 </div>
             </div>
 
@@ -1581,6 +1583,9 @@ $SessionOrgId = $_SESSION['org_id'];
         $("#amount_method_view").html(amount_method);
         $("#amount_view").html(amount);
         $("#BillIDdata").html(bill_id);
+
+        $("#data17").html(bpStand_systolic);
+        $("#data18").html(bpStand_diastolic);
 
 
         $("#appoint_id1").val(appoint_id);
