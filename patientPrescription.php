@@ -7,12 +7,13 @@
 
   
   $id=$_GET['ItemId'];
+  $orgid=$_GET['OrgID'];
 
   // $getPresMedicines=mysqli_query($conn, "SELECT * FROM prescription_medicines  WHERE status='1' AND  prescription_id='$id'") or die(mysqli_error($conn));
   // $resPresMedic = mysqli_fetch_object($getPresMedicines);
   // $prescriptionID=$resPresMedic->prescription_id;
 
-  $getUid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND prescription_id='$id'") or die(mysqli_error($conn));
+  $getUid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND prescription_id='$id' AND org_id ='$orgid'") or die(mysqli_error($conn));
   $resUid=mysqli_fetch_object($getUid);
   $patientID=$resUid->patient_uid;
   $Appointment_ID=$resUid->appoint_register_id;
@@ -25,7 +26,7 @@
   $patientvitalsID=$_Get['patient_vitals'];
   
  
-  $app = mysqli_query($conn, "SELECT * FROM prescripition p INNER JOIN appointment_online a   ON p.appoint_register_id = a.appoint_register_id  WHERE p.patient_uid = '$patientID'") or die(mysqli_error($conn));
+  $app = mysqli_query($conn, "SELECT * FROM prescripition p INNER JOIN appointment_online a   ON p.appoint_register_id = a.appoint_register_id  WHERE p.patient_uid = '$patientID'  AND p.prescription_id='$id' AND p.org_id ='$orgid'  AND a.org_id = '$orgid'") or die(mysqli_error($conn));
   $appdata = mysqli_fetch_object($app);
   $patientvitalsId = $appdata-> patient_vitals;
   $BpSit = $appdata->systolic;
@@ -49,14 +50,14 @@
         $getallprescripitiontestData = $decodedTests;
     }
   }
-  $ogd = mysqli_query($conn, "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgID'") or die(mysqli_error($conn));
+  $ogd = mysqli_query($conn, "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgid'") or die(mysqli_error($conn));
   $resOrg = mysqli_fetch_object($ogd);
   $orgName = $resOrg->organization_name	;
   $org_id = $resOrg->org_id;
   // echo $orgName;
   // echo "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgID'";
 
-  $getAppointOnline = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_register_id='$Appointment_ID' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'") or die(mysqli_error($conn));
+  $getAppointOnline = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_register_id='$Appointment_ID' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'  AND org_id ='$orgid'") or die(mysqli_error($conn));
 
   while ($resAppoint = mysqli_fetch_object($getAppointOnline)) {
       $PatientName= $resAppoint->patient_name;
@@ -65,7 +66,7 @@
       
   }
 
-  $getAppointExisting = mysqli_query($conn, "SELECT * FROM appointment_existing WHERE appoint_register_id='$Appointment_ID' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'") or die(mysqli_error($conn));
+  $getAppointExisting = mysqli_query($conn, "SELECT * FROM appointment_existing WHERE appoint_register_id='$Appointment_ID' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'  AND org_id ='$orgid'") or die(mysqli_error($conn));
 
   while ($resAppoint = mysqli_fetch_object($getAppointExisting)) {
       $PatientName= $resAppoint->patient_name;

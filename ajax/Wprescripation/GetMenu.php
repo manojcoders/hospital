@@ -13,6 +13,7 @@ if ($SessionUserId == "1") {
         FROM prescripition p
         LEFT JOIN appointment_online ao 
             ON p.patient_vitals = ao.appoint_register_id
+            AND p.org_id = ao.org_id
         WHERE p.status = '1'
         ORDER BY p.prescription_id DESC, ao.appoint_id DESC
     ";
@@ -64,7 +65,7 @@ $getAdminMenus = mysqli_query($conn, $query) or die(mysqli_error($conn));
             <td><?= htmlspecialchars($resAdminMenus->create_date_time); ?></td>
 
             <td style="cursor: pointer; width: 10px">
-                <a class="dropdown-item btn btn-primary" href="patientPrescription.php?ItemId=<?= urlencode($resAdminMenus->prescription_id); ?>" target="_blank">View</a>
+            <a class="dropdown-item btn btn-primary" href="patientPrescription.php?ItemId=<?= urlencode($resAdminMenus->prescription_id) ?>&OrgID=<?= urlencode($resAdminMenus->org_id) ?>" target="_blank">View</a>
             </td>
 
             <td class="text-center">

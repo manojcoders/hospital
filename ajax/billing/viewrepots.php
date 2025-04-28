@@ -368,7 +368,7 @@
 
                         $actual_total += $standard_price + ($standard_price * $testgst / 100);
 
-                        if ($doctor_price < $standard_price) {
+                        if ($doctor_price < $standard_price || $doctor_price > $standard_price) {
                             $billed_amount = $doctor_price + ($doctor_price * $testgst / 100);
                             $displayPrice = '<td class="center-vertically">
                                 <span style="font-weight: bold;">Rs. ' . $doctor_price . ' /-</span>
