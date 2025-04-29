@@ -41,7 +41,7 @@
       $bill_date_display = "N/A"; // Handle case where no appointment is found
   }
 
-    $getuid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode'") or die(mysqli_error($conn));
+    $getuid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
     $resuid=mysqli_fetch_object($getuid);
 
     $getdoctime = mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE status='1' AND doctors_time_id='$resapport->doctor_name'");
@@ -317,134 +317,140 @@
       </div>
         </header>
         <main>
-              <?php
-                  $id=$_POST['appoint_register_id'];
-                  $id2=$_POST['patient_uid'];
-                  if($SessionUserId == "1"){
-                  $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2'");
-                  }else{
-                      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND org_id='$SessionOrgId'");
-                  }
-                  while($resapport=mysqli_fetch_object($getappoint)){
-                      $getuid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' ORDER BY prescription_id DESC") or die(mysqli_error($conn));
-                      $resuid=mysqli_fetch_object($getuid);
-                      $datetime=$resuid->create_date_time;
-                      // echo $resuid->test_id;
+          <?php
+          $id = $_POST['appoint_register_id'];
+          $id2 = $_POST['patient_uid'];
 
-                      $getdoctime = mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE status='1' AND doctors_time_id='$resapport->doctor_name'");
-                      $restime=mysqli_fetch_object($getdoctime);
+          if ($SessionUserId == "1") {
+              $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2'");
+          } else {
+              $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND org_id='$SessionOrgId'");
+          }
 
+          while ($resapport = mysqli_fetch_object($getappoint)) {
+              // Fetch latest prescription for this appointment
+              $getuid = mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' AND org_id='$SessionOrgId' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+              $resuid = mysqli_fetch_object($getuid);
 
-                      $getdoc = mysqli_query($conn, "SELECT * FROM doctors WHERE status='1' AND doc_id='$restime->doctorName_registrationNumber'");
-                      $resdoc=mysqli_fetch_object($getdoc);
-
-                      $getservice = mysqli_query($conn, "SELECT * FROM services WHERE status='1' AND service_id='$resdoc->doctor_services'");
-                      $resservice=mysqli_fetch_object($getservice);
-              ?>
-           <table>
-            <thead>
-                <tr>
-                    <th class="service"><b>S.No</b></th>
-                    <th class="desc"><b>Date</b></th>
-                    <th><b>Test</b></th>
-                    <th><b>Gst</b></th>
-                    <th><b>Actual Test Amount</b></th>
-                    <th><b>Billed Amount</b></th>
-                </tr>
-            </thead>
-            <tbody class="text-center">
-                <?php
-                $test_data_array = json_decode($resuid->test_id);
-                $actual_total = 0;
-                $final_total = 0;
-                $i = 1;
-
-                if ($test_data_array && is_array($test_data_array)) {
-                    foreach ($test_data_array as $res6) {
-                        $test = $res6->test_name;
-                        $doctor_price = isset($res6->doctor_price) ? $res6->doctor_price : 0;
-                        $standard_price = isset($res6->standard_price) ? $res6->standard_price : 0;
-                        $testgst = isset($res6->test_gst) ? $res6->test_gst : 0;
-
-                        $actual_total += $standard_price + ($standard_price * $testgst / 100);
-
-                        if ($doctor_price < $standard_price || $doctor_price > $standard_price) {
-                            $billed_amount = $doctor_price + ($doctor_price * $testgst / 100);
-                            $displayPrice = '<td class="center-vertically">
-                                <span style="font-weight: bold;">Rs. ' . $doctor_price . ' /-</span>
-                            </td>';
-                        } else {
-                            $billed_amount = $standard_price + ($standard_price * $testgst / 100);
-                            $displayPrice = '<td class="center-vertically">Rs. ' . $standard_price . ' /-</td>';
-                        }
-
-                        $final_total += $billed_amount;
-                        $GSTTD = '<td>' . $testgst . '%</td>';
-                ?>
-                        <tr>
-                            <td><?= $i++; ?></td>
-                            <td><?= date('d-m-Y h:i:s A', strtotime($resuid->create_date)) ?></td>
-                            <td><?= $test ?></td>
-                            <?= $GSTTD ?>
-                            <td class="center-vertically">Rs. <?= $standard_price ?> /-</td>
-                            <?= $displayPrice ?>
-                        </tr>
-                <?php
-                    }
-                    ?>
-                    <tr>
-                      <td colspan="4"><b>Sub Total</b></td>
-                      <td>
-                          <?php if ($actual_total != $final_total): ?>
-                              <span style="text-decoration: line-through; color: #888;">
-                                  Rs <?= number_format($actual_total, 2, '.', '') ?> /-
-                              </span>
-                          <?php else: ?>
-                              <span>
-                                  Rs <?= number_format($actual_total, 2, '.', '') ?> /-
-                              </span>
-                          <?php endif; ?>
-                      </td>
-                      <td>
-                          <span style="font-weight: bold;">
-                              Rs <?= number_format($final_total, 2, '.', '') ?> /-
-                          </span>
-                      </td>
-                  </tr>
-
-                        <?php
-                } else {
-                    echo "<tr><td colspan='6'>No test data found.</td></tr>";
-                }
-                ?>
-            </tbody>
-        </table>
-
-        <hr>
-        <table>
-          <tbody>
-              <tr>
-                  <td><b>In Words:</b></td>
-                  <td style="margin-right:20px"><?= convertNumber($final_total); ?></td>
-
-                  <td><b>Total Amount:</b></td>
-                  <td>
-                      
-                      <span style="font-weight: bold;font-size: 15px;">
-                          Rs <?= number_format($final_total, 2, '.', '') ?> /-
-                      </span>
-                  </td>
-              </tr>
-          </tbody>
-      </table>
-
-            <?php
+              // Safety check
+              if (!$resuid) {
+                  echo "<p>No prescription found.</p>";
+                  continue;
               }
-            ?>
+
+              $test_data_array = json_decode($resuid->test_id);
+              // Fetch Doctor Details
+              $getdoctime = mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE status='1' AND doctors_time_id='$resapport->doctor_name'");
+              $restime = mysqli_fetch_object($getdoctime);
+
+              $getdoc = mysqli_query($conn, "SELECT * FROM doctors WHERE status='1' AND doc_id='$restime->doctorName_registrationNumber'");
+              $resdoc = mysqli_fetch_object($getdoc);
+
+              $getservice = mysqli_query($conn, "SELECT * FROM services WHERE status='1' AND service_id='$resdoc->doctor_services'");
+              $resservice = mysqli_fetch_object($getservice);
+
+          ?>
+              <table>
+                  <thead>
+                      <tr>
+                          <th class="service"><b>S.No</b></th>
+                          <th class="desc"><b>Date</b></th>
+                          <th><b>Test</b></th>
+                          <th><b>GST</b></th>
+                          <th><b>Actual Test Amount</b></th>
+                          <th><b>Billed Amount</b></th>
+                      </tr>
+                  </thead>
+                  <tbody class="text-center">
+                      <?php
+                      $actual_total = 0;
+                      $final_total = 0;
+                      $i = 1;
+
+                      if ($test_data_array && is_array($test_data_array)) {
+                          foreach ($test_data_array as $res6) {
+                              $test = $res6->test_name ?? '';
+                              $doctor_price = $res6->doctor_price ?? 0;
+                              $standard_price = $res6->standard_price ?? 0;
+                              $testid = $res6->test_id ?? '';
+
+                              // Fetch GST for this test
+                              $gettest = mysqli_query($conn, "SELECT test_gst FROM tests WHERE status='1' AND test_id='$testid'");
+                              $restest = mysqli_fetch_object($gettest);
+                              $testgst = $restest->test_gst ?? 0;
+
+                              $actual_total += $standard_price;
+
+                              // Decide billed amount
+                              if ($doctor_price != $standard_price) {
+                                  $billed_amount = $doctor_price;
+                              } else {
+                                  $billed_amount = $standard_price;
+                              }
+
+                              $final_total += $billed_amount;
+                      ?>
+                              <tr>
+                                  <td><?= $i++; ?></td>
+                                  <td><?= date('d-m-Y h:i:s A', strtotime($resuid->create_date_time)) ?></td>
+                                  <td><?= htmlspecialchars($test) ?></td>
+                                  <td><?= htmlspecialchars($testgst) ?>%</td>
+                                  <td>Rs. <?= number_format($standard_price, 2) ?> /-</td>
+                                  <td><strong>Rs. <?= number_format($billed_amount, 2) ?> /-</strong></td>
+                              </tr>
+                      <?php
+                          }
+                      } else {
+                          echo "<tr><td colspan='6'>No test data found.</td></tr>";
+                      }
+                      ?>
+                      <!-- Sub Total Row -->
+                      <tr>
+                          <td colspan="4"><b>Sub Total</b></td>
+                          <td>
+                              <?php if ($actual_total != $final_total) : ?>
+                                  <span style="text-decoration: line-through; color: #888;">
+                                      Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                                  </span>
+                              <?php else : ?>
+                                  <span>
+                                      Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                                  </span>
+                              <?php endif; ?>
+                          </td>
+                          <td>
+                              <span style="font-weight: bold;">
+                                  Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                              </span>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+
+              <hr>
+
+              <table>
+                  <tbody>
+                      <tr>
+                          <td><b>In Words:</b></td>
+                          <td><?= convertNumber($final_total); ?></td>
+                          <td><b>Total Amount:</b></td>
+                          <td>
+                              <span style="font-weight: bold;font-size: 15px;">
+                                  Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                              </span>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+
+          <?php
+          } // end while appointment
+          ?>
           <div id=""></div>
-          <div id="notices">
-          </div>
-        </main>
+          <div id="notices"></div>
+          </main>
+
         <div class="row">
           <div class="col-10"></div>
           <div class="col-2">

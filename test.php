@@ -67,14 +67,14 @@ require_once("ajax/header.php");
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label for="test_price">Price <span class="text-danger">*</span></label>
+                                <label for="price">Price <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">
                                             <i class = "bi bi-currency-rupee"></i>
                                         </div>
                                     </div>
-                                    <input type="text" class="form-control" name="test_price" id="test_price" value="" />
+                                    <input type="text" class="form-control" name="price" id="price" value="" />
                                 </div>
                             </div>
 
@@ -82,11 +82,21 @@ require_once("ajax/header.php");
                             <div class="form-group  col-lg-4 col-sm-12 " >
                             <label for="test_gst"> GST <span class="text-danger">*</span> </label>
                                 <div class="input-group ">
-                                    <input type="text" class="form-control" name="test_gst" id="test_gst" value="" >
+                                    <input type="text" class="form-control" name="test_gst" id="test_gst" value="" onchange="calculatetotalprice(this.value)">
                                     <span class="input-group-text" >%</span>
                                 </div>                                
                             </div>
-
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="test_price">Total Price <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class = "bi bi-currency-rupee"></i>
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" name="test_price" id="test_price" value="" readonly />
+                                </div>
+                            </div>
                             <?php 
                             $SessionUserId = $_SESSION['security_id'];
                             $SessionRoleId = $_SESSION['role_id'];
@@ -299,13 +309,20 @@ require_once("ajax/header.php");
     // update data
 
     function editTest(test_id, test_name, test_price, test_gst ,organizations) {
-        window.scrollTo(0,0);
-        
+        window.scrollTo(0, 0);
         $("#test_id").val(test_id);
         $("#test_name").val(test_name);
         $("#test_price").val(test_price);
         $("#test_gst").val(test_gst);
         $("#organizations").val(organizations);
+        var basePrice = 0;
+        var totalPrice = parseFloat(test_price);
+        var gst = parseFloat(test_gst);
+
+        if (!isNaN(totalPrice) && !isNaN(gst)) {
+            basePrice = totalPrice / (1 + gst / 100);
+        }
+        $("#price").val(basePrice.toFixed(2));
     }
 
     // delete data
@@ -424,6 +441,28 @@ require_once("ajax/header.php");
         formattedValue = original.replace(/(\d{2})\d*(\.\d{0,2})?/, "$1$2");
         document.getElementById('test_gst').value = formattedValue;
       }, 100);
+
+
+    function calculatetotalprice(gstval) {
+        var price = $("#price").val();
+
+        if (!price) {
+            swal('', 'Please Enter Your Price!', 'warning');
+            return;
+        }
+
+        price = parseFloat(price);
+        gstval = parseFloat(gstval);
+
+        if (isNaN(price) || isNaN(gstval)) {
+            swal('', 'Invalid Price or GST!', 'warning');
+            return;
+        }
+
+        var totalPrice = price + (price * gstval / 100);
+        $("#test_price").val(totalPrice.toFixed(2));
+    }
+
 
 
 

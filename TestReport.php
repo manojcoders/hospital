@@ -49,25 +49,34 @@ require_once("ajax/header.php");
                 <div class="card-body">
                     <div class="row">
                     <div class="form-group col-lg-3 col-sm-12">
-                        <label for="Patient Name"> Patient Name <span class="text-danger">*</span> </label>
-                        <select type="text" class="form-control form-select patient_name"  name="patient_name" id="patient_name"  placeholder="Select Patient Name" onchange="GetNameByNumber()">
-                        <option value="" >Select Patient Name</option>
+                    <label for="Patient Name"> Patient Name <span class="text-danger">*</span> </label>
+                    <select type="text" class="form-control form-select patient_name" name="patient_name" id="patient_name" placeholder="Select Patient Name" onchange="GetNameByNumber()">
+                        <option value="">Select Patient Name</option>
                         <?php
-                        $getpresunicID= mysqli_query($conn, "SELECT DISTINCT(appoint_register_id) FROM prescripition WHERE status='1' ORDER BY prescription_id DESC") or die(mysqli_error($conn));
-                        $resunicID=mysqli_fetch_object($getpresunicID);
-                        $appoint_register_id=$resunicID->appoint_register_id;
-                        
-                        if($SessionUserId=="1"){
-                            $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$appoint_register_id' ORDER BY appoint_date DESC") or die(mysqli_error($conn));
-                        } else{
-                            $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$appoint_register_id' AND org_id='$SessionOrgId'  ORDER BY appoint_date DESC") or die(mysqli_error($conn));
+                        $appoint_ids = [];
+
+                        $getpresunicID = mysqli_query($conn, "SELECT DISTINCT(appoint_register_id) FROM prescripition WHERE status='1' ORDER BY prescription_id DESC") or die(mysqli_error($conn));
+                        while ($rowID = mysqli_fetch_object($getpresunicID)) {
+                            $appoint_ids[] = $rowID->appoint_register_id;
                         }
-                            while($row=mysqli_fetch_object($getTestGroup)) {
+
+                        if (!empty($appoint_ids)) {
+                            $appoint_id_string = "'" . implode("','", $appoint_ids) . "'";
+
+                            if ($SessionUserId == "1") {
+                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND appoint_register_id IN ($appoint_id_string) ORDER BY appoint_date DESC") or die(mysqli_error($conn));
+                            } else {
+                                $getTestGroup = mysqli_query($conn, "SELECT DISTINCT(patient_name) FROM appointment_online WHERE appoint_status='1' AND appoint_register_id IN ($appoint_id_string) AND org_id='$SessionOrgId' ORDER BY appoint_date DESC") or die(mysqli_error($conn));
+                            }
+
+                            while ($row = mysqli_fetch_object($getTestGroup)) {
+                                echo '<option value="' . htmlspecialchars($row->patient_name) . '">' . htmlspecialchars($row->patient_name) . '</option>';
+                            }
+                        }
                         ?>
-                        <option value="<?=$row->patient_name ?>" > <?= $row->patient_name ?> </option>
-                        <?php } ?>
-                        </select>
-                    </div>
+                    </select>
+                </div>
+
 
                     <div class="form-group col-lg-3 col-sm-12">
                         <label for="mobileNumber"> Mobile <span class="text-danger">*</span> </label>

@@ -115,7 +115,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
             if($SessionUserId=="1"){
                 // echo "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'";
-                $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
+                $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
                 // $resPrescriptionData->test_id = json_decode($resPrescriptionData->test_id);
                 // echo json_encode($resPrescriptionData->test_id);
 
@@ -127,7 +127,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     exit;
                 }
             } else{
-                $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
+                $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
             }
                 $resPrescriptionData=mysqli_fetch_object($getPrescriptionData);
              
@@ -211,77 +211,124 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
 <div class="row border-bottom">
-    <table style="width: 100%;">
-        <thead class="text-center" style="justfy-content: center;">
-            <tr>
+<table style="width: 100%;">
+    <thead class="text-center" style="justify-content: center;">
+        <tr>
             <th class="service"><b>S.No</b></th>
-                    <th class="desc"><b>Date</b></th>
-                    <th><b>Test</b></th>
-                    <th><b>Gst</b></th>
-                    <th><b>Test Amount</b></th>
-            </tr>
-        </thead>
-        <tbody class="text-center">
+            <th class="desc"><b>Date</b></th>
+            <th><b>Test</b></th>
+            <th><b>Gst</b></th>
+            <th><b>Actual Amount</b></th>
+            <th><b>Billed Amount</b></th>
+        </tr>
+    </thead>
+    <tbody class="text-center">
         <?php
+        $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$appoint_register_id'");
+        $restest = mysqli_fetch_object($gettestgroup);                   
 
-                        $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$appoint_register_id'");
-                        $restest = mysqli_fetch_object($gettestgroup);                   
-                        $test_data_array = json_decode($resPrescriptionData->test_id);
-                        $test_id_array = [];
+        $test_data_array = json_decode($resPrescriptionData->test_id); // array of objects
+        $test_id_array = [];
 
-                        if ($test_data_array && is_array($test_data_array)) {
-                            foreach ($test_data_array as $test_obj) {
-                                if (isset($test_obj->test_id)) {
-                                    $test_id_array[] = intval($test_obj->test_id);
-                                }
-                            }
+        if ($test_data_array && is_array($test_data_array)) {
+            foreach ($test_data_array as $test_obj) {
+                if (isset($test_obj->test_id)) {
+                    $test_id_array[] = intval($test_obj->test_id);
+                }
+            }
+        }
+
+        if (!empty($test_id_array)) {
+            $test_id_string = "'" . implode("','", $test_id_array) . "'";
+            $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
+
+            if (mysqli_num_rows($gettests) > 0) {
+                $actual_total = 0;
+                $final_total = 0;
+                $i = 1;
+                while ($res6 = mysqli_fetch_object($gettests)) {
+                    $test_id = $res6->test_id;
+                    $test = $res6->test_name;
+                    $testgst = $res6->test_gst;
+
+                    $matched_test_obj = null;
+                    foreach ($test_data_array as $test_obj) {
+                        if ($test_obj->test_id == $test_id) {
+                            $matched_test_obj = $test_obj;
+                            break;
                         }
+                    }
 
-                        // 3. Prepare and fetch tests
-                        if (!empty($test_id_array)) {
-                            $test_id_string = "'" . implode("','", $test_id_array) . "'";
-                            $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
+                    if ($matched_test_obj) {
+                        $standard_price = $matched_test_obj->standard_price;
+                        $doctor_price = $matched_test_obj->doctor_price;
+                    } else {
+                        $standard_price = 0;
+                        $doctor_price = 0;
+                    }
 
-                            if (mysqli_num_rows($gettests) > 0) {
-                                $total = 0;
-                                $i = 1;
-                                while ($res6 = mysqli_fetch_object($gettests)) {
-                                    $test = $res6->test_name;
-                                    $PriceTD = "";
-                                    $GSTTD = "";
+                    $actual_total += $standard_price;
+                    $final_total += $doctor_price;
+        ?>
+        <tr>
+            <td><?= $i++; ?></td>
+            <td><?= date('d-m-Y h:i:s A', strtotime($resPrescriptionData->create_date)) ?></td>
+            <td><?= $test ?></td>
+            <td><?= $testgst ?>%</td>
+            <td class="center-vertically">Rs. <?= number_format($standard_price, 2, '.', '') ?> /-</td>
+            <td class="center-vertically">Rs. <?= number_format($doctor_price, 2, '.', '') ?> /-</td>
+        </tr>
+        <?php
+                }
+        ?>
+        <!-- Sub Total Row -->
+        <tr>
+            <td colspan="4"><b>Sub Total</b></td>
+            <td>
+                <?php if ($actual_total != $final_total) : ?>
+                    <span style="text-decoration: line-through; color: #888;">
+                        Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                    </span>
+                <?php else : ?>
+                    <span>
+                        Rs <?= number_format($actual_total, 2, '.', '') ?> /-
+                    </span>
+                <?php endif; ?>
+            </td>
+            <td>
+                <span style="font-weight: bold;">
+                    Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                </span>
+            </td>
+        </tr>
+        <?php
+            } else {
+                echo "<tr><td colspan='6'>No tests found for these test IDs.</td></tr>";
+            }
+        } else {
+            echo "<tr><td colspan='6'>Invalid test ID data.</td></tr>";
+        }
+        ?>
+    </tbody>
+</table>
+<hr>
 
-                                    if (!empty($restest->test_group_price)) {
-                                        if ($i == 1) {
-                                            $total = $restest->test_group_price;
-                                            $GSTTD = '<td rowspan="' . count($test_id_array) . '">-</td>';
-                                            $PriceTD = '<td rowspan="' . count($test_id_array) . '" class="center-vertically">Rs. ' . $restest->test_group_price . ' /-</td>';
-                                        }
-                                    } else {
-                                        $testprice1 = $res6->test_price;
-                                        $testgst = $res6->test_gst;
+<!-- Amount in Words and Total Section -->
+<table>
+    <tbody>
+        <tr>
+            <td><b>In Words:</b></td>
+            <td><?= convertNumber($final_total); ?></td>
+            <td><b>Total Amount:</b></td>
+            <td>
+                <span style="font-weight: bold;font-size: 15px;">
+                    Rs <?= number_format($final_total, 2, '.', '') ?> /-
+                </span>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
-                                        $total += $testprice1 * $testgst / 100 + $testprice1;
-                                        $GSTTD = '<td>' . $testgst . '%</td>';
-                                        $PriceTD = '<td class="center-vertically">Rs. ' . $testprice1 . ' /- </td>';
-                                    }
-                        ?>
-                                    <tr>
-                                        <td><?= $i++; ?></td>
-                                        <td><?= $resPrescriptionData->create_date ?></td><!-- Ensure $resuid is defined -->
-                                        <td><?= $test ?></td>
-                                        <?= $GSTTD . $PriceTD ?>
-                                    </tr>
-                        <?php
-                                }
-                            } else {
-                                echo "<tr><td colspan='5'>No tests found for these test IDs.</td></tr>";
-                            }
-                        } else {
-                            echo "<tr><td colspan='5'>Invalid test ID data.</td></tr>";
-                        }
-                        ?>
-        </tbody>
-    </table>
 </div>
 </div>
 
