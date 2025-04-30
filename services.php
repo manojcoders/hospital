@@ -63,22 +63,35 @@ require_once("ajax/header.php");
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label>Price <span class="text-danger"></span></label>
+                                <label>Price <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text">
                                         <i class="bi bi-currency-rupee"></i>
                                     </span>
-                                    <input type="text" class="form-control" name="service_price" id="service_price" value="">
+                                    <input type="text" class="form-control" name="service_price_initial" id="service_price_initial" value=""
+                                    oninput="calculatetotalprice()" />                                
                                 </div>
                             </div>
 
                             <div class="form-group  col-lg-4 col-sm-12 " >
                               <label for="Percent"> GST <span class="text-danger">*</span> </label>
                                 <div class="input-group ">
-                                    <input type="text" class="form-control" name="services_gst" id="services_gst" value="" >
-                                    <span class="input-group-text" >%</span>
+                                <input type="text" class="form-control" name="services_gst" id="services_gst" value="0"
+                                oninput="calculatetotalprice()" />                                    
+                                <span class="input-group-text" >%</span>
                                 </div>                                
                             </div>
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="service_total_price">Total Price <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <i class = "bi bi-currency-rupee"></i>
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" name="service_price" id="service_price" value="" readonly />
+                                </div>
+                            </div>
                             <?php
                             $SessionUserId = $_SESSION['security_id'];
                             $SessionRoleId = $_SESSION['role_id'];
@@ -251,6 +264,28 @@ require_once("ajax/header.php");
         e.preventDefault();
       });
     });
+    function calculatetotalprice() {
+    var price = $("#service_price_initial").val();
+    var gstval = $("#services_gst").val();
+
+    if (!price || !gstval) {
+        $("#service_price").val(''); // Clear total if any input is missing
+        return;
+    }
+
+    price = parseFloat(price);
+    gstval = parseFloat(gstval);
+
+    if (isNaN(price) || isNaN(gstval)) {
+        swal('', 'Invalid Price or GST!', 'warning');
+        $("#service_price").val('');
+        return;
+    }
+
+    var totalPrice = price + (price * gstval / 100);
+    $("#service_price").val(totalPrice.toFixed(2));
+}
+
 
     $("#saveData").click(function(){
                     
@@ -384,14 +419,20 @@ require_once("ajax/header.php");
     })
 
     function editservices(service_id, service_name, service_price, services_gst, organizations) {
-        window.scrollTo(0,0);
-        
-        $("#service_id").val(service_id);
-        $("#service_name").val(service_name);
-        $("#service_price").val(service_price);
-        $("#services_gst").val(services_gst);
-        $("#organizations").val(organizations);
-    }
+    window.scrollTo(0, 0);
+
+    // Calculate base price before GST
+    var base_price = parseFloat(service_price) / (1 + parseFloat(services_gst) / 100);
+
+    $("#service_id").val(service_id);
+    $("#service_name").val(service_name);
+    $("#service_price_initial").val(base_price.toFixed(2));  // Set base price excluding GST
+    $("#services_gst").val(services_gst);
+    $("#organizations").val(organizations);
+    $("#service_price").val(service_price);
+
+}
+
 
     function deleteservices(service_id, service_name) {
         swal({
