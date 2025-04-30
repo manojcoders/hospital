@@ -136,6 +136,7 @@ require_once("ajax/header.php");
         $('#appoint_register_id').select2();
 
         $('#patient_name, #mobile_number, #appoint_unicode, #appoint_register_id').on('change', function() {
+            $('#viewPatientTimeline').html('');
             const fieldName = $(this).attr('id');
             const fieldValue = $(this).val();
             patientinfo(fieldName, fieldValue);
@@ -143,7 +144,7 @@ require_once("ajax/header.php");
 
     });
 
-    function patientinfo(fieldName, fieldValue){12
+    function patientinfo(fieldName, fieldValue){
         const organization_id = $('#organizations').val(); 
 
         $.ajax({
