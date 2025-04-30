@@ -10,11 +10,11 @@
     $id2=$_POST['patient_uid'];
     $mobile_number=$_POST['mobile_number'];
     $patient_name=$_POST['patient_name'];
-
+    $org_id=$_POST['org_id'];
     if ($SessionUserId == "1") {
-      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND patient_name='$patient_name' AND mobile_number='$mobile_number'");
+      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND  appoint_id='$id2' AND org_id='$org_id'");
   } else {
-      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND patient_name='$patient_name' AND mobile_number='$mobile_number' AND org_id='$SessionOrgId'");
+      $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND  appoint_id='$id2' AND org_id='$org_id'");
   }
 
   $resapport = mysqli_fetch_object($getappoint);
@@ -41,7 +41,7 @@
       $bill_date_display = "N/A"; // Handle case where no appointment is found
   }
 
-    $getuid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
+    $getuid=mysqli_query($conn,"SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
     $resuid=mysqli_fetch_object($getuid);
 
     $getdoctime = mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE status='1' AND doctors_time_id='$resapport->doctor_name'");
@@ -54,7 +54,7 @@
     $resservice=mysqli_fetch_object($getservice);
 
       
-    $getSizes = mysqli_query($conn, "SELECT * FROM bill_sizes WHERE status='1' AND pagetype='3' AND org_id='$org'");
+    $getSizes = mysqli_query($conn, "SELECT * FROM bill_sizes WHERE status='1' AND pagetype='3' AND org_id='$org_id'");
     $resData = mysqli_fetch_object($getSizes);
     
     $top = "100px";
@@ -91,7 +91,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
     <title>Example 1</title>
     <style>
       @media print {
@@ -274,7 +274,7 @@
             $SessionOrgId = $_SESSION['org_id'];
             $uploadDir = __DIR__ . '/../../organisation_images/';
             if ($SessionOrgId != "0") {
-                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'";
+                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$org_id' AND status = '1'";
                 $result = mysqli_query($conn, $getLogoQuery);
                 
                 if ($result) {
@@ -322,14 +322,14 @@
           $id2 = $_POST['patient_uid'];
 
           if ($SessionUserId == "1") {
-              $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2'");
+              $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_id='$id2' AND org_id='$org_id'");
           } else {
-              $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_register_id='$id' AND appoint_unicode='$id2' AND org_id='$SessionOrgId'");
+              $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_id='$id2' AND org_id='$org_id'");
           }
 
           while ($resapport = mysqli_fetch_object($getappoint)) {
               // Fetch latest prescription for this appointment
-              $getuid = mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' AND org_id='$SessionOrgId' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+              $getuid = mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resapport->appoint_unicode' AND org_id='$org_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
               $resuid = mysqli_fetch_object($getuid);
 
               // Safety check
@@ -473,9 +473,5 @@
       </div>
       </page>
   </form>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-  <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
-
   </body>
 </html>

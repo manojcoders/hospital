@@ -105,35 +105,25 @@ $SessionOrgId = $_SESSION['org_id'];
     <div class="form-group col-lg-6 col-sm-12 border_name" style="padding:40px">
         <?php
 
-            $patient_name=$_POST['patient_name'];
-            $patient_number=$_POST['patient_number'];
-            $appoint_unicode=$_POST['appoint_unicode'];
-            $appoint_register_id=$_POST['appoint_register_id'];
-            $org_id=$_POST['org_id'];
-
-
-
-            if($SessionUserId=="1"){
-                // echo "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'";
-                $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
-                // $resPrescriptionData->test_id = json_decode($resPrescriptionData->test_id);
-                // echo json_encode($resPrescriptionData->test_id);
-
-                if ($resPrescriptionData) {
-                    $resPrescriptionData->test_id = json_decode($resPrescriptionData->test_id);
-                    echo json_encode($resPrescriptionData->test_id);
+                $id=$_POST['appoint_register_id'];
+                $id2=$_POST['patient_uid'];
+                $mobile_number=$_POST['mobile_number'];
+                $patient_name=$_POST['patient_name'];
+                $org_id=$_POST['org_id'];
+                if ($SessionUserId == "1") {
+                $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND  appoint_id='$id' AND org_id='$org_id'");
                 } else {
-                    echo json_encode(['error' => 'No prescription data found.']);
-                    exit;
+                $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND  appoint_id='$id' AND org_id='$org_id'");
                 }
-            } else{
-                $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
-            }
+            $resAppointmentData=mysqli_fetch_object($getappoint);
+            // echo $resAppointmentData;
+            $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resAppointmentData->appoint_unicode' AND org_id='$org_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+
                 $resPrescriptionData=mysqli_fetch_object($getPrescriptionData);
              
-                $getAppointmentData=mysqli_query($conn,"SELECT * FROM appointment_online WHERE appoint_unicode='$resPrescriptionData->patient_uid' AND appoint_register_id='$resPrescriptionData->appoint_register_id' AND org_id='$resPrescriptionData->org_id'") or die(mysqli_error($conn));
+                // $getAppointmentData=mysqli_query($conn,"SELECT * FROM appointment_online WHERE appoint_unicode='$resPrescriptionData->patient_uid' AND appoint_register_id='$resPrescriptionData->appoint_register_id' AND org_id='$resPrescriptionData->org_id'") or die(mysqli_error($conn));
 
-                $resAppointmentData=mysqli_fetch_object($getAppointmentData);
+                
 
                 $getDoctorTime= mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE doctors_time_id='$resAppointmentData->doctor_name' AND org_id='$resAppointmentData->org_id'") or die(mysqli_error($conn));
 
@@ -157,7 +147,7 @@ $SessionOrgId = $_SESSION['org_id'];
             $SessionOrgId = $_SESSION['org_id'];
             $uploadDir = __DIR__ . '/../../organisation_images/';
             if ($SessionOrgId != "0") {
-                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'";
+                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$org_id' AND status = '1'";
                 $result = mysqli_query($conn, $getLogoQuery);
                 
                 if ($result) {
@@ -166,13 +156,13 @@ $SessionOrgId = $_SESSION['org_id'];
                     if (!empty($logoFileName) && file_exists($uploadDir . $logoFileName)) {
                         echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 20px;">';
                     } else {
-                        echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
+                        echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
                     }
                 } else {
-                    echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
+                    echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
                 }
             } else {
-                echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px;width: 100px; margin-right: 20px;">';
+                echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 20px;width: 100px; margin-right: 20px;">';
             }
             ?>
     </div>
@@ -182,7 +172,7 @@ $SessionOrgId = $_SESSION['org_id'];
         </div>  
     </div>
 
-    <p class="mt-4"><b>Appointment ID:</b> <?= $appoint_register_id ?></p>
+    <p class="mt-4"><b>Appointment ID:</b> <?=$resAppointmentData->appoint_register_id;?></p>
     <div class="row mt-5">
     <div class="col-4">
     <p><b>Patient Name:</b> <?= $resAppointmentData->patient_name; ?></p>
@@ -341,7 +331,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 if ($SessionUserId == "1") {
                     $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
                 } else {
-                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
+                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
                 }
 
                 // Create a combined array of all image names
