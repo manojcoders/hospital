@@ -337,12 +337,36 @@
           line-height: 0 !important;
           margin-bottom: 0px !important;
         }
+        
+        @media print {
+          .no-print {
+            display: none !important;
+          }
+        }
+
+      .print-button-wrapper {
+        position: sticky;
+        top: 10px;
+        z-index: 1000;
+        background: white;
+      }
     </style>
 
   </head>
   <body>
+
+
   <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="needs-validation" novalidate="">
+
+  
+  <div class="d-flex justify-content-end mt-4 no-print print-button-wrapper">
+  <div class="me-5">
+    <button type="button" onclick="window.print()" class="btn btn-primary">Print</button>
+  </div>
+</div>
+
     <page size="A4" id="A4">
+
       <header class="clearfix">
         <div id="logo">
           <!-- <img src="logo.png"> -->
@@ -647,13 +671,15 @@
       </div>
       </main> -->
       <!-- <footer id="hai"></footer> -->
-      <div class="row">
+      <!-- <div class="row">
         <div class="col-10" ></div>
         <div class="col-2" >
-        </div>
-      </div>
+        </div> -->
+      <!-- </div> -->
     </page>
   </form>
+
+ 
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
   <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>

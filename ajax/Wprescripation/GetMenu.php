@@ -15,6 +15,7 @@ if ($SessionUserId == "1") {
             ON p.patient_vitals = ao.appoint_register_id
             AND p.org_id = ao.org_id
         WHERE p.status = '1'
+        AND DATE(p.create_date_time) = CURDATE()
         ORDER BY p.prescription_id DESC, ao.appoint_id DESC
     ";
 } else {
@@ -24,7 +25,9 @@ if ($SessionUserId == "1") {
         LEFT JOIN appointment_online ao 
             ON p.patient_vitals = ao.appoint_register_id
         WHERE p.status = '1' 
-        AND p.org_id = '$SessionOrgId' AND ao.org_id = '$SessionOrgId'
+        AND p.org_id = '$SessionOrgId'
+        AND ao.org_id = '$SessionOrgId'
+        AND DATE(p.create_date_time) = CURDATE()
         ORDER BY p.prescription_id DESC, ao.appoint_id DESC
     ";
 }
@@ -36,6 +39,8 @@ $getAdminMenus = mysqli_query($conn, $query) or die(mysqli_error($conn));
     <thead class="text-center">
         <tr>
             <th> S.No </th>
+            <th> Prescription </th>
+            <th> Action </th>
             <?php if ($SessionUserId == "1") { ?>
                 <th> Organization </th>
             <?php } ?>
@@ -43,8 +48,7 @@ $getAdminMenus = mysqli_query($conn, $query) or die(mysqli_error($conn));
             <th> Age </th>
             <th> Gender </th>
             <th> Date & Time </th>
-            <th> Prescription </th>
-            <th> Action </th>
+            
         </tr>
     </thead>
     <tbody style="text-align:center;">
@@ -54,7 +58,14 @@ $getAdminMenus = mysqli_query($conn, $query) or die(mysqli_error($conn));
         ?>
         <tr>
             <td><?= $i++; ?></td>
-
+            <td style="cursor: pointer; width: 10px">
+                <a class="dropdown-item btn btn-primary" href="patientPrescription.php?ItemId=<?= urlencode($resAdminMenus->prescription_id) ?>&OrgID=<?= urlencode($resAdminMenus->org_id) ?>" target="_blank" onclick="this.blur();">View</a>
+            </td>
+            <td class="text-center">
+                <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteP('<?= htmlspecialchars($resAdminMenus->prescription_id); ?>', '<?= htmlspecialchars($resAdminMenus->patientName); ?>')">
+                    <i class="fa fa-trash fa-lg"></i>
+                </a>
+            </td>
             <?php if ($SessionUserId == "1") { ?>
                 <td><?= htmlspecialchars(getUserNameByOrgId($conn, $resAdminMenus->org_id)); ?></td>
             <?php } ?>
@@ -64,24 +75,7 @@ $getAdminMenus = mysqli_query($conn, $query) or die(mysqli_error($conn));
             <td><?= htmlspecialchars($resAdminMenus->gender); ?></td>
             <td><?= htmlspecialchars($resAdminMenus->create_date_time); ?></td>
 
-            <td style="cursor: pointer; width: 10px">
-            <a class="dropdown-item btn btn-primary" href="patientPrescription.php?ItemId=<?= urlencode($resAdminMenus->prescription_id) ?>&OrgID=<?= urlencode($resAdminMenus->org_id) ?>" target="_blank">View</a>
-            </td>
-
-            <td class="text-center">
-                <ul class="navbar-nav">
-                    <li class="dropdown">
-                        <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-left">
-                            <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="deleteP('<?= htmlspecialchars($resAdminMenus->prescription_id); ?>', '<?= htmlspecialchars($resAdminMenus->patientName); ?>')">
-                                <i class="fa fa-trash"></i> Delete
-                            </a>
-                        </div>
-                    </li>
-                </ul>
-            </td>
+           
         </tr>
         <?php } ?>
     </tbody>

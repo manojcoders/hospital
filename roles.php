@@ -78,7 +78,19 @@ require_once('ajax/header.php');
                   } 
                 } else{
 
-                $qryGetRoleMenus = mysqli_query($conn, "SELECT * FROM menus WHERE status='1' and menu_type='p' and menu_id != '71' ORDER BY menu_order") or die(mysqli_error($conn));
+                  $SessionRoleId = $SessionRoleId;
+
+                  $allowedMenusQuery = mysqli_query($conn, "SELECT menu_id FROM role_menus WHERE role_id = '$SessionRoleId'") or die(mysqli_error($conn));
+                  $allowedMenuIds = [];
+
+                  while ($row = mysqli_fetch_assoc($allowedMenusQuery)) {
+                      $allowedMenuIds[] = $row['menu_id'];
+                  }
+                  
+                  $menuIdsStr = implode(',', array_map('intval', $allowedMenuIds));
+
+
+                $qryGetRoleMenus = mysqli_query($conn, "SELECT * FROM menus WHERE status='1' and menu_type='p' AND menu_id IN ($menuIdsStr) ORDER BY menu_order") or die(mysqli_error($conn));
                 while ($resGetRoleMenus = mysqli_fetch_object($qryGetRoleMenus)) {
               ?>
                 <br>
@@ -94,7 +106,7 @@ require_once('ajax/header.php');
                 </div>
                 
                 <?php
-                $qryGetRoleSubMenus = mysqli_query($conn, "SELECT * FROM menus WHERE status='1' AND menu_type='s' AND parent_id='$resGetRoleMenus->menu_id' AND menu_id != '3' AND menu_id != '4' ORDER BY menu_order ") or die(mysqli_error($conn));
+                $qryGetRoleSubMenus = mysqli_query($conn, "SELECT * FROM menus WHERE status='1' AND menu_type='s' AND menu_id IN ($menuIdsStr) AND parent_id='$resGetRoleMenus->menu_id' ORDER BY menu_order ") or die(mysqli_error($conn));
                 $subMenusExists = mysqli_num_rows($qryGetRoleSubMenus);
                 if ($subMenusExists !== 0) {
                 ?>
