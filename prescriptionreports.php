@@ -39,6 +39,69 @@ require_once("ajax/header.php");
                 </div>
             </li>
         </ul>
+        <div class="col-12 col-md-12 col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Prescription Date Wise Filter</h4>
+                </div>
+                
+                <form method="POST" id="FormId" action="" enctype="multipart/form-data" name="myForm">
+                    <input type="hidden" name="dept_id" id="dept_id" value="" >
+                    <div class="card-body">
+                        <div class="row">
+                            <?php 
+                                $SessionUserId = $_SESSION['security_id'];
+                                $SessionRoleId = $_SESSION['role_id'];
+                                $SessionOrgId = $_SESSION['org_id'];
+
+                                if($SessionUserId == "1" && $SessionRoleId=="1"){
+                                ?>
+                                <div class="form-group col-lg-4 col-sm-12">
+                                    <label for="organizations" class="Organization">Organization </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-buildings-fill"></i>
+                                        </span>
+                                        <select class="form-control form-select" name="organizations" id="organizations">
+                                            <option value="">Select Organization</option>
+                                            <?php
+                                            $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                            while($ResOrganization = mysqli_fetch_object($GetOrganization)){
+                                            ?>
+                                                <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                            <?php
+                                            }
+                                            ?>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <?php
+                                }
+                                ?>
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="startdate">Start Date </label>
+                                <div class="input-group">
+                                    <input type="date" class="form-control" name="startdate" id="startdate" value=""/>
+                                </div>
+                            </div>
+
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="enddate">End Date </label>
+                                <div class="input-group">
+                                    <input type="date" class="form-control" name="enddate" id="enddate" value=""/>
+                                </div>
+                            </div>
+                        
+                        </div>
+                          
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <!-- <button class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button> -->
+                    </div>
+                </form>
+            </div>
             <div class="card">
                 <div class="card-header">
                     <h4>Prescription List</h4>
@@ -67,66 +130,77 @@ require_once("ajax/header.php");
 <script>
 
 $("document").ready(function() {
-    getPrescriptionList();
+    getPrescriptionList('', '');
+
+    $('#organizations,#startdate, #enddate').on('change', function () {
+        const startDate = $('#startdate').val();
+        const endDate = $('#enddate').val();
+        getPrescriptionList(startDate, endDate);
+    });
 });
 
 
-    var org_id = '<?=$SessionOrgId ?>';
-    function getPrescriptionList() {
-    $.ajax({
-        url: 'ajax/prescription_report/getprescriptionlist.php',
-        type: 'GET',
-        success: function(data) {
-            console.log(data);
-            if(data) {
-                $("#showpData").html(data);
-                var buttons_array =  [0, 1, 2, 3, 4, 5, 6, 7]; 
-                    if(org_id == "0"){
-                        buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-                        }
-                $("#tableExport1").dataTable({
-                    retrieve: true,
-                    dom: 'lBrftip',
-                    buttons: [
-                                {
-                                    extend: 'copy',
-                                    exportOptions: {
-                                    columns: buttons_array
+    function getPrescriptionList(startDate, endDate) {
+        const org_id = $('#organizations').length ? $('#organizations').val() : '<?=$SessionOrgId ?>';
+        $.ajax({
+            url: 'ajax/prescription_report/getprescriptionlist.php',
+            type: 'POST',
+            data: {
+                startdate: startDate,
+                enddate: endDate,
+                org_id: org_id
+            },
+            success: function(data) {
+                console.log(data);
+                if(data) {
+                    $("#showpData").html(data);
+                    var buttons_array =  [0, 1, 2, 3, 4, 5, 6, 7]; 
+                        if(org_id == "0"){
+                            buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+                            }
+                    $("#tableExport1").dataTable({
+                        retrieve: true,
+                        dom: 'lBrftip',
+                        buttons: [
+                                    {
+                                        extend: 'copy',
+                                        exportOptions: {
+                                        columns: buttons_array
+                                        },
                                     },
-                                },
-                                {
-                                    extend: 'excel',
-                                    exportOptions: {
-                                    columns: buttons_array
+                                    {
+                                        extend: 'excel',
+                                        exportOptions: {
+                                        columns: buttons_array
+                                        },
                                     },
-                                },
-                                {
-                                    extend: 'csv',
-                                    exportOptions: {
-                                    columns: buttons_array
+                                    {
+                                        extend: 'csv',
+                                        exportOptions: {
+                                        columns: buttons_array
+                                        },
                                     },
-                                },
-                                {
-                                    extend: 'pdf',
-                                    exportOptions: {
-                                    columns: buttons_array
+                                    {
+                                        extend: 'pdf',
+                                        exportOptions: {
+                                        columns: buttons_array
+                                        },
                                     },
-                                },
-                                {
-                                    extend: 'print',
-                                    exportOptions: {
-                                    columns: buttons_array
+                                    {
+                                        extend: 'print',
+                                        exportOptions: {
+                                        columns: buttons_array
+                                        },
                                     },
-                                },
-                                ],
-                });
+                                    ],
+                    });
+                }
+            },
+            error: function(err)  {
+                console.log(err);
             }
-        },
-        error: function(err)  {
-            console.log(err);
-        }
-    });
-}
+        });
+    }
 
 
       function deletePrescription(prescription_id, patient_name) {
