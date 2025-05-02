@@ -46,7 +46,7 @@ $SessionOrgId = $_SESSION['org_id'];
     // $resSingleData = mysqli_fetch_object($getSingleSize);
     
     $width = '21cm';
-    $height = '29.7cm';
+    $height = '16cm';
     
     // if (!empty($resSingleData->w_size)) {
     //     $width = $resSingleData->w_size;
