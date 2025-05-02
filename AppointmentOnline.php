@@ -9,6 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
     .select2 {
         width:100%!important;
@@ -97,6 +98,21 @@ $SessionOrgId = $_SESSION['org_id'];
         margin: 0 5px;
         
     }
+
+
+
+.swal2-actions {
+    display: flex;
+    justify-content: space-between; 
+    gap: 0px; 
+}
+
+.swal2-confirm,
+.swal2-cancel {
+    margin-left: 7px; 
+    /* margin-right: 10px;  */
+}
+
 
 </style>
 
@@ -196,7 +212,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                         <datalist id="patient_nameDatalist"></datalist>
                                                     </div>
                                             </div>
-                                            <div class="form-group col-lg-2 col-sm-12">
+                                            <div class="form-group col-lg-3 col-sm-12">
                                             <label for="patient_mobile">Mobile <span class="text-danger">*</span></label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
@@ -219,7 +235,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                             </div>
                                         </div>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="form-group col-lg-4 col-sm-12">
                                             <label for="patient_gender">Gender <span class="text-danger">*</span></label>
                                             <div class="selectgroup w-100 d-flex">
                                                 <label>
@@ -243,7 +259,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                             </div>
                                         </div>
                                         
-                                        <div class="form-group col-lg-2 col-sm-12">
+                                        <div class="form-group col-lg-4 col-sm-12">
                                             <label for="patient_email">Email</label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
@@ -390,7 +406,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 <i class="fa fa-stethoscope"></i>
                                                 </div>
                                             </div>
-                                            <select class="form-control form-select" name="doctor_name" id="doctor_name" onchange="GetDoctorTime();GetDoctorFee();">
+                                            <select class="form-control form-select" name="doctor_name" id="doctor_name" onchange="GetDoctorTime();GetDoctorFee();" onclick="checkDoctorTime();">
                                             </select>
                                         </div>
                                     </div>
@@ -406,7 +422,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
 
                                     <div class="form-group col-lg-3 col-sm-12">
-                                        <label for="amount_method" class="amount_method">Payment Method <span class="text-danger">*</span></label>
+                                        <label for="amount_method" class="amount_method">Payment Method </label>
                                         <div class="input-group">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text">
@@ -1279,6 +1295,51 @@ $SessionOrgId = $_SESSION['org_id'];
     }
 
     // new patient div times
+    // let doctorAlertShown = false;
+
+    function checkDoctorTime() {
+    const dropdown = document.getElementById("doctor_name");
+    const organizationname = document.getElementById("organizations");
+
+    // Check if organization is selected
+    if (organizationname && organizationname.value !== '') {
+        setTimeout(() => {
+            if (dropdown.options.length <= 1) {
+                Swal.fire({
+                    title: '',
+                    text: 'Doctors time slots are not provided. Click OK to go to the page.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'OK',
+                    cancelButtonText: 'Cancel',
+                    customClass: {
+                        confirmButton: 'btn btn-primary',
+                        cancelButton: 'btn btn-secondary'
+                    },
+                    buttonsStyling: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = 'doctorstimeslot.php';
+                    }
+                });
+            }
+        }, 200);
+    } else {
+        Swal.fire({
+            title: '',
+            text: 'Please select organization',
+            icon: 'warning',
+            confirmButtonText: 'OK',
+            buttonsStyling: true
+        });
+    }
+}
+
+
+
+
+
+
     function GetDoctorTime() {
         var timeId = $("#doctor_name").val();
         var appoint_date = $("#appoint_date").val();
@@ -1288,22 +1349,27 @@ $SessionOrgId = $_SESSION['org_id'];
         item['doctorName_registrationNumber'] = timeId;
         item['available_date'] = appoint_date;
         item['organizations'] = organizations;
+
         $.ajax({
-        url: "ajax/AppointmentBooking/AppoinmentGetTimes.php",
-        type: 'post',
-        data: item,
-        success: function (data) {
-            // console.log(data);
-            $("#showTimeSlot").html(data);
-            GetAppointment();
-            // $("#Myform")[0].reset();
-        },
-        error: function (err) {
-            console.log(err);
-        }
+            url: "ajax/AppointmentBooking/AppoinmentGetTimes.php",
+            type: 'post',
+            data: item,
+            success: function (data) {
+                // console.log(data);
+                $("#showTimeSlot").html(data);
+                GetAppointment();
+            },
+            error: function (err) {
+                console.log(err);
+            }
         });
     }
 
+    function GetDoctorFee() {
+        // Assuming you have GetDoctorFee functionality
+        // This is just a placeholder
+    }
+    
     
 
     // get Show Data

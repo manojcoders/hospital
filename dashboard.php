@@ -667,8 +667,10 @@ function gettestgroup(){
 
 $(document).on("click" ,".clickable-row" ,function() {
     var appointmentId = $(this).data("appoint-register-id");
+    var orgid=$(this).data("org-id");
+    var appointid=$(this).data("appoint-id");
     if (appointmentId) {
-        window.location.href = "prescription.php?appointRegisterId=" + appointmentId;
+        window.location.href = "prescription.php?appointRegisterId=" + appointmentId+"&OrgId=" + orgid+"&AppointId=" + appointid+"";
     }
 });
 

@@ -20,12 +20,12 @@ if ($SessionUserId == "1") {
 
 $FinalData = [];
 
-$qryOnline = mysqli_query($conn, "SELECT patient_name, appoint_unicode, visitor_status, appoint_register_id, doctor_name FROM appointment_online WHERE appoint_status='1' AND appoint_date='$date' $adminQry") or die(mysqli_error($conn));
+$qryOnline = mysqli_query($conn, "SELECT patient_name, appoint_unicode, visitor_status, appoint_register_id, doctor_name, org_id,appoint_id FROM appointment_online WHERE appoint_status='1' AND appoint_date='$date' $adminQry") or die(mysqli_error($conn));
 while ($resOnline = mysqli_fetch_object($qryOnline)) {
   $FinalData[] = $resOnline;
 }
 
-$qryExisting = mysqli_query($conn, "SELECT patient_name, appoint_unicode, visitor_status, appoint_register_id, doctor_name FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$date' $adminQry") or die(mysqli_error($conn));
+$qryExisting = mysqli_query($conn, "SELECT patient_name, appoint_unicode, visitor_status, appoint_register_id, doctor_name, org_id ,appoint_id FROM appointment_existing WHERE appoint_status='1' AND appoint_date='$date' $adminQry") or die(mysqli_error($conn));
 while ($resExisting = mysqli_fetch_object($qryExisting)) {
   $FinalData[] = $resExisting;
 }
@@ -51,6 +51,8 @@ for ($i=0; $i < count($FinalData); $i++) {
   $status = $resappointment->visitor_status;
   $visitor_status = $resappointment->visitor_status;
   $appointRegisterId = $resappointment->appoint_register_id;
+  $orgid=$resappointment->org_id;
+  $appointid= $resappointment->appoint_id;
 
   $getdoctime = mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE status='1' AND doctors_time_id='$resappointment->doctor_name' $adminQry");
   $restime=mysqli_fetch_object($getdoctime);
@@ -82,7 +84,7 @@ for ($i=0; $i < count($FinalData); $i++) {
 
 ?>
 
-  <tr class="clickable-row" data-appoint-register-id="<?php echo $appointRegisterId; ?>"  >
+  <tr class="clickable-row" data-appoint-register-id="<?php echo $appointRegisterId;?>" data-org-id="<?php echo $orgid;?>" data-appoint-id="<?php echo $appointid;?>">
     <td>
       <h6 class="mb-0 font-13"><?php echo $appointment_name; ?></h6>
       <p class="m-0 font-12"> Assigned to<span class="col-green font-weight-bold"> <?php echo $doctor_name?></span> </p>

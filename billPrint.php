@@ -182,6 +182,7 @@ $SessionOrgId = $_SESSION['org_id'];
       table .service,
       table .desc {
         text-align: left;
+        margin-bottom: -4px;
       }
 
       table td {
@@ -192,13 +193,17 @@ $SessionOrgId = $_SESSION['org_id'];
       table td.service,
       table td.desc {
         vertical-align: top;
+        margin-bottom: -4px;
       }
 
       table td.unit,
       table td.qty,
       table td.total {
-        font-size: 1.2em;
+        font-size: 1em;
         text-align: center;
+        /* padding: 0;
+        margin:0; */
+        margin-bottom: -4px;
       }
 
       table td.grand {
@@ -220,6 +225,26 @@ $SessionOrgId = $_SESSION['org_id'];
         padding: 8px 0;
         text-align: center;
       }
+     
+      .compact-table td {
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        line-height: 4 !important;
+        vertical-align: top;
+      }
+
+      @media print {
+          .no-print {
+            display: none !important;
+          }
+        }
+
+        .print-button-wrapper {
+          position: sticky;
+          top: 10px;
+          z-index: 1000;
+          background: white;
+        }
 
       /* #qrcode {
         width: 150px;
@@ -230,7 +255,16 @@ $SessionOrgId = $_SESSION['org_id'];
 
   </head>
   <body>
+
+    <div class="capture">
 <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="needs-validation" novalidate="">
+
+  <div class="d-flex justify-content-end mt-4 no-print print-button-wrapper">
+    <div class="me-5">
+      <button type="button" onclick="window.print()" class="btn btn-primary">Print</button>
+    </div>
+  </div>
+
 <page size="A4" id="A4">
 
     <div class="row">
@@ -241,50 +275,65 @@ $SessionOrgId = $_SESSION['org_id'];
     <header class="clearfix">
       <div id="logo">
       <?php
-              $SessionUserId = $_SESSION['security_id'];
-              $SessionRoleId = $_SESSION['role_id'];
-              $SessionOrgId = $_SESSION['org_id'];
-
-              $getOrgDetails = mysqli_query($conn, "SELECT address,organization_name FROM organization WHERE status='1' AND org_id='$resAppoint->org_id'");
-              $resOrgDetails = mysqli_fetch_object($getOrgDetails);
+          $SessionUserId = $_SESSION['security_id'];
+          $SessionRoleId = $_SESSION['role_id'];
+          $SessionOrgId = $_SESSION['org_id'];
+          $uploadDir = __DIR__ . '/../../organisation_images/';
+              $getLogoQuery = "SELECT logo FROM organization WHERE org_id='$resAppoint->org_id' AND status = '1'";
+              $result = mysqli_query($conn, $getLogoQuery);
               
-
-              if($SessionOrgId =="0"){
-              ?>
-              <img alt="image" src="assets/img/h360.png" >
-              <?php
-              } else{}
-              ?>
+              if ($result) {
+                  $org = mysqli_fetch_assoc($result);
+                  $logoFileName = $org['logo']; 
+                  $resolvedPath = realpath($logoFilePath);
+                  if (!empty($logoFileName) && $resolvedPath && file_exists($resolvedPath)) {
+                      echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 30px;">';
+                  } else {
+                      echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
+                  }
+              } else {
+                  echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
+              }           
+         ?>
       </div>
       <!-- <h1>INVOICE 3-2-1</h1> -->
       <div id="company" class="clearfix">
-        <div>
-          <table>
-            <tr>
-              <td style="text-align: left;">
-                <b>Date:- </b><br>
-                <b>Name:- </b><br>
-                <b>Age/Sex:- </b>
-              </td>
-              <td>
-                <?php echo date("d/m/Y")?><br>
-                <?= $resAppoint->patient_name?><br>
-                <?= $resAppoint->age ?>/<?= $resAppoint->gender?>
-              </td>
-            </tr>
-          </table>
+      <div class="form-group col-12 p-0 m-0 mt-3">
+          <p class=" m-0" style="font-size: 0.8rem;">
+           <b>Patient Name :</b>  <?= $resAppoint->patient_name ?><br>
+           <b>Age/Sex :</b>  <?= $resAppoint->age ?> / <?= $resAppoint->gender ?><br>
+           <b>Bill No:</b>  <?= $BillId ?><br>
+           <b>UMR No : </b> V4U122498
+          </p>
+        </div>
+
+        <div class="form-group col-12 p-0 m-0">
+          <p class=" m-0"   style="font-size: 0.8rem;">
+           <b>Bill Date :</b> <?= date("d/m/Y") ?><br>
+           <b>Phone :</b>  <?= $resAppoint->mobile_number ?>
+          </p>
         </div>
       </div>
+      <?php
+            if ($SessionUserId == "1") {
+              $qry = mysqli_query($conn, "SELECT * FROM organization WHERE status='1' AND org_id='$resAppoint->org_id'") or die(mysqli_error($conn));
+            } else {
+              $qry = mysqli_query($conn, "SELECT * FROM organization WHERE org_id='$SessionOrgId'") or die(mysqli_error($conn));
+            }
+            $resOrgDetails = mysqli_fetch_object($qry);
+            ?>
+
       <div id="project" style="width: 310px;text-align: right;margin-left: 236px;">
         <!-- <img src="" alt=""> -->
-          <h4 style="padding-top: 36px;"><?= $resOrgDetails->organization_name ?></h4>
-          <p><?= $resOrgDetails->address ?></p>
+          <h4 style="padding-top: 36px;" class = "text-center"><?= $resOrgDetails->organization_name ?></h4>
+          <p class = "text-center"><?= $resOrgDetails->address ?></p>
       </div>
     </header>
     <input type="hidden" name="id" id="id" value="<?= $resAppoint->appoint_id ;?>"/>
     <main>
-      <table>
-        <thead>
+    <table class="compact-table">
+
+        <thead >
           <tr>
             <th class="service"></th>
             <th class="desc"></th>
@@ -295,7 +344,7 @@ $SessionOrgId = $_SESSION['org_id'];
         </thead>
         <tbody>
           <tr>
-            <td class="service"><b>Consultant :</b></td>
+            <td class="service "><b>Consultant :</b></td>
             <td class="desc">  Dr.<?= $resDoc1->doctor_name?></td>
             <td class="unit"></td>
             <td class="qty"></td>
@@ -320,9 +369,9 @@ $SessionOrgId = $_SESSION['org_id'];
           <tr>
             <td class="service"><b>Payment Mode</b></td>
             <td class="desc"><b>Payment Number</b></td>
-            <td class="unit">Payment Bank</td>
+            <td class="unit"><b>Payment Bank</b></td>
             <td class="qty"></td>
-            <td class="total">Receipt Amount</td>
+            <td class="total"><b>Receipt Amount</b></td>
           </tr>
           <tr>
             <td class="service"><?php echo $payment_method ;?></td>
@@ -341,10 +390,10 @@ $SessionOrgId = $_SESSION['org_id'];
             </td>
           </tr>
           <tr>
-            <td class="grand total">In Words :</td>
+            <td class="grand total"><b>In Words :</b></td>
             <td class="grand total"><?php echo convertNumber($value) ?>.</td>
             <td class="grand total"></td>
-            <td class="grand total">GRAND TOTAL</td>
+            <td class="grand total"><b>GRAND TOTAL</b></td>
             <td class="grand total">
             <?php
                 $value = "$payment"; 
@@ -379,55 +428,16 @@ $SessionOrgId = $_SESSION['org_id'];
         }
 
       ?>
-        <div><b>NOTE:</b></div>
+        <div class="m-0 p-0"><b>NOTE:</b></div>
         <div class="notice"><?php echo $result?></div>
       </div>
     <!-- <footer>  </footer> -->
 </page>
 </form>
+</div>
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
 <!-- <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script> -->
-
-<script>
-
-
-
-
-// one
-  // function generateQRCode(data) {
-  //   var billId = 'http://vulcantunnel.com:8000/socialLinks/';
-  //   // var appointRegisterId = data[0].appoint_register_id;
-  //   // var patientId = data[0].appoint_unicode;
-  //   // var patientName = data[0].patient_name;
-  //   var qrcode = new QRCode(document.getElementById("qrcode"), {
-  //       text: `${billId}`,
-  //       width: 128,
-  //       height: 128,
-  //   });
-  // }
-  // var id= $("#id").val();
-  // $.ajax({
-  //     url: "ajax/billing/QRCodePatientData.php",
-  //     type: 'POST',
-  //     data: {
-  //       id:id
-  //     },
-  //     dataType: 'json',
-  //     success: function (response) {
-  //         // console.log(response);
-  //         generateQRCode(response);
-  //     },
-  //     error: function (err) {
-  //         console.log(err);
-  //     }
-  // });
-
-
-
-
- 
-</script>
-
 
 
 </body>

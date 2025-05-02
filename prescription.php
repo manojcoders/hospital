@@ -1,5 +1,6 @@
 <?php
 require_once("ajax/header.php");
+
 ?>
 
 <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css"> -->
@@ -99,6 +100,11 @@ require_once("ajax/header.php");
                             $SessionUserId = $_SESSION['security_id'];
                             $SessionRoleId = $_SESSION['role_id'];
                             $SessionOrgId = $_SESSION['org_id'];
+                            
+                            $appointid = isset($_GET['AppointId']) ? $_GET['AppointId'] : '';
+                            $orgid = isset($_GET['OrgId']) ? $_GET['OrgId'] : '';
+                            $registrationid = isset($_GET['appointRegisterId']) ? $_GET['appointRegisterId'] : '';
+                            
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>

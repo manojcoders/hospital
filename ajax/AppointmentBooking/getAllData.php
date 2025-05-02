@@ -3,6 +3,7 @@ require_once("../../config/functions.php");
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
+$CurrentDate = date('Y-m-d');
 ?>
 
 
@@ -17,6 +18,8 @@ $SessionOrgId = $_SESSION['org_id'];
             <?php
                 }
             ?>
+            <th> Bill PDF & Print</th>
+            <th> Action </th>
             <th> Appointment Id </th>
             <th> Registration Id </th>
             <th> Name </th>
@@ -26,17 +29,16 @@ $SessionOrgId = $_SESSION['org_id'];
             <th> Date </th>
             <th> Doctor Name </th>
             <th> Start & End Time </th>
-            <th> Bill PDF & Print</th>
-            <th> Action </th>
+         
         </tr>
     </thead>
     <tbody class="text-center">
 
 <?php
 if($SessionUserId == "1" && $SessionRoleId=="1"){
-    $getAppointmentData = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' ORDER BY appoint_id  DESC") or die(mysqli_error($conn));
+    $getAppointmentData = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_date='$CurrentDate' ORDER BY appoint_id  DESC") or die(mysqli_error($conn));
 } else{
-    $getAppointmentData = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND org_id='$SessionOrgId' ORDER BY appoint_id  DESC") or die(mysqli_error($conn));
+    $getAppointmentData = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND appoint_date='$CurrentDate' AND org_id='$SessionOrgId' ORDER BY appoint_id  DESC") or die(mysqli_error($conn));
 }
 
 $i = 1;
@@ -51,24 +53,7 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
         <?php
             }
         ?>
-        <td> <?=$resAppointmentData->appoint_register_id?> </td>
-        <td> <?=$resAppointmentData->appoint_unicode?> </td>
-        <td> <?=$resAppointmentData->patient_name?> </td>
-        <td> <?=$resAppointmentData->gender?> </td>
-        <td> <?=$resAppointmentData->age?> </td>
-        <td> <?=$resAppointmentData->mobile_number?> </td>
-        <td> <?= $resAppointmentData->appoint_date?> </td>
-        <?php
-            // $getDoctor = mysqli_query($conn, "SELECT doctorName_registrationNumber FROM doctors_time_slot WHERE doctors_time_id='$resAppointmentData->doctor_name'");
-            // $resDoctor=mysqli_fetch_object($getDoctor);
-    
-            $getDoctorName = mysqli_query($conn, "SELECT doctor_name FROM doctors WHERE doc_id='$resAppointmentData->doctor_name'");
-            $resDoctorName=mysqli_fetch_object($getDoctorName);
-        ?>
-        <td> <?= $resDoctorName->doctor_name?> </td>
-   
-       <td> <?=$resAppointmentData->start_time  ?> / <?=$resAppointmentData->end_time?></td>
-       <td class="text-center"> 
+          <td class="text-center"> 
             <ul class="navbar-nav">
                 <li class="dropdown">
                     <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
@@ -83,7 +68,7 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
        </td>       
 
         <td class="text-center">
-            <a href="#" class="has-icon" onclick='editAppointment(
+            <a href="#" class="has-icon fa-lg" onclick='editAppointment(
                     `<?=$resAppointmentData->org_id?>`,
                     `<?=$resAppointmentData->amount?>`,
                     `<?=$resAppointmentData->amount_method?>`,
@@ -119,10 +104,28 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
                     `<?=$resAppointmentData->spO2?>`,
                     `<?=$resAppointmentData->patient_overview?>`,
                     `<?=$resAppointmentData->respiration_rate?>`
-                )'><i class="fa fa-edit"></i></a>
+                )'><i class="fa fa-edit"></i></a>&nbsp;&nbsp;&nbsp;
 
-            <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteAppointment('<?=$resAppointmentData->appoint_id?>', '<?=$resAppointmentData->patient_name?>')"> <i class="fa fa-trash"></i>  </a>
+            <a class="text-danger has-icon fa-lg" style="cursor:pointer;" onclick="deleteAppointment('<?=$resAppointmentData->appoint_id?>', '<?=$resAppointmentData->patient_name?>')"> <i class="fa fa-trash"></i>  </a>
         </td>
+        <td> <?=$resAppointmentData->appoint_register_id?> </td>
+        <td> <?=$resAppointmentData->appoint_unicode?> </td>
+        <td> <?=$resAppointmentData->patient_name?> </td>
+        <td> <?=$resAppointmentData->gender?> </td>
+        <td> <?=$resAppointmentData->age?> </td>
+        <td> <?=$resAppointmentData->mobile_number?> </td>
+        <td> <?= $resAppointmentData->appoint_date?> </td>
+        <?php
+            // $getDoctor = mysqli_query($conn, "SELECT doctorName_registrationNumber FROM doctors_time_slot WHERE doctors_time_id='$resAppointmentData->doctor_name'");
+            // $resDoctor=mysqli_fetch_object($getDoctor);
+    
+            $getDoctorName = mysqli_query($conn, "SELECT doctor_name FROM doctors WHERE doc_id='$resAppointmentData->doctor_name'");
+            $resDoctorName=mysqli_fetch_object($getDoctorName);
+        ?>
+        <td> <?= $resDoctorName->doctor_name?> </td>
+   
+       <td> <?=$resAppointmentData->start_time  ?> / <?=$resAppointmentData->end_time?></td>
+     
     </tr>
 
 <?php } ?>
