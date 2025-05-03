@@ -132,9 +132,15 @@ require_once("ajax/header.php");
 $("document").ready(function() {
     getPrescriptionList('', '');
 
-    $('#organizations,#startdate, #enddate').on('change', function () {
-        const startDate = $('#startdate').val();
-        const endDate = $('#enddate').val();
+    $('#organizations, #startdate, #enddate').on('change', function () {
+        let startDate = $('#startdate').val();
+        let endDate = $('#enddate').val();
+
+        if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+            $('#startdate').val(endDate);
+            startDate = endDate;
+        }
+
         getPrescriptionList(startDate, endDate);
     });
 });

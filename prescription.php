@@ -1,6 +1,16 @@
 <?php
 require_once("ajax/header.php");
 
+
+// $appointRegisterId = isset($_GET['appointRegisterId']) ? $_GET['appointRegisterId'] : null;
+// $orgId = isset($_GET['OrgId']) ? $_GET['OrgId'] : null;
+// $appointId = isset($_GET['AppointId']) ? $_GET['AppointId'] : null;
+
+// $qry = "SELECT * FROM appointment_online WHERE appoint_register_id='$appointRegisterId' AND org_id='$orgId' AND appoint_id='$appointId'";
+// $result = mysqli_query($conn, $qry) or die(mysqli_error($conn));
+// $row = mysqli_fetch_object($result);
+// $patientName = $row->patient_name;
+
 ?>
 
 <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css"> -->
@@ -104,7 +114,15 @@ require_once("ajax/header.php");
                             $appointid = isset($_GET['AppointId']) ? $_GET['AppointId'] : '';
                             $orgid = isset($_GET['OrgId']) ? $_GET['OrgId'] : '';
                             $registrationid = isset($_GET['appointRegisterId']) ? $_GET['appointRegisterId'] : '';
-                            
+
+                            // $appointRegisterId = isset($_GET['appointRegisterId']) ? $_GET['appointRegisterId'] : null;
+                            // $orgId = isset($_GET['OrgId']) ? $_GET['OrgId'] : null;
+                            // $appointId = isset($_GET['AppointId']) ? $_GET['AppointId'] : null;
+
+                            $qry = "SELECT * FROM appointment_online WHERE appoint_register_id='$registrationid' AND org_id='$orgid' AND appoint_id='$appointid'";
+                            $result = mysqli_query($conn, $qry) or die(mysqli_error($conn));
+                            $row = mysqli_fetch_object($result);
+                            $patientName = $row->patient_name;
 
                             if($SessionUserId == "1" && $SessionRoleId=="1"){
                             ?>
@@ -116,11 +134,10 @@ require_once("ajax/header.php");
                                         <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="OrgIdByPatientNames();getMedichines('');">
                                             <option value="">Select Organization</option>
                                             <?php
-                                            $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                            while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                                            ?>
-                                                <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
-                                            <?php
+                                            $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                            while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
+                                                $selected = ($orgid == $ResOrganization->org_id) ? 'selected' : '';
+                                                echo "<option value='{$ResOrganization->org_id}' $selected>{$ResOrganization->organization_name}</option>";
                                             }
                                             ?>
                                         </select>
@@ -185,7 +202,9 @@ require_once("ajax/header.php");
 
                                             foreach ($PatientNamesArray as $patient) {
                                                 ?>
-                                                <option data-custom-value="<?= $patient['Keyvalue2'] ?>" value="<?= $patient['Keyvalue'] ?>"><?= $patient['Keyvalue'] ?></option>
+                                                <option data-custom-value="<?= $patient['Keyvalue2'] ?>" value="<?= $patient['Keyvalue'] ?>" <?= ($patient['Keyvalue'] == $patientName ? 'selected' : '') ?>>
+                                                    <?= $patient['Keyvalue'] ?>
+                                                </option>                                                
                                                 <?php
                                             }
                                             ?>
@@ -1006,10 +1025,10 @@ require_once("ajax/header.php");
 
 
 <script>
- 
     var NewInputsCountIni = 100;
     var Timing = "";
-
+    
+   
     $("document").ready(function() {
         $("#appoint_register_id").select2();
         $(".patientId").select2();
@@ -1034,6 +1053,14 @@ require_once("ajax/header.php");
         toggleTestSpans();
       
     });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var patientSelect = document.getElementById("patientIdName");
+        if (patientSelect && patientSelect.value !== "") {
+            patientSelect.dispatchEvent(new Event('change'));
+        }
+    });
+    
 
     function toggleMedSpans() {
       var drugName = $('#drugName').val().trim();

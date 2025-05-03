@@ -45,7 +45,7 @@ $today_date = date('Y-m-d');
     .slot-box {
         width: 70px;
         text-align: center;
-        min-height: 100px; 
+        min-height: 100px;
     }
 
     .TimeSlot {
@@ -76,18 +76,17 @@ $today_date = date('Y-m-d');
     }
 
     .patient-name {
-        width: 70px;
-        text-align: start;
-        font-size: 12px;
+        /* width: 70px;
+        text-align: center; */
+        /* font-size: 12px; */
         color: red;
-        overflow: hidden;
+        /* overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
         margin-top: 3px;
-        margin-left: 13px;
+        margin-left: 13px; */
     }
 </style>
-
 
 <?php
 if ($doctorName_registrationNumber == "") {
@@ -107,8 +106,10 @@ if ($doctorName_registrationNumber == "") {
         }
     }
 
-    $FinalData = array_unique($FinalData, SORT_REGULAR);
-    sort($FinalData);
+    // Sort by raw time value to ensure proper chronological order
+    usort($FinalData, function ($a, $b) {
+        return strtotime($a['slot_start_time']) - strtotime($b['slot_start_time']);
+    });
 
     echo "<div class='slots-container'>";
 
@@ -138,10 +139,13 @@ if ($doctorName_registrationNumber == "") {
 
         $tooltip = (!empty($patientName)) ? htmlspecialchars($patientName) : '';
         $class = ($isPastSlot || $rowCount > 0) ? 'booked' : 'available';
-        $onClickAttr = ($class === 'available') ? 'onclick="move(`' . $res_starting_Time . '`,`' . $res_ending_Time . '`,`' . $appoint_date . '`,`' . $count . '`)"' : '';
+        $onClickAttr = ($class === 'available') ? 'onclick=\"move(`$res_starting_Time`,`$res_ending_Time`,`$appoint_date`,`$count`)\"' : '';
+
+        // Format time for display (12-hour format)
+        $displayTime = date("g:i A", strtotime($res_starting_Time));
 
         echo "<div class='TimeSlot $class' id='myDIV$count' title='$tooltip' $onClickAttr>";
-        echo "$res_starting_Time";
+        echo "$displayTime";
         echo "</div>";
 
         if (!empty($patientName)) {
@@ -167,4 +171,3 @@ if ($doctorName_registrationNumber == "") {
     }
 }
 ?>
-
