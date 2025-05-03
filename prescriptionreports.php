@@ -244,7 +244,7 @@ $("document").ready(function() {
 
     function printPrescription(prescription_id,org_id, appoint_register_id) {
         if (org_id && appoint_register_id && prescription_id) {
-            window.open("patientPrescription.php?ItemId=" + prescription_id+" & OrgID=" + org_id, "_blank");
+            window.open("patientPrescription.php?ItemId=" + prescription_id+"&OrgID=" + org_id, "_blank");
         } else {
             swal("Error!", "Something went wrong. Please try again.", "error");
         }

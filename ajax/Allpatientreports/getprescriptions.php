@@ -276,7 +276,7 @@ if (isset($_POST['ids']) && !empty($_POST['ids'])) {
                     <?php endif; ?>
                     </div>
                     <div class="col-md-1 col-sm-12">
-                        <div class="info"><span class="head"><a class="btn btn-primary" href="patientPrescription.php?ItemId=<?=$prescription['prescription_id']?>" target="_blank"> View</a></span></div>                        
+                        <div class="info"><span class="head"><a class="btn btn-primary" href="patientPrescription.php?ItemId=<?=$prescription['prescription_id']?>&OrgID=<?=$prescription['org_id']?>" target="_blank"> View</a></span></div>                        
                     </div>
                 </div>
                 <div class="row">

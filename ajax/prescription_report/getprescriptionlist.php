@@ -73,7 +73,7 @@ if (empty($startDate) && empty($endDate)) {
                 <ul class="navbar-nav">
                     <li class="dropdown">
                         <a href="#" data-bs-toggle="dropdown" class="nav-link" style="color:black">
-                            <i class="fas fa-paste"></i>
+                            <i class="fas fa-paste" style="font-size:24px;"></i>
                         </a>
                         <div class="dropdown-menu dropdown-menu-left">
                             <a class="dropdown-item has-icon" style="cursor:pointer;" onclick="printPrescription('<?=$prescription->prescription_id?>','<?=$prescription->org_id?>', '<?=$prescription->appoint_register_id?>')">

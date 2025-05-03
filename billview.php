@@ -284,7 +284,7 @@ $SessionOrgId = $_SESSION['org_id'];
            <b>Patient Name :</b>  <?= $resAppoint->patient_name ?><br>
            <b>Age/Sex :</b>  <?= $resAppoint->age ?> / <?= $resAppoint->gender ?><br>
            <b>Bill No:</b>  <?= $BillId ?><br>
-           <b>UMR No : </b> V4U122498
+           <b>UMR No : </b> <?= $resAppoint->appoint_unicode ?>
           </p>
         </div>
 
