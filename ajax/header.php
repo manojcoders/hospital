@@ -59,6 +59,9 @@
     <link rel="stylesheet" href="assets/bundles/izitoast/css/iziToast.min.css">
     <link rel="stylesheet" href="assets/bundles/bootstrap-colorpicker/dist/css/bootstrap-colorpicker.min.css">
     <link rel='shortcut icon' type='image/x-icon' href="assets/img/health.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
 
 
 </head>
@@ -83,9 +86,105 @@
     table tbody td, table td{
         font-weight: 600 !important;
     }
+    .touch-menu-wrapper {
+        position: fixed;
+        top: 16vh;
+        right: 30px;
+        z-index: 9999;
+    }
+
+    .touch-toggle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #4F5ECE;
+        color: #fff;
+        font-size: 24px;
+        text-align: center;
+        line-height: 50px;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        transition: transform 0.2s ease;
+    }
+
+    .touch-toggle:hover {
+        transform: scale(1.05);
+    }
+
+    .touch-options {
+        position: absolute;
+        top: 50px;
+        right: 4px;
+        display: flex;
+        flex-direction: column-reverse;
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+
+    .touch-menu-wrapper:hover .touch-options {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .touch-option {
+        margin-top: 6px;
+        background-color: #fff;
+        border-radius: 50%;
+        padding: 12px;
+        box-shadow: 0 0 6px rgba(0,0,0,0.15);
+        text-align: center;
+        color:  #4F5ECE;
+        position: relative;
+        transition: none; /* Remove any hover transitions */
+    }
+
+    .touch-option:hover {
+        /* No color change on hover */
+        transform: none;
+    }
+
+    .touch-option:hover::after {
+        content: attr(data-label);
+        position: absolute;
+        right: 120%;
+        background: #fff;
+        color: black;
+        padding: 4px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: bold; /* Add this line to make text bold */
+    }
+
 </style>
+<div class="touch-menu-wrapper">
+    <div class="touch-toggle"><b><i class="fas fa-bars"></i></b></div>
+    <div class="touch-options">
+        <a href="report.php" class="touch-option" data-label="Reports">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+        </a>
+        <a href="AllPatients.php" class="touch-option" data-label="Patients">
+            <i class="bi bi-people-fill"></i>
+        </a>
+        <a href="prescription.php" class="touch-option" data-label="Prescription">
+            <i class="bi bi-capsule"></i>
+        </a>
+        <a href="AppointmentOnline.php" class="touch-option" data-label="Appointments">
+            <i class="bi bi-person-vcard-fill"></i>
+        </a>
+        <a href="dashboard.php" class="touch-option" data-label="Dashboard">
+        <i class="bi bi-house-fill"></i>
+        </a>
+    </div>
+
+</div>
+
 
 <body>
+
 
     <div id="app">
         <div class="main-wrapper main-wrapper-1">
