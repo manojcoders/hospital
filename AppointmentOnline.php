@@ -319,7 +319,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                     <img src="assets/img/bmi.jpeg" alt="BMI Icon" width="18" height="18" class="fw-bold">
                                                 </div>
                                             </div>
-                                            <input type="text" class="form-control" name="bmi" id="bmi" value=""/>
+                                            <input type="text" class="form-control" name="bmi" id="bmi" value="" readonly/>
                                         </div>
                                     </div>
 
@@ -1115,6 +1115,23 @@ $SessionOrgId = $_SESSION['org_id'];
         });        
 
     });
+
+    function calculateBMI() {
+        const weight = parseFloat(document.getElementById("weight").value);
+        const heightCm = parseFloat(document.getElementById("height").value);
+
+        if (!isNaN(weight) && !isNaN(heightCm) && heightCm > 0) {
+            const heightM = heightCm / 100;
+            const bmi = weight / (heightM * heightM);
+            document.getElementById("bmi").value = bmi.toFixed(2);
+        } else {
+            document.getElementById("bmi").value = '';
+        }
+    }
+
+    document.getElementById("weight").addEventListener("input", calculateBMI);
+    document.getElementById("height").addEventListener("input", calculateBMI);
+
 
     function fetchPatientNameMobile() {
         var orgId = $("#organizations").val();        

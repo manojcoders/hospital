@@ -403,7 +403,7 @@ require_once("ajax/header.php");
                                                     <img src="assets/img/bmi.jpeg" alt="SpO2 Icon" width="18" height="18" classs = "fw-bold">
                                                 </div>
                                             </div>
-                                            <input type="text" class="form-control" name="existing_bmi" id="existing_bmi" value="">
+                                            <input type="text" class="form-control" name="existing_bmi" id="existing_bmi" value="" readonly>
                                         </div>
                                     </div>
 
@@ -1054,12 +1054,30 @@ require_once("ajax/header.php");
       
     });
 
+    function calculateExistingBMI() {
+        const weight = parseFloat(document.getElementById("existing_weight").value);
+        const heightCm = parseFloat(document.getElementById("existing_height").value);
+
+        if (!isNaN(weight) && !isNaN(heightCm) && heightCm > 0) {
+            const heightM = heightCm / 100;
+            const bmi = weight / (heightM * heightM);
+            document.getElementById("existing_bmi").value = bmi.toFixed(2);
+        } else {
+            document.getElementById("existing_bmi").value = '';
+        }
+    }
+
+    document.getElementById("existing_weight").addEventListener("input", calculateExistingBMI);
+    document.getElementById("existing_height").addEventListener("input", calculateExistingBMI);
+
     document.addEventListener("DOMContentLoaded", function () {
         var patientSelect = document.getElementById("patientIdName");
         if (patientSelect && patientSelect.value !== "") {
             patientSelect.dispatchEvent(new Event('change'));
         }
     });
+
+    
     
 
     function toggleMedSpans() {
@@ -3854,54 +3872,66 @@ function GetNameByAgeGender() {
     });
 
     function loadInvestigationTemplates() {
-        $.ajax({
-            url: 'ajax/Wprescripation/get_investigationTemplates.php',
-            method: 'GET',
-            dataType: 'json',
-            success: function (response) {
-                const $container = $('#investigationtemplateDropdown');
-                $container.empty();
+    const orgId = $('#organizations').val();
 
-                if (response.success && response.templates.length > 0) {
-                    response.templates.forEach(template => {
-                        const $templateDiv = $(`
-                            <div class="template-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start investigationtemplatename" 
-                                style="cursor:pointer;" 
-                                data-tests='${JSON.stringify(template.test_id)}'
-                                data-group-id="${template.test_group_id}"
-                                data-group-name="${template.test_group_name}"
-                                data-group-price="${template.test_group_price}">
+    $.ajax({
+        url: 'ajax/Wprescripation/get_investigationTemplates.php',
+        method: 'GET',
+        data: { org_id: orgId },      
+        dataType: 'json',
+        success: function (response) {
+            const $container = $('#investigationtemplateDropdown');
+            $container.empty();
 
-                                <div>
-                                    <strong>${template.test_group_name}</strong>
-                                    <p class="mb-0">${Array.isArray(template.test_id) ? template.test_id.map(t => t.investigation).join(', ') : ''}</p>
-                                </div>
+            if (response.success && response.templates.length > 0) {
+                response.templates.forEach(template => {
+                    const $templateDiv = $(`
+                        <div class="template-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start investigationtemplatename" 
+                             style="cursor:pointer;" 
+                             data-tests='${JSON.stringify(template.test_id)}'
+                             data-group-id="${template.test_group_id}"
+                             data-group-name="${template.test_group_name}"
+                             data-group-price="${template.test_group_price}">
 
-                                <div class="d-flex flex-column align-items-center ms-2">
-                                    <i class="fas fa-edit mb-2 text-primary edit-template" 
-                                    style="cursor:pointer;" 
-                                    title="Edit Template"
-                                    onclick="gettemplatedata('${template.test_group_id}');"></i>
-
-                                    <i class="fas fa-trash-alt text-danger delete-template" 
-                                    data-id="${template.test_group_id}" 
-                                    style="cursor:pointer;" 
-                                    title="Delete Template"></i>
-                                </div>
+                            <div>
+                                <strong>${template.test_group_name}</strong>
+                                <p class="mb-0">${
+                                    Array.isArray(template.test_id)
+                                      ? template.test_id.map(t => t.investigation).join(', ')
+                                      : ''
+                                }</p>
                             </div>
-                        `);
 
-                        $container.append($templateDiv);
-                    });
-                } else {
-                    $container.html('<div>No templates found.</div>');
-                }
-            },
-            error: function (xhr, status, error) {
-                console.error('Error loading templates:', error);
+                            <div class="d-flex flex-column align-items-center ms-2">
+                                <i class="fas fa-edit mb-2 text-primary edit-template" 
+                                   style="cursor:pointer;" 
+                                   title="Edit Template"
+                                   onclick="gettemplatedata('${template.test_group_id}');"></i>
+
+                                <i class="fas fa-trash-alt text-danger delete-template" 
+                                   data-id="${template.test_group_id}" 
+                                   style="cursor:pointer;" 
+                                   title="Delete Template"></i>
+                            </div>
+                        </div>
+                    `);
+                    $container.append($templateDiv);
+                });
+            } else {
+                $container.html('<div>No templates found.</div>');
             }
-        });
-    }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error loading templates:', error);
+        }
+    });
+}
+
+    // call on page load and whenever the org changes:
+    $(document).ready(function(){
+        loadInvestigationTemplates();
+        $('#organizations').on('change', () => loadInvestigationTemplates());
+    });
 
 
     $('.investgationhistory').on('click', loadInvestigationTemplates);

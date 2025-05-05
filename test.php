@@ -82,7 +82,7 @@ require_once("ajax/header.php");
                             <div class="form-group  col-lg-4 col-sm-12 " >
                             <label for="test_gst"> GST <span class="text-danger">*</span> </label>
                                 <div class="input-group ">
-                                    <input type="text" class="form-control" name="test_gst" id="test_gst" value="" onchange="calculatetotalprice(this.value)">
+                                    <input type="text" class="form-control" name="test_gst" id="test_gst" value="0">
                                     <span class="input-group-text" >%</span>
                                 </div>                                
                             </div>
@@ -443,25 +443,59 @@ require_once("ajax/header.php");
       }, 100);
 
 
-    function calculatetotalprice(gstval) {
-        var price = $("#price").val();
+    // function calculatetotalprice(gstval) {
+    //     var price = $("#price").val();
 
-        if (!price) {
-            swal('', 'Please Enter Your Price!', 'warning');
-            return;
-        }
+    //     if (!price) {
+    //         swal('', 'Please Enter Your Price!', 'warning');
+    //         return;
+    //     }
 
-        price = parseFloat(price);
-        gstval = parseFloat(gstval);
+    //     price = parseFloat(price);
+    //     gstval = parseFloat(gstval);
 
-        if (isNaN(price) || isNaN(gstval)) {
-            swal('', 'Invalid Price or GST!', 'warning');
-            return;
-        }
+    //     if (isNaN(price) || isNaN(gstval)) {
+    //         swal('', 'Invalid Price or GST!', 'warning');
+    //         return;
+    //     }
 
-        var totalPrice = price + (price * gstval / 100);
-        $("#test_price").val(totalPrice.toFixed(2));
+    //     var totalPrice = price + (price * gstval / 100);
+    //     $("#test_price").val(totalPrice.toFixed(2));
+    // }
+
+
+   
+    function sanitizeGST() {
+        const gstInput = document.getElementById("test_gst");
+        let gstValue = gstInput.value;
+
+        // Allow only digits and limit to first 2 digits
+        gstValue = gstValue.replace(/\D/g, '').slice(0, 2);
+        gstInput.value = gstValue;
     }
+
+    function calculateTotalPrice() {
+        const price = parseFloat(document.getElementById("price").value);
+        let gst = document.getElementById("test_gst").value;
+
+        // Sanitize GST to ensure only first 2 digits are considered
+        gst = gst.replace(/\D/g, '').slice(0, 2);
+
+        if (!isNaN(price) && gst !== "") {
+            const gstNum = parseFloat(gst);
+            const total = price + (price * gstNum / 100);
+            document.getElementById("test_price").value = total.toFixed(2);
+        } else {
+            document.getElementById("test_price").value = '';
+        }
+    }
+
+    document.getElementById("price").addEventListener("input", calculateTotalPrice);
+    document.getElementById("test_gst").addEventListener("input", function () {
+        sanitizeGST();
+        calculateTotalPrice();
+    });
+
 
 
 

@@ -93,20 +93,6 @@ require_once("ajax/header.php");
                                 <hr>
                                 <h6 class="text-dark">Medication</h6>
                                 <div class="row mt-lg-3 mt-sm-3">
-                                    <div class="form-group col-lg-3 col-sm-12">
-                                        <label for="medicineName">Medicine Name <span class="text-danger med">*</span></label>
-                                        <div class = "input-group">
-                                            <div class= "input-group-prepend">
-                                                <div class="input-group-text">
-                                                    <i class="bi bi-capsule"></i>
-                                                </div>
-                                            </div>
-                                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
-                                                <datalist id="drugNameDatalist">
-                                                    <option value="">
-                                                </datalist>
-                                        </div>
-                                    </div>
 
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for="medicineType">Medicine Type <span class="text-danger med">*</span></label>
@@ -123,6 +109,23 @@ require_once("ajax/header.php");
                                             <div id="typeDropdown" class="form-control dropdown-menu" type="hidden"></div>
                                         </div>
                                     </div>
+                                    
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="medicineName">Medicine Name <span class="text-danger med">*</span></label>
+                                        <div class = "input-group">
+                                            <div class= "input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="bi bi-capsule"></i>
+                                                </div>
+                                            </div>
+                                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
+                                                <datalist id="drugNameDatalist">
+                                                    <option value="">
+                                                </datalist>
+                                        </div>
+                                    </div>
+
+                                   
                                     
                                     <div class="form-group col-lg-2 col-sm-12">
                                         <label for="unit"> Unit  <span class="text-danger med">*</span> </label>
@@ -169,20 +172,16 @@ require_once("ajax/header.php");
                                         </div>
                                     </div>
                                     <div class="form-group col-lg-3 col-sm-12">
-                                        <label for="time"> Time <span class="text-danger med">*</span> </label>
-                                        <div class = "input-group">
-                                            <div class= "input-group-prepend">
+                                        <label for="time">Time <span class="text-danger med">*</span></label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
                                                 <div class="input-group-text">
-                                                <i class="fas fa-clock"></i>
+                                                    <i class="fas fa-clock"></i>
                                                 </div>
                                             </div>
-                                            <select class="form-control form-select" name="time[]" id="time">
-                                                <option value="">Select Time</option>
-                                            </select>
+                                            <input type="text" class="form-control" name="time[]" id="time" />
                                         </div>
                                     </div>
-
-
                                     <div class="form-group col-lg-4 col-sm-12">
                                         <label for="dosage"> Duration <span class="text-danger med">*</span> </label>
                                         <div class = "input-group">
@@ -269,6 +268,7 @@ require_once("ajax/header.php");
                             </div>
                     </form>
                 </div>
+                            </div>
 
                 <div class="card">
                     <div class="card-header">
@@ -287,7 +287,7 @@ require_once("ajax/header.php");
         </form>
     </section>
 
-</div>
+<!-- </div> -->
 
 <?php require_once("ajax/footer.php") ?>
 
@@ -474,13 +474,13 @@ $(document).on('change', '.dosage', function() {
     });
 });
 // Changes
-function handleDosageChange(doseId, id) {
-    if (doseId !== "") {
-        getTimeForDose(doseId, id);
-    } else {
-        $("#time" + id).html('<option value="">Select Time</option>');
-    }
-}
+// function handleDosageChange(doseId, id) {
+//     if (doseId !== "") {
+//         getTimeForDose(doseId, id);
+//     } else {
+//         $("#time" + id).html('<option value="">Select Time</option>');
+//     }
+// }
 
 
 var medicineList = [];
@@ -827,7 +827,7 @@ $("#FormId").submit(function(event) {
     });
 
     var time = [];
-    $("select[name='time[]']").each(function() {
+    $("input[name='time[]']").each(function() {
         time.push($(this).val().trim());
     });
 
@@ -966,6 +966,7 @@ $("#FormId").submit(function(event) {
 
 // edit functionality
 function editMedicine(rx_group_id, rx_group_name, organizations) {
+    window.scrollTo(0,0);
     $("#rx_group_id").val(rx_group_id);
     $("#rx_group_name").val(rx_group_name);
     $("#organizations").val(organizations);
@@ -1165,21 +1166,7 @@ function getPresRx(rx_group_id) {
                     <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
                 </div>\
                 <div class="row">\
-                    <div class="form-group col-lg-3 col-sm-12">\
-                        <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
-                        <div class="input-group">\
-                            <div class="input-group-prepend">\
-                                <div class="input-group-text">\
-                                    <i class="bi bi-capsule"></i>\
-                                </div>\
-                            </div>\
-                            <input list="drugNameDatalist' + NewInputsCount + '" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
-                            <datalist id="drugNameDatalist' + NewInputsCount + '">\
-                                <option value="">\
-                            </datalist>\
-                        </div>\
-                    </div>\
-                    <div class="form-group col-lg-3 col-sm-12">\
+                 <div class="form-group col-lg-3 col-sm-12">\
                         <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
                         <div class="input-group">\
                             <div class="input-group-prepend">\
@@ -1192,6 +1179,20 @@ function getPresRx(rx_group_id) {
                                 <option value="">\
                             </datalist>\
                             <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
+                        </div>\
+                    </div>\
+                    <div class="form-group col-lg-3 col-sm-12">\
+                        <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="bi bi-capsule"></i>\
+                                </div>\
+                            </div>\
+                            <input list="drugNameDatalist' + NewInputsCount + '" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
+                            <datalist id="drugNameDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
                         </div>\
                     </div>\
                     <div class="form-group col-lg-2 col-sm-12">\
@@ -1242,9 +1243,7 @@ function getPresRx(rx_group_id) {
                                     <i class="fas fa-clock"></i>\
                                 </div>\
                             </div>\
-                            <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
-                                <option value="">Select Time</option>\
-                            </select>\
+                            <input type="text" class="form-control" name="time[]" id="time' + NewInputsCount + '"/>\
                         </div>\
                     </div>\
                     <div class="form-group col-lg-4 col-sm-12">\
@@ -1301,34 +1300,30 @@ function getPresRx(rx_group_id) {
     });
 }
 function getMedicineType(id, value) {
-        $.ajax({
-            url: 'ajax/Wprescripation/getMedicineType.php',
-            type: 'get',
-            dataType: 'json',
-            success: function(data) {
-                medicineTypeList = []; 
-                var optionData = '';
-                $.each(data, function(index, val) {
-                    medicineTypeList.push({
-                        type_id: val.type_id,
-                        type_name: val.type_name
-                    });
-                    optionData += '<option value="' + val.type_name + '">';
-                });
+    $.ajax({
+        url: 'ajax/Wprescripation/getMedicineType.php',
+        type: 'get',
+        dataType: 'json',
+        success: function(data) {
+            var optionData = '';
+            $.each(data, function(index, val) {
+                optionData += '<option value="' + val.type_name + '">';
+            });
 
-                
-                $("#medicineType" + id).html(optionData);
-                $("#medicineTypeDatalist" + id).html(optionData);
+            $("#medicineTypeDatalist" + id).html(optionData);
 
-                if (value) {
-                    $("#medicineType" + id).val(value);
-                }
-            },
-            error: function(err) {
-                console.log("Error fetching medicine types:", err);
+            if (value) {
+                $("#medicineType" + id).val(value);
+            } else {
+                $("#medicineType" + id).val('Tab');
             }
-        });
-    }
+        },
+        error: function(err) {
+            console.log("Error fetching medicine types:", err);
+        }
+    });
+}
+
 
 // adding rows
 $(document).on('click', '.remove-btn', function () {
@@ -1343,21 +1338,7 @@ $(document).on('click', '.add-more-form', function () {
             <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
         </div>\
         <div class="row">\
-            <div class="form-group col-lg-3 col-sm-12">\
-                <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <i class="bi bi-capsule"></i>\
-                        </div>\
-                    </div>\
-                    <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
-                    <datalist id="drugNameDatalist">\
-                        <option value="">\
-                    </datalist>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-3 col-sm-12">\
+         <div class="form-group col-lg-3 col-sm-12">\
                 <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
                 <div class="input-group">\
                     <div class="input-group-prepend">\
@@ -1370,6 +1351,20 @@ $(document).on('click', '.add-more-form', function () {
                         <option value="">\
                     </datalist>\
                     <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
+                </div>\
+            </div>\
+            <div class="form-group col-lg-3 col-sm-12">\
+                <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
+                <div class="input-group">\
+                    <div class="input-group-prepend">\
+                        <div class="input-group-text">\
+                            <i class="bi bi-capsule"></i>\
+                        </div>\
+                    </div>\
+                    <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
+                    <datalist id="drugNameDatalist">\
+                        <option value="">\
+                    </datalist>\
                 </div>\
             </div>\
             <div class="form-group col-lg-2 col-sm-12">\
@@ -1420,9 +1415,7 @@ $(document).on('click', '.add-more-form', function () {
                             <i class="fas fa-clock"></i>\
                         </div>\
                     </div>\
-                    <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
-                        <option value="">Select Time</option>\
-                    </select>\
+                    <input type="text" class="form-control" name="time[]" id="time' + NewInputsCount + '" />\
                 </div>\
             </div>\
             <div class="form-group col-lg-4 col-sm-12">\
