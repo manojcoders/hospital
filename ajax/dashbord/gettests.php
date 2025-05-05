@@ -1,52 +1,40 @@
 <?php
-
 require_once('../../config/functions.php');
 
 $SessionUserId = $_SESSION['security_id'];
-    $SessionRoleId = $_SESSION['role_id'];
-    $SessionOrgId = $_SESSION['org_id'];
+$SessionRoleId = $_SESSION['role_id'];
+$SessionOrgId = $_SESSION['org_id'];
 
-$test_group_id=$_POST['test_group_id'];
+$test_group_id = $_POST['test_group_id'];
 
-if($SessionUserId ==='1'){
-    $gettestgroup=mysqli_query($conn,"SELECT * FROM  test_group WHERE test_group_id='$test_group_id'" );
-
-}else{
-//  if($test_group_id == ""){
-        $gettestgroup=mysqli_query($conn,"SELECT * FROM  test_group WHERE test_group_id='$test_group_id' AND org_id='$SessionOrgId'" ) or die(mysqli_error($conn));
-    // }
+if ($SessionUserId === '1') {
+    $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$test_group_id'");
+} else {
+    $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$test_group_id' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
 }
-while($restestgroup=mysqli_fetch_object($gettestgroup)){
 
-    // $doctor_name=$restestgroup->test_id;
+$hasData = false;
 
-    $gettest=mysqli_query($conn,"SELECT * FROM tests WHERE test_id='$restestgroup->test_id'");
-    $restest=mysqli_fetch_object($gettest);
-
+while ($restestgroup = mysqli_fetch_object($gettestgroup)) {
     
-    $test_ids = $restestgroup->test_id; 
+    $test_id_json = $restestgroup->test_id;
+    
+    $tests_array = json_decode($test_id_json, true);
 
-    $test_id_array = array_map('intval', explode(',', $test_ids));
+    if (!empty($tests_array)) {
+        foreach ($tests_array as $single_test) {
+            $investigation = $single_test['investigation'];
+            $test_group_name = $single_test['test_group_name'];
 
-    $test_id_string = "'" . implode("','", $test_id_array) . "'";
-
-    $query = "SELECT * FROM tests WHERE test_id IN ($test_id_string)";
-
-    $gettests = mysqli_query($conn, $query) or die(mysqli_error($conn));
-
-    if (mysqli_num_rows($gettests) > 0) {
-        $total = 0;
-        while ($res6 = mysqli_fetch_object($gettests)) {
-            $test = $res6->test_name;
-
-            ?>
-
-            <tr>
-            <td><?php echo $test ?></td>
-            </tr>
-
-            <?php
+            $hasData = true;
+            echo "<tr>";
+            echo "<td>{$investigation}</td>";
+            echo "</tr>";
         }
     }
+}
+
+if (!$hasData) {
+    echo "<tr><td>No tests found</td></tr>";
 }
 ?>

@@ -76,16 +76,17 @@ $today_date = date('Y-m-d');
     }
 
     .patient-name {
-        /* width: 70px;
-        text-align: center; */
-        /* font-size: 12px; */
+        width: 70px;
+        text-align: start;
+        font-size: 12px;
         color: red;
-        /* overflow: hidden;
+        overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
         margin-top: 3px;
-        margin-left: 13px; */
+        margin-left: 13px;
     }
+
 </style>
 
 <?php
@@ -106,7 +107,6 @@ if ($doctorName_registrationNumber == "") {
         }
     }
 
-    // Sort by raw time value to ensure proper chronological order
     usort($FinalData, function ($a, $b) {
         return strtotime($a['slot_start_time']) - strtotime($b['slot_start_time']);
     });
@@ -139,9 +139,8 @@ if ($doctorName_registrationNumber == "") {
 
         $tooltip = (!empty($patientName)) ? htmlspecialchars($patientName) : '';
         $class = ($isPastSlot || $rowCount > 0) ? 'booked' : 'available';
-        $onClickAttr = ($class === 'available') ? 'onclick=\"move(`$res_starting_Time`,`$res_ending_Time`,`$appoint_date`,`$count`)\"' : '';
+        $onClickAttr = ($class === 'available') ? "onclick=\"move('$res_starting_Time','$res_ending_Time','$appoint_date','$count')\"" : '';
 
-        // Format time for display (12-hour format)
         $displayTime = date("g:i A", strtotime($res_starting_Time));
 
         echo "<div class='TimeSlot $class' id='myDIV$count' title='$tooltip' $onClickAttr>";
@@ -149,7 +148,9 @@ if ($doctorName_registrationNumber == "") {
         echo "</div>";
 
         if (!empty($patientName)) {
-            echo "<div class='patient-name'>" . htmlspecialchars($patientName) . "</div>";
+            // echo "<div class='patient-name'>" . htmlspecialchars($patientName) . "</div>";
+            echo "<div class='patient-name' title='" . htmlspecialchars($patientName) . "'>" . htmlspecialchars($patientName) . "</div>";
+
         }
 
         echo "</div>";
@@ -171,3 +172,18 @@ if ($doctorName_registrationNumber == "") {
     }
 }
 ?>
+
+<script>
+function move(startTime, endTime, date, count) {
+    console.log("Selected slot:", startTime, endTime, date, count);
+    document.querySelectorAll('.TimeSlot').forEach(el => el.classList.remove('selected'));
+    document.getElementById('myDIV' + count).classList.add('selected');
+}
+
+.TimeSlot.selected {
+    background-color: orange !important;
+    border: none !important;
+}
+
+</script>
+
