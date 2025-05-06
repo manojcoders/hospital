@@ -1713,7 +1713,7 @@ require_once("ajax/header.php");
                     $('#chiefComplaint').val(prescription.chiefcomplaint);
                     $('#pastHistory').val(prescription.pasthistory);
                     $('#finalDiagnosis').val(prescription.finalDiagnosis);
-                    $('#reviewCalculatedDate').val(data.reviewafterdate);
+                    $('#reviewCalculatedDate').val(prescription.reviewafterdate);
 
 
                     let medicineEditList = [];
