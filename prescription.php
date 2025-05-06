@@ -3194,107 +3194,78 @@ function GetNameByAgeGender() {
         }); 
     }
 
-    //final diagnosis
+    // Final Diagnosis Template Management System
+    
+    $(function() {
+    // Load templates when organization changes
+    $('#organizations').on('change', function() {
+        $('.fa-history').trigger('click');
+    });
 
+    // Template Form Submission
     $('#templateForm').on('submit', function(e) {
         e.preventDefault();
 
-        var fd_id = $("#templateId").val();
-        var templateName = $('#templateName').val().trim();
-        var finaldiagnosis = $('#readonlyDiagnosis').val().trim();
+        const fd_id = $("#templateId").val();
+        const templateName = $('#templateName').val().trim();
+        const finaldiagnosis = $('#readonlyDiagnosis').val().trim();
+        const org_id = $('#organizations').val(); 
 
         if (!templateName || !finaldiagnosis) {
-            alert("Both Template Name and Final Diagnosis are required.");
+            Swal.fire('Error', 'Both Template Name and Final Diagnosis are required.', 'error');
             return;
         }
 
-        if(fd_id != ''){
-            $.ajax({
-                url: 'ajax/Wprescripation/updatefinaldiagnosis.php',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                    fd_id: fd_id,
-                    template_name: templateName,
-                    diagnosis_data: finaldiagnosis
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Template Updated!',
-                            text: 'Your Final Diagnosis template was updated successfully.',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#templateForm')[0].reset();
-                        $('#finalDiagnosis').val('');
-                        $('#templateModal').modal('hide');
-                        var modal = bootstrap.Modal.getInstance(document.getElementById('templateModal'));
-                        modal.hide();
-                    } else {
-                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
-                    }
-                },
-                error: function(err) {
-                    console.error(err);
+        const requestData = {
+            template_name: templateName,
+            diagnosis_data: finaldiagnosis,
+            org_id: org_id 
+        };
+
+        const url = fd_id ? 'ajax/Wprescripation/updatefinaldiagnosis.php' 
+                         : 'ajax/Wprescripation/addfinaldiagnosis.php';
+        
+        if (fd_id) requestData.fd_id = fd_id;
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            dataType: 'json',
+            data: requestData,
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: fd_id ? 'Template Updated!' : 'Template Saved!',
+                        text: `Your Final Diagnosis template was ${fd_id ? 'updated' : 'saved'} successfully.`
+                    });
+                    resetTemplateForm();
+                    $('.fa-history').trigger('click'); 
+                } else {
+                    showError(response.error || 'Operation failed');
                 }
-            });
-        }else{
-            $.ajax({
-                url: 'ajax/Wprescripation/addfinaldiagnosis.php',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                template_name: templateName,
-                diagnosis_data: finaldiagnosis
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Template Saved!',
-                            text: 'Your Final Diagnosistemplate was saved successfully.',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#templateForm')[0].reset();
-                        $('#finalDiagnosis').val('');
-                        $('#templateModal').modal('hide');
-                        var modal = bootstrap.Modal.getInstance(document.getElementById('templateModal'));
-                        modal.hide();
-                    } else {
-                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
-                    }
-                },
-                error: function(err) {
-                    console.error(err);
-                }
-            });
-        }
+            },
+            error: function(xhr) {
+                showError(xhr.responseJSON?.error || 'Server request failed');
+            }
+        });
     });
 
+    // Template Selection
     $(document).on('click', '.template-option', function(e) {
-        if ($(e.target).hasClass('FDdelete-template')) return;
+        if ($(e.target).closest('.edit-template, .FDdelete-template').length) return;
 
         const templateText = decodeURIComponent($(this).data('content')).trim();
         const $textarea = $('#finalDiagnosis');
         const currentText = $textarea.val().trim();
 
-        const regex = new RegExp(`\\b${templateText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
-        if (regex.test(currentText)) {
-            return;
-        }
+        if (currentText.includes(templateText)) return;
 
-        const newText = currentText ? `${currentText} ${templateText}` : templateText;
-        $textarea.val(newText);
-
-        $(this).addClass('disabled-template');
-        $(this).css({
-            'pointer-events': 'none',
-            'opacity': 0.6,
-            'background-color': '#f0f0f0'
-        });
+        $textarea.val(currentText ? `${currentText}\n${templateText}` : templateText);
+        $(this).addClass('bg-light opacity-75');
     });
 
+    // Template Deletion
     $(document).on('click', '.FDdelete-template', function(e) {
         e.stopPropagation();
 
@@ -3302,128 +3273,154 @@ function GetNameByAgeGender() {
         const $templateDiv = $(this).closest('.template-option');
 
         Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to delete this template?",
+            title: 'Confirm Deletion',
+            text: "This template will be permanently deleted",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Yes, delete it!'
+            confirmButtonText: 'Delete'
         }).then((result) => {
             if (result.isConfirmed) {
-                // Proceed with deletion
+
                 $.ajax({
-                    url: 'ajax/Wprescripation/deleteTemplate.php', // Your PHP handler
+                    url: 'ajax/Wprescripation/deleteTemplate.php',
                     type: 'POST',
-                    data: { id: templateId },
+                    data: { 
+                        id: templateId,
+                        org_id: $('#organizations').val() 
+                    },
                     success: function(response) {
-                        Swal.fire('Deleted!', 'Template has been deleted.', 'success');
-                        $templateDiv.remove(); // Remove from DOM
+                        if (response.success) {
+                            $templateDiv.remove();
+                            Swal.fire('Deleted!', '', 'success');
+                        } else {
+                            showError(response.error || 'Deletion failed');
+                        }
                     },
                     error: function() {
-                        Swal.fire('Error', 'Failed to delete template.', 'error');
+                        showError('Request failed');
                     }
                 });
             }
         });
     });
 
-    $(document).on('click', '.fa-history', function(){
+    // Load Templates
+    $(document).on('click', '.fa-history', function() {
+        const orgId = $('#organizations').val();
+        
         $.ajax({
             url: 'ajax/Wprescripation/getTemplates.php',
             type: 'GET',
+            data: { org_id: orgId },
             dataType: 'json',
-            success: function(templates) {
+            success: function(response) {
                 const $dropdown = $('#templateDropdown');
                 $dropdown.empty();
 
-                if (templates.length === 0) {
-                    $dropdown.append('<li class="text-muted px-2">No templates saved.</li>');
-                    return;
+                if (response.success && response.templates.length > 0) {
+                    response.templates.forEach(template => {
+                        $dropdown.append(`
+                            <div class="template-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start"
+                                 data-content="${encodeURIComponent(template.template_data)}">
+                                <div>
+                                    <strong>${template.template_name}</strong>
+                                    <p class="mb-0 small text-muted">${template.template_data}</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center ms-2">
+                                    <i class="fas fa-edit mb-2 text-primary edit-template" 
+                                       onclick="gettemplatedata('${template.fd_id}')"></i>
+                                    <i class="fas fa-trash-alt text-danger FDdelete-template" 
+                                       data-id="${template.fd_id}"></i>
+                                </div>
+                            </div>
+                        `);
+                    });
+                } else {
+                    $dropdown.html('<div class="text-muted p-2">No templates found.</div>');
                 }
-
-                let optionsHtml = '';
-
-                templates.forEach(template => {
-                    optionsHtml += `
-                        <div class="template-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start" style="cursor:pointer;" data-content="${encodeURIComponent(template.template_data)}">
-                            <div>
-                                <strong>${template.template_name}</strong>
-                                <p class="mb-0">${template.template_data}</p>
-                            </div>
-                            <div class="d-flex flex-column align-items-center ms-2">
-                                <i class="fas fa-edit edit-template mb-2" style="cursor:pointer;" title="Edit Template" onclick="gettemplatedata('${template.fd_id}');"></i>
-                                <i class="fas fa-trash-alt text-danger FDdelete-template" data-id="${template.fd_id}" style="cursor:pointer;" title="Delete Template"></i>
-                            </div>
-                        </div>
-                    `;
-                });
-                $dropdown.html(optionsHtml);
             },
-            error: function(err) {
-                console.error('Failed to load templates:', err);
+            error: function(xhr) {
+                $('#templateDropdown').html(
+                    `<div class="text-danger p-2">Failed to load templates. ${xhr.responseJSON?.error || ''}</div>`
+                );
             }
         });
     });
 
-    $('#addTemplateBtn').on('click', function () {
-        const finalDiagnosis = $('#finalDiagnosis').val().trim();
-
-        if (!finalDiagnosis) {
-            Swal.fire({
-            icon: 'warning',
-            title: 'Please fill Final Diagnosis',
-            confirmButtonText: 'OK'
-            });
-            return;
-        }
-
-        $('#readonlyDiagnosis').val(finalDiagnosis);
-
-        $('#templateModal').modal('show');
+        // Add New Template Button
+        $('#addTemplateBtn').on('click', function() {
+            const finalDiagnosis = $('#finalDiagnosis').val().trim();
+            if (!finalDiagnosis) {
+                Swal.fire('Warning', 'Please enter diagnosis first', 'warning');
+                return;
+            }
+            resetTemplateForm();
+            $('#readonlyDiagnosis').val(finalDiagnosis);
+            $('#templateModal').modal('show');
+        });
     });
 
+    // Get Template Data for Editing
     function gettemplatedata(id) {
         $.ajax({
             url: 'ajax/Wprescripation/getTemplatesbyID.php',
             type: 'POST',
-            dataType: 'json',
-            data: {
-                id: id
+            data: { 
+                id: id,
+                org_id: $('#organizations').val() 
             },
             success: function(response) {
-                console.log(response);
+
                 if (response.success) {
                     $('#templateName').val(response.template_name);
-                    $('#readonlyDiagnosis').val(response.template_data).prop('readonly', false);
-
+                    $('#readonlyDiagnosis').val(response.template_data);
                     $('#templateModalLabel').text('Edit Template');
-
-                    $('button[type="submit"][form="templateForm"]').text('Update Template');
+                    $('button[type="submit"]').text('Update Template');
                     $('#templateId').val(id);
 
                     $('#templateModal').modal('show');
+
+
+                } else {
+                    showError(response.error || 'Template not found');
                 }
 
             },
-            error: function(err) {
-                console.error('AJAX error:', err);
-                alert('Something went wrong while fetching the template.');
+
+            error: function() {
+                showError('Request failed');
             }
         });
     }
 
-    //cheif Complaint
+    // Helper Functions
+    function resetTemplateForm() {
+        $('#templateForm')[0].reset();
+        $('#templateId').val('');
+        $('#templateModalLabel').text('New Template');
+        $('button[type="submit"]').text('Save Template');
+    }
 
-    $('#addCheifTemplateBtn').on('click', function () {
+    function showError(message) {
+        Swal.fire('Error', message, 'error');
+        console.error(message);
+    }
+
+    // Chief Complaint Template Management
+
+    $(function() {
+    // Load templates when organization changes
+    $('#organizations').on('change', function() {
+        $('.cheifhistory').trigger('click');
+    });
+
+    // Add Template Button
+    $('#addCheifTemplateBtn').on('click', function() {
         const chiefComplaint = $('#chiefComplaint').val().trim();
-
         if (!chiefComplaint) {
-            Swal.fire({
-            icon: 'warning',
-            title: 'Please fill Chief Complaint',
-            confirmButtonText: 'OK'
-            });
+            Swal.fire('Warning', 'Please fill Chief Complaint', 'warning');
             return;
         }
 
@@ -3432,368 +3429,367 @@ function GetNameByAgeGender() {
         $('#cheiftemplateModal').modal('show');
     });
 
+    // Template Form Submission
     $('#cheiftemplateForm').on('submit', function(e) {
         e.preventDefault();
 
-        var cc_id = $("#cheiftemplateId").val();
-        var templateName = $('#cheiftemplateName').val().trim();
-        var chiefComplaint = $('#readonlyComplaint').val().trim();
+        const cc_id = $("#cheiftemplateId").val();
+        const templateName = $('#cheiftemplateName').val().trim();
+        const chiefComplaint = $('#readonlyComplaint').val().trim();
+        const org_id = $('#organizations').val();
 
         if (!templateName || !chiefComplaint) {
-            alert("Both Template Name and Chief Complaint are required.");
+            Swal.fire('Error', 'Both fields are required', 'error');
             return;
         }
 
-        if(cc_id != ''){
-            $.ajax({
-                url: 'ajax/Wprescripation/updatechiefComplaint.php',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                    cc_id: cc_id,
-                    template_name: templateName,
-                    diagnosis_data: chiefComplaint
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Template Updated!',
-                            text: 'Your Chief Complaint template was updated successfully.',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#cheiftemplateForm')[0].reset();
-                        $('#chiefComplaint').val('');
-                        $('#cheiftemplateModal').modal('hide');
-                        var modal = bootstrap.Modal.getInstance(document.getElementById('cheiftemplateModal'));
-                        modal.hide();
-                    } else {
-                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
-                    }
-                },
-                error: function(err) {
-                    console.error(err);
-                }
-            });
-        }else{
-            $.ajax({
-                url: 'ajax/Wprescripation/addchiefComplaint.php',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                template_name: templateName,
-                diagnosis_data: chiefComplaint
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Template Saved!',
-                            text: 'Your Chief Complaint template was saved successfully.',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#cheiftemplateForm')[0].reset();
-                        $('#chiefComplaint').val('');
-                        $('#cheiftemplateModal').modal('hide');
-                    } else {
-                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
-                    }
-                },
-                error: function(err) {
-                    console.error(err);
-                }
-            });
-        }
-            
-    });
+        const requestData = {
+            template_name: templateName,
+            diagnosis_data: chiefComplaint,
+            org_id: org_id
+        };
 
-    $(document).on('click', '.cheifhistory', function(){
+        const url = cc_id ? 'ajax/Wprescripation/updatechiefComplaint.php' 
+                         : 'ajax/Wprescripation/addchiefComplaint.php';
+        
+        if (cc_id) requestData.cc_id = cc_id;
+
         $.ajax({
-            url: 'ajax/Wprescripation/getcheifTemplates.php',
-            type: 'GET',
+            url: url,
+            type: 'POST',
             dataType: 'json',
-            success: function(templates) {
-                const $dropdown = $('#CheiftemplateDropdown');
-                $dropdown.empty();
-
-                if (templates.length === 0) {
-                    $dropdown.append('<li class="text-muted px-2">No templates saved.</li>');
-                    return;
+            data: requestData,
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire('Success', `Template ${cc_id ? 'updated' : 'saved'}!`, 'success');
+                    $('#cheiftemplateForm')[0].reset();
+                    $('#cheiftemplateModal').modal('hide');
+                    $('.cheifhistory').trigger('click');
+                } else {
+                    Swal.fire('Error', response.error || 'Operation failed', 'error');
                 }
-
-                let optionsHtml = '';
-
-                templates.forEach(template => {
-                    optionsHtml += `
-                        <div class="cheiftemplate-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start" style="cursor:pointer;" data-content="${encodeURIComponent(template.template_data)}">
-                            <div>
-                                <strong>${template.template_name}</strong>
-                                <p class="mb-0">${template.template_data}</p>
-                            </div>
-                            <div class="d-flex flex-column align-items-center ms-2">
-                                <i class="fas fa-edit edit-template mb-2" style="cursor:pointer;" title="Edit Template" onclick="getcheiftemplatedata('${template.cc_id}');"></i>
-                                <i class="fas fa-trash-alt text-danger cheifdelete-template" data-id="${template.cc_id}" style="cursor:pointer;" title="Delete Template"></i>
-                            </div>
-                        </div>
-                    `;
-                });
-                $dropdown.html(optionsHtml);
             },
-            error: function(err) {
-                console.error('Failed to load templates:', err);
+            error: function(xhr) {
+                Swal.fire('Error', 'Server request failed', 'error');
+                console.error("Save error:", xhr.responseText);
             }
         });
     });
 
+    // Load Templates
+    $(document).on('click', '.cheifhistory', function() {
+        const orgId = $('#organizations').val();
+        
+        $.ajax({
+            url: 'ajax/Wprescripation/getcheifTemplates.php',
+            type: 'GET',
+            data: { org_id: orgId },
+            dataType: 'json',
+            success: function(response) {
+                const $dropdown = $('#CheiftemplateDropdown');
+                $dropdown.empty();
+
+                if (response.success && response.templates.length > 0) {
+                    response.templates.forEach(template => {
+                        $dropdown.append(`
+                            <div class="cheiftemplate-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start"
+                                 data-content="${encodeURIComponent(template.template_data)}">
+                                <div>
+                                    <strong>${template.template_name}</strong>
+                                    <p class="mb-0 small text-muted">${template.template_data}</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center ms-2">
+                                    <i class="fas fa-edit mb-2 text-primary edit-template" 
+                                       onclick="getcheiftemplatedata('${template.cc_id}')"></i>
+                                    <i class="fas fa-trash-alt text-danger cheifdelete-template" 
+                                       data-id="${template.cc_id}"></i>
+                                </div>
+                            </div>
+                        `);
+                    });
+                } else {
+                    $dropdown.html('<div class="text-muted p-2">No templates found.</div>');
+                }
+            },
+            error: function(xhr) {
+                $('#CheiftemplateDropdown').html(
+                    `<div class="text-danger p-2">Failed to load templates. ${xhr.responseJSON?.error || ''}</div>`
+                );
+            }
+        });
+    });
+
+    // Template Selection
     $(document).on('click', '.cheiftemplate-option', function(e) {
-        if ($(e.target).hasClass('cheifdelete-template')) return;
+        if ($(e.target).closest('.edit-template, .cheifdelete-template').length) return;
 
         const templateText = decodeURIComponent($(this).data('content')).trim();
         const $textarea = $('#chiefComplaint');
-        const existingText = $textarea.val().trim();
+        const currentText = $textarea.val().trim();
 
-        // Check if templateText is already added
-        if (!existingText.includes(templateText)) {
-            const newText = existingText ? `${existingText}\n${templateText}` : templateText;
-            $textarea.val(newText);
+        if (!currentText.includes(templateText)) {
+            $textarea.val(currentText ? `${currentText}\n${templateText}` : templateText);
+            $(this).addClass('bg-light opacity-75');
         }
     });
 
-    function getcheiftemplatedata(id){
+    // Delete Template
+        $(document).on('click', '.cheifdelete-template', function(e) {
+            e.stopPropagation();
+            const templateId = $(this).data('id');
+            const $templateDiv = $(this).closest('.cheiftemplate-option');
+
+            Swal.fire({
+                title: 'Confirm Deletion',
+                text: "This template will be permanently deleted",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Delete'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: 'ajax/Wprescripation/deletecheifTemplate.php',
+                        type: 'POST',
+                        data: { 
+                            id: templateId,
+                            org_id: $('#organizations').val()
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $templateDiv.remove();
+                                Swal.fire('Deleted!', '', 'success');
+                            } else {
+                                Swal.fire('Error', response.error || 'Deletion failed', 'error');
+                            }
+                        },
+                        error: function() {
+                            Swal.fire('Error', 'Request failed', 'error');
+                        }
+                    });
+                }
+            });
+        });
+    });                                                                                             
+
+    // Get Template Data for Editing
+    function getcheiftemplatedata(id) {
         $.ajax({
             url: 'ajax/Wprescripation/getcheifTemplatesbyID.php',
             type: 'POST',
-            dataType: 'json',
-            data: {
-                id: id
+            data: { 
+                id: id,
+                org_id: $('#organizations').val()
             },
             success: function(response) {
-                console.log(response);
                 if (response.success) {
                     $('#cheiftemplateName').val(response.template_name);
-                    $('#readonlyComplaint').val(response.template_data).prop('readonly', false);
-
+                    $('#readonlyComplaint').val(response.template_data);
                     $('#cheiftemplateModalLabel').text('Edit Template');
-
-                    $('button[type="submit"][form="cheiftemplateForm"]').text('Update Template');
                     $('#cheiftemplateId').val(id);
-
                     $('#cheiftemplateModal').modal('show');
+                } else {
+                    Swal.fire('Error', response.error || 'Template not found', 'error');
                 }
-
             },
-            error: function(err) {
-                console.error('AJAX error:', err);
-                alert('Something went wrong while fetching the template.');
+            error: function() {
+                Swal.fire('Error', 'Request failed', 'error');
             }
         });
     }
 
-    $(document).on('click', '.cheifdelete-template', function(e) {
-        e.stopPropagation(); // Prevent textarea update
+    // Past History Template Management
 
-        const templateId = $(this).data('id');
-        const $templateDiv = $(this).closest('.template-option');
-
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to delete this template?",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: 'ajax/Wprescripation/deletecheifTemplate.php', 
-                    type: 'POST',
-                    data: { id: templateId },
-                    success: function(response) {
-                        Swal.fire('Deleted!', 'Template has been deleted.', 'success');
-                        $templateDiv.remove(); 
-                    },
-                    error: function() {
-                        Swal.fire('Error', 'Failed to delete template.', 'error');
-                    }
-                });
-            }
-        });
+    $(function() {
+    // Load templates when organization changes
+    $('#organizations').on('change', function() {
+        $('.pasthistory').trigger('click');
     });
 
-    //past History
-    $('#addPastTemplateBtn').on('click', function () {
+    // Add Template Button
+    $('#addPastTemplateBtn').on('click', function() {
         const pastHistory = $('#pastHistory').val().trim();
 
         if (!pastHistory) {
-            Swal.fire({
-            icon: 'warning',
-            title: 'Please fill Past History',
-            confirmButtonText: 'OK'
-            });
+            Swal.fire('Warning', 'Please fill Past History', 'warning');
             return;
         }
 
         $('#readonlyPast').val(pastHistory);
-
+        
         $('#pasttemplateModal').modal('show');
     });
 
+    // Template Form Submission
     $('#pasttemplateForm').on('submit', function(e) {
         e.preventDefault();
 
-        var ph_id = $("#pasttemplateId").val();
-        var templateName = $('#pasttemplateName').val().trim();
-        var pastHistory = $('#readonlyPast').val().trim();
+        const ph_id = $("#pasttemplateId").val();
+        const templateName = $('#pasttemplateName').val().trim();
+        const pastHistory = $('#readonlyPast').val().trim();
+        const org_id = $('#organizations').val();
 
         if (!templateName || !pastHistory) {
-            alert("Both Template Name and Past History are required.");
+            Swal.fire('Error', 'Both fields are required', 'error');
             return;
         }
 
-        if(ph_id !=''){
-            $.ajax({
-                url: 'ajax/Wprescripation/updatepastHistory.php',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                    ph_id: ph_id,
-                    template_name: templateName,
-                    diagnosis_data: pastHistory
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Template Updated!',
-                            text: 'Your Past History template was updated successfully.',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#pasttemplateForm')[0].reset();
-                        $('#pastHistory').val('');
-                        $('#pasttemplateModal').modal('hide');
-                    } else {
-                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
-                    }
-                },
-                error: function(err) {
-                    console.error(err);
+        const requestData = {
+            template_name: templateName,
+            diagnosis_data: pastHistory,
+            org_id: org_id
+        };
+
+        const url = ph_id ? 'ajax/Wprescripation/updatepastHistory.php' 
+                         : 'ajax/Wprescripation/addpastHistory.php';
+        
+        if (ph_id) requestData.ph_id = ph_id;
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            dataType: 'json',
+            data: requestData,
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire('Success', `Template ${ph_id ? 'updated' : 'saved'}!`, 'success');
+                    $('#pasttemplateForm')[0].reset();
+                    $('#pasttemplateModal').modal('hide');
+                    $('.pasthistory').trigger('click');
+                } else {
+                    Swal.fire('Error', response.error || 'Operation failed', 'error');
                 }
-            }); 
-        }else{
-            $.ajax({
-                url: 'ajax/Wprescripation/addpastHistory.php',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                    template_name: templateName,
-                    diagnosis_data: pastHistory
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Template Saved!',
-                            text: 'Your Past History template was saved successfully.',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#pasttemplateForm')[0].reset();
-                        $('#pastHistory').val('');
-                        $('#pasttemplateModal').modal('hide');
-                    } else {
-                        console.log("Failed to save template: " + (response.error || 'Unknown error'));
-                    }
-                },
-                error: function(err) {
-                    console.error(err);
-                }
-            });
-        }
+            },
+            error: function(xhr) {
+                Swal.fire('Error', 'Server request failed', 'error');
+                console.error("Save error:", xhr.responseText);
+            }
+        });
     });
 
-    $(document).on('click', '.pasthistory', function(){
+    // Load Templates
+    $(document).on('click', '.pasthistory', function() {
+        const orgId = $('#organizations').val();
+        
         $.ajax({
             url: 'ajax/Wprescripation/getpastTemplates.php',
             type: 'GET',
+            data: { org_id: orgId },
             dataType: 'json',
-            success: function(templates) {
+            success: function(response) {
                 const $dropdown = $('#PasttemplateDropdown');
                 $dropdown.empty();
 
-                if (templates.length === 0) {
-                    $dropdown.append('<li class="text-muted px-2">No templates saved.</li>');
-                    return;
+                if (response.success && response.templates.length > 0) {
+                    response.templates.forEach(template => {
+                        $dropdown.append(`
+                            <div class="pasttemplate-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start"
+                                 data-content="${encodeURIComponent(template.template_data)}">
+                                <div>
+                                    <strong>${template.template_name}</strong>
+                                    <p class="mb-0 small text-muted">${template.template_data}</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center ms-2">
+                                    <i class="fas fa-edit mb-2 text-primary edit-template" 
+                                       onclick="getpasttemplatedata('${template.ph_id}')"></i>
+                                    <i class="fas fa-trash-alt text-danger pastdelete-template" 
+                                       data-id="${template.ph_id}"></i>
+                                </div>
+                            </div>
+                        `);
+                    });
+                } else {
+                    $dropdown.html('<div class="text-muted p-2">No templates saved for this organization.</div>');
                 }
-
-                let optionsHtml = '';
-
-                templates.forEach(template => {
-                    optionsHtml += `
-                        <div class="pasttemplate-option mb-2 p-2 border rounded d-flex justify-content-between align-items-start" style="cursor:pointer;" data-content="${encodeURIComponent(template.template_data)}">
-                            <div>
-                                <strong>${template.template_name}</strong>
-                                <p class="mb-0">${template.template_data}</p>
-                            </div>
-                            <div class="d-flex flex-column align-items-center ms-2">
-                                <i class="fas fa-edit edit-template mb-2" style="cursor:pointer;" title="Edit Template" onclick="getpasttemplatedata('${template.ph_id}');"></i>
-                                <i class="fas fa-trash-alt text-danger pastdelete-template" data-id="${template.ph_id}" style="cursor:pointer;" title="Delete Template"></i>
-                            </div>
-                        </div>
-                    `;
-                });
-                $dropdown.html(optionsHtml);
             },
-            error: function(err) {
-                console.error('Failed to load templates:', err);
+            error: function(xhr) {
+                $('#PasttemplateDropdown').html(
+                    `<div class="text-danger p-2">Failed to load templates. ${xhr.responseJSON?.error || ''}</div>`
+                );
             }
         });
     });
 
+    // Template Selection
     $(document).on('click', '.pasttemplate-option', function(e) {
-        if ($(e.target).hasClass('pastdelete-template')) return;
+        if ($(e.target).closest('.edit-template, .pastdelete-template').length) return;
 
         const templateText = decodeURIComponent($(this).data('content')).trim();
         const $textarea = $('#pastHistory');
-        const existingText = $textarea.val().trim();
+        const currentText = $textarea.val().trim();
 
-        // Check if templateText is already present
-        if (!existingText.includes(templateText)) {
-            const newText = existingText ? `${existingText}\n${templateText}` : templateText;
-            $textarea.val(newText);
+        if (!currentText.includes(templateText)) {
+            $textarea.val(currentText ? `${currentText}\n${templateText}` : templateText);
+            $(this).addClass('bg-light opacity-75');
         }
     });
 
-    $(document).on('click', '.pastdelete-template', function(e) {
-        e.stopPropagation(); // Prevent textarea update
+        // Delete Template
+        $(document).on('click', '.pastdelete-template', function(e) {
+            e.stopPropagation();
+            const templateId = $(this).data('id');
+            const $templateDiv = $(this).closest('.pasttemplate-option');
 
-        const templateId = $(this).data('id');
-        const $templateDiv = $(this).closest('.template-option');
-
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to delete this template?",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: 'ajax/Wprescripation/deletepastTemplate.php', 
-                    type: 'POST',
-                    data: { id: templateId },
-                    success: function(response) {
-                        Swal.fire('Deleted!', 'Template has been deleted.', 'success');
-                        $templateDiv.remove(); 
-                    },
-                    error: function() {
-                        Swal.fire('Error', 'Failed to delete template.', 'error');
-                    }
-                });
-            }
+            Swal.fire({
+                title: 'Confirm Deletion',
+                text: "This template will be permanently deleted",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Delete'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: 'ajax/Wprescripation/deletepastTemplate.php',
+                        type: 'POST',
+                        data: { 
+                            id: templateId,
+                            org_id: $('#organizations').val()
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $templateDiv.remove();
+                                Swal.fire('Deleted!', '', 'success');
+                            } else {
+                                Swal.fire('Error', response.error || 'Deletion failed', 'error');
+                            }
+                        },
+                        error: function() {
+                            Swal.fire('Error', 'Request failed', 'error');
+                        }
+                    });
+                }
+            });
         });
     });
+
+    // Get Template Data for Editing
+    function getpasttemplatedata(id) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getpastTemplatesbyID.php',
+            type: 'POST',
+            data: { 
+                id: id,
+                org_id: $('#organizations').val()
+            },
+            success: function(response) {
+                if (response.success) {
+                    $('#pasttemplateName').val(response.template_name);
+                    $('#readonlyPast').val(response.template_data);
+                    $('#pasttemplateModalLabel').text('Edit Template');
+                    $('#pasttemplateId').val(id);
+                    $('#pasttemplateModal').modal('show');
+                } else {
+                    Swal.fire('Error', response.error || 'Template not found', 'error');
+                }
+            },
+            error: function() {
+                Swal.fire('Error', 'Request failed', 'error');
+            }
+        });
+    }
 
     //investigation
 

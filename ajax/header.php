@@ -59,9 +59,10 @@
     <link rel="stylesheet" href="assets/bundles/izitoast/css/iziToast.min.css">
     <link rel="stylesheet" href="assets/bundles/bootstrap-colorpicker/dist/css/bootstrap-colorpicker.min.css">
     <link rel='shortcut icon' type='image/x-icon' href="assets/img/health.png" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-
+   <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
 
 </head>
@@ -86,108 +87,120 @@
     table tbody td, table td{
         font-weight: 600 !important;
     }
-    .touch-menu-wrapper {
+    
+    /* wrapper around toggle + panel */
+    .quick-wrap {
         position: fixed;
-        top: 16vh;
-        right: 30px;
-        z-index: 9999;
+        top: 100px;
+        right: 0;
+        z-index: 1001;
     }
 
-    .touch-toggle {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background-color: #4F5ECE;
-        color: #fff;
-        font-size: 24px;
-        text-align: center;
-        line-height: 50px;
+    /* Toggle button as FontAwesome bars */
+    .toggle-btn {
+        width: 30px;
+        height: 30px;
+        background: #4F5ECE;
+        border-radius: 4px 0 0 4px;
         cursor: pointer;
-        box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        transition: transform 0.2s ease;
-    }
-
-    .touch-toggle:hover {
-        transform: scale(1.05);
-    }
-
-    .touch-options {
-        position: absolute;
-        top: 50px;
-        right: 4px;
         display: flex;
-        flex-direction: column-reverse;
-        opacity: 0;
-        transform: translateY(-10px);
-        pointer-events: none;
-        transition: all 0.3s ease;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        transition: opacity 0.3s ease;
     }
 
-    .touch-menu-wrapper:hover .touch-options {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-    }
-
-    .touch-option {
-        margin-top: 6px;
-        background-color: #fff;
-        border-radius: 50%;
-        padding: 12px;
-        box-shadow: 0 0 6px rgba(0,0,0,0.15);
-        text-align: center;
-        color:  #4F5ECE;
-        position: relative;
-        transition: none; /* Remove any hover transitions */
-    }
-
-    .touch-option:hover {
-        /* No color change on hover */
-        transform: none;
-    }
-
-    .touch-option:hover::after {
-        content: attr(data-label);
+    /* Quick-access panel */
+    .quick-access {
         position: absolute;
-        right: 120%;
+        top: 0px;              
+        right: -200px;           
+        width: 200px;
+        height: 210px;
         background: #fff;
-        color: black;
-        padding: 4px 10px;
-        border-radius: 4px;
-        white-space: nowrap;
-        font-size: 12px;
-        font-weight: bold; /* Add this line to make text bold */
+        box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+        transition: right 0.3s ease;
+        border-radius: 6px 0 0 6px;
+        padding: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 8px;
+        box-sizing: border-box;
     }
 
-</style>
-<div class="touch-menu-wrapper">
-    <div class="touch-toggle"><b><i class="fas fa-bars"></i></b></div>
-    <div class="touch-options">
-        <a href="report.php" class="touch-option" data-label="Reports">
-            <i class="fa-solid fa-square-poll-vertical"></i>
-        </a>
-        <a href="AllPatients.php" class="touch-option" data-label="Patients">
-            <i class="bi bi-people-fill"></i>
-        </a>
-        <a href="prescription.php" class="touch-option" data-label="Prescription">
-            <i class="bi bi-capsule"></i>
-        </a>
-        <a href="AppointmentOnline.php" class="touch-option" data-label="Appointments">
-            <i class="bi bi-person-vcard-fill"></i>
-        </a>
-        <a href="dashboard.php" class="touch-option" data-label="Dashboard">
-        <i class="bi bi-house-fill"></i>
-        </a>
+     
+
+    .quick-wrap.active .quick-access {
+        right: 0;
+    }
+
+    .quick-wrap .toggle-btn {
+        transition: opacity 0.3s ease;
+    }
+
+    .quick-wrap.active .toggle-btn {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+
+    /* Menu items */
+    .menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: contents;
+    }
+    .menu li {
+        text-align: center;
+    }
+    .menu a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #333;
+        font-size: 13px;
+    }
+    .menu a i {
+        font-size: 24px;
+        margin-bottom: 4px;
+        /* Default color; override via inline or class */
+        color: #4F5ECE;
+    }
+    /* Make the 5th item span both columns and center */
+    .menu li:last-child {
+        grid-column: 1 / span 2;
+    }
+    </style>
+
+    <div class="quick-wrap" id="quickWrap">
+        <div class="toggle-btn" id="toggleQuickAccess" aria-label="Open quick access">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="quick-access">
+            <ul class="menu">
+                <li><a href="dashboard.php"><i class="bi bi-house-fill" style="color:#3498db;"></i><span>Dashboard</span></a></li>
+                <li><a href="AppointmentOnline.php"><i class="bi bi-person-vcard-fill" style="color:#8e44ad;"></i><span>Appointments</span></a></li>
+                <li><a href="prescription.php"><i class="bi bi-capsule" style="color:#f1c40f;"></i><span>Prescription</span></a></li>
+                <li><a href="AllPatients.php"><i class="bi bi-people-fill" style="color:#27ae60;"></i><span>Patients</span></a></li>
+                <li><a href="TestReport.php"><i class="fas fa-chart-bar" style="color:#e74c3c;"></i><span>Reports</span></a></li>
+            </ul>
+        </div>
     </div>
 
-</div>
+
+
+
+
 
 
 <body>
 
-
     <div id="app">
-        <div class="main-wrapper main-wrapper-1">
+            <div class="main-wrapper main-wrapper-1">
             <div class="navbar-bg"></div>
             <nav class="navbar navbar-expand-lg main-navbar sticky">
                 <div class="form-inline me-auto">
@@ -390,5 +403,18 @@ function iconimage(){
     }
 
 }
+    const toggleBtn = document.getElementById('toggleQuickAccess');
+    const quickWrap = document.getElementById('quickWrap');
+
+    toggleBtn.addEventListener('click', function (event) {
+        event.stopPropagation(); 
+        quickWrap.classList.toggle('active');
+    });
+    quickWrap.addEventListener('click', function (event) {
+        event.stopPropagation();
+    });
+    document.addEventListener('click', function () {
+        quickWrap.classList.remove('active');
+    });
 
 </script>

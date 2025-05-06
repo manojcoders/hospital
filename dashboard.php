@@ -251,7 +251,7 @@ $PreviousMonthArray = explode('-', $previousDate);
           </div>
 
           <div class="row">
-            <div class="col-12 col-sm-12 col-md-12 col-lg-8 col-xl-6">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
               <div class="card">
                 <div class="card-header">
                   <h4>Appointments</h4>
@@ -280,7 +280,7 @@ $PreviousMonthArray = explode('-', $previousDate);
                 </div>
               </div>
             </div>
-            <div class="col-12 col-sm-12 col-md-12 col-lg-8 col-xl-6">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
               <div class="card">
                 <div class="card-header">
                   <h4>Doctors</h4>
@@ -313,7 +313,7 @@ $PreviousMonthArray = explode('-', $previousDate);
             </div>
           </div>
           <div class="row">
-          <div class="col-12 col-sm-12 col-md-12 col-lg-8 col-xl-6">
+          <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
               <div class="card">
                 <div class="card-header ">
                   <h4>Test Groups</h4>
