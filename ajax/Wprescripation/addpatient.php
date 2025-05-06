@@ -142,7 +142,8 @@ $updateQuery = "
         respiration_rate = '$respiration_rate',
         spO2 = '$spO2',
         patient_overview = '$patient_overview',
-        appointment_status = '1'
+        appointment_status = '1',
+        visitor_status = '0'
     WHERE appoint_id = (
         SELECT appoint_id FROM (
             SELECT appoint_id FROM appointment_online

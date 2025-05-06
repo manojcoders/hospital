@@ -163,7 +163,7 @@
 <div class="touch-menu-wrapper">
     <div class="touch-toggle"><b><i class="fas fa-bars"></i></b></div>
     <div class="touch-options">
-        <a href="TestReport.php" class="touch-option" data-label="Reports">
+        <a href="report.php" class="touch-option" data-label="Reports">
             <i class="fa-solid fa-square-poll-vertical"></i>
         </a>
         <a href="AllPatients.php" class="touch-option" data-label="Patients">
