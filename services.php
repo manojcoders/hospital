@@ -184,6 +184,10 @@ require_once("ajax/header.php");
         });
     });
 
+    $("#service_price_initial, #services_gst").on("input", function () {
+        this.value = this.value.replace(/[^0-9.]/g, '');
+    });
+
     $(function () {
     $("#service_name").on("paste", function (e) {
         var pastedData = e.originalEvent.clipboardData.getData("text/plain");

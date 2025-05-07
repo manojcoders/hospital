@@ -19,7 +19,7 @@ $msg = 0;
 
 $variables = [
     'prescription_id', 'organizations', 'patientIdName', 'mobile_number', 'patientId',
-    'appoint_register_id', 'age', 'Gender', 'reviewInput', 'reviewSelect', 'reviewCalculatedDate',
+    'appoint_register_id', 'age', 'Gender', 'personal_note', 'reviewInput', 'reviewSelect', 'reviewCalculatedDate',
     'finalDiagnosis', 'chiefComplaint', 'pastHistory', 'bpSit_systolic', 'bpSit_diastolic',
     'bpStand_systolic', 'bpStand_diastolic', 'weight', 'height', 'bmi', 'grbs', 'heart_rate',
     'temperature', 'respiration_rate', 'spO2', 'patient_overview'
@@ -177,6 +177,7 @@ if (!empty($prescription_id)) {
         finalDiagnosis = '$finalDiagnosis',
         chiefcomplaint = '$chiefComplaint',
         pasthistory = '$pastHistory',
+        personal_note = '$personal_note',
         reviewafter = '$reviewafter',
         reviewafterdate = '$reviewCalculatedDate',
         status = '1',
@@ -192,12 +193,12 @@ if (!empty($prescription_id)) {
     $insert_query = "INSERT INTO prescripition (
         patient_name, appoint_register_id, patient_uid, age, gender, rx_id,
         test_group_id, test_id, medicine_id, prescriptiondate, patient_vitals,
-        finalDiagnosis, chiefcomplaint, pasthistory, reviewafter, reviewafterdate,
+        finalDiagnosis, chiefcomplaint, pasthistory, personal_note, reviewafter, reviewafterdate,
         status, create_date_time, create_by, modify_by, org_id
     ) VALUES (
         '$patientIdName', '$appoint_register_id', '$patientId', '$age', '$Gender', '',
         '', '$investigation_json', '$medicine_json', NOW(), '$appoint_register_id',
-        '$finalDiagnosis', '$chiefComplaint', '$pastHistory', '$reviewafter', '$reviewCalculatedDate',
+        '$finalDiagnosis', '$chiefComplaint', '$pastHistory', '$personal_note', '$reviewafter', '$reviewCalculatedDate',
         '1', NOW(), '$SessionUserId', '$SessionUserId', '$org_id'
     )";
     mysqli_query($conn, $insert_query) or die(mysqli_error($conn));

@@ -73,14 +73,11 @@ require_once("ajax/header.php");
             <li class="breadcrumb-item">Add/Modify Prescription</li>
         </ul>
 
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <a href="prescription.php" class="btn btn-primary me-md-2" type="button">New</a>
-        </div>
-
         <div class="col-12 col-md-12 col-lg-12 mt-2">
             <div class="card">
-                <div class="card-header">
-                    <h4>Prescription</h4>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Prescription</h4>
+                    <a href="prescription.php" class="btn btn-primary me-md-2" type="button" style="border-radius:5px !important;">New</a>
                 </div>
                 
                 <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="">
@@ -126,7 +123,12 @@ require_once("ajax/header.php");
                            <input type="hidden" name="SessionUserId" id="SessionUserId" value="<?= $SessionUserId ?>" />
                            <input type="hidden" name="SessionRoleId" id="SessionRoleId" value="<?= $SessionRoleId ?>" />
                             <div class="row">
-                                <div class="row mb-lg-5 mb-sm-3">
+                            <div style="background-color:#7ec5e5; padding:10px !important;font-size:12px;" class="alert  alert-dismissible fade show" role="alert">
+                                <strong style="font-size:15px">NOTE:</strong> This page provides access to prescription information for patients who have previously visited. You can review their medical history and issue a revised prescription based on their current condition.
+                                <button style="background-color:#7ec5e5; padding:5px !important;" type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+
+                                <div class="row mb-lg-5 mb-sm-5">
                                     <div class="form-group col-lg-4 col-sm-12">
                                         <label for="patientId"> Name <span id="patient" class="text-danger">*</span> </label>
                                         <select class="form-control patientIdName" name="patientIdName" id="patientIdName" onchange="GetNumberANDIdByName();">

@@ -208,7 +208,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                                 <i class="bi bi-person-fill"></i>
                                                             </span>
                                                         </div>
-                                                        <input type="text" list="patient_nameDatalist" id="patient_name" name="patient_name" class="form-control">
+                                                        <input type="text" list="patient_nameDatalist" id="patient_name" name="patient_name" class="form-control" required>
                                                         <datalist id="patient_nameDatalist"></datalist>
                                                     </div>
                                             </div>
@@ -218,7 +218,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 <span class="input-group-text">
                                                     <i class="bi bi-telephone-fill"></i>
                                                 </span>
-                                                <input type="text" list="patient_mobileDatalist" id="patient_mobile" name="patient_mobile" class="form-control">
+                                                <input type="text" list="patient_mobileDatalist" id="patient_mobile" name="patient_mobile" class="form-control" required>
                                                 <datalist id="patient_mobileDatalist"></datalist>
                                             </div>
                                         </div>                                       
@@ -231,7 +231,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                         <i class="fa-solid fa-arrow-up-9-1"></i>
                                                     </div>
                                                 </div>
-                                                <input class="form-control" name="age" id="age" value=""/>
+                                                <input class="form-control" name="age" id="age" value="" required/>
                                             </div>
                                         </div>
 
@@ -239,7 +239,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <label for="patient_gender">Gender <span class="text-danger">*</span></label>
                                             <div class="selectgroup w-100 d-flex">
                                                 <label>
-                                                    <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  />
+                                                    <input type="radio" name="gender" id="male" value="Male" class="selectgroup-input-radio"  required/>
                                                     <span class="selectgroup-button d-flex align-items-center justify-content-center py-1">
                                                        <b> <i class="bi bi-gender-male"></i>&nbsp;Male</b>
                                                     </span>
@@ -406,7 +406,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 <i class="fa fa-stethoscope"></i>
                                                 </div>
                                             </div>
-                                            <select class="form-control form-select" name="doctor_name" id="doctor_name" onchange="GetDoctorTime();GetDoctorFee();" onclick="checkDoctorTime();">
+                                            <select class="form-control form-select" name="doctor_name" id="doctor_name" onchange="GetDoctorTime();GetDoctorFee();" onclick="checkDoctorTime();" disabled>
                                             </select>
                                         </div>
                                     </div>
@@ -455,7 +455,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                 </div>
 
                                 <div class="card-footer text-center">
-                                    <button class="btn btn-primary" type="button" name="saveData" id="saveData" value="" data-bs-toggle='modal' data-bs-target='#basicModal' onclick='myConformation();One()'> Book Appointment</button>
+                                    <button class="btn btn-primary" type="button" name="saveData" id="saveData" value="" data-bs-toggle='modal' data-bs-target='#basicModal' onclick='myConformation();One()' disabled> Book Appointment</button>
                                 </div>
                             </form>  
                         </div>
@@ -1202,6 +1202,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     $("#validto").val(res.valid_to);
                     $("#appstatus").val(res.appointment_status);
                     $("#doc").val(res.doctor_name);
+                    checkFields();
                 } else {                    
                     getPatientUniqueID();
                     getPatientIDUsingDate();
@@ -1279,6 +1280,7 @@ $SessionOrgId = $_SESSION['org_id'];
         var element = document.getElementById('myDIV' + count);
         toggleBackgroundColor(element);
         handleDivClick(element);
+        checkBookFields();
     }
 
 
@@ -2030,11 +2032,20 @@ $SessionOrgId = $_SESSION['org_id'];
             $("#patient_overview").val(patient_overview);
             $("#respiration_rate").val(respiration_rate);
 
-            setTimeout(function() {
+            setTimeout(function () {
                 $("#doctor_name").val(doctor_name);
+                $("#doctor_name").prop("disabled", false);
+                
                 GetDoctorTime();
+
+                //console.log(doctor_fee);
                 $("#amount").val(amount);
                 $("#doctor_fee").val(doctor_fee);
+
+                $("#saveData").prop("disabled", false);
+
+                if (typeof checkFields === 'function') checkFields();
+                if (typeof checkBookFields === 'function') checkBookFields();
             }, 500);
 
             $("#saveData").html("Update");
@@ -3636,5 +3647,43 @@ function EGetOrgByDoctor(){
         }
     });
 }
+
+    const patientName   = document.getElementById('patient_name');
+    const patientMobile = document.getElementById('patient_mobile');
+    const ageInput      = document.getElementById('age');
+    const genderRadios  = document.querySelectorAll('input[name="gender"]');
+    const doctorSelect  = document.getElementById('doctor_name');
+    const startTimeInput = document.getElementById('start_time');
+    const endTimeInput   = document.getElementById('end_time');
+    const saveButton     = document.getElementById('saveData');
+
+    function checkFields() {
+        const nameFilled    = patientName.value.trim()   !== '';
+        const mobileFilled  = patientMobile.value.trim() !== '';
+        const ageFilled     = ageInput.value.trim()      !== '';
+        const genderChecked = !!document.querySelector('input[name="gender"]:checked');
+
+        doctorSelect.disabled = !(nameFilled && mobileFilled && ageFilled && genderChecked);
+
+        checkBookFields();
+    }
+
+    function checkBookFields() {
+    const doctorChosen = doctorSelect.value.trim() !== '';
+    const startFilled  = startTimeInput.value.trim() !== '';
+    const endFilled    = endTimeInput.value.trim() !== '';
+
+    saveButton.disabled = !(doctorChosen && startFilled && endFilled);
+    }
+
+
+    patientName.addEventListener('input',   checkFields);
+    patientMobile.addEventListener('input', checkFields);
+    ageInput.addEventListener('input',      checkFields);
+    genderRadios.forEach(r => r.addEventListener('change', checkFields));
+
+    doctorSelect.addEventListener('change',   checkBookFields);
+    startTimeInput.addEventListener('change', checkBookFields);
+    endTimeInput.addEventListener('change',   checkBookFields);
 
 </script>

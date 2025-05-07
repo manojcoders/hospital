@@ -91,14 +91,11 @@ require_once("ajax/header.php");
             <li class="breadcrumb-item">Add/Modify Prescription</li>
         </ul>
 
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <a href="prescriptionold.php" class="btn btn-primary me-md-2" type="button">Old</a>
-        </div>
-
         <div class="col-12 col-md-12 col-lg-12 mt-2">
             <div class="card">
-                <div class="card-header">
-                    <h4>Prescription</h4>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Prescription</h4>
+                    <a href="prescriptionold.php" class="btn btn-primary fw-bold" type="button" style="border-radius: 5%; width: 60px; height: 30px; text: center;">Old</a>
                 </div>
                 
                 <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="">
@@ -229,7 +226,7 @@ require_once("ajax/header.php");
 
                                     <div class="form-group col-lg-4 col-sm-12" >
                                         <label for="patientId"> Id <span id="patient" class="text-danger">*</span> </label>
-                                        <select class="form-control form-select patientId" name="patientId" id="patientId" onchange="GetNameByAgeGender()">
+                                        <select class="form-control form-select patientId" name="patientId" id="patientId" onchange="GetNameByAgeGender();GetPreviousPrescriptionData();">
                                             <option value="">Select Id</option>
                                             <?php
                                             if ($SessionUserId == "1" && $SessionRoleId == "1") {
@@ -737,6 +734,11 @@ require_once("ajax/header.php");
                         </div>
 
                         <hr class="mt-5">
+
+                        <div class="form-group col-lg-11 col-sm-12">
+                            <label for="personal_notes">Personal Note</label>
+                            <textarea class="form-control" name="personal_note" id="personal_note"></textarea>
+                        </div>
 
                     </div>
 
@@ -1714,6 +1716,7 @@ require_once("ajax/header.php");
                     $('#pastHistory').val(prescription.pasthistory);
                     $('#finalDiagnosis').val(prescription.finalDiagnosis);
                     $('#reviewCalculatedDate').val(prescription.reviewafterdate);
+                    $('#personal_note').val(prescription.personal_note);
 
 
                     let medicineEditList = [];
@@ -2209,6 +2212,7 @@ require_once("ajax/header.php");
         var appoint_register_id = $("#appoint_register_id").val();
         var age = $("#age").val();
         var Gender = $("input[name='gender']:checked").val();
+        var personal_note = $("#personal_note").val();
 
         var bpSit_systolic = $("#existing_bpSit_systolic").val();
         var bpSit_diastolic = $("#existing_bpSit_diastolic").val();
@@ -2400,6 +2404,7 @@ require_once("ajax/header.php");
             finalDiagnosis,
             chiefComplaint,
             pastHistory,
+            personal_note,
             medicine: subitem,
             investigation: investigationItems,
             totalDoctorPrice,
@@ -2480,6 +2485,7 @@ require_once("ajax/header.php");
                     finalDiagnosis,
                     chiefcomplaint,
                     pasthistory,
+                    personal_note,
                     reviewafter,
                     reviewafterdate
                 ) {
@@ -2548,10 +2554,12 @@ require_once("ajax/header.php");
 
         $('#organizations').val(data.organizations);
         $('#prescriptiondate').val(data.prescriptiondate);
+        $('#personal_note').val(data.personal_note);
         $('#reviewafter').val(data.reviewafter);
         $('#reviewCalculatedDate').val(data.reviewafterdate);
         $('#patient_vitals').val(data.patient_vitals);
         $('#chiefComplaint').val(data.chiefcomplaint);
+        
         $('#pastHistory').val(data.pasthistory);
         $('#finalDiagnosis').val(data.finalDiagnosis);
         $('#patient_overview').val(data.patient_overview);
@@ -2999,6 +3007,281 @@ function GetNameByAgeGender() {
         }
     });
 }
+function GetPreviousPrescriptionData() {
+    let selectElement = document.getElementById("patientId");
+    let patientId = selectElement.value;
+    // alert(patientId);  
+    if (!patientId) {
+        console.error("Patient ID not found.");
+        return;
+    }
+
+    var organizations = $("#organizations").val();
+
+    $.ajax({
+        url: 'ajax/Wprescripation/GetPreviousPrescriptionData.php',
+        type: 'POST',
+        data: { patient_id: patientId, organizations: organizations },
+        dataType: 'json',
+        success: function(data) {
+            // console.log("Appointment Data:", data);
+            // console.log("Prescription Data:", data);
+            if (data && data.prescription) {
+                const prescription = data.prescription;
+                const prescriptionDate = prescription.prescriptiondate;
+                const today = new Date().toISOString().split('T')[0];
+
+                if (prescriptionDate !== today) {
+                    const vitals = data.appointment;
+                    
+                    $("#existing_bpSit_systolic").val(vitals.bpSit_systolic);
+                    $("#existing_bpSit_diastolic").val(vitals.bpSit_diastolic);
+                    $("#existing_bpStand_systolic").val(vitals.bpStand_systolic);
+                    $("#existing_bpStand_diastolic").val(vitals.bpStand_diastolic);
+                    $("#existing_weight").val(vitals.weight);
+                    $("#existing_height").val(vitals.height);
+                    $("#existing_bmi").val(vitals.bmi);
+                    $("#existing_grbs").val(vitals.grbs);
+                    $("#existing_heart_rate").val(vitals.heart_rate);
+                    $("#existing_temperature").val(vitals.temperature);
+                    $("#existing_respiration_rate").val(vitals.respiration_rate);
+                    $("#existing_spO2").val(vitals.spO2);
+                    $("#existing_patient_overview").val(vitals.patient_overview);
+                    
+                    if (($('#SessionUserId').val() == '1') && ($('#SessionRoleId').val() == '1')) {
+                        $('#organizations').val(vitals.org_id);
+                    }
+
+                    $("#age").val(vitals.age);
+
+                    if (vitals.gender === 'Male') {
+                        $('#male').prop('checked', true);
+                    } else if (vitals.gender === 'Female') {
+                        $('#female').prop('checked', true);
+                    } else {
+                        $('#others').prop('checked', true);
+                    }
+
+                    $('#reviewInput').val('');
+                    $('#reviewSelect').val('');
+                    $('#chiefComplaint').val('');
+                    $('#pastHistory').val('');
+                    $('#finalDiagnosis').val('');
+                    $('#reviewCalculatedDate').val('');
+                    $('#prescription_id').val('');
+
+                    medicineArray = [];
+                    $('#medicineTableWrapper').empty();
+                    tableCreated = false;
+
+                    investigationArray = [];
+                    $('#investigationTableWrapper').empty();
+                    investigationTableCreated = false;
+
+                    const reviewAfter = prescription.reviewafter;
+                    const [reviewValue, reviewUnit] = reviewAfter.split(" ");
+                    $('#reviewInput').val(reviewValue);
+                    $('#reviewSelect').val(reviewUnit);
+                    $('#chiefComplaint').val(prescription.chiefcomplaint);
+                    $('#pastHistory').val(prescription.pasthistory);
+                    $('#finalDiagnosis').val(prescription.finalDiagnosis);
+                    $('#reviewCalculatedDate').val(prescription.reviewafterdate);
+
+                    // Medicines
+                    let medicineEditList = [];
+                    try {
+                        medicineEditList = typeof prescription.medicine_id === 'string' ? JSON.parse(prescription.medicine_id) : prescription.medicine_id;
+                    } catch (e) {
+                        console.error("Failed to parse medicines JSON:", e);
+                        medicineEditList = [];
+                    }
+
+                    medicineArray = [];
+
+                    if (!tableCreated) {
+                        let table = $('<table id="medicineTable"></table>').css({
+                            'font-size': '12px',
+                            'width': '100%',
+                            'border-collapse': 'collapse',
+                            'border': '1px solid #ccc',
+                            'margin-top': '10px'
+                        });
+
+                        let thead = $('<thead></thead>').append(
+                            $('<tr></tr>').append(
+                                $('<th>S.No</th>'),
+                                $('<th>Medicine</th>'),
+                                $('<th>Type</th>'),
+                                $('<th>Unit</th>'),
+                                $('<th>Dosage</th>'),
+                                $('<th>In-take</th>'),
+                                $('<th>Time</th>'),
+                                $('<th>Duration</th>'),
+                                $('<th>Note</th>'),
+                                $('<th>Action</th>')
+                            )
+                        );
+
+                        thead.find('th').css({
+                            'padding': '8px',
+                            'border': '1px solid #ddd',
+                            'background': 'lightblue',
+                            'text-align': 'center',
+                            'font-weight': 'bold'
+                        });
+
+                        let tbody = $('<tbody></tbody>').css({
+                            'padding': '2px',
+                            'margin': '0',
+                        });
+
+                        table.append(thead).append(tbody);
+                        $('#medicineTableWrapper').append(table);
+                        tableCreated = true;
+                    } else {
+                        $('#medicineTable tbody').empty();
+                    }
+
+                    medicineEditList.forEach((med, index) => {
+                        const medData = {
+                            drugName: med.medicine_name,
+                            typeText: med.type_text,
+                            unitText: med.unit_text,
+                            dosageId: med.dosage_id,
+                            whenId: med.when_id,
+                            timeId: med.time_id,
+                            duration_value: med.duration_value,
+                            duration: med.duration,
+                            notes: med.notes,
+                            dosageText: med.dosageText,
+                            whenText: med.whenText,
+                            timeText: med.timeText
+                        };
+
+                        const medDisplay = {
+                            drugName: med.medicine_name,
+                            typeText: med.type_text,
+                            unitText: med.unit_text,
+                            dosageText: med.dosageText,
+                            whenText: med.whenText,
+                            timeText: med.timeText,
+                            duration: med.duration,
+                            duration_value: med.duration_value,
+                            shortNotes: med.notes.length > 10 ? med.notes.substring(0, 10) + "..." : med.notes
+                        };
+
+                        medicineArray.push(medData);
+                        appendRowToTable(medDisplay, index);
+                    });
+
+                    // Investigations
+                    let testList = [];
+                    try {
+                        testList = typeof prescription.test_id === 'string' ? JSON.parse(prescription.test_id) : prescription.test_id;
+                    } catch (e) {
+                        console.error("Failed to parse tests JSON:", e);
+                        testList = [];
+                    }
+
+                    investigationArray = [];
+
+                    if (!investigationTableCreated) {
+                        let table = $('<table id="investigationTable"></table>').css({
+                            'font-size': '12px',
+                            'width': '100%',
+                            'border-collapse': 'collapse',
+                            'border': '1px solid #ccc',
+                            'margin-top': '10px'
+                        });
+
+                        let thead = $('<thead></thead>').append(
+                            $('<tr></tr>').append(
+                                $('<th>S.No</th>'),
+                                $('<th>Investigation</th>'),
+                                $('<th>Instruction</th>'),
+                                $('<th>Price</th>'),
+                                $('<th>Action</th>')
+                            )
+                        );
+
+                        thead.find('th').css({
+                            'padding': '8px',
+                            'border': '1px solid #ddd',
+                            'background': 'lightblue',
+                            'text-align': 'center',
+                            'font-weight': 'bold'
+                        });
+
+                        let tbody = $('<tbody></tbody>').css({ 'padding': '2px', 'margin': '0' });
+
+                        table.append(thead).append(tbody);
+                        $('#investigationTableWrapper').append(table);
+                        investigationTableCreated = true;
+                    } else {
+                        $('#investigationTable tbody').empty();
+                    }
+
+                    testList.forEach((test, index) => {
+                        const testData = {
+                            investigation: test.test_name,
+                            instruction: test.instruction,
+                            price: test.doctor_price,
+                            test_group_id: test.test_group_id,
+                            test_group_name: test.test_group_name,
+                            test_group_price: test.test_group_price
+                        };
+
+                        investigationArray.push(testData);
+                        appendInvestigationRow(testData, index);
+                    });
+
+
+                } else {
+                    $('#appoint_register_id').trigger('change');
+
+
+                }
+
+            } else {
+                const vitals = data.appointment;
+                    
+                    $("#existing_bpSit_systolic").val(vitals.bpSit_systolic);
+                    $("#existing_bpSit_diastolic").val(vitals.bpSit_diastolic);
+                    $("#existing_bpStand_systolic").val(vitals.bpStand_systolic);
+                    $("#existing_bpStand_diastolic").val(vitals.bpStand_diastolic);
+                    $("#existing_weight").val(vitals.weight);
+                    $("#existing_height").val(vitals.height);
+                    $("#existing_bmi").val(vitals.bmi);
+                    $("#existing_grbs").val(vitals.grbs);
+                    $("#existing_heart_rate").val(vitals.heart_rate);
+                    $("#existing_temperature").val(vitals.temperature);
+                    $("#existing_respiration_rate").val(vitals.respiration_rate);
+                    $("#existing_spO2").val(vitals.spO2);
+                    $("#existing_patient_overview").val(vitals.patient_overview);
+                    
+                    if (($('#SessionUserId').val() == '1') && ($('#SessionRoleId').val() == '1')) {
+                        $('#organizations').val(vitals.org_id);
+                    }
+
+                    $("#age").val(vitals.age);
+
+                    if (vitals.gender === 'Male') {
+                        $('#male').prop('checked', true);
+                    } else if (vitals.gender === 'Female') {
+                        $('#female').prop('checked', true);
+                    } else {
+                        $('#others').prop('checked', true);
+                    }
+                console.log("No prescription received");
+            }
+
+        },
+        error: function(err) {
+            console.error("AJAX error:", err);
+        }
+    });
+}
+
 
     // Org Id by Patient Names
     function OrgIdByPatientNames(){
@@ -3119,7 +3402,7 @@ function GetNameByAgeGender() {
                         text: val.appoint_register_id
                     }));
 
-                    getvitalid(val.appoint_register_id);
+                    // getvitalid(val.appoint_register_id);
                 });
 
                 // Select the first option by default
@@ -3178,14 +3461,14 @@ function GetNameByAgeGender() {
                         value: val.appoint_register_id,
                         text: val.appoint_register_id
                     }));
-                    getvitalid(val.appoint_register_id);
+                    // getvitalid(val.appoint_register_id);
                 });
 
                 // Select the first option by default
                 appointUnicodeSelect.prop('selectedIndex', 0);
                 PatientNumberSelect.prop('selectedIndex', 0);
                 AppointNumberSelect.prop('selectedIndex', 0);
-                AppointNumberSelect.trigger('change');
+                appointUnicodeSelect.trigger('change');
                 
             },
             error: function(xhr, status, error) {
@@ -3338,7 +3621,7 @@ function GetNameByAgeGender() {
                         `);
                     });
                 } else {
-                    $dropdown.html('<div class="text-muted p-2">No templates found.</div>');
+                    $dropdown.html('<div class="text-muted p-2">No templates saved for this organization.</div>');
                 }
             },
             error: function(xhr) {
@@ -3508,7 +3791,7 @@ function GetNameByAgeGender() {
                         `);
                     });
                 } else {
-                    $dropdown.html('<div class="text-muted p-2">No templates found.</div>');
+                    $dropdown.html('<div class="text-muted p-2">No templates saved for this organization.</div>');
                 }
             },
             error: function(xhr) {

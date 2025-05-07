@@ -171,7 +171,9 @@ require_once("ajax/header.php");
     });
 
     // get data Tests
-
+    $("#price, #test_gst").on("input", function () {
+        this.value = this.value.replace(/[^0-9.]/g, '');
+    });
 
 
     function GetTest() {
