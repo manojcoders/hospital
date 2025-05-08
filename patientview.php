@@ -2,9 +2,9 @@
 <?php
   require_once("config/config.php");
 
- $SessionUserId = $_SESSION['security_id'];
-  $SessionRoleId = $_SESSION['role_id'];
-  $SessionOrgId = $_SESSION['org_id'];
+//  $SessionUserId = $_SESSION['security_id'];
+//   $SessionRoleId = $_SESSION['role_id'];
+//   $SessionOrgId = $_SESSION['org_id'];
 
  
   
@@ -455,7 +455,7 @@ if (!empty($appdata->images)) {
           $uploadDir = __DIR__ . '/../../organisation_images/';
           $defaultLogo = '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 30px;" width="150" height="50">';
 
-          if ($SessionOrgId != "0") {
+          if ($encryptedOrgId != "0") {
               $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$orgId' AND status = '1'";
               $result = mysqli_query($conn, $getLogoQuery);
 

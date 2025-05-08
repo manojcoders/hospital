@@ -170,9 +170,9 @@
         color: #4F5ECE;
     }
     /* Make the 5th item span both columns and center */
-    .menu li:last-child {
+    /* .menu li:last-child {
         grid-column: 1 / span 2;
-    }
+    } */
     </style>
 
     <div class="quick-wrap" id="quickWrap">
@@ -183,6 +183,7 @@
         <div class="quick-access">
             <ul class="menu">
                 <li><a href="dashboard.php"><i class="bi bi-house-fill" style="color:#3498db;"></i><span>Dashboard</span></a></li>
+                <li><a href="doctorstimeslot.php"><i class="bi bi-clock-fill" style="color: #f39c12;"></i><span>Time Slots</span></a></li>
                 <li><a href="AppointmentOnline.php"><i class="bi bi-person-vcard-fill" style="color:#8e44ad;"></i><span>Appointments</span></a></li>
                 <li><a href="prescription.php"><i class="bi bi-capsule" style="color:#f1c40f;"></i><span>Prescription</span></a></li>
                 <li><a href="AllPatients.php"><i class="bi bi-people-fill" style="color:#27ae60;"></i><span>Patients</span></a></li>

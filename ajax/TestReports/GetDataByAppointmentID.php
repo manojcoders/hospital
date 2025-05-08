@@ -103,40 +103,55 @@ $SessionOrgId = $_SESSION['org_id'];
 <div class="pages">
 <div class="row border-bottom  border-primary">
     <div class="form-group col-lg-6 col-sm-12 border_name" style="padding:40px">
-        <?php
+    <?php
 
-                $id=$_POST['appoint_register_id'];
-                $id2=$_POST['patient_uid'];
-                $mobile_number=$_POST['mobile_number'];
-                $patient_name=$_POST['patient_name'];
-                $org_id=$_POST['org_id'];
-                if ($SessionUserId == "1") {
-                $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND  appoint_id='$id' AND org_id='$org_id'");
-                } else {
-                $getappoint = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_status='1' AND  appoint_id='$id' AND org_id='$org_id'");
+        $patient_name = $_POST['patient_name'];
+        $patient_number = $_POST['patient_number'];
+        $appoint_unicode = $_POST['appoint_unicode'];
+        $appoint_register_id = $_POST['appoint_register_id'];
+        $org_id = $_POST['org_id'];
+
+            if ($SessionUserId == "1") {
+                $query = "SELECT * FROM prescripition WHERE status='1' AND patient_name='$patient_name'AND appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'ORDER BY prescription_id DESC LIMIT 1";
+            } else {
+                $query = "SELECT * FROM prescripition WHERE status='1' AND appoint_register_id='$appoint_register_id'AND patient_uid='$appoint_unicode'AND org_id='$SessionOrgId'ORDER BY prescription_id DESC LIMIT 1";
+            }
+
+            $getPrescriptionData = mysqli_query($conn, $query) or die(mysqli_error($conn));
+            $resPrescriptionData = mysqli_fetch_object($getPrescriptionData);
+
+            if ($resPrescriptionData) {
+                if (!is_array($resPrescriptionData->test_id)) {
+                    $resPrescriptionData->test_id = json_decode($resPrescriptionData->test_id);
                 }
-            $resAppointmentData=mysqli_fetch_object($getappoint);
-            // echo $resAppointmentData;
-            $getPrescriptionData=mysqli_query($conn, "SELECT * FROM prescripition WHERE status='1' AND patient_uid='$resAppointmentData->appoint_unicode' AND org_id='$org_id' ORDER BY prescription_id DESC LIMIT 1") or die(mysqli_error($conn));
+                    $getAppointmentData = mysqli_query($conn, "SELECT * FROM appointment_online 
+                        WHERE appoint_unicode = '{$resPrescriptionData->patient_uid}' 
+                        AND appoint_register_id = '{$resPrescriptionData->appoint_register_id}' 
+                        AND org_id = '{$resPrescriptionData->org_id}'") or die(mysqli_error($conn));
+                    $resAppointmentData = mysqli_fetch_object($getAppointmentData);
 
-                $resPrescriptionData=mysqli_fetch_object($getPrescriptionData);
-             
-                // $getAppointmentData=mysqli_query($conn,"SELECT * FROM appointment_online WHERE appoint_unicode='$resPrescriptionData->patient_uid' AND appoint_register_id='$resPrescriptionData->appoint_register_id' AND org_id='$resPrescriptionData->org_id'") or die(mysqli_error($conn));
+                    $getDoctorTime = mysqli_query($conn, "SELECT * FROM doctors_time_slot 
+                        WHERE doctors_time_id = '{$resAppointmentData->doctor_name}' 
+                        AND org_id = '{$resAppointmentData->org_id}'") or die(mysqli_error($conn));
+                    $resDoctorID = mysqli_fetch_object($getDoctorTime);
 
-                
+                    $getDoctorName = mysqli_query($conn, "SELECT * FROM doctors 
+                        WHERE doc_id = '{$resAppointmentData->doctor_name}' 
+                        AND org_id = '{$resAppointmentData->org_id}'") or die(mysqli_error($conn));
+                    $resDoctorName = mysqli_fetch_object($getDoctorName);
 
-                $getDoctorTime= mysqli_query($conn, "SELECT * FROM doctors_time_slot WHERE doctors_time_id='$resAppointmentData->doctor_name' AND org_id='$resAppointmentData->org_id'") or die(mysqli_error($conn));
+                    $getOrganizationAddress = mysqli_query($conn, "SELECT * FROM organization 
+                        WHERE org_id = '{$resPrescriptionData->org_id}'") or die(mysqli_error($conn));
+                    $resOrganizationAddress = mysqli_fetch_object($getOrganizationAddress);
 
-                $resDoctorID=mysqli_fetch_object($getDoctorTime);
+                    // echo $resOrganizationAddress->address;
 
-                $getDoctorName=mysqli_query($conn,"SELECT * FROM doctors WHERE doc_id='$resAppointmentData->doctor_name' AND org_id='$resAppointmentData->org_id'") or die(mysqli_error($conn));
-                $resDoctorName=mysqli_fetch_object($getDoctorName);
+                } else {
+                    echo json_encode(['error' => 'No prescription data found.']);
+                    exit;
+                }
+                ?>
 
-                $getOrganizationAddress=mysqli_query($conn,"SELECT * FROM organization WHERE org_id='$resPrescriptionData->org_id'") or die(mysqli_error($conn));
-
-                $resOrganizationAddress=mysqli_fetch_object($getOrganizationAddress);
-
-        ?>
         </div>
         </div>
         <div class="row">
@@ -147,7 +162,7 @@ $SessionOrgId = $_SESSION['org_id'];
             $SessionOrgId = $_SESSION['org_id'];
             $uploadDir = __DIR__ . '/../../organisation_images/';
             if ($SessionOrgId != "0") {
-                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$org_id' AND status = '1'";
+                $getLogoQuery = "SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'";
                 $result = mysqli_query($conn, $getLogoQuery);
                 
                 if ($result) {
@@ -156,13 +171,13 @@ $SessionOrgId = $_SESSION['org_id'];
                     if (!empty($logoFileName) && file_exists($uploadDir . $logoFileName)) {
                         echo '<img alt="Organization Logo" src="organisation_images/' . $logoFileName . '" style="margin-top: 20px;">';
                     } else {
-                        echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
+                        echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
                     }
                 } else {
-                    echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
+                    echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px; width: 100px; margin-right: 20px;">';
                 }
             } else {
-                echo '<img alt="Organization Logo" src="assets/img/h360.png" style="margin-top: 20px;width: 100px; margin-right: 20px;">';
+                echo '<img alt="Organization Logo" src="img/org.jpg" style="margin-top: 20px;width: 100px; margin-right: 20px;">';
             }
             ?>
     </div>
@@ -172,7 +187,7 @@ $SessionOrgId = $_SESSION['org_id'];
         </div>  
     </div>
 
-    <p class="mt-4"><b>Appointment ID:</b> <?=$resAppointmentData->appoint_register_id;?></p>
+    <p class="mt-4"><b>Appointment ID:</b> <?= $appoint_register_id ?></p>
     <div class="row mt-5">
     <div class="col-4">
     <p><b>Patient Name:</b> <?= $resAppointmentData->patient_name; ?></p>
@@ -213,53 +228,56 @@ $SessionOrgId = $_SESSION['org_id'];
         </tr>
     </thead>
     <tbody class="text-center">
-        <?php
-        $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$appoint_register_id'");
-        $restest = mysqli_fetch_object($gettestgroup);                   
+      <?php
+            $appoint_register_id = intval($appoint_register_id); // sanitize
 
-        $test_data_array = json_decode($resPrescriptionData->test_id); // array of objects
-        $test_id_array = [];
+            $gettestgroup = mysqli_query($conn, "SELECT * FROM test_group WHERE test_group_id='$appoint_register_id'");
+            $restest = mysqli_fetch_object($gettestgroup);                
+            // Safely decode test_id
+            $test_data_array = is_array($resPrescriptionData->test_id) ? $resPrescriptionData->test_id : json_decode($resPrescriptionData->test_id);
 
-        if ($test_data_array && is_array($test_data_array)) {
+            $test_id_array = [];
+            if ($test_data_array && is_array($test_data_array)) {
             foreach ($test_data_array as $test_obj) {
-                if (isset($test_obj->test_id)) {
-                    $test_id_array[] = intval($test_obj->test_id);
+            if (isset($test_obj->test_id)) {
+            $test_id_array[] = intval($test_obj->test_id);
                 }
             }
         }
 
-        if (!empty($test_id_array)) {
-            $test_id_string = "'" . implode("','", $test_id_array) . "'";
-            $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
+          if (!empty($test_id_array)) {
+             $test_id_array = array_map('intval', $test_id_array); // ensure integers
+             $test_id_string = implode(",", $test_id_array);
 
-            if (mysqli_num_rows($gettests) > 0) {
-                $actual_total = 0;
-                $final_total = 0;
-                $i = 1;
-                while ($res6 = mysqli_fetch_object($gettests)) {
-                    $test_id = $res6->test_id;
-                    $test = $res6->test_name;
-                    $testgst = $res6->test_gst;
+             $gettests = mysqli_query($conn, "SELECT * FROM tests WHERE test_id IN ($test_id_string)") or die(mysqli_error($conn));
 
-                    $matched_test_obj = null;
-                    foreach ($test_data_array as $test_obj) {
-                        if ($test_obj->test_id == $test_id) {
-                            $matched_test_obj = $test_obj;
-                            break;
+                if (mysqli_num_rows($gettests) > 0) {
+                    $actual_total = 0;
+                    $final_total = 0;
+                    $i = 1;
+                    while ($res6 = mysqli_fetch_object($gettests)) {
+                        $test_id = $res6->test_id;
+                        $test = $res6->test_name;
+                        $testgst = $res6->test_gst;
+
+                        $matched_test_obj = null;
+                        foreach ($test_data_array as $test_obj) {
+                            if ($test_obj->test_id == $test_id) {
+                                $matched_test_obj = $test_obj;
+                                break;
+                            }
                         }
-                    }
 
-                    if ($matched_test_obj) {
-                        $standard_price = $matched_test_obj->standard_price;
-                        $doctor_price = $matched_test_obj->doctor_price;
-                    } else {
-                        $standard_price = 0;
-                        $doctor_price = 0;
-                    }
+                        $standard_price = $matched_test_obj->standard_price ?? 0;
+                        $doctor_price = $matched_test_obj->doctor_price ?? 0;
 
-                    $actual_total += $standard_price;
-                    $final_total += $doctor_price;
-        ?>
+                        $actual_total += $standard_price;
+                        $final_total += $doctor_price;
+
+                        // You can now print or process the test data here
+
+            ?>
+
         <tr>
             <td><?= $i++; ?></td>
             <td><?= date('d-m-Y h:i:s A', strtotime($resPrescriptionData->create_date)) ?></td>
@@ -323,19 +341,21 @@ $SessionOrgId = $_SESSION['org_id'];
 </div>
 
 <div class="row mt-5">
-        <div class="col-sm-12" style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <?php
-          $appoint_register_id = $_POST['appoint_register_id'];
-                $appoint_unicode = $_POST['appoint_unicode'];
+    <div class="col-sm-12">
+        <div style="display: flex; flex-wrap: nowrap;overflow-x: auto;gap: 15px; padding: 15px;">
+            <?php
+            $appoint_register_id = $_POST['appoint_register_id'];
+            $appoint_unicode = $_POST['appoint_unicode'] ;
+            $org_id = $_POST['org_id'];
 
+            $allImages = [];
+
+            if (!empty($appoint_register_id) && !empty($appoint_unicode)) {
                 if ($SessionUserId == "1") {
                     $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
                 } else {
-                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$org_id'") or die(mysqli_error($conn));
+                    $getPres = mysqli_query($conn, "SELECT images FROM prescripition WHERE appoint_register_id='$appoint_register_id' AND patient_uid='$appoint_unicode' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
                 }
-
-                // Create a combined array of all image names
-                $allImages = [];
 
                 while ($row = mysqli_fetch_assoc($getPres)) {
                     $imageList = explode(',', $row['images']);
@@ -346,33 +366,39 @@ $SessionOrgId = $_SESSION['org_id'];
                         }
                     }
                 }
+            }
 
-                // Remove duplicates if needed
-                $allImages = array_unique($allImages);
+            $allImages = array_unique($allImages);
 
-                // Display in a scrollable row
-                echo '<div style="display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 10px;">';
+            foreach ($allImages as $file) {
+                $filePath = "ajax/Testimages/" . htmlspecialchars($file);
+                $fileExt = strtolower(pathinfo($file, PATHINFO_EXTENSION));
 
-                foreach ($allImages as $image) {
-                    ?>
-                    <div style="min-width: 150px; max-height: 150px; border: 1px solid #ccc; padding: 5px;">
-                        <img src="ajax/Testimages/<?php echo htmlspecialchars($image); ?>"
-                            alt="Prescription Image"
-                            style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                    </div>
-                    <?php
+                echo '<div style="min-width: 180px;max-width: 180px; height: 180px; border: 1px solid #ccc; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1);padding: 8px;display: flex;align-items: center;justify-content: center;overflow: hidden;">';
+
+                if (in_array($fileExt, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+                    echo '<img src="' . $filePath . '" alt="Prescription Image" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;">';
+                } elseif ($fileExt === 'pdf') {
+                    echo '<object data="' . $filePath . '" type="application/pdf" width="100%" height="100%">
+                            <a href="' . $filePath . '" target="_blank">View PDF</a>
+                          </object>';
+                } else {
+                    echo '<a href="' . $filePath . '" target="_blank" style="font-size: 14px;">Download File</a>';
                 }
 
-                // echo '</div>';
-
-                ?>
-
+                echo '</div>';
+            }
+            ?>
+        </div>
     </div>
 </div>
+
+
  
     <h6 class="mt-5 mb-4"><b>Reports Upload</b></h6>
     <form action="" method="POST" enctype="multipart/form-data" id="MyForm">
     <input type="hidden" name="appoint_register_id1" id="appoint_register_id1" value="<?= $appoint_register_id ?>" />
+    <input type="hidden" name="org_id1" id="org_id1" value="<?= $org_id?>"/>
         <div  iv class="row">
             <?php
 
@@ -531,15 +557,22 @@ $('#MyForm').submit(function(event) {
     event.preventDefault();
 
     var form_data = new FormData();
-    var appoint_register_id = document.getElementById('appoint_register_id1').value;
+    var appoint_register_id = document.getElementById('appoint_register_id1').value.trim();
+    var org_id = document.getElementById('org_id1').value.trim();
 
-    // Ensure an ID is provided
-    if (!appoint_register_id) {
-        swal('', 'Appointment ID is missing.', 'warning');
+    // Allow proceeding if either ID is present
+    if (!appoint_register_id && !org_id) {
+        swal('', 'Please provide at least Appointment ID or Organization ID.', 'warning');
         return;
     }
 
-    form_data.append('appoint_register_id1', appoint_register_id);
+    // Add available IDs to form_data
+    if (appoint_register_id) {
+        form_data.append('appoint_register_id1', appoint_register_id);
+    }
+    if (org_id) {
+        form_data.append('org_id1', org_id);
+    }
 
     var uploadInput = document.getElementById('uploadfile');
     var totalfiles = uploadInput.files.length;
@@ -558,12 +591,12 @@ $('#MyForm').submit(function(event) {
 
     xhr.onload = function () {
         if (xhr.status === 200) {
-            let response = xhr.responseText.trim(); // Trim to avoid extra whitespace
+            let response = xhr.responseText.trim();
             if (response == "2") {
                 swal('', 'Updated Successfully', 'success')
                 .then(() => {
                     $('#MyForm')[0].reset();
-                    location.reload(); // Reload the page after success
+                    location.reload();
                 });
             } else if (response == "3") {
                 swal('', 'Please select a file before Upload.', 'warning');
@@ -577,6 +610,7 @@ $('#MyForm').submit(function(event) {
 
     xhr.send(form_data);
 });
+
 </script>
 
 
