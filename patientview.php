@@ -37,17 +37,25 @@ if (!$prescriptionId || !$orgId) {
 }
 
 // Fetch prescription and appointment details from the database
-$query = "SELECT p.*, ao.appoint_register_id 
+// $query = "SELECT p.*, ao.appoint_register_id 
+//           FROM prescripition p 
+//           LEFT JOIN appointment_online ao 
+//           ON p.patient_vitals = ao.appoint_register_id AND p.org_id = ao.org_id 
+//           WHERE p.prescription_id = ? AND p.org_id = ?";
+
+// $stmt = $conn->prepare($query);
+// $stmt->bind_param("ii", $prescriptionId, $orgId);
+// $stmt->execute();
+// $result = $stmt->get_result();
+// $data = $result->fetch_assoc();
+
+$query = mysqli_query($conn, "SELECT p.*, ao.appoint_register_id 
           FROM prescripition p 
           LEFT JOIN appointment_online ao 
           ON p.patient_vitals = ao.appoint_register_id AND p.org_id = ao.org_id 
-          WHERE p.prescription_id = ? AND p.org_id = ?";
+          WHERE p.prescription_id = '$prescriptionId' AND p.org_id = '$orgId'") or die(mysqli_error($conn));
 
-$stmt = $conn->prepare($query);
-$stmt->bind_param("ii", $prescriptionId, $orgId);
-$stmt->execute();
-$result = $stmt->get_result();
-$data = $result->fetch_assoc();
+$data = mysqli_fetch_assoc($query);
 
 if (!$data) {
     echo "No prescription found.";
