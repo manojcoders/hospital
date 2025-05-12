@@ -1939,11 +1939,11 @@ $SessionOrgId = $_SESSION['org_id'];
                 }).then(function(wantsReports) {
                     if (wantsReports) {
                     var $appointID = subitem.appointID1 || '';
+                    var $orgID = subitem.organizations || '';
                     console.log($appointID);
 
                     // Redirect to reports page with the appointment ID
-                    window.location.href =
-                        "patienthistory.php?appointRegisterId=" + encodeURIComponent($appointID);
+                   window.location.href ="patientHistory.php?appointRegisterId=" + encodeURIComponent($appointID) + "&orgId=" + encodeURIComponent($orgID);
                     } else {
                     // Show the success message and reset
                     _showSuccessAlert(data);

@@ -791,19 +791,29 @@ $orgId = $data['org_id'];
                           <?php endif; ?>
                         </div>
                         <?php if ($hasReport) : ?>
-                          <div class="section-title">Reports:</div>
-                          <div class="form-group col-lg-12" style="font-weight: 800; font-size: 14px;">
-                            <?php foreach ($getallprescripitionreportData as $image) : ?>
-                              <?php if (!empty(trim($image))) : ?>
-                                <div style="margin: 20px auto; width: 750px; height: 800px; border: 1px solid #ccc; padding: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.1);">
-                                  <img src="ajax/Testimages/<?php echo htmlspecialchars($image); ?>"
-                                      alt="Prescription Image"
-                                      style="width: 100%; height: 100%; object-fit: contain;">
-                                </div>
-                              <?php endif; ?>
-                            <?php endforeach; ?>
-                          </div>
-                        <?php endif; ?>
+                            <div class="section-title">Reports:</div>
+                            <div class="form-group col-lg-12" style="font-weight: 800; font-size: 14px;">
+                              <?php foreach ($getallprescripitionreportData as $image) : ?>
+                                <?php
+                                  if (!empty(trim($image))) :
+                                    $filePath = "ajax/Testimages/" . htmlspecialchars($image);
+                                    $fileExt = strtolower(pathinfo($image, PATHINFO_EXTENSION));
+                                ?>
+                                  <div style="margin: 20px auto; width: 750px; height: 800px; border: 1px solid #ccc; padding: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.1);">
+                                    <?php if (in_array($fileExt, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) : ?>
+                                      <img src="<?php echo $filePath; ?>" alt="reports"
+                                          style="width: 100%; height: 100%; object-fit: contain;">
+                                    <?php elseif ($fileExt === 'pdf') : ?>
+                                      <embed src="<?php echo $filePath; ?>" type="application/pdf"
+                                            width="100%" height="100%" />
+                                    <?php endif; ?>
+                                  </div>
+                                <?php endif; ?>
+                              <?php endforeach; ?>
+                            </div>
+                          <?php endif; ?>
+
+
                       </div>
           
         <!-- <div><b>ADVICE:</b></div>
@@ -823,6 +833,9 @@ $orgId = $data['org_id'];
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
   <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+  <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
+
     <script>
       const mainContent = document.querySelector('#A4');
       let topMargin = parseInt(getURLParam('topMargin')) || 100;

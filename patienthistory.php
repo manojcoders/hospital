@@ -2,16 +2,23 @@
 require_once("ajax/header.php");
 
 $appointRegisterId = isset($_GET['appointRegisterId']) ? $_GET['appointRegisterId'] : '';
+$orgId = isset($_GET['orgId']) ? $_GET['orgId'] : '';
+
+// Debug (Optional): To check values are coming through
+// echo "AppointRegisterId: " . htmlspecialchars($appointRegisterId) . "<br>";
+// echo "Org ID: " . htmlspecialchars($orgId) . "<br>";
 
 // Fetch patient data if appointment ID exists
 $appointData = [];
-if (!empty($appointRegisterId)) {
-    // Sanitize the input to prevent SQL injection (manually)
+if (!empty($appointRegisterId) && !empty($orgId)) {
+    // Sanitize inputs
     $appointRegisterId = mysqli_real_escape_string($conn, $appointRegisterId);
+    $orgId = mysqli_real_escape_string($conn, $orgId);
 
     $query = "SELECT appoint_register_id, patient_name, mobile_number, appoint_unicode 
               FROM appointment_online
-              WHERE appoint_register_id = '$appointRegisterId'";
+              WHERE appoint_register_id = '$appointRegisterId'
+              AND org_id = '$orgId'";
     
     $result = mysqli_query($conn, $query);
     if ($result && mysqli_num_rows($result) > 0) {
@@ -19,10 +26,25 @@ if (!empty($appointRegisterId)) {
     }
 }
 ?>
+
+
+
 <script>
     // Pass PHP variable to JavaScript
     var isAppointDataPresent = <?= !empty($appointData) ? 'true' : 'false' ?>;
+    var orgIdFromUrl = "<?= $orgId ?>";
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (orgIdFromUrl) {
+            const orgDropdown = document.getElementById("organizations");
+            if (orgDropdown) {
+                orgDropdown.value = orgIdFromUrl;
+            }
+        }
+    });
+</script>
+
 
 <div class="main-content">
     <section class="section">
