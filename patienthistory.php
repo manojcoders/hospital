@@ -6,20 +6,19 @@ $appointRegisterId = isset($_GET['appointRegisterId']) ? $_GET['appointRegisterI
 // Fetch patient data if appointment ID exists
 $appointData = [];
 if (!empty($appointRegisterId)) {
+    // Sanitize the input to prevent SQL injection (manually)
+    $appointRegisterId = mysqli_real_escape_string($conn, $appointRegisterId);
+
     $query = "SELECT appoint_register_id, patient_name, mobile_number, appoint_unicode 
               FROM appointment_online
-              WHERE appoint_register_id = ?";
+              WHERE appoint_register_id = '$appointRegisterId'";
     
-    $stmt = mysqli_prepare($conn, $query);
-    mysqli_stmt_bind_param($stmt, "s", $appointRegisterId);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-    $appointData = mysqli_fetch_assoc($result);
+    $result = mysqli_query($conn, $query);
+    if ($result && mysqli_num_rows($result) > 0) {
+        $appointData = mysqli_fetch_assoc($result);
+    }
 }
-
-
 ?>
-
 <script>
     // Pass PHP variable to JavaScript
     var isAppointDataPresent = <?= !empty($appointData) ? 'true' : 'false' ?>;
