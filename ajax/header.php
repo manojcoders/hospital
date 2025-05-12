@@ -115,9 +115,9 @@
     .quick-access {
         position: absolute;
         top: 0px;              
-        right: -200px;           
-        width: 200px;
-        height: 210px;
+        right: -220px;           
+        width: 220px;
+        height: 280px;
         background: #fff;
         box-shadow: -2px 0 5px rgba(0,0,0,0.2);
         transition: right 0.3s ease;
@@ -166,13 +166,16 @@
     .menu a i {
         font-size: 24px;
         margin-bottom: 4px;
-        /* Default color; override via inline or class */
         color: #4F5ECE;
     }
-    /* Make the 5th item span both columns and center */
-    /* .menu li:last-child {
-        grid-column: 1 / span 2;
-    } */
+
+    .menu li:last-child {
+    grid-column: span 2;
+    display: flex;
+    justify-content: center;
+    }
+
+    
     </style>
 
     <div class="quick-wrap" id="quickWrap">
@@ -185,9 +188,10 @@
                 <li><a href="dashboard.php"><i class="bi bi-house-fill" style="color:#3498db;"></i><span>Dashboard</span></a></li>
                 <li><a href="doctorstimeslot.php"><i class="bi bi-clock-fill" style="color: #f39c12;"></i><span>Time Slots</span></a></li>
                 <li><a href="AppointmentOnline.php"><i class="bi bi-person-vcard-fill" style="color:#8e44ad;"></i><span>Appointments</span></a></li>
+                <li><a href="TestReport.php"><i class="fas fa-upload" style="color:#e67e22;"></i><span>Upload Reports</span></a></li>
                 <li><a href="prescription.php"><i class="bi bi-capsule" style="color:#f1c40f;"></i><span>Prescription</span></a></li>
+                <li><a href="TestReport.php"><i class="fas fa-file-alt" style="color:#e74c3c;"></i><span>View Reports</span></a></li>
                 <li><a href="AllPatients.php"><i class="bi bi-people-fill" style="color:#27ae60;"></i><span>Patients</span></a></li>
-                <li><a href="TestReport.php"><i class="fas fa-chart-bar" style="color:#e74c3c;"></i><span>Reports</span></a></li>
             </ul>
         </div>
     </div>

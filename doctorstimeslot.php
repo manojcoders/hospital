@@ -27,7 +27,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     top: 15px;
     width: auto;
 }*
-input[type='time']::-webkit-calendar-picker-indicator { 
+/* input[type='time']::-webkit-calendar-picker-indicator { 
     background-position: right;
     background-size: auto;
     cursor: pointer;
@@ -37,7 +37,7 @@ input[type='time']::-webkit-calendar-picker-indicator {
     right: 10px;
     top: 10px;
     width: auto;
-}
+} */
 .pluse{
     cursor: pointer;
     /* border-radius: 10px 10px 10px 10px;    */

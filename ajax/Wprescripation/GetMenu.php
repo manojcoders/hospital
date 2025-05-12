@@ -77,11 +77,13 @@ $getAdminMenus = mysqli_query($conn, $query) or die(mysqli_error($conn));
         <?php
         $i = 1;
         while ($res = mysqli_fetch_object($getAdminMenus)) {
+            $itemid=$res->prescription_id;
+            $orgidview=$res->org_id;
             $encryptedItemId = urlencode(encryptData($res->prescription_id, $encryptionKey));
             $encryptedOrgId = urlencode(encryptData($res->org_id, $encryptionKey));
 
             $patientViewUrl = "patientview.php?ItemId=$encryptedItemId&OrgID=$encryptedOrgId";
-            $prescriptionUrl = "patientPrescription.php?ItemId=$encryptedItemId&OrgID=$encryptedOrgId";
+            $prescriptionUrl = "patientPrescription.php?ItemId=$itemid&OrgID=$orgidview";
         ?>
         <tr>
             <td><?= $i++; ?></td>

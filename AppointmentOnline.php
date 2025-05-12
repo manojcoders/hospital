@@ -1914,48 +1914,42 @@ $SessionOrgId = $_SESSION['org_id'];
             type: 'POST',
             data: subitem,
             success: function(data) {
-                // console.log(data)
-                if(data == 1) {
-                    swal({
-                        title: '',
-                        text:' Your Appointment Booked Successfully',
-                        icon: 'success',
-                        buttons: {
-                            ok: {
-                                text: 'OK',
-                                value: true,
-                                visible: true,
-                                className: 'btn btn-primary'
-                            }
-                        },
-                    allowOutsideClick: false
-                    }).then(function() {
-                        $('#basicModal').html('');
-                        $("#Myform")[0].reset();
-                        GetAppointment();
-                        location.reload(); 
-                    });
-                } else if(data == 2) {
-                    swal({
-                        title: '',
-                        text: ' Appointment Record Updated Successfully',
-                        icon: 'success',
-                        buttons: {
-                            ok: {
-                                text: 'OK',
-                                value: true,
-                                visible: true,
-                                className: 'btn btn-primary'
-                            }
-                        },
-                        allowOutsideClick: false
-                    }).then(function() {
-                        $('#basicModal').html('');
-                        $("#Myform")[0].reset();
-                        GetAppointment();
-                        location.reload(); // Refresh the page
-                    });
-                } else if(data == 3) {
+
+                // 1) For new (1) or updated (2) → ask about reports first
+                if (data == 1 || data == 2) {
+                swal({
+                    title: 'Do you want to insert reports?',
+                    icon: 'warning',
+                    buttons: {
+                    no: {
+                        text: 'No',
+                        value: false,
+                        visible: true,
+                        className: 'btn btn-secondary'
+                    },
+                    yes: {
+                        text: 'Yes',
+                        value: true,
+                        visible: true,
+                        className: 'btn btn-primary'
+                    }
+                    },
+                    dangerMode: true,
+                    closeOnClickOutside: false
+                }).then(function(wantsReports) {
+                    if (wantsReports) {
+                    var $appointID = subitem.appointID1 || '';
+                    console.log($appointID);
+
+                    // Redirect to reports page with the appointment ID
+                    window.location.href =
+                        "patientHistory.php?appointRegisterId=" + encodeURIComponent($appointID);
+                    } else {
+                    // Show the success message and reset
+                    _showSuccessAlert(data);
+                    }
+                });
+                }else if(data == 3) {
                     swal('', " Mobile Already Exists !", 'warning');
                 } else if(data == 0){
                     swal('', 'All fields Required','warning');

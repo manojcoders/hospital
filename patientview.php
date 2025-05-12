@@ -125,11 +125,7 @@ $orgId = $data['org_id'];
     }
     
 }
-if (!empty($appdata->images)) {
-    $decodedReports = explode(',', $appdata->images);
-    $getallprescripitionreportData = $decodedReports;
 
-}
 
   $ogd = mysqli_query($conn, "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgId'") or die(mysqli_error($conn));
   $resOrg = mysqli_fetch_object($ogd);
@@ -138,14 +134,19 @@ if (!empty($appdata->images)) {
   // echo $orgName;
   // echo "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgID'";
 
-  $getAppointOnline = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_register_id='$appointRegisterId' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'  AND org_id ='$orgId'") or die(mysqli_error($conn));
+  $getAppointOnline = mysqli_query($conn, "SELECT * FROM appointment_online WHERE appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'  AND org_id ='$orgId'") or die(mysqli_error($conn));
 
   while ($resAppoint = mysqli_fetch_object($getAppointOnline)) {
-      $PatientName= $resAppoint->patient_name;
-      $systolic= $resAppoint->systolic;
-      $diastolic= $resAppoint->diastolic;
-      
-  }
+
+    $PatientName = $resAppoint->patient_name;
+    $systolic = $resAppoint->systolic;
+    $diastolic = $resAppoint->diastolic;
+
+    if (!empty($resAppoint->patient_history)) {
+        $decodedReports = explode(',', $resAppoint->patient_history);
+        $getallprescripitionreportData = array_merge($getallprescripitionreportData, $decodedReports);
+    }
+}
 
   $getAppointExisting = mysqli_query($conn, "SELECT * FROM appointment_existing WHERE appoint_register_id='$appointRegisterId' AND appoint_unicode='$patientID' AND age='$PAtient_Age' AND gender='$Gender'  AND org_id ='$orgId'") or die(mysqli_error($conn));
 
