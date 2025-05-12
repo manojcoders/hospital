@@ -1943,7 +1943,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
                     // Redirect to reports page with the appointment ID
                     window.location.href =
-                        "patientHistory.php?appointRegisterId=" + encodeURIComponent($appointID);
+                        "patienthistory.php?appointRegisterId=" + encodeURIComponent($appointID);
                     } else {
                     // Show the success message and reset
                     _showSuccessAlert(data);
