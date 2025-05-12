@@ -69,13 +69,11 @@ if ($id > 0 && isset($_FILES["logo"]["name"])) {
         imagesy($image)
     );
 
-    
     if ($ext == 'jpg' || $ext == 'jpeg') {
         imagejpeg($resizedImage, $uploadDir . $newImageName);
     } elseif ($ext == 'png') {
         imagepng($resizedImage, $uploadDir . $newImageName);
     }
-
     
     imagedestroy($image);
     imagedestroy($resizedImage);

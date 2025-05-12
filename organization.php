@@ -363,7 +363,7 @@ $("#FormId").submit(function(event) {
         return;
     }
 
-    // === IF LOGO IS SELECTED, UPLOAD FIRST ===
+    //IF LOGO IS SELECTED, UPLOAD FIRST
     if (logoFile) {
         var formData = new FormData();
         formData.append("org_id", org_id);
