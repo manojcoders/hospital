@@ -51,11 +51,11 @@ while($resRegis = mysqli_fetch_object($getregis)){
         <td> <?=$resRegis->contact?> </td>
         <td> <?=$resrole->role_name?> </td>
         <?php 
-if($SessionUserId == "1"){
-        ?>
-        <td> <?=$resorg->organization_name?></td>
-        <?php
-}
+        if($SessionUserId == "1"){
+                ?>
+                <td> <?=$resorg->organization_name?></td>
+                <?php
+        }
         ?>
         <td class="text-center">
             <a class="has-icon " style="cursor:pointer;margin-right: 20px;" 
@@ -70,7 +70,6 @@ if($SessionUserId == "1"){
     </tr>
     <?php } ?>
     <?php
-
 
 //     ?>
 

@@ -15,7 +15,6 @@ $SessionOrgId = $_SESSION['org_id'];
     </tr>
 </thead>
 <tbody class="text-center">
-
 <?php
 if($SessionUserId == "1" && $SessionRoleId=="1"){
     $getroles = mysqli_query($conn, "SELECT * FROM roles WHERE status='1' ORDER BY role_id DESC") or die(mysqli_error($conn));

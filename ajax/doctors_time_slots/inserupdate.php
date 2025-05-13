@@ -31,36 +31,33 @@ if($organizations) {
 if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
     if($Timeslot_id != "") {
         for ($i=0; $i < count($available_start_time); $i++) {
-            $getAdmin1 = mysqli_query($conn, " SELECT m.doctorName_registrationNumber, 
-                m.available_date, 
-                m.doctors_time_id, 
-                mr.doctors_time_id,
-                mr.starting_Time,
-                mr.ending_Time 
-                FROM doctors_time_slot m
-                INNER JOIN doctors_time_slot2 mr ON m.doctors_time_id = mr.doctors_time_id
-                WHERE m.status = '1'
-                    AND m.doctorName_registrationNumber = '$doc_name'
-                    -- AND m.modify_by = '$SessionUserId'
-                    AND m.org_id = '$organizations'
-                    AND m.available_date = '$available_date'
-                  AND (
-                            ('$available_start_time[$i]' BETWEEN mr.starting_Time AND mr.ending_Time)
-                            OR ('$available_ending_time[$i]' BETWEEN mr.starting_Time AND mr.ending_Time)
-                            OR (
-                                ('$available_start_time[$i]' = mr.starting_Time AND '$available_ending_time[$i]' = mr.ending_Time) 
-                                OR ('$available_start_time[$i]' = mr.starting_Time AND '$available_ending_time[$i]' = mr.starting_Time) 
-                                OR ('$available_ending_time[$i]' = mr.starting_Time AND '$available_start_time[$i]' = mr.ending_Time)
-                            )
-                            OR (mr.starting_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
-                            OR (mr.ending_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
-                            
-                             AND m.doctors_time_id = $Timeslot_id
-                        )
-
-                    )
-
-            ") or die(mysqli_error($conn));
+            $getAdmin1 = mysqli_query($conn, "
+                                    SELECT 
+                                        m.doctorName_registrationNumber, 
+                                        m.available_date, 
+                                        m.doctors_time_id, 
+                                        mr.doctors_time_id,
+                                        mr.starting_Time,
+                                        mr.ending_Time 
+                                    FROM doctors_time_slot m
+                                    INNER JOIN doctors_time_slot2 mr ON m.doctors_time_id = mr.doctors_time_id
+                                    WHERE m.status = '1'
+                                        AND m.doctors_time_id != '$Timeslot_id'
+                                        AND m.doctorName_registrationNumber = '$doc_name'
+                                        AND m.org_id = '$organizations'
+                                        AND m.available_date = '$available_date'
+                                        AND (
+                                            ('$available_start_time[$i]' BETWEEN mr.starting_Time AND mr.ending_Time)
+                                            OR ('$available_ending_time[$i]' BETWEEN mr.starting_Time AND mr.ending_Time)
+                                            OR (
+                                                ('$available_start_time[$i]' = mr.starting_Time AND '$available_ending_time[$i]' = mr.ending_Time) 
+                                                OR ('$available_start_time[$i]' = mr.starting_Time AND '$available_ending_time[$i]' = mr.starting_Time) 
+                                                OR ('$available_ending_time[$i]' = mr.starting_Time AND '$available_start_time[$i]' = mr.ending_Time)
+                                            )
+                                            OR (mr.starting_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
+                                            OR (mr.ending_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
+                                        )
+                                ") or die(mysqli_error($conn));
             
             $result=mysqli_num_rows($getAdmin1);
             if ($result > 0){
