@@ -58,7 +58,7 @@ if($SessionUserId == "1"){
 }
         ?>
         <td class="text-center">
-            <a class="has-icon me-3" style="cursor:pointer;" 
+            <a class="has-icon " style="cursor:pointer;margin-right: 20px;" 
                onclick='editregis(`<?=$resRegis->security_id?>`,`<?=$resRegis->admin_name?>`,`<?=$resRegis->email?>`,`<?=$resRegis->contact?>`,`<?=$resRegis->security_password?>`,`<?=$resRegis->role_id?>`,`<?=$resRegis->org_id?>`)'>
                <i class="fa fa-edit fa-lg"></i>
             </a>

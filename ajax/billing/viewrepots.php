@@ -112,12 +112,12 @@
         font-family: Arial, sans-serif; 
         font-size: 12px; 
         font-family: Arial;
-        width: <?= $width ?>;
+        width: 21.0cm;
       }
       
       @media print {
         page[size="A4"] {
-          width: <?= $width ?>;
+          width: 21.0cm;
           height: 20.0cm;
           margin: 0;
           padding: 0;

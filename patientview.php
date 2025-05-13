@@ -130,6 +130,7 @@ $orgId = $data['org_id'];
   $ogd = mysqli_query($conn, "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgId'") or die(mysqli_error($conn));
   $resOrg = mysqli_fetch_object($ogd);
   $orgName = $resOrg->organization_name	;
+  $orgAddress =$resOrg->address	;
   $org_id = $resOrg->org_id;
   // echo $orgName;
   // echo "SELECT * FROM organization AS o INNER JOIN prescripition AS p ON p.org_id = o.org_id WHERE o.org_id = '$orgID'";

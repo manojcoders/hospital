@@ -36,7 +36,7 @@ while($resroles = mysqli_fetch_object($getroles)){
         <td> <?=$resroles->role_name?></td>
         
         <td class="text-center">
-            <a class="has-icon me-3" style="cursor:pointer;" 
+            <a class="has-icon " style="cursor:pointer;margin-right: 20px;" 
             onclick='editroles(`<?=$resroles->role_id?>`,`<?=$resroles->role_name?>`,`<?=json_encode($rolemenuArray)?>`)'>
                 <i class="fa fa-edit fa-lg"></i>
             </a>

@@ -74,17 +74,17 @@ while($resmultidoctor = mysqli_fetch_object($getmultidoctor)){
         <td> <?=$resmultidoctor->from_date?> </td>
         <td> <?=$resmultidoctor->to_date?> </td>
         <td style="width: 100px;"> 
-            <a class="has-icon text-dark" data-bs-toggle="modal" data-bs-target="#staticBackdrop1" style="cursor:pointer" 
+            <a class="has-icon text-dark me-3" data-bs-toggle="modal" data-bs-target="#staticBackdrop1" style="cursor:pointer" 
                 onclick="viewmultidoctor(`<?=$resmultidoctor->multi_id?>`,
                                         `<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, 
                                         `<?=$resmultidoctor->from_date ?>`, 
                                         `<?=$resmultidoctor->to_date ?>`,
                                         `<?=$resmulti->start_time?>`,
                                         `<?=$resmulti->end_time?>`)"> 
-                <i class="fas fa-eye"></i> 
+                <i class="fas fa-eye fa-lg"></i> 
             </a>
 
-            <a href="#" class="has-icon" style="cursor:pointer;"
+            <a href="#" class="has-icon me-3" style="cursor:pointer;"
                 onclick='editdoctorrange(`<?=$resmultidoctor->doctors_time_id ?>`,
                                             `<?=$resmultidoctor->available_date ?>`,
                                             `<?=$resmulti->multi_id ?>`,
@@ -95,13 +95,13 @@ while($resmultidoctor = mysqli_fetch_object($getmultidoctor)){
                                             `<?=$resmulti->start_time?>`,
                                             `<?=$resmulti->end_time?>`,
                                             `<?=$resmultidoctor->org_id?>`)'>
-                <i class="fa fa-edit"></i> 
+                <i class="fa fa-edit fa-lg"></i> 
             </a>
 
             <a class="has-icon text-danger" style="cursor:pointer" 
                 onclick="deleterange('<?=$resmultidoctor->multi_id?>',
                                         '<?=$resmultidoctor->doctorName_registrationNumber?>')">
-                <i class="fa fa-trash"></i> 
+                <i class="fa fa-trash fa-lg"></i> 
             </a>
         </td>
     </tr>
