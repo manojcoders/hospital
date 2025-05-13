@@ -46,8 +46,8 @@ while($resAdminTest = mysqli_fetch_object($getAdminTest)){
         <td> <?=$resAdminTest->test_price?> </td>
         <td> <?=$resAdminTest->test_gst?>% </td>
         <td class="text-center">
-            <a class="has-icon" style="cursor:pointer;" onclick="editTest(`<?=$resAdminTest->test_id?>`, `<?=$resAdminTest->test_name?>`, `<?=$resAdminTest->test_price?>`, `<?=$resAdminTest->test_gst?>`, `<?=$resAdminTest->org_id?>`)"> <i class="fa fa-edit"></i> </a>
-            <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteTest('<?=$resAdminTest->test_id?>', '<?=$resAdminTest->test_name ?>')"> <i class="fa fa-trash"></i> </a>
+            <a class="has-icon me-3" style="cursor:pointer;" onclick="editTest(`<?=$resAdminTest->test_id?>`, `<?=$resAdminTest->test_name?>`, `<?=$resAdminTest->test_price?>`, `<?=$resAdminTest->test_gst?>`, `<?=$resAdminTest->org_id?>`)"> <i class="fa fa-edit fa-lg"></i> </a>
+            <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteTest('<?=$resAdminTest->test_id?>', '<?=$resAdminTest->test_name ?>')"> <i class="fa fa-trash fa-lg"></i> </a>
         </td>
     </tr>
 <?php } ?>

@@ -74,17 +74,17 @@ $SessionOrgId = $_SESSION['org_id'];
                     <td> <?= $safe_test_names ?> </td>
                     <td> <?= $safe_price ?> </td>
                     <td class="text-center">
-                        <a href="#" class="has-icon editTestGroupBtn"
+                        <a href="#" class="has-icon editTestGroupBtn me-3"
                            data-testgroupid="<?= $test_group_id ?>"
                            data-testgroupname="<?= $safe_test_group_name ?>"
                            data-testnames="<?= $safe_test_names ?>"
                            data-testgroupprice="<?= $safe_price ?>"
                            data-orgid="<?= $safe_org_id ?>">
-                            <i class="fa fa-edit"></i>
+                            <i class="fa fa-edit fa-lg"></i>
                         </a>
                         <a class="has-icon text-danger"
                            onclick="deleteTestGroup('<?= $test_group_id ?>', '<?= $safe_test_group_name ?>')">
-                            <i class="fa fa-trash"></i>
+                            <i class="fa fa-trash fa-lg"></i>
                         </a>
                     </td>
                 </tr>

@@ -50,13 +50,13 @@ if($SessionUserId == "1" && $SessionRoleId=="1"){
         <td> <?=$restaxes->percentage?> </td>
         
         <td class="text-center">
-            <a class="has-icon" style="cursor:pointer;"
+            <a class="has-icon me-3" style="cursor:pointer;"
             onclick='edittaxes(`<?=$restaxes->tax_id?>`,`<?=$restaxes->cgstNumber?>`,`<?=$restaxes->sgstNumber?>`,`<?=$restaxes->percentage?>`,`<?=$restaxes->org_id?>`)'>
-                <i class="fa fa-edit"></i> 
+                <i class="fa fa-edit fa-lg"></i> 
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;"
             onclick="deletetaxes('<?=$restaxes->tax_id?>', '<?=$restaxes->cgstNumber?>')">
-                <i class="fa fa-trash"></i> 
+                <i class="fa fa-trash fa-lg"></i> 
             </a>
         </td>
 

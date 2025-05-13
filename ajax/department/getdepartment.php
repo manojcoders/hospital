@@ -50,13 +50,13 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
         <td> <?=$resAdminDepartment->description?> </td>
         <td> <?=$resAdminDepartment->type?> </td>
         <td class="text-center">
-            <a class="has-icon" style="cursor:pointer;"
+            <a class="has-icon me-3" style="cursor:pointer;"
             onclick='editDepartment(`<?=$resAdminDepartment->dept_id?>`, `<?=$resAdminDepartment->departmentName ?>`, `<?=$resAdminDepartment->description ?>`, `<?=$resAdminDepartment->type ?>`,`<?=$resAdminDepartment->org_id ?>`)'>
-                <i class="fa fa-edit"></i> 
+                <i class="fa fa-edit fa-lg"></i> 
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;"
             onclick="deleteDepartment('<?=$resAdminDepartment->dept_id?>', '<?=$resAdminDepartment->departmentName ?>')">
-                <i class="fa fa-trash"></i> 
+                <i class="fa fa-trash fa-lg"></i> 
             </a>
         </td>
     </tr>

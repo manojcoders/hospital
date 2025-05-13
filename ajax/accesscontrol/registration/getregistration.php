@@ -58,13 +58,13 @@ if($SessionUserId == "1"){
 }
         ?>
         <td class="text-center">
-            <a class="has-icon" style="cursor:pointer;" 
+            <a class="has-icon me-3" style="cursor:pointer;" 
                onclick='editregis(`<?=$resRegis->security_id?>`,`<?=$resRegis->admin_name?>`,`<?=$resRegis->email?>`,`<?=$resRegis->contact?>`,`<?=$resRegis->security_password?>`,`<?=$resRegis->role_id?>`,`<?=$resRegis->org_id?>`)'>
-               <i class="fa fa-edit"></i>
+               <i class="fa fa-edit fa-lg"></i>
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;" 
                onclick="deleteregis('<?=$resRegis->security_id?>', '<?=$resRegis->admin_name?>')">
-               <i class="fa fa-trash"></i>
+               <i class="fa fa-trash fa-lg"></i>
             </a>
         </td>
     </tr>

@@ -44,13 +44,13 @@ while($resAdminconsult = mysqli_fetch_object($getAdminconsult)){
         <td> <?=$resAdminconsult->specialtisname?> </td>
       
         <td class="text-center">
-            <a class="has-icon" style="cursor:pointer;"
+            <a class="has-icon me-3" style="cursor:pointer;"
             onclick='edit(`<?=$resAdminconsult->specialtis_id?>`,`<?=$resAdminconsult->specialtisname ?>`,`<?=$resAdminconsult->org_id ?>`)'>
-                <i class="fa fa-edit"></i> 
+                <i class="fa fa-edit fa-lg"></i> 
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;"
             onclick="deletespecialtis('<?=$resAdminconsult->specialtis_id?>', '<?=$resAdminconsult->specialtisname ?>')">
-                <i class="fa fa-trash"></i>
+                <i class="fa fa-trash fa-lg"></i>
             </a>
         </td>
     </tr>

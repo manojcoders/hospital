@@ -36,13 +36,13 @@ while($resroles = mysqli_fetch_object($getroles)){
         <td> <?=$resroles->role_name?></td>
         
         <td class="text-center">
-            <a class="has-icon" style="cursor:pointer;" 
+            <a class="has-icon me-3" style="cursor:pointer;" 
             onclick='editroles(`<?=$resroles->role_id?>`,`<?=$resroles->role_name?>`,`<?=json_encode($rolemenuArray)?>`)'>
-                <i class="fa fa-edit"></i>
+                <i class="fa fa-edit fa-lg"></i>
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;" 
             onclick="deleteroles('<?=$resroles->role_id?>', '<?=$resroles->role_name?>')">
-                <i class="fa fa-trash"></i>
+                <i class="fa fa-trash fa-lg"></i>
             </a>
         </td>
     </tr>

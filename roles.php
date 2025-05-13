@@ -329,6 +329,7 @@ $("#savemenus").click(function() {
 
 
 function editroles(role_id, role_name, menu_id) {
+  window.scrollTo(0,0);
   console.log("role_id:", role_id);
   console.log("role_name:", role_name);
   console.log("menu_id:", menu_id);

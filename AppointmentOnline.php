@@ -1943,10 +1943,15 @@ $SessionOrgId = $_SESSION['org_id'];
                     console.log($appointID);
 
                     // Redirect to reports page with the appointment ID
-                   window.location.href ="patientHistory.php?appointRegisterId=" + encodeURIComponent($appointID) + "&orgId=" + encodeURIComponent($orgID);
+                   window.location.href ="patienthistory.php?appointRegisterId=" + encodeURIComponent($appointID) + "&orgId=" + encodeURIComponent($orgID);
                     } else {
                     // Show the success message and reset
-                    _showSuccessAlert(data);
+                    $("#FormId")[0].reset();
+                    swal('', " Appointment Booked successfully", 'success');
+                        setTimeout(function(){
+                            location.reload();
+                        }, 2000);
+                    // _showSuccessAlert(data);
                     }
                 });
                 }else if(data == 3) {

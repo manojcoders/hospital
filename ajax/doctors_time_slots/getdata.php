@@ -67,30 +67,30 @@
             <td style="width: 100px;">
                 <?php $type = $resdoctor->doctortime_type; ?>
                 
-                <a class="text-dark me-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="cursor:pointer;" 
+                <a class="text-dark me-3" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="cursor:pointer;" 
                     onclick="viewdoctor(`<?=$resdoctor->doctors_time_id?>`,
                                         `<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, 
                                         `<?=$resdoctor->available_date ?>`,
                                         `<?=$resdoctor->starting_Time?>`,
                                         `<?=$resdoctor->ending_Time?>`)">
-                    <i class="fas fa-eye"></i>
+                    <i class="fas fa-eye fa-lg"></i>
                 </a>
 
                 <?php if ($type != "Range") { ?>
-                    <a class=" me-2" href="#" style="cursor:pointer;" 
+                    <a class=" me-3" href="#" style="cursor:pointer;" 
                         onclick='editdoctor(`<?=$resdoctor->doctors_time_id?>`,
                                             `<?=$resdoctor->doctorName_registrationNumber?>`, 
                                             `<?=$resdoctor->available_date ?>`,
                                             `<?=$resdoctor->starting_Time?>`,
                                             `<?=$resdoctor->ending_Time?>`,
                                             `<?=$resdoctor->org_id?>`)'>
-                        <i class="fa fa-edit"></i>
+                        <i class="fa fa-edit fa-lg"></i>
                     </a>
                     <a class="text-danger" href="#" style="cursor:pointer;" 
                         onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>',
                                             '<?=$resmulti->multi_id?>',
                                             '<?=$resdoctor->doctorName_registrationNumber?>')">
-                        <i class="fa fa-trash"></i>
+                        <i class="fa fa-trash fa-lg"></i>
                     </a>
                 <?php 
                 } else {
@@ -99,7 +99,7 @@
                     onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>',
                                         '<?=$resmulti->multi_id?>',
                                         '<?=$resdoctor->doctorName_registrationNumber?>')">
-                    <i class="fa fa-trash"></i>
+                    <i class="fa fa-trash fa-lg"></i>
                 </a>
                 <?php } ?>
             </td>

@@ -187,13 +187,23 @@ if (!empty($appointRegisterId) && !empty($orgId)) {
                 </form>
             </div>
         </div>
-        <!-- <div class="card">
+        
+            <div class="card">
             <div class="card-header">
-                <h4>Appointments Timeline</h4>
+                <h4>Preview</h4>
             </div>
-            <div class="card-body" id="viewPatientTimeline">
+            <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div id="previewContainer"></div>
+                    <p>Total Files: <span id="fileCount">0</span></p>
+                </div>
+                </div>
+
             </div>
-        </div> -->
+        </div>
+
+
     </section>
 </div>
 
@@ -424,8 +434,6 @@ function getAppointIDFromURL() {
         });
     }
 
-
-
     function viewprescription(ids){
         $('#prescriptionModalBody').html('<p>Loading...</p>');
         var organizations = $('#organizations').val(); 
@@ -444,5 +452,98 @@ function getAppointIDFromURL() {
 
         $('#prescriptionModal').modal('show');
     };
+
+   
+
+   document.getElementById('file_upload').addEventListener('change', function (event) {
+    const files = event.target.files;
+    const previewContainer = document.getElementById('previewContainer');
+    const fileCountDisplay = document.getElementById('fileCount');
+
+    event.preventDefault();
+
+    // Style the preview container
+    Object.assign(previewContainer.style, {
+        display: 'flex',
+        flexWrap: 'nowrap',
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        width: '70vw',
+        boxSizing: 'border-box'
+    });
+
+    previewContainer.innerHTML = '';
+    fileCountDisplay.textContent = files.length;
+
+    Array.from(files).forEach((file, index) => {
+        const reader = new FileReader();
+        const fileType = file.type;
+
+        const filePreview = document.createElement('div');
+        Object.assign(filePreview.style, {
+            flex: '0 0 auto',
+            width: '200px',
+            boxSizing: 'border-box',
+            marginRight: '10px',
+            padding: '10px',
+            border: '1px solid #ccc',
+            borderRadius: '10px',
+            textAlign: 'center',
+            backgroundColor: '#f9f9f9'
+        });
+
+        const label = document.createElement('p');
+        label.textContent = `File ${index + 1}: ${file.name}`;
+        Object.assign(label.style, {
+            fontSize: '12px',
+            fontWeight: 'bold'
+        });
+        filePreview.appendChild(label);
+
+        reader.onload = function (e) {
+            if (fileType.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.maxWidth = '180px';
+                img.style.height = 'auto';
+                filePreview.appendChild(img);
+            } else if (fileType === 'application/pdf') {
+                const iframe = document.createElement('iframe');
+                iframe.src = e.target.result;
+                iframe.style.width = '180px';
+                iframe.style.height = '250px';
+                iframe.style.border = 'none';
+                filePreview.appendChild(iframe);
+            } else if (fileType.startsWith('text/')) {
+                const pre = document.createElement('pre');
+                pre.textContent = e.target.result;
+                Object.assign(pre.style, {
+                    maxHeight: '200px',
+                    overflowY: 'auto',
+                    textAlign: 'left',
+                    backgroundColor: '#f4f4f4',
+                    padding: '5px',
+                    fontSize: '12px'
+                });
+                filePreview.appendChild(pre);
+            } else {
+                const info = document.createElement('p');
+                info.innerHTML = `No preview available for this file.<br/>Name: ${file.name}`;
+                filePreview.appendChild(info);
+            }
+        };
+
+        // Use readAsText for text files; readAsDataURL otherwise
+        if (fileType.startsWith('text/')) {
+            reader.readAsText(file);
+        } else {
+            reader.readAsDataURL(file);
+        }
+
+        previewContainer.appendChild(filePreview);
+    });
+});
+
+
 
 </script>

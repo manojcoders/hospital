@@ -6,6 +6,9 @@
     $SessionRoleId = $_SESSION['role_id'];
     $SessionOrgId = $_SESSION['org_id'];
 
+    $hidePrescription = ($SessionRoleId == 8);
+    $wrapClass        = $hidePrescription ? 'hide-prescription' : '';
+
     $uploadDirHead = '../organisation_images/';
     $logoFileNameHead = '';
 
@@ -23,6 +26,7 @@
     }
     
     if($SessionUserId != "") {
+
 
 ?>
 <!DOCTYPE html>
@@ -59,10 +63,10 @@
     <link rel="stylesheet" href="assets/bundles/izitoast/css/iziToast.min.css">
     <link rel="stylesheet" href="assets/bundles/bootstrap-colorpicker/dist/css/bootstrap-colorpicker.min.css">
     <link rel='shortcut icon' type='image/x-icon' href="assets/img/health.png" />
-   <!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<!-- Bootstrap Icons -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
 
 </head>
@@ -88,121 +92,107 @@
         font-weight: 600 !important;
     }
     
-    /* wrapper around toggle + panel */
-    .quick-wrap {
-        position: fixed;
-        top: 100px;
-        right: 0;
-        z-index: 1001;
+     .quick-wrap {
+      position: fixed;
+      top: 100px;
+      right: 0;
+      z-index: 1001;
     }
 
-    /* Toggle button as FontAwesome bars */
     .toggle-btn {
-        width: 30px;
-        height: 30px;
-        background: #4F5ECE;
-        border-radius: 4px 0 0 4px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-size: 20px;
-        transition: opacity 0.3s ease;
+      width: 30px; height: 30px;
+      background: #4F5ECE;
+      border-radius: 4px 0 0 4px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px;
+      transition: opacity 0.3s;
     }
 
-    /* Quick-access panel */
     .quick-access {
-        position: absolute;
-        top: 0px;              
-        right: -220px;           
-        width: 220px;
-        height: 280px;
-        background: #fff;
-        box-shadow: -2px 0 5px rgba(0,0,0,0.2);
-        transition: right 0.3s ease;
-        border-radius: 6px 0 0 6px;
-        padding: 12px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-gap: 8px;
-        box-sizing: border-box;
+      position: absolute;
+      top: 0; right: -220px;
+      width: 220px;
+      background: #fff;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+      transition: right 0.3s ease;
+      border-radius: 6px 0 0 6px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: min-content;
+      grid-gap: 8px;
+      box-sizing: border-box;
     }
-
-     
 
     .quick-wrap.active .quick-access {
-        right: 0;
-    }
-
-    .quick-wrap .toggle-btn {
-        transition: opacity 0.3s ease;
+      right: 0;
     }
 
     .quick-wrap.active .toggle-btn {
-        opacity: 0;
-        pointer-events: none;
+      opacity: 0;
+      pointer-events: none;
     }
 
-
-    /* Menu items */
     .menu {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: contents;
+      list-style: none; margin: 0; padding: 0;
+      display: contents;
     }
-    .menu li {
-        text-align: center;
-    }
+    .menu li { text-align: center; }
     .menu a {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-decoration: none;
-        color: #333;
-        font-size: 13px;
+      display: flex; flex-direction: column;
+      align-items: center; text-decoration: none;
+      color: #333; font-size: 13px;
     }
     .menu a i {
-        font-size: 24px;
-        margin-bottom: 4px;
-        color: #4F5ECE;
+      font-size: 24px; margin-bottom: 4px;
     }
-
-    .menu li:last-child {
-    grid-column: span 2;
-    display: flex;
-    justify-content: center;
+    .quick-wrap:not(.hide-prescription) .menu li:last-child {
+      grid-column: span 2;
+      display: flex;
+      justify-content: center;
     }
-
-    
-    </style>
-
-    <div class="quick-wrap" id="quickWrap">
-        <div class="toggle-btn" id="toggleQuickAccess" aria-label="Open quick access">
-            <i class="fas fa-bars"></i>
-        </div>
-
-        <div class="quick-access">
-            <ul class="menu">
-                <li><a href="dashboard.php"><i class="bi bi-house-fill" style="color:#3498db;"></i><span>Dashboard</span></a></li>
-                <li><a href="doctorstimeslot.php"><i class="bi bi-clock-fill" style="color: #f39c12;"></i><span>Time Slots</span></a></li>
-                <li><a href="AppointmentOnline.php"><i class="bi bi-person-vcard-fill" style="color:#8e44ad;"></i><span>Appointments</span></a></li>
-                <li><a href="patienthistory.php"><i class="fas fa-upload" style="color:#e67e22;"></i><span>Upload Reports</span></a></li>
-                <li><a href="prescription.php"><i class="bi bi-capsule" style="color:#f1c40f;"></i><span>Prescription</span></a></li>
-                <li><a href="TestReport.php"><i class="fas fa-file-alt" style="color:#e74c3c;"></i><span>View Reports</span></a></li>
-                <li><a href="AllPatients.php"><i class="bi bi-people-fill" style="color:#27ae60;"></i><span>Patients</span></a></li>
-            </ul>
-        </div>
-    </div>
-
-
-
+  
+</style>
 
 
 
 
 <body>
+
+    <div class="quick-wrap <?= $wrapClass ?>" id="quickWrap">
+    <div class="toggle-btn" id="toggleQuickAccess"><i class="fas fa-bars"></i></div>
+    <div class="quick-access">
+      <ul class="menu">
+        <li>
+          <a href="dashboard.php"><i class="bi bi-house-fill" style="color:#3498db;"></i><span>Dashboard</span></a>
+        </li>
+        <li>
+          <a href="doctorstimeslot.php"><i class="bi bi-clock-fill" style="color:#f39c12;"></i><span>Time Slots</span></a>
+        </li>
+        <li>
+          <a href="AppointmentOnline.php"><i class="bi bi-person-vcard-fill" style="color:#8e44ad;"></i><span>Appointments</span></a>
+        </li>
+        <li>
+          <a href="patienthistory.php"><i class="fas fa-upload" style="color:#e67e22;"></i><span>Upload Reports</span></a>
+        </li>
+
+        <?php if (! $hidePrescription): // hide for role_id 8 ?>
+        <li>
+          <a href="prescription.php"><i class="bi bi-capsule" style="color:#f1c40f;"></i><span>Prescription</span></a>
+        </li>
+        <?php endif; ?>
+
+        <li>
+          <a href="TestReport.php"><i class="fas fa-file-alt" style="color:#e74c3c;"></i><span>View Reports</span></a>
+        </li>
+        <li>
+          <a href="AllPatients.php"><i class="bi bi-people-fill" style="color:#27ae60;"></i><span>Patients</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
 
     <div id="app">
             <div class="main-wrapper main-wrapper-1">
@@ -410,16 +400,11 @@ function iconimage(){
 }
     const toggleBtn = document.getElementById('toggleQuickAccess');
     const quickWrap = document.getElementById('quickWrap');
-
-    toggleBtn.addEventListener('click', function (event) {
-        event.stopPropagation(); 
-        quickWrap.classList.toggle('active');
-    });
-    quickWrap.addEventListener('click', function (event) {
-        event.stopPropagation();
-    });
-    document.addEventListener('click', function () {
-        quickWrap.classList.remove('active');
-    });
+    toggleBtn.addEventListener('click', e => { e.stopPropagation(); quickWrap.classList.toggle('active'); });
+    quickWrap.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => quickWrap.classList.remove('active'));
+    
 
 </script>
+
+

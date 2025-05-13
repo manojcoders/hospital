@@ -47,8 +47,8 @@ require_once("../../config/functions.php");
             <td> <?=$resAdminconsult->service_GST?> %</td>
 
             <td class="text-center">
-                <a href="#" class="has-icon" onclick='editservices(`<?=$resAdminconsult->service_id?>`,`<?=$resAdminconsult->service_name ?>`, `<?=$resAdminconsult->price?>`, `<?=$resAdminconsult->service_GST?>`,`<?=$resAdminconsult->org_id?>`)'> <i class="fa fa-edit"></i> </a>
-                <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteservices('<?=$resAdminconsult->service_id?>', '<?=$resAdminconsult->service_name ?>')"> <i class="fa fa-trash"></i> </a>
+                <a href="#" class="has-icon me-3" onclick='editservices(`<?=$resAdminconsult->service_id?>`,`<?=$resAdminconsult->service_name ?>`, `<?=$resAdminconsult->price?>`, `<?=$resAdminconsult->service_GST?>`,`<?=$resAdminconsult->org_id?>`)'> <i class="fa fa-edit fa-lg"></i> </a>
+                <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteservices('<?=$resAdminconsult->service_id?>', '<?=$resAdminconsult->service_name ?>')"> <i class="fa fa-trash fa-lg"></i> </a>
             </td>
         </tr>
     <?php } ?>

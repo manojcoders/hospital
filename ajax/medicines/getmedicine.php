@@ -56,9 +56,9 @@
             <td> <?=$resAdminmedicine->dosage?> </td>
             <td style="width:350px"> <?=$resAdminmedicine->notes?> </td>
             <td class="text-center">
-                <a class="has-icon" style="cursor:pointer;" onclick='editmedicine(`<?=$resAdminmedicine->medicine_id?>`, `<?=$resAdminmedicine->medicine_type ?>`, `<?=$resAdminmedicine->medicine_name ?>`, `<?=$resAdminmedicine->scientific_name ?>`, `<?=$resAdminmedicine->dosage?>`, `<?=$resAdminmedicine->notes?>`, `<?=$resAdminmedicine->org_id?>`)'>
-                <i class="fa fa-edit"></i> </a>    
-                <a class="has-icon text-danger" style="cursor:pointer;" onclick="deletemedicine('<?=$resAdminmedicine->medicine_id?>','<?=$resAdminmedicine->medicine_name ?>')"> <i class="fa fa-trash"></i> </a>  
+                <a class="has-icon me-3" style="cursor:pointer;" onclick='editmedicine(`<?=$resAdminmedicine->medicine_id?>`, `<?=$resAdminmedicine->medicine_type ?>`, `<?=$resAdminmedicine->medicine_name ?>`, `<?=$resAdminmedicine->scientific_name ?>`, `<?=$resAdminmedicine->dosage?>`, `<?=$resAdminmedicine->notes?>`, `<?=$resAdminmedicine->org_id?>`)'>
+                <i class="fa fa-edit fa-lg"></i> </a>    
+                <a class="has-icon text-danger" style="cursor:pointer;" onclick="deletemedicine('<?=$resAdminmedicine->medicine_id?>','<?=$resAdminmedicine->medicine_name ?>')"> <i class="fa fa-trash fa-lg"></i> </a>  
             </td>
         </tr>
         

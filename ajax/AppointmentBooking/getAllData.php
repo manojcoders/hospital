@@ -68,7 +68,7 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
        </td>       
 
         <td class="text-center">
-            <a href="#" class="has-icon fa-lg" onclick='editAppointment(
+            <a href="#" class="has-icon me-3" onclick='editAppointment(
                     `<?=$resAppointmentData->org_id?>`,
                     `<?=$resAppointmentData->amount?>`,
                     `<?=$resAppointmentData->amount_method?>`,
@@ -104,9 +104,9 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
                     `<?=$resAppointmentData->spO2?>`,
                     `<?=$resAppointmentData->patient_overview?>`,
                     `<?=$resAppointmentData->respiration_rate?>`
-                )'><i class="fa fa-edit"></i></a>&nbsp;&nbsp;&nbsp;
+                )'><i class="fa fa-edit fa-lg"></i></a>&nbsp;&nbsp;&nbsp;
 
-            <a class="text-danger has-icon fa-lg" style="cursor:pointer;" onclick="deleteAppointment('<?=$resAppointmentData->appoint_id?>', '<?=$resAppointmentData->patient_name?>')"> <i class="fa fa-trash"></i>  </a>
+            <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteAppointment('<?=$resAppointmentData->appoint_id?>', '<?=$resAppointmentData->patient_name?>')"> <i class="fa fa-trash fa-lg"></i>  </a>
         </td>
         <td> <?=$resAppointmentData->appoint_register_id?> </td>
         <td> <?=$resAppointmentData->appoint_unicode?> </td>

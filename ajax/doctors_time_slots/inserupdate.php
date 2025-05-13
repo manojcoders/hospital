@@ -54,10 +54,11 @@ if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
                             )
                             OR (mr.starting_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
                             OR (mr.ending_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
+                            
+                             AND m.doctors_time_id = $Timeslot_id
                         )
 
                     )
-                    AND m.doctors_time_id = $Timeslot_id
 
             ") or die(mysqli_error($conn));
             
@@ -127,11 +128,15 @@ if($doc_name != "" && $available_date != "" && $available_start_time != "" ) {
                 AND m.available_date = '$available_date'
                 AND (
                     ('$available_start_time[$i]' BETWEEN mr.starting_Time AND mr.ending_Time)
+                            OR ('$available_ending_time[$i]' BETWEEN mr.starting_Time AND mr.ending_Time)
+
                     OR (
                         ('$available_start_time[$i]' = mr.starting_Time AND '$available_ending_time[$i]' = mr.ending_Time) 
                         OR ('$available_start_time[$i]' = mr.starting_Time AND '$available_ending_time[$i]' = mr.starting_Time) 
                         OR ('$available_ending_time[$i]' = mr.starting_Time AND '$available_start_time[$i]' = mr.ending_Time)
                     )
+                       OR (mr.starting_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
+                            OR (mr.ending_Time BETWEEN '$available_start_time[$i]' AND '$available_ending_time[$i]')
                 )
         ") or die(mysqli_error($conn));
         
