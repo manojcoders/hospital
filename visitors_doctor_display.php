@@ -114,7 +114,7 @@
     max-height: 100%;
     object-fit: contain;
   }
-  .cardBody{
+  .cardBody {
     background: #2f3640;
   }
 
@@ -135,7 +135,7 @@
       <div class="name-label"></div>
     </div>
     <div class="right">
-      <div class="patient-card ">
+      <div class="patient-card">
         <h2>Active Patients</h2>
         <div id="showMenusData1"></div>
       </div>
@@ -155,63 +155,76 @@
 <?php require_once("ajax/footer.php"); ?>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-  let previousVisitorsActive = '';
-  let previousVisitorsDisplay = null;
+  let activeHtmlRaw = '';
+  let nextData      = null;
 
   $(function(){
-    GetVisitorsActive();
-    GetVisitorsDisplay();
-
-    setInterval(() => {
-      GetVisitorsActive();
-      GetVisitorsDisplay();
-    }, 5000);
+    updateAll();
+    setInterval(updateAll, 5000);
   });
 
-  function GetVisitorsActive() {
-    $.ajax({
-      url: 'ajax/AppointmentBooking/VisitorsActivePatient.php',
-      type: 'GET',
-      success: function(data) {
-        if (data !== previousVisitorsActive) {
-          previousVisitorsActive = data;
-          $('#showMenusData1').html(data || '');
-        }
-      },
-      error: console.error
-    });
+  function updateAll() {
+    // fetch both endpoints in parallel
+    const activeReq = $.get('ajax/AppointmentBooking/VisitorsActivePatient.php');
+    const nextReq   = $.getJSON('ajax/AppointmentBooking/GetVisitorNextPatient.php');
+
+    $.when(activeReq, nextReq)
+     .done((activeResp, nextResp) => {
+       activeHtmlRaw = activeResp[0] || '';
+       nextData      = nextResp[0];    // object or null
+       renderDisplay();
+     })
+     .fail(err => console.error(err));
   }
 
-  function GetVisitorsDisplay() {
-    $.ajax({
-      url: 'ajax/AppointmentBooking/GetVisitorNextPatient.php',
-      type: 'GET',
-      dataType: 'json',
-      success: function(data) {
-        const isDifferent = JSON.stringify(data) !== JSON.stringify(previousVisitorsDisplay);
+  function renderDisplay() {
+    // strip HTML tags and trim whitespace to decide if truly empty
+    const activeText = activeHtmlRaw.replace(/<[^>]*>/g, '').trim();
+    const hasActive  = activeText.length > 0;
+    const hasNext    = nextData !== null;
 
-        if (isDifferent) {
-          previousVisitorsDisplay = data;
+    // 1) NO ACTIVE AND NO NEXT → unified “No patients available”
+    if (!hasActive && !hasNext) {
+      $('.left').addClass('hidden');
+      $('.right').addClass('full');
+      $('#showMenusData1').html('<p><em>No patients available</em></p>');
+      $('#showMenusData').html('<p><em>No patients available</em></p>');
+      return;
+    }
 
-          if (data) {
-            $('.left').removeClass('hidden');
-            $('.right').removeClass('full');
-            $('.left .avatar img').attr('src', 'doctor_images/' + data.doctor_img);
-            $('.name-label').text('Dr. ' + data.doctor_full_name);
-            $('#showMenusData').html(`
-              <p><b>${data.appoint_unicode}</b></p>
-              <p><b>${data.patient_name}</b></p>
-              <p>NEXT</p>
-            `);
-          } else {
-            $('.left').addClass('hidden');
-            $('.right').addClass('full');
-            $('#showMenusData').empty();
-          }
-        }
-      },
-      error: console.error
-    });
+    // 2) ACTIVE but NO NEXT
+    if (hasActive && !hasNext) {
+      $('.left').addClass('hidden');
+      $('.right').addClass('full');
+      $('#showMenusData1').html(activeHtmlRaw);
+      $('#showMenusData').html('<p><em>No next patient</em></p>');
+      return;
+    }
+
+    // 3) NEXT exists (regardless of ACTIVE)
+    $('.left').removeClass('hidden');
+    $('.right').removeClass('full');
+
+    // Active Patients panel
+    $('#showMenusData1').html(
+      hasActive
+        ? activeHtmlRaw
+        : '<p><em>No active patients</em></p>'
+    );
+
+    // Next Patient panel
+    if (hasNext) {
+      $('.left .avatar img').attr('src', 'doctor_images/' + nextData.doctor_img);
+      $('.name-label').text('Dr. ' + nextData.doctor_full_name);
+      $('#showMenusData').html(`
+        <p><b>${nextData.appoint_unicode}</b></p>
+        <p><b>${nextData.patient_name}</b></p>
+        <p>NEXT</p>
+      `);
+    } else {
+      $('.left .avatar img').attr('src', 'mg/noprofil.jpg');
+      $('.name-label').text('');
+      $('#showMenusData').html('<p><em>No next patient</em></p>');
+    }
   }
 </script>
-

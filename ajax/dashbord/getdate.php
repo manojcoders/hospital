@@ -30,6 +30,16 @@ while ($resExisting = mysqli_fetch_object($qryExisting)) {
   $FinalData[] = $resExisting;
 }
 
+$statusOrder = [
+  1 => 0,   
+  2 => 1,   
+  0 => 2    
+];
+
+usort($FinalData, function($a, $b) use ($statusOrder) {
+  return $statusOrder[$a->visitor_status] - $statusOrder[$b->visitor_status];
+});
+
 echo json_encode($FinalData);
 
 if(count($FinalData) == 0){

@@ -123,11 +123,11 @@ $SessionOrgId = $_SESSION['org_id'];
     <p class="mt-4"><b>Appointment ID:</b> <?= $resAppointmentData->appoint_register_id; ?></p>
     <div class="row mt-5">
         <div class="col-4"><p><b>Patient Name:</b> <?= $resAppointmentData->patient_name; ?></p></div>
-        <div class="col-4"><p><b>Patient ID:</b> <?= $resPrescriptionData->patient_uid; ?></p></div>
-        <div class="col-4"><p><b>Gender:</b> <?= $resPrescriptionData->gender; ?></p></div>
+        <div class="col-4"><p><b>Patient ID:</b> <?= $resAppointmentData->appoint_unicode; ?></p></div>
+        <div class="col-4"><p><b>Gender:</b> <?= $resAppointmentData->gender; ?></p></div>
     </div>
     <div class="row">
-        <div class="col-4"><p><b>Age:</b> <?= $resPrescriptionData->age; ?></p></div>
+        <div class="col-4"><p><b>Age:</b> <?= $resAppointmentData->age; ?></p></div>
         <div class="col-4"><p><b>Date:</b> <?= $resAppointmentData->appoint_date; ?></p></div>
         <div class="col-4"><p><b>Ph. No:</b> <?= $resAppointmentData->mobile_number; ?></p></div>
     </div>

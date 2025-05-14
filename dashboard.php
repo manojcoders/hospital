@@ -63,7 +63,7 @@ $PreviousMonthArray = explode('-', $previousDate);
     }
     
   </style>
-
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <!-- Main Content --> 
 <div class="main-content">
     <section class="section">
@@ -351,20 +351,20 @@ $PreviousMonthArray = explode('-', $previousDate);
                     <ul class="nav nav-pills" role="tablist" id="chart-tabs">
                       <li class="nav-item" role="presentation">
                       <?php
-$currentYear = date("Y");
-$yearsToShow = 2;
-$startYear = $currentYear - $yearsToShow;
-$endYear = $currentYear + $yearsToShow;
-?>
+                            $currentYear = date("Y");
+                            $yearsToShow = 2;
+                            $startYear = $currentYear - $yearsToShow;
+                            $endYear = $currentYear + $yearsToShow;
+                            ?>
 
-<select class="form-select shadow" name="year" id="year" >
-    <?php
-    for ($year = $startYear; $year <= $endYear; $year++) {
-        $selected = ($year == $currentYear) ? 'selected' : '';
-        echo "<option value='$year' $selected>$year</option>";
-    }
-    ?>
-</select>
+                            <select class="form-select shadow" name="year" id="year" >
+                                <?php
+                                for ($year = $startYear; $year <= $endYear; $year++) {
+                                    $selected = ($year == $currentYear) ? 'selected' : '';
+                                    echo "<option value='$year' $selected>$year</option>";
+                                }
+                                ?>
+                            </select>
                       </li>
                     </ul>
                   </div>
@@ -422,7 +422,7 @@ $jsonCountData = json_encode($dataForYear['countData']);
 
 <?php require_once("ajax/footer.php")?>
 
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
 
 <script>
   

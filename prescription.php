@@ -104,9 +104,26 @@ require_once("ajax/header.php");
 
                         <div class="row">
                             <?php 
-                            $SessionUserId = $_SESSION['security_id'];
-                            $SessionRoleId = $_SESSION['role_id'];
-                            $SessionOrgId = $_SESSION['org_id'];
+                                $SessionUserId = $_SESSION['security_id'];
+                                $SessionRoleId = $_SESSION['role_id'];
+                                $SessionOrgId = $_SESSION['org_id'];
+
+                                if ($SessionRoleId == 8) {
+                                    echo "<script src='https://cdn.jsdelivr.net/npm/sweetalert2@11'></script>";
+                                    echo "<script>
+                                        Swal.fire({
+                                            icon: 'error',
+                                            title: 'Access Denied',
+                                            text: 'You do not have access to this page.',
+                                            confirmButtonText: 'OK'
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                window.location.href = 'dashboard.php';
+                                            }
+                                        });
+                                    </script>";
+                                    exit(); 
+                                }
                             
                             $appointid = isset($_GET['AppointId']) ? $_GET['AppointId'] : '';
                             $orgid = isset($_GET['OrgId']) ? $_GET['OrgId'] : '';
