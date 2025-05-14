@@ -89,6 +89,6 @@ if (!mysqli_query($conn, $sql)) {
 }
 
 $response['success'] = true;
-$response['message'] = "Files uploaded and record updated successfully.";
+$response['message'] = "Files uploaded and Appointment Updated Successfullly.";
 echo json_encode($response);
 

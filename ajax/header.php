@@ -161,7 +161,13 @@
 <body>
 
     <div class="quick-wrap <?= $wrapClass ?>" id="quickWrap">
+    <?php 
+    $currentPage = basename($_SERVER['PHP_SELF']); 
+    if ($currentPage !== 'visitors_doctor_display.php'): 
+    ?>
     <div class="toggle-btn" id="toggleQuickAccess"><i class="fas fa-bars"></i></div>
+    <?php endif; ?>
+
     <div class="quick-access">
       <ul class="menu">
         <li>

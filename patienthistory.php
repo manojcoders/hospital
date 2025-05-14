@@ -421,7 +421,7 @@ function getAppointIDFromURL() {
             success: function(response) {
                 if (response.success) {
                     swal('Success', response.message, 'success').then(() => {
-                        location.reload(); 
+                        window.location.href = 'dashboard.php';
                     });
                 } else {
                     swal('Error', response.message, 'error');
