@@ -95,8 +95,18 @@ require_once("ajax/header.php");
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">Prescription</h4>
-                    <a href="prescriptionold.php" class="btn btn-primary fw-bold" type="button" style="border-radius: 5%; width: 60px; height: 30px; text: center;">Old</a>
+                    
+                    <div class="d-flex gap-2">
+                        <button id="reportsBtn" class="btn btn-primary fw-bold d-none"  type="button" onclick="CheckReports();" style="border-radius: 5%;">
+                            Reports
+                        </button>
+
+                        <a href="prescriptionold.php" class="btn btn-primary fw-bold" style="border-radius: 5%;">
+                            Old
+                        </a>
+                    </div>
                 </div>
+
                 
                 <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="">
                     <input type="hidden" name="prescription_id" id="prescription_id" >
@@ -615,7 +625,7 @@ require_once("ajax/header.php");
                                             <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
                                         </div>
                                     </div>
-                                    <select class="form-control form-select dosage" name="dosage" id="dosage" >
+                                    <select class="form-control form-select dosage" name="dosage" id="dosage" onchange="handleDosageChange(this.value)">
                                         <option value="">Select Dosage</option>
                                     
                                     </select>
@@ -643,10 +653,10 @@ require_once("ajax/header.php");
                                          <i class="fas fa-clock"></i>
                                         </div>
                                       </div>
-                                    <!-- <select class="form-control form-select" name="time" id="time">
+                                    <select class="form-control form-select" name="time" id="time">
                                         <option value="">Select Time</option>
-                                    </select> -->
-                                    <input type="text" class="form-control" name="time" id="time" />
+                                    </select>
+                                    <!-- <input type="text" class="form-control" name="time" id="time" /> -->
                                 </div>
                             </div>
 
@@ -833,7 +843,7 @@ require_once("ajax/header.php");
             <!-- Dosage -->
             <div class="form-group col-lg-4 col-sm-12">
               <label for="edit_dosage">Dosage <span class="text-danger">*</span></label>
-              <select class="form-control" id="edit_dosage" name="edit_dosage">
+              <select class="form-control" id="edit_dosage" name="edit_dosage" onchange="getmodalTimeForDose(this.value)">
                 <option value="">Select Dosage</option>
               </select>
             </div>
@@ -849,7 +859,9 @@ require_once("ajax/header.php");
             <!-- Time -->
             <div class="form-group col-lg-3 col-sm-12">
               <label for="edit_time">Time <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" id="edit_time" name="edit_time" />
+              <select class="form-control" id="edit_time" name="edit_time">
+                <option value="">Select Time</option>
+              </select>
             </div>
 
             <!-- Duration -->
@@ -1268,8 +1280,8 @@ require_once("ajax/header.php");
         let whenId = $('#when').val();
         let whenText = $('#when option:selected').text();
 
-        let timeId = '0';
-        let timeText = $('#time').val();
+        let timeId = $('#time').val();
+        let timeText = $('#time option:selected').text();
 
         let duration_value = $('#duration_value').val();
         let duration = $('#duration').val();
@@ -1414,11 +1426,15 @@ require_once("ajax/header.php");
         $('#edit_medicineType').val(med.typeText);
         $('#edit_unit').val(med.unitText);
         $('#edit_dosage').val(med.dosageId);
+        getmodalTimeForDose(med.dosageId);
         $('#edit_when').val(med.whenId);
         $('#edit_duration_value').val(med.duration_value);
         $('#edit_duration').val(med.duration);
         $('#edit_notes').val(med.notes);
-        $('#edit_time').val(med.timeText);
+        setTimeout(() => {
+            $('#edit_time').val(med.timeId);
+
+        }, 500);
 
         $('#editVitalsModal').modal('show');
     });
@@ -1432,10 +1448,13 @@ require_once("ajax/header.php");
                 unitText: $('#edit_unit').val(),
                 dosageId: $('#edit_dosage').val(),
                 whenId: $('#edit_when').val(),
-                timeId: '0',
+                timeId: $('#edit_time').val(),
                 duration_value: $('#edit_duration_value').val(),
                 duration: $('#edit_duration').val(),
-                notes: $('#edit_notes').val()
+                notes: $('#edit_notes').val(),
+                dosageText: $('#edit_dosage option:selected').text(),
+                whenText: $('#edit_when option:selected').text(),
+                timeText: $('#edit_time option:selected').text()
             };
 
             medicineArray[editingIndex] = updated;
@@ -1446,7 +1465,7 @@ require_once("ajax/header.php");
                 unitText: updated.unitText,
                 dosageText: $('#edit_dosage option:selected').text(),
                 whenText: $('#edit_when option:selected').text(),
-                timeText: $('#edit_time').val(),
+                timeText: $('#edit_time option:selected').text(),
                 duration_value: updated.duration_value,
                 duration: updated.duration,
                 shortNotes: updated.notes.length > 10 ? updated.notes.substring(0, 10) + "..." : updated.notes
@@ -1817,6 +1836,7 @@ require_once("ajax/header.php");
                             duration_value: med.duration_value,
                             shortNotes: med.notes.length > 10 ? med.notes.substring(0, 10) + "..." : med.notes
                         };
+                        
 
                         medicineArray.push(medData);
                         appendRowToTable(medDisplay, index);
@@ -1894,13 +1914,13 @@ require_once("ajax/header.php");
     };
 
 
-    // function handleDosageChange(selectedDose) {
-    //     if (selectedDose !== "") {
-    //         getTimeForDose(selectedDose);
-    //     } else {
-    //         $("#time").html('<option value="">Select Time</option>');
-    //     }
-    // };
+    function handleDosageChange(selectedDose) {
+        if (selectedDose !== "") {
+            getTimeForDose(selectedDose);
+        } else {
+            $("#time").html('<option value="">Select Time</option>');
+        }
+    };
 
 
     var medicineList = [];
@@ -2112,51 +2132,51 @@ require_once("ajax/header.php");
     }
 
 
-    // function getTimeForDose(doseId, id = '') {
-    //     $.ajax({
-    //         url: 'ajax/Wprescripation/getTime.php',
-    //         type: 'get',
-    //         data: { dose_id: doseId },
-    //         dataType: 'json',
-    //         success: function(data) {
-    //             var timeOptions = '';
-    //             if (data.length === 0) {
-    //                 timeOptions = '<option value="">No available time</option>';
-    //             } else {
-    //                 $.each(data, function(index, timeItem) {
-    //                     timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
-    //                 });
-    //             }
-    //             $("#time" + id).html(timeOptions).trigger('change');
-    //         },
-    //         error: function(err) {
-    //             console.error("Error retrieving time data", err);
-    //         }
-    //     });
-    // }
+    function getTimeForDose(doseId, id = '') {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#time" + id).html(timeOptions).trigger('change');
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
 
-    // function getmodalTimeForDose(doseId) {
-    //     $.ajax({
-    //         url: 'ajax/Wprescripation/getTime.php',
-    //         type: 'get',
-    //         data: { dose_id: doseId },
-    //         dataType: 'json',
-    //         success: function(data) {
-    //             var timeOptions = '';
-    //             if (data.length === 0) {
-    //                 timeOptions = '<option value="">No available time</option>';
-    //             } else {
-    //                 $.each(data, function(index, timeItem) {
-    //                     timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
-    //                 });
-    //             }
-    //             $("#edit_time").html(timeOptions);
-    //         },
-    //         error: function(err) {
-    //             console.error("Error retrieving time data", err);
-    //         }
-    //     });
-    // }
+    function getmodalTimeForDose(doseId) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#edit_time").html(timeOptions);
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
 
     var allTests = [];
 
@@ -3069,6 +3089,7 @@ function GetPreviousPrescriptionData() {
                         $('#organizations').val(vitals.org_id);
                     }
 
+
                     $("#age").val(vitals.age);
 
                     if (vitals.gender === 'Male') {
@@ -3255,8 +3276,6 @@ function GetPreviousPrescriptionData() {
 
                 } else {
                     $('#appoint_register_id').trigger('change');
-
-
                 }
 
             } else {
@@ -3289,6 +3308,8 @@ function GetPreviousPrescriptionData() {
                     } else {
                         $('#others').prop('checked', true);
                     }
+                   getvitalid(val.appoint_register_id);
+
                 console.log("No prescription received");
             }
 
@@ -3469,15 +3490,32 @@ function GetPreviousPrescriptionData() {
                         text: val.appoint_unicode
                     }));
 
+                    if (appointUnicodeSelect !== "") {
+                        document.getElementById('reportsBtn').classList.remove('d-none');
+                    } else {
+                        document.getElementById('reportsBtn').classList.add('d-none');
+                    }
                     PatientNumberSelect.append($('<option>', {
                         value: val.mobile_number,
                         text: val.mobile_number
                     }));
 
-                    AppointNumberSelect.append($('<option>', {
-                        value: val.appoint_register_id,
-                        text: val.appoint_register_id
-                    }));
+                    <?php if (!empty($registrationid)) : ?>
+                        AppointNumberSelect.append($('<option>', {
+                            value: "<?php echo htmlspecialchars($registrationid); ?>",
+                            text: "<?php echo htmlspecialchars($registrationid); ?>"
+                        }));
+                    <?php else : ?>
+                        AppointNumberSelect.append($('<option>', {
+                            value: val.appoint_register_id,
+                            text: val.appoint_register_id
+                        }));
+                    <?php endif; ?>
+
+                    // AppointNumberSelect.append($('<option>', {
+                    //     value: val.appoint_register_id,
+                    //     text: val.appoint_register_id
+                    // }));
                     // getvitalid(val.appoint_register_id);
                 });
 
@@ -3495,6 +3533,15 @@ function GetPreviousPrescriptionData() {
     }
 
     // Final Diagnosis Template Management System
+
+    function CheckReports() {
+        const patientId = $("#patientId").val();
+        const OrgId = $("#organizations").val();
+
+        const url = `doctorview.php?patientId=${patientId}&OrgId=${OrgId}`;
+
+        window.open(url, '_blank');
+    }
     
     $(function() {
     // Load templates when organization changes

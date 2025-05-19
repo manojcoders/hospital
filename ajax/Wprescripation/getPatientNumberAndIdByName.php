@@ -10,10 +10,10 @@ $result = [];
 
 $patient_name = $_POST['patient_name'];
 if($SessionUserId == "1" && $SessionRoleId == "1"){
-    $getAppoint = mysqli_query($conn, "SELECT DISTINCT appoint_unicode,mobile_number,appoint_register_id FROM appointment_online WHERE appoint_status='1' AND appoint_date = '$currentDate' AND patient_name='$patient_name'") or die(mysqli_error($conn));
+    $getAppoint = mysqli_query($conn, "SELECT DISTINCT appoint_unicode,mobile_number,appoint_register_id FROM appointment_online WHERE appoint_status='1' AND appoint_date = '$currentDate' AND patient_name='$patient_name' ORDER BY appoint_register_id DESC") or die(mysqli_error($conn));
 
 }else{
-    $getAppoint = mysqli_query($conn, "SELECT DISTINCT appoint_unicode,mobile_number,appoint_register_id FROM appointment_online WHERE appoint_status='1' AND appoint_date = '$currentDate' AND org_id='$SessionOrgId' AND patient_name='$patient_name'") or die(mysqli_error($conn));
+    $getAppoint = mysqli_query($conn, "SELECT DISTINCT appoint_unicode,mobile_number,appoint_register_id FROM appointment_online WHERE appoint_status='1' AND appoint_date = '$currentDate' AND org_id='$SessionOrgId' AND patient_name='$patient_name' ORDER BY appoint_register_id DESC") or die(mysqli_error($conn));
 
 }
 

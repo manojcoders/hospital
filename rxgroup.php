@@ -173,13 +173,16 @@ require_once("ajax/header.php");
                                     </div>
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for="time">Time <span class="text-danger med">*</span></label>
-                                        <div class="input-group">
-                                            <div class="input-group-prepend">
+                                        <div class = "input-group">
+                                            <div class= "input-group-prepend">
                                                 <div class="input-group-text">
-                                                    <i class="fas fa-clock"></i>
+                                                <i class="fas fa-clock"></i>
                                                 </div>
                                             </div>
-                                            <input type="text" class="form-control" name="time[]" id="time" />
+                                            <select class="form-control form-select" name="time[]" id="time">
+                                                <option value="">Select Time</option>
+                                            </select>
+                                            <!-- <input type="text" class="form-control" name="time" id="time" /> -->
                                         </div>
                                     </div>
                                     <div class="form-group col-lg-4 col-sm-12">
@@ -474,13 +477,13 @@ $(document).on('change', '.dosage', function() {
     });
 });
 // Changes
-// function handleDosageChange(doseId, id) {
-//     if (doseId !== "") {
-//         getTimeForDose(doseId, id);
-//     } else {
-//         $("#time" + id).html('<option value="">Select Time</option>');
-//     }
-// }
+function handleDosageChange(doseId, id) {
+    if (doseId !== "") {
+        getTimeForDose(doseId, id);
+    } else {
+        $("#time" + id).html('<option value="">Select Time</option>');
+    }
+}
 
 
 var medicineList = [];
@@ -827,7 +830,7 @@ $("#FormId").submit(function(event) {
     });
 
     var time = [];
-    $("input[name='time[]']").each(function() {
+    $("select[name='time[]']").each(function() {
         time.push($(this).val().trim());
     });
 
@@ -1243,7 +1246,9 @@ function getPresRx(rx_group_id) {
                                     <i class="fas fa-clock"></i>\
                                 </div>\
                             </div>\
-                            <input type="text" class="form-control" name="time[]" id="time' + NewInputsCount + '"/>\
+                            <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
+                                <option value="">Select Time</option>\
+                            </select>\
                         </div>\
                     </div>\
                     <div class="form-group col-lg-4 col-sm-12">\
@@ -1274,6 +1279,9 @@ function getPresRx(rx_group_id) {
                 getUnit(NewInputsCount, val.unit);
                 getDosages(NewInputsCount, val.dosage);
                 getInTakePeriod(NewInputsCount, val.in_time_period);
+                setTimeout(() => {
+                    $("time").val(val.timing);
+                }, 500);
                 getTimeForDose(val.dosage, NewInputsCount,val.timing);
                 quantity(NewInputsCount, val.quantity);
                 getNote(NewInputsCount, val.notes);
@@ -1338,108 +1346,110 @@ $(document).on('click', '.add-more-form', function () {
             <span ><a href="javascript:void(0)" class="remove-btn float-end btn btn-danger multi_add1 " ><i class=" fas fa-minus"></i></a></span>\
         </div>\
         <div class="row">\
-         <div class="form-group col-lg-3 col-sm-12">\
-                <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <i class="fas fa-capsules"></i>\
+                 <div class="form-group col-lg-3 col-sm-12">\
+                        <label for="medicineType' + NewInputsCount + '">Medicine Type <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="fas fa-capsules"></i>\
+                                </div>\
+                            </div>\
+                            <input list="medicineTypeDatalist' + NewInputsCount + '" class="form-control medicinetype" name="medicineType[]" id="medicineType' + NewInputsCount + '">\
+                            <datalist id="medicineTypeDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
+                            <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
                         </div>\
                     </div>\
-                    <input list="medicineTypeDatalist" class="form-control medicinetype" name="medicineType[]" id="medicineType' + NewInputsCount + '">\
-                    <datalist id="medicineTypeDatalist">\
-                        <option value="">\
-                    </datalist>\
-                    <div id="typeDropdown' + NewInputsCount + '" class="form-control dropdown-menu" type="hidden"></div>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-3 col-sm-12">\
-                <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <i class="bi bi-capsule"></i>\
+                    <div class="form-group col-lg-3 col-sm-12">\
+                        <label for="drugName' + NewInputsCount + '">Medicine Name <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="bi bi-capsule"></i>\
+                                </div>\
+                            </div>\
+                            <input list="drugNameDatalist' + NewInputsCount + '" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
+                            <datalist id="drugNameDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
                         </div>\
                     </div>\
-                    <input list="drugNameDatalist" class="form-control drugname" id="drugName' + NewInputsCount + '" name="drugName[]" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this, ' + NewInputsCount + ')">\
-                    <datalist id="drugNameDatalist">\
-                        <option value="">\
-                    </datalist>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-2 col-sm-12">\
-                <label for="unit' + NewInputsCount + '">Unit <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17">\
+                    <div class="form-group col-lg-2 col-sm-12">\
+                        <label for="unit' + NewInputsCount + '">Unit <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <img src="assets/img/unit.jpeg" alt="unit Icon" width="17" height="17">\
+                                </div>\
+                            </div>\
+                            <input list="unitDatalist' + NewInputsCount + '" class="form-control unit" id="unit' + NewInputsCount + '" name="unit[]">\
+                            <datalist id="unitDatalist' + NewInputsCount + '">\
+                                <option value="">\
+                            </datalist>\
                         </div>\
                     </div>\
-                    <input list="unitDatalist" class="form-control unit" id="unit' + NewInputsCount + '" name="unit[]">\
-                    <datalist id="unitDatalist">\
-                        <option value="">\
-                    </datalist>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-4 col-sm-12">\
-                <label for="dosage' + NewInputsCount + '">Dosage <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                    <div class="form-group col-lg-4 col-sm-12">\
+                        <label for="dosage' + NewInputsCount + '">Dosage <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                                </div>\
+                            </div>\
+                            <select class="form-control form-select dosage" name="dosage[]" id="dosage' + NewInputsCount + '" onchange="handleDosageChange(this.value, ' + NewInputsCount + ')">\
+                                <option value="">Select Dosage</option>\
+                            </select>\
                         </div>\
                     </div>\
-                    <select class="form-control form-select dosage" name="dosage[]" id="dosage' + NewInputsCount + '" onchange="handleDosageChange(this.value, ' + NewInputsCount + ')">\
-                        <option value="">Select Dosage</option>\
-                    </select>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-4 col-sm-12">\
-                <label for="when' + NewInputsCount + '">In-take-period <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                    <div class="form-group col-lg-4 col-sm-12">\
+                        <label for="when' + NewInputsCount + '">In-take-period <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17">\
+                                </div>\
+                            </div>\
+                            <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '">\
+                                <option value="">Select In-take-period</option>\
+                            </select>\
                         </div>\
                     </div>\
-                    <select class="form-control form-select" name="when[]" id="when' + NewInputsCount + '">\
-                        <option value="">Select In-take-period</option>\
-                    </select>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-3 col-sm-12">\
-                <label for="time' + NewInputsCount + '">Time <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <i class="fas fa-clock"></i>\
+                    <div class="form-group col-lg-3 col-sm-12">\
+                        <label for="time' + NewInputsCount + '">Time <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="fas fa-clock"></i>\
+                                </div>\
+                            </div>\
+                            <select class="form-control form-select" name="time[]" id="time' + NewInputsCount + '">\
+                                <option value="">Select Time</option>\
+                            </select>\
                         </div>\
                     </div>\
-                    <input type="text" class="form-control" name="time[]" id="time' + NewInputsCount + '" />\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-4 col-sm-12">\
-                <label for="duration_value' + NewInputsCount + '">Duration <span class="text-danger med">*</span></label>\
-                <div class="input-group">\
-                    <div class="input-group-prepend">\
-                        <div class="input-group-text">\
-                            <i class="material-icons">date_range</i>\
+                    <div class="form-group col-lg-4 col-sm-12">\
+                        <label for="duration_value' + NewInputsCount + '">Duration <span class="text-danger med">*</span></label>\
+                        <div class="input-group">\
+                            <div class="input-group-prepend">\
+                                <div class="input-group-text">\
+                                    <i class="material-icons">date_range</i>\
+                                </div>\
+                            </div>\
+                            <input type="text" class="form-control" name="duration_value[]" id="duration_value' + NewInputsCount + '"  value="">\
+                            <select class="form-control" name="duration[]" id="duration' + NewInputsCount + '">\
+                                <option value="Days">Days</option>\
+                                <option value="Weeks">Weeks</option>\
+                                <option value="Months">Months</option>\
+                                <option value="Till Further Advice">Till Further Advice</option>\
+                            </select>\
                         </div>\
                     </div>\
-                    <input type="text" class="form-control" name="duration_value[]" id="duration_value' + NewInputsCount + '"  value="">\
-                    <select class="form-control" name="duration[]" id="duration' + NewInputsCount + '">\
-                        <option value="Days">Days</option>\
-                        <option value="Weeks">Weeks</option>\
-                        <option value="Months">Months</option>\
-                        <option value="Till Further Advice">Till Further Advice</option>\
-                    </select>\
-                </div>\
-            </div>\
-            <div class="form-group col-lg-9 col-sm-12 w-35">\
-                <label for="notes' + NewInputsCount + '">Notes</label>\
-                <textarea class="form-control w-100" name="notes[]" id="notes' + NewInputsCount + '"></textarea>\
-            </div>\
-        </div>');
+                    <div class="form-group col-lg-9 col-sm-12 w-35">\
+                        <label for="notes' + NewInputsCount + '">Notes</label>\
+                        <textarea class="form-control w-100" name="notes[]" id="notes' + NewInputsCount + '"></textarea>\
+                    </div>\
+                </div>');
         // getRxGroup();
         // $('#medicine' + NewInputsCount + ', #type' + NewInputsCount + ', #unit' + NewInputsCount + ', #dosage' + NewInputsCount + ', #frequency' + NewInputsCount).select2();
         getMedichines(NewInputsCount);
