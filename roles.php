@@ -299,23 +299,23 @@ $("#savemenus").click(function() {
           },
           success: function(data) {
             console.log(data);
-              if(data == 1) {
-              //  alert(1);
-                  swal('', ' Added Successfully', 'success');
-                  Getroles();
-                  $("#role_id").val('');
-        
-              } else if(data == 2) {
-              // alert(2);
-                  swal('', ' Updated Successfully', 'success');
-                  $("#role_id").val('');
-                  Getroles();
+              if (data == 1) {
+                  swal('', 'Added Successfully', 'success').then(() => {
+                      $("#role_id").val('');
+                      // Getroles();
+                      location.reload(); // Reloads the page
+                  });
 
-              } else if(data == 3) {
+              } else if (data == 2) {
+                  swal('', 'Updated Successfully', 'success').then(() => {
+                      $("#role_id").val('');
+                      // Getroles();
+                      location.reload(); // Reloads the page
+                  });
 
-                  swal('', "\"" + role_name + "\"  Already Exists", 'warning');
-
-                }
+              } else if (data == 3) {
+                  swal('', `"${role_name}" already exists`, 'warning');
+              }
               $("#rolesformid")[0].reset();
           },
 

@@ -11,6 +11,30 @@
 
     $uploadDirHead = '../organisation_images/';
     $logoFileNameHead = '';
+    if ($SessionRoleId != "") {
+       $menus = mysqli_query($conn, "SELECT 
+            m.menu_web_url
+        FROM 
+            role_menus rm
+        JOIN 
+            menus m ON rm.menu_id = m.menu_id
+        WHERE 
+            rm.role_id = '$SessionRoleId'
+        ORDER BY 
+            m.menu_order");
+
+            $menuUrls = [];
+            while ($row = mysqli_fetch_assoc($menus)) {
+                $menuUrls[] = trim($row['menu_web_url']);
+            }
+            $menuUrls = array_filter($menuUrls);
+            $currentPage = trim(basename($_SERVER['PHP_SELF']));
+            // $currentPage = basename($_SERVER['PHP_SELF']);
+            if (!in_array($currentPage, $menuUrls)) {
+                header("Location: dashboard.php");
+                exit;
+            }
+    }
 
     if ($SessionOrgId){
         $result = mysqli_query($conn,"SELECT logo FROM organization WHERE org_id = '$SessionOrgId' AND status = '1'");
