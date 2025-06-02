@@ -11,9 +11,9 @@ $patient_id = isset($_GET['patient_id']) ? $_GET['patient_id'] : '';
 $orgId = isset($_GET['orgId']) ? $_GET['orgId'] : '';
 
 // If orgId is provided in URL, override session orgId
-if (!empty($orgId)) {
-    $SessionOrgId = $orgId;
-}
+// if (!empty($orgId)) {
+//     $SessionOrgId = $orgId;
+// }
 
 // If patient_id is provided, fetch registration data
 if (!empty($patient_id)) {
@@ -26,11 +26,8 @@ if (!empty($patient_id)) {
     $registrationData = [];
 }
 ?>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <style>
     .readonly-field {
         background-color: #e9ecef;
@@ -67,21 +64,20 @@ if (!empty($patient_id)) {
                         <div class="row">
                             <div class="row mb-lg-5 mb-sm-3">
                                 <div class="form-group col-lg-4 col-sm-12">
-                                    <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                                    <label for="Organization" class="Organization">Organization <span class="text-danger">*</span></label>
                                     <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="fetchpatientdetails()" <?= !empty($orgId) ? 'disabled' : '' ?>>
                                         <option value="">Select Organization</option>
                                         <?php
-                                        $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                        while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                        $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                        while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
+                                            $selectedOrgId = !empty($orgId) ? $orgId : $SessionOrgId;
+                                            $selected = ($selectedOrgId == $ResOrganization->org_id) ? 'selected' : '';
                                         ?>
-                                            <option value="<?= $ResOrganization->org_id?>" <?= ($SessionOrgId == $ResOrganization->org_id) ? 'selected' : '' ?>><?= $ResOrganization->organization_name?></option>
+                                            <option value="<?= $ResOrganization->org_id ?>" <?= $selected ?>><?= $ResOrganization->organization_name ?></option>
                                         <?php
                                         }
                                         ?>
                                     </select>
-                                    <?php if (!empty($orgId)): ?>
-                                        <input type="hidden" name="organizations" value="<?= $orgId ?>">
-                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>
@@ -101,21 +97,13 @@ if (!empty($patient_id)) {
                                     type="text" 
                                     class="form-control readonly-field" 
                                     name="appointment_id" 
+                                    id="appointment_id" 
                                     value="<?= htmlspecialchars($registrationData['appointment_id']) ?>" 
                                     readonly 
                                 />
                             <?php else: ?>
                                 <select class="form-control form-select appointment_id" name="appointment_id" id="appointment_id">
                                     <option value="" selected disabled>Select Application ID</option>
-                                    <?php
-                                    // Fetch appointment IDs if needed
-                                    if (empty($patient_id)) {
-                                        $appointments = mysqli_query($conn, "SELECT DISTINCT appointment_id FROM inp_patient_registration WHERE org_id = $SessionOrgId");
-                                        while ($row = mysqli_fetch_assoc($appointments)) {
-                                            echo '<option value="'.htmlspecialchars($row['appointment_id']).'">'.htmlspecialchars($row['appointment_id']).'</option>';
-                                        }
-                                    }
-                                    ?>
                                 </select>
                             <?php endif; ?>
                         </div>
@@ -126,43 +114,20 @@ if (!empty($patient_id)) {
                                 <input 
                                     type="text" 
                                     class="form-control readonly-field" 
-                                    name="patient_id" 
+                                    name="patient_id"
+                                    id="patient_id" 
                                     value="<?= htmlspecialchars($patient_id) ?>" 
                                     readonly 
                                 />
-                                <input type="hidden" name="patient_id" value="<?= htmlspecialchars($patient_id) ?>">
+                            
                             <?php else: ?>
                                 <select class="form-control form-select patient_id" name="patient_id" id="patient_id">
                                     <option value="" selected disabled>Select Patient ID</option>
-                                    <?php
-                                    // Fetch patient IDs if needed
-                                    if (empty($appointRegisterId)) {
-                                        $patients = mysqli_query($conn, "SELECT DISTINCT patient_id FROM inp_patient_registration WHERE org_id = $SessionOrgId");
-                                        while ($row = mysqli_fetch_assoc($patients)) {
-                                            echo '<option value="'.htmlspecialchars($row['patient_id']).'">'.htmlspecialchars($row['patient_id']).'</option>';
-                                        }
-                                    }
-                                    ?>
+                                    
                                 </select>
                             <?php endif; ?>
                         </div>
 
-                        <!-- <div class="form-group col-lg-3 col-sm-12">
-                            <label><i class="bi bi-postcard-fill"></i> Appointment ID <span class="text-danger">*</span></label>
-                            <?php if (!empty($appointRegisterId)): ?>
-                                <input 
-                                    type="text" 
-                                    class="form-control" 
-                                    name="appoint_register_id" 
-                                    value="<?= htmlspecialchars($appointRegisterId) ?>" 
-                                    readonly 
-                                />
-                            <?php else: ?>
-                                <select class="form-control form-select" name="appoint_register_id" id="appoint_register_id">
-                                    <option value="" selected disabled>Select Appointment ID</option>
-                                </select>
-                            <?php endif; ?>
-                        </div> -->
                     <div class="row">
                        <div class="form-group col-lg-4 col-sm-12" >
                                 <label for="test_name"><i class="bi bi-prescription2"></i> Test Name <span class="text-danger">*</span> </label>
@@ -281,30 +246,21 @@ if (!empty($patient_id)) {
 
 
 <?php require_once("ajax/footer.php") ?>
-<script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
+<script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
 <script>
 $(document).ready(function(){
     // Log to confirm jQuery is loaded and ready
     console.log("jQuery document ready fired at", new Date().toISOString());
 
     // Initialize Select2
-    $('#patient_name').select2();
-    $('#mobile_number').select2();
-    $('#appoint_unicode').select2();
-    $('#appoint_register_id').select2();
-    $('#application_id').select2();
+    $('#patient_id').select2();
+    $('#appointment_id').select2();
 
     // Fetch patient details
     fetchpatientdetails();
 
-    // Handle dropdown changes
-    $('#patient_name, #mobile_number, #appoint_unicode, #appoint_register_id, #application_id').on('change', function() {
-        $('#viewPatientTimeline').html('');
-        const fieldName = $(this).attr('id');
-        const fieldValue = $(this).val();
-        patientinfo(fieldName, fieldValue);
-    });
  
     // Handle Upload button click
     $('#saveData').on('click', function() {
@@ -313,8 +269,8 @@ $(document).ready(function(){
         // Client-side validation
         var files = $('#file_upload')[0].files;
         var organization_id = $('#organizations').val();
-        var application_id = "1";
-        var patient_id = "1";
+        var application_id = $('#appointment_id').val();
+        var patient_id = $('#patient_id').val();
 
         if (!files.length || !organization_id || !application_id || !patient_id) {
             Swal.fire('', 'Please fill out all mandatory fields (Organization, Application ID, Patient ID, and File Upload).', 'warning');
@@ -392,12 +348,9 @@ $(document).ready(function(){
     
 });
 
- var Tests = new Choices('#test_name', {
-       removeItemButton: true,
-     });
-
-
-  
+var Tests = new Choices('#test_name', {
+    removeItemButton: true,
+});
 
 
 function fetchpatientdetails() {
@@ -405,68 +358,37 @@ function fetchpatientdetails() {
 
     if (orgId) {
         $.ajax({
-            url: "ajax/Allpatientreports/fetchpatientdetails.php",
+            url: "ajax/inptestreports/fetchpatientdetails.php",
             method: "GET",
             dataType: "json",
             data: { org_id: orgId },
-            success: function(data) {
-                console.log("fetchpatientdetails response:", data);
+            success: function (data) {
+                // console.log(data);
 
-                $('#patient_name').empty().append('<option value="" selected disabled>Select Patient Name</option>');
-                $('#mobile_number').empty().append('<option value="" selected disabled>Select Mobile Number</option>');
-                $('#appoint_unicode').empty().append('<option value="" selected disabled>Select Patient ID</option>');
-                $('#appoint_register_id').empty().append('<option value="" selected disabled>Select Appointment ID</option>');
-                $('#application_id').empty().append('<option value="" selected disabled>Select Application ID</option>');
+                // Patient ID handling
+                const $patientField = $('#patient_id');
+                if ($patientField.prop('tagName').toLowerCase() === 'select') {
+                    $patientField.empty().append('<option value="">Select Patient ID</option>');
+                    data.patient_ids.forEach(item => {
+                        if (item.patient_id) {
+                            $patientField.append(`<option value="${item.patient_id}">${item.patient_id}</option>`);
+                        }
+                    });
+                }
 
-                const mobileMap = {};
-                const unicodeMap = {};
-                const registerMap = {};
-                const applicationMap = {};
-
-                data.mobile_numbers.forEach(item => {
-                    mobileMap[item.appoint_id] = item.mobile_number;
-                });
-
-                data.patient_ids.forEach(item => {
-                    unicodeMap[item.appoint_id] = item.appoint_unicode;
-                });
-
-                data.appointment_ids.forEach(item => {
-                    registerMap[item.appoint_id] = item.appoint_register_id;
-                });
-
-                data.application_ids.forEach(item => {
-                    applicationMap[item.appoint_id] = item.application_id;
-                });
-
-                data.patient_names.forEach(item => {
-                    const id = item.appoint_id;
-
-                    $('#patient_name').append(`<option value="${id}">${item.patient_name}</option>`);
-
-                    const mobile = mobileMap[id] || '';
-                    if (mobile) {
-                        $('#mobile_number').append(`<option value="${id}">${mobile}</option>`);
-                    }
-
-                    const unicode = unicodeMap[id] || '';
-                    if (unicode) {
-                        $('#appoint_unicode').append(`<option value="${id}">${unicode}</option>`);
-                    }
-
-                    const registerId = registerMap[id] || '';
-                    if (registerId) {
-                        $('#appoint_register_id').append(`<option value="${id}">${registerId}</option>`);
-                    }
-
-                    const applicationId = applicationMap[id] || '';
-                    if (applicationId) {
-                        $('#application_id').append(`<option value="${id}">${applicationId}</option>`);
-                    }
-                });
+                // Appointment ID handling
+                const $appointmentField = $('#appointment_id');
+                if ($appointmentField.prop('tagName').toLowerCase() === 'select') {
+                    $appointmentField.empty().append('<option value="">Select Application ID</option>');
+                    data.appointment_ids.forEach(item => {
+                        if (item.appointment_id) {
+                            $appointmentField.append(`<option value="${item.appointment_id}">${item.appointment_id}</option>`);
+                        }
+                    });
+                }
             },
-            error: function(error) {
-                console.log("fetchpatientdetails error:", error);
+            error: function (error) {
+                console.log("AJAX error:", error);
             }
         });
     }
