@@ -633,13 +633,11 @@
                                     <?php
                                     // Use the first item to check available keys for header display
                                     $first = $getallprescripitiontestData[0];
-
-                                    if (!empty($first['test_name'])) echo "<th>S.No</th>";
-                                    if (!empty($first['instruction'])) echo "<th>Test Name</th>";
-                                    if (!empty($first['doctor_price'])) echo "<th>Instructions</th>";
+                                    if (!empty($first['test_name'])) echo "<th>Test Name</th>";
+                                    if (!empty($first['instruction'])) echo "<th>Instructions</th>";
                                     ?>
                                   </tr>
-                                  
+
                                 </thead>
                                 <tbody>
                                   <?php 
