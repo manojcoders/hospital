@@ -639,6 +639,7 @@
                                     if (!empty($first['doctor_price'])) echo "<th>Instructions</th>";
                                     ?>
                                   </tr>
+                                  
                                 </thead>
                                 <tbody>
                                   <?php 
