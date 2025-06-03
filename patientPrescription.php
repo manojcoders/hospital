@@ -438,7 +438,7 @@
                           </div>
                           <div class="col-half">
                             <div class="info-row">
-                                <div class="info-label"><strong>Bill No</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->bill_id);?></h6>
+                                <div class="info-label"><strong>Appointment No</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->appoint_register_id);?></h6>
                                 <div class="info-value" id="bill_no"></div>
                             </div>
                             <div class="info-row">
@@ -446,7 +446,7 @@
                                 <div class="info-value" id="visit_dt"></div>
                             </div>
                             <div class="info-row">
-                                <div class="info-label"><strong>Bill Dt</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->reviewafterdate);?></h6>
+                                <div class="info-label"><strong>Review After Dt</strong></div><div class="info-label" style="min-width:10px;"><strong>:</strong></div><h6 style="margin-top:5px; margin-bottom:0px !important;"><?= strtoupper($appdata->reviewafterdate);?></h6>
                                 <div class="info-value" id="bill_dt"></div>
                             </div>
                           </div>
@@ -634,28 +634,33 @@
                                     // Use the first item to check available keys for header display
                                     $first = $getallprescripitiontestData[0];
 
-                                    if (!empty($first['test_name'])) echo "<th>Test Name</th>";
-                                    if (!empty($first['instruction'])) echo "<th>Instructions</th>";
-                                    if (!empty($first['doctor_price'])) echo "<th>Amount</th>";
+                                    if (!empty($first['test_name'])) echo "<th>S.No</th>";
+                                    if (!empty($first['instruction'])) echo "<th>Test Name</th>";
+                                    if (!empty($first['doctor_price'])) echo "<th>Instructions</th>";
                                     ?>
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <?php foreach ($getallprescripitiontestData as $test) : ?>
-                                    <tr>
-                                      <?php if (!empty($first['test_name'])) : ?>
-                                        <td><?= htmlspecialchars($test['test_name']); ?></td>
-                                      <?php endif; ?>
+                                  <?php 
+                                    $serial = 1;
+                                    foreach ($getallprescripitiontestData as $test) : ?>
+                                        <tr>
+                                            <td><?= $serial++; ?></td>
 
-                                      <?php if (!empty($first['instruction'])) : ?>
-                                        <td><?= htmlspecialchars($test['instruction']); ?></td>
-                                      <?php endif; ?>
+                                            <?php if (!empty($first['test_name'])) : ?>
+                                                <td><?= htmlspecialchars($test['test_name']); ?></td>
+                                            <?php endif; ?>
 
-                                      <?php if (!empty($first['doctor_price'])) : ?>
-                                        <td><?= htmlspecialchars($test['doctor_price']); ?></td>
-                                      <?php endif; ?>
-                                    </tr>
-                                  <?php endforeach; ?>
+                                            <?php if (!empty($first['instruction'])) : ?>
+                                                <td><?= htmlspecialchars($test['instruction']); ?></td>
+                                            <?php endif; ?>
+
+                                            <!-- <?php if (!empty($first['doctor_price'])) : ?>
+                                                <td><?= htmlspecialchars($test['doctor_price']); ?></td>
+                                            <?php endif; ?> -->
+                                        </tr>
+                                    <?php endforeach; ?>
+
                                 </tbody>
                               </table>
                             </div>
