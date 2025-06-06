@@ -221,6 +221,21 @@ require_once("ajax/header.php");
                                     <input type="text" class="form-control" name="price" id="price" required />
                                 </div>
                             </div>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                            <label for="doctor_type"> Doctor Type <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-person-lines-fill"></i>
+                                                </span>
+                                                <select name="doctor_type" id="doctor_type" class="form-control" required>
+                                                    <option value="">--- Select ---</option>
+                                                    <option value="In">In</option>
+                                                    <option value="Out">Out</option>
+                                                     
+
+                                                </select>
+                                            </div>
+                                    </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label> Details  <span class="text-danger">*</span> </label>
@@ -228,12 +243,26 @@ require_once("ajax/header.php");
                             </div>
                             </div>
                        </div>
+                        <div class="row">
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="doctor_charge">Fee <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                    <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="doctor_charge" id="doctor_charge" value="" required />
+                                </div>
+                            </div>
+                        </div>
 
                     <div class="card-footer text-center">
                         <button class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>
                     </div>
                 </form>
             </div>
+
+               
 
                 <div class="row">
                     <div class="col-12">
@@ -487,6 +516,8 @@ require_once("ajax/header.php");
         var doc_id = $("#doc_id").val();
         var doc_num = $("#doc_num").val().trim();
         var doc_name = $("#doc_name").val();
+        var doctor_type = $("#doctor_type").val();
+
         var Gender = $("input[name='gender']:checked").val();
         var phonenumber = $("#phonenumber").val();
         var doc_email=$("#doc_email").val();
@@ -497,6 +528,8 @@ require_once("ajax/header.php");
         var doctor_fee = $("#price").val();
         var organizations = $("#organizations").val();
         var details = $("#details").val();
+        var doctor_charge = $("#doctor_charge").val();
+       
         var dpicFile = $("#dpic")[0].files[0];
 
             // alert(doc_email);organizations
@@ -521,6 +554,7 @@ require_once("ajax/header.php");
 
             var formData = new FormData();
             formData.append("dpic", dpicFile);
+          
 
             $.ajax({
                 url: 'ajax/doctors/Upload_dpic.php',
@@ -563,6 +597,7 @@ require_once("ajax/header.php");
                     'doc_id': doc_id,
                     'doc_num': doc_num,
                     'doc_name': doc_name,
+                    'doctor_type': doctor_type,
                     'gender':Gender,
                     'phonenumber': phonenumber,
                     'doc_email':doc_email,
@@ -572,6 +607,7 @@ require_once("ajax/header.php");
                     'doctor_fee': doctor_fee,
                     'organizations': organizations,
                     'details':details,
+                    'doctor_charge': doctor_charge,
                     'doc_img' : uploadedLogo
                 },
                 
@@ -607,12 +643,15 @@ require_once("ajax/header.php");
 
    
 
-    function editdoctor(doc_id,doc_num, doc_name,gender,phonenumber,doc_email,departments,specialtis,doc_services,doctor_fee,details,organizations) {
+    function editdoctor(doc_id,doc_num, doc_name,doctor_type,gender,phonenumber,doc_email,departments,specialtis,doc_services,doctor_fee,details,doctor_charge,organizations) {
         window.scrollTo(0,0);
         
         $("#doc_id").val(doc_id);
         $("#doc_num").val(doc_num);
         $("#doc_name").val(doc_name);
+        $("#doctor_type").val(doctor_type);
+
+
         $("#male").prop("checked", gender === "Male");
         $("#female").prop("checked", gender === "Female");
         $("#others").prop("checked", gender === "Other");
@@ -623,6 +662,8 @@ require_once("ajax/header.php");
         $("#departments").val(departments);
         $("#price").val(doctor_fee);
         $("#details").val(details);
+        $("#doctor_charge").val(doctor_charge);
+
         $("#organizations").val(organizations);
         Specialization.removeActiveItems();
         Specialization.setChoiceByValue(specialtis.split(','));

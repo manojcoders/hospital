@@ -1,0 +1,67 @@
+<?php
+require_once("../../config/functions.php");
+session_start();
+
+$SessionUserId = $_SESSION['security_id'] ?? '';
+$SessionRoleId = $_SESSION['role_id'] ?? '';
+$SessionOrgId = $_SESSION['org_id'] ?? '';
+$CurrentDate = date('Y-m-d');
+
+// Sample query condition — adjust table/columns as per your DB schema
+if($SessionUserId == "1" && $SessionRoleId == "1"){
+    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_investigations WHERE  status1='1'  ORDER BY investigation_id  DESC") or die(mysqli_error($conn));
+} else {
+    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_investigations WHERE  status1='1' AND org_id='$SessionOrgId' ORDER BY investigation_id  DESC") or die(mysqli_error($conn));
+}
+
+ 
+?>
+
+<table class="table" id="tableExport1" style="width:100%;">
+    <thead class="text-center">
+        <tr>
+            <th>S.No</th>
+            <?php if($SessionUserId=="1"){ ?>
+            <th>Organization</th>
+            <?php } ?>
+            <th>Department Name</th>
+            <th>Test Name</th>
+            <th>Charge</th>
+            <th>Remarks</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="text-center">
+        <?php 
+        $i = 1;
+        while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
+            <tr>
+                <td><?=$i++;?></td>
+
+                <?php if($SessionUserId=="1"){ ?>
+                <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
+                <?php } ?>
+
+                <td><?=$row->department_name ?></td>
+                <td><?=$row->test_name ?></td>
+                <td><?=$row->charge?></td>
+                <td><?=$row->remarks?></td>
+                <td>
+                    <a href="#" onclick="editPatientAllocation(
+                       `<?=$row->investigation_id?>`,
+                        `<?=$row->patient_id?>`,
+                        `<?=$row->application_id?>`,
+                        `<?=$row->department_name?>`,
+                        `<?=$row->test_name?>`,
+                        `<?=$row->charge?>`,
+                        `<?=$row->prescribed_by?>`, // 🔄 switch
+                        `<?=$row->remarks?>`, 
+                    )"><i class="fa fa-edit fa-lg"></i></a>
+                    &nbsp;&nbsp;
+                    <a href="#" class="text-danger" onclick="deleteRoomAllocation('<?=$row->investigation_id ?>', '<?= $row->patient_id ?>','<?= $row->org_id ?>')"><i class="fa fa-trash fa-lg"></i></a>
+                </td>
+            </tr>
+        <?php } ?>
+    </tbody>
+</table>
+                    

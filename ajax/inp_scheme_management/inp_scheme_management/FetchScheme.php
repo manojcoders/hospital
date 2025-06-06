@@ -1,0 +1,73 @@
+<?php
+require_once("../../config/functions.php");
+session_start();
+
+$SessionUserId = $_SESSION['security_id'];
+$SessionRoleId = $_SESSION['role_id'];
+$SessionOrgId  = $_SESSION['org_id'];
+
+$addorgid = " AND o.org_id='".mysqli_real_escape_string($conn, $SessionOrgId)."'";
+if($SessionUserId == "1") {
+    $addorgid = " ";
+}
+
+$query = "
+    SELECT 
+        s.*, 
+        o.organization_name, 
+        d.departmentName,
+        st.scheme_type_name
+
+    FROM inp_scheme_management s 
+    LEFT JOIN organization o ON o.org_id = s.org_id 
+    LEFT JOIN department d ON d.dept_id = s.department_id
+    LEFT JOIN inp_scheme_type st ON st.scheme_type_id = s.scheme_type 
+    WHERE s.status1 = '1' $addorgid
+    ORDER BY s.scheme_management_id DESC
+";
+
+
+$result = mysqli_query($conn, $query);
+
+$i = 1;
+while ($row = mysqli_fetch_assoc($result)) {
+?>
+<tr>
+    <td><?= $i++; ?></td>
+    <td><?= htmlspecialchars($row['organization_name']); ?></td>
+    <td><?= htmlspecialchars($row['scheme_name']); ?></td>
+    <td><?= htmlspecialchars($row['scheme_type_name']); ?></td>
+    <td><?= htmlspecialchars($row['departmentName']); ?></td>
+    <td><?= nl2br(htmlspecialchars($row['description'])); ?></td>
+    <td><?= ($row['is_department_eligible'] === 'Yes') ? 'Yes' : 'No'; ?></td>
+    <td>₹<?= number_format((float)$row['approved_amount']); ?></td>
+    <td><?= htmlspecialchars($row['issue_date']); ?></td>
+    <td>
+        <button 
+            onclick="updateScheme(
+                '<?= $row['scheme_management_id']; ?>',
+                '<?= $row['org_id']; ?>',
+                `<?= htmlspecialchars($row['scheme_name'], ENT_QUOTES); ?>`,
+                 `<?= htmlspecialchars($row['scheme_type'], ENT_QUOTES); ?>`,
+               
+                '<?= $row['department_id']; ?>',
+                `<?= htmlspecialchars($row['description'], ENT_QUOTES); ?>`,
+                '<?= $row['is_department_eligible']; ?>',
+                '<?= $row['approved_amount']; ?>',
+                '<?= $row['issue_date']; ?>'
+            )" 
+            class="btn btn-sm-primary" title="Edit">
+            <i class="fa fa-edit fa-lg"></i></a>
+
+           
+        </button>
+        <button 
+            onclick="deleteScheme('<?= $row['scheme_management_id']; ?>')" 
+            class="btn btn-sm " title="Delete">
+            <i class="fas fa-trash-alt text-danger"></i>
+        </button>
+    </td>
+</tr>
+<?php
+}
+?>

@@ -1,0 +1,58 @@
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+require_once("../../config/functions.php");
+
+$SessionUserId = $_SESSION['security_id'];
+$SessionOrgId = $_SESSION['org_id'];
+
+$package_type_id   = $_POST['package_type_id'] ?? '';
+$package_type_name = trim($_POST['package_type'] ?? '');
+$org_id            = $_POST['organizations_package'] ?? '';
+$msg = 0;
+
+if ($package_type_name == '' || $org_id == '') {
+    echo 0;
+    exit;
+}
+
+// Org check for non-admins
+$addorgid = "AND org_id = '$SessionOrgId'";
+if ($SessionUserId == "1") {
+    $addorgid = "AND org_id = '$org_id'";
+}
+
+// Check for duplicate name
+$checkQuery = "SELECT package_type_id FROM inp_package_type WHERE package_type_name = '$package_type_name' AND status = '1' $addorgid";
+if ($package_type_id != '') {
+    $checkQuery .= " AND package_type_id != '$package_type_id'";
+}
+$checkResult = mysqli_query($conn, $checkQuery) or die(mysqli_error($conn));
+
+if (mysqli_num_rows($checkResult) > 0) {
+    echo 3;
+    exit;
+}
+
+$currentTime = date("Y-m-d H:i:s");
+
+if ($package_type_id == '') {
+    // Insert
+    $insertQuery = "
+        INSERT INTO inp_package_type (package_type_name, org_id, created_at, created_by, status)
+        VALUES ('$package_type_name', '$org_id', '$currentTime', '$SessionUserId', '1')
+    ";
+    $insertResult = mysqli_query($conn, $insertQuery);
+    echo $insertResult ? 1 : 0;
+} else {
+    // Update
+    $updateQuery = "
+        UPDATE inp_package_type 
+        SET package_type_name = '$package_type_name', org_id = '$org_id',
+            modified_at = '$currentTime', modified_by = '$SessionUserId'
+        WHERE package_type_id = '$package_type_id'
+    ";
+    $updateResult = mysqli_query($conn, $updateQuery);
+    echo $updateResult ? 2 : 0;
+}
+?>

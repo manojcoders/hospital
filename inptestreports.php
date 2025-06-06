@@ -27,6 +27,7 @@ if (!empty($patient_id)) {
 }
 ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
 <style>
     .readonly-field {
@@ -249,6 +250,7 @@ if (!empty($patient_id)) {
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
 <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 $(document).ready(function(){
     // Log to confirm jQuery is loaded and ready
@@ -319,7 +321,7 @@ $(document).ready(function(){
                         text: response.message,
                         showConfirmButton: true
                     }).then(() => {
-                        window.location.href = 'IPTestreports.php';
+                        window.location.href = 'inptestreports.php';
                     });
                 } else {
                     Swal.fire({

@@ -30,10 +30,10 @@
             $menuUrls = array_filter($menuUrls);
             $currentPage = trim(basename($_SERVER['PHP_SELF']));
             // $currentPage = basename($_SERVER['PHP_SELF']);
-            if (!in_array($currentPage, $menuUrls)) {
-                header("Location: dashboard.php");
-                exit;
-            }
+            // if (!in_array($currentPage, $menuUrls)) {
+            //     header("Location: dashboard.php");
+            //     exit;
+            // }
     }
 
     if ($SessionOrgId){

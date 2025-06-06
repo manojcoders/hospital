@@ -1,0 +1,709 @@
+<?php
+require_once("ajax/header.php");
+
+$SessionUserId = $_SESSION['security_id'];
+$SessionRoleId = $_SESSION['role_id'];
+$SessionOrgId = $_SESSION['org_id'];
+?>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+
+
+
+</style>
+
+<!-- Main Content -->
+<div class="main-content">
+    <section class="section">
+        <ul class="breadcrumb breadcrumb-style ">
+            <li class="breadcrumb-item">
+                <h4 class="page-title m-b-0">Patient</h4>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="dashboard.php">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-home">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+            </li>
+            <li class="breadcrumb-item">Investigation</li>
+            <!-- <li class="breadcrumb-item"></li> -->
+        </ul>
+          <!-- {   body  } -->
+        <div class="col-12 col-md-12 col-lg-12">
+        <div class="tab-content" id="pills-tabContent">
+    <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+   <div class="card">
+    <div class="card-header">
+        <h4>Patient Investigation </h4>
+    </div>
+    <form method="POST" id="investagiationFrom"  enctype="multipart/form-data" class="">
+        <input type ="hidden" id="investigation_id" name="investigation_id">
+        <div class="card-body">
+            <div class="row">
+                <?php 
+
+                    if($SessionUserId == "1" && $SessionRoleId=="1"){
+                    ?>
+                <div class="form-group col-lg-3 col-sm-12">
+                    <label for="Organization" class="Organization"> Organization <span
+                            class="text-danger">*</span></label>
+                    <select class="form-control form-select" name="organizations" id="organizations" onchange="fetchPatientdId(); gettests();loadDepartments();">
+                        <option value="">Select Organization</option>
+                        <?php
+                            $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                            while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                            ?>
+                        <option value="<?= $ResOrganization->org_id?>">
+                            <?= $ResOrganization->organization_name?></option>
+                        <?php
+                            }
+                            ?>
+                    </select>
+                </div>
+                <?php
+                    } else {
+                    ?>
+                <input type="hidden" name="organizations" id="organizations" value="<?php echo $_SESSION['org_id']; ?>" />
+
+                <?php 
+                    }
+                    ?>
+                     <div class="form-group col-lg-3 col-sm-12">
+                    <label for=""> Patient ID <span class="text-danger">*</span> </label>
+                    <select class="form-control form-select" name="patient_id" id="patient_id" required>
+                        <option value="">Select Patient ID</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-lg-3 col-sm-12">
+                    <label for=""> Application ID <span class="text-danger">*</span> </label>
+                    <input type="text" class="form-control" name="application_id" id="application_id" readonly required>
+                </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-lg-4 col-sm-12">
+                    <label for="patient_name">Department Name<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                       <div class="input-group">
+                            <select id="department_name" name="department_name" class="form-control">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                </div>
+                </div>
+                    <div class="form-group col-lg-4 col-sm-12">
+                    <label for="">Test Name <span class="text-danger">*</span></label>
+                    <select class="form-control form-select" name="test_name" id="test_name">
+                        <option value="">Select Test Name</option>
+                    </select>
+                </div>
+                <div class="form-group col-lg-3 col-sm-12">
+                    <label for="">Charges <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="charge" id="charge" readonly>
+                </div>
+                  <div class="form-group col-lg-1 col-sm-12 mt-4">
+                     <a href="javascript:void(0)" class="adding-medicine float-end btn btn-primary Pule"><i class=" fas fa-plus"></i></a>
+                </div>
+                <div class="row">
+                    <div class="form-group col-lg-12 col-sm-12">
+                            
+                        <div class="" id="medicineTableWrapper"></div>
+                
+                </div>
+            
+                </div>
+                <div class="row">
+                <div class="form-group col-lg-4 col-sm-12">
+                    <label for="">Prescribed By <span class="text-danger">*</span></label>
+                    <select class="form-control" name="prescribed_by" id="prescribed_by">
+                        <option value="">Select Doctor</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-lg-8 col-sm-12">
+                    <label for="">Remarks</label>
+                    <textarea class="form-control"  name="remarks"id="remarks"></textarea>
+                </div>    
+                 <div class="card-footer text-center">
+                    <button class="btn btn-primary" name="submitBtn" id="submitBtn" value="">Submit</button>
+                    </div>
+                </form>
+                </div>
+                </div>
+                </div>
+                </section>
+                <div class="card">
+                <div class="card-header">
+                    <h4>Patient Investigation List</h4>
+                </div>
+                <div class="card-body"id="showMenusData">
+                    <div class="col-12 col-md-12 table-responsive">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <form action="" method="POST" id="deleteFormId">
+            <input type="hidden" name="deleteID" id="deleteID" value="" />
+        </form>
+</div>
+
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script> -->
+
+<?php require_once("ajax/footer.php") ?>
+<script>
+
+ $(document).ready(function(){
+  
+ fetchPatientdId();
+ GetRoomAllocation();
+//  editPatientAllocation();
+loadDoctorsByDepartment();
+ gettests();
+
+ loadDepartments();
+
+ }) 
+
+let medicineArray = [];
+let tableCreated = false;
+let editingIndex = null;
+                        
+
+
+
+
+
+
+$(document).on('click', '.adding-medicine', function () {
+    let TestName = $('#test_name').val().trim();
+    let charge = $('#charge').val().trim();
+
+    if (!TestName || !charge) {
+        Swal.fire({ text: 'Please fill all fields before adding.', confirmButtonText: 'OK' });
+        return;
+    }
+
+    if (isNaN(charge) || Number(charge) <= 0) {
+        Swal.fire({ text: 'Charge must be a positive number.', confirmButtonText: 'OK' });
+        return;
+    }
+
+    // Check for duplicate test name in medicineArray except current editingIndex
+    let duplicateCheck = medicineArray.some((med, idx) => med.test_name === TestName && idx !== editingIndex);
+    if (duplicateCheck) {
+        Swal.fire({ text: 'This test name is already added.', confirmButtonText: 'OK' });
+        return;
+    }
+
+    const medData = { test_name: TestName, charge }; // Updated to match PHP's expected keys
+
+    if (editingIndex !== null) {
+        if (medicineArray[editingIndex] && medicineArray[editingIndex].investigation_id) {
+            medData.investigation_id = medicineArray[editingIndex].investigation_id;
+        }
+        medicineArray[editingIndex] = medData; // Update existing entry
+        editingIndex = null;
+    } else {
+        medicineArray.push(medData); // Add new entry
+    }
+
+    if (!tableCreated) {
+        let table = $('<table id="medicineTable"></table>').css({
+            'font-size': '12px',
+            'width': '100%',
+            'border-collapse': 'collapse',
+            'border': '1px solid #ccc',
+            'margin-top': '10px'
+        });
+
+        let thead = $('<thead></thead>').append(
+            $('<tr></tr>').append(
+                $('<th>S.No</th>'),
+                $('<th>Test Name</th>'),
+                $('<th>Charge</th>'),
+                $('<th>Action</th>')
+            )
+        );
+
+        thead.find('th').css({
+            'padding': '8px',
+            'border': '1px solid #ddd',
+            'background': 'lightblue',
+            'text-align': 'center',
+            'font-weight': 'bold'
+        });
+
+        let tbody = $('<tbody></tbody>').css({ 'padding': '2px', 'margin': '0' });
+
+        table.append(thead).append(tbody);
+        $('#medicineTableWrapper').append(table);
+        tableCreated = true;
+    }
+
+    rebuildTable();
+
+    $('#test_name, #charge').val('');
+    toggleMedSpans();
+});
+
+function rebuildTable() {
+    let tbody = $('#medicineTable tbody');
+    tbody.empty();
+
+    medicineArray.forEach((data, index) => {
+        let row = $('<tr></tr>');
+        row.append($('<td class="sno"></td>').text(index + 1));
+        row.append($('<td></td>').text(data.test_name)); // Updated to match new key
+        row.append($('<td></td>').text(data.charge));
+
+        row.children('td').css({
+            'padding': '2px 4px',
+            'border': '1px solid #ccc',
+            'font-size': '12px',
+            'text-align': 'center'
+        });
+
+        const actionTd = $('<td></td>').css({ 'text-align': 'center', 'border': '1px solid #ccc' });
+
+        const editIcon = $('<i class="fas fa-edit edit-btn" title="Edit"></i>').css({
+            'cursor': 'pointer', 'margin-right': '5px', 'color': '#007bff'
+        }).data('index', index);
+
+        const deleteIcon = $('<i class="fas fa-trash delete-btn" title="Delete"></i>').css({
+            'cursor': 'pointer', 'color': 'red'
+        }).data('index', index);
+
+        actionTd.append(editIcon).append(deleteIcon);
+        row.append(actionTd);
+
+        tbody.append(row);
+    });
+}
+
+$(document).on('click', '.delete-btn', function () {
+    const index = $(this).data('index');
+    medicineArray.splice(index, 1);
+    rebuildTable();
+    toggleMedSpans();
+
+    if (medicineArray.length === 0) {
+        $('#medicineTable').remove();
+        tableCreated = false;
+    }
+});
+
+$(document).on('click', '.edit-btn', function () {
+    const index = $(this).data('index');
+    const data = medicineArray[index];
+
+    $('#test_name').val(data.test_name); // Updated to match new key
+    $('#charge').val(data.charge);
+
+    editingIndex = index; // Set editing index for update
+});
+
+function toggleMedSpans() {
+    // Add your optional logic here if needed
+}
+
+
+
+// {   sumit data insert }
+
+
+$(document).on('submit', '#investagiationFrom', function (e) {
+    e.preventDefault();
+
+    if (!medicineArray.length) {
+        Swal.fire('Warning', 'Please add at least one medicine.', 'warning');
+        return;
+    }
+
+    let formData = new FormData(this);
+
+    const testNames = medicineArray.map(med => med.test_name).join(',');
+    const charges = medicineArray.map(med => med.charge).join(',');
+
+    formData.append('test_name', testNames);
+    formData.append('charge', charges);
+
+
+    $.ajax({
+        url: 'ajax/investigation/invinsert.php',
+        type: 'POST',
+        data: formData,
+        contentType: false,
+        processData: false,
+        dataType: 'json',
+        success: function (response) {
+           
+
+            if (response.status === 'success') {
+                Swal.fire('Success', response.message, 'success').then(() => {
+                    location.reload();
+                });
+            } else {
+                Swal.fire('Error', response.message, 'error');
+            }
+        },
+        error: function (xhr, status, error) {
+            Swal.fire('Error', 'AJAX request failed: ' + error, 'error');
+        }
+    });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// { feteching for application id and patient id}
+function fetchPatientdId() {
+    var orgId = $("#organizations").val();  // Get organization ID
+
+    $.ajax({
+        url: "ajax/patientinve/bedfeteching.php",
+        method: "GET",
+        dataType: "json",
+        data: { org_id: orgId },
+        success: function (data) {
+            // console.log(data);
+                const patientIdSelect = $("#patient_id");
+                const applicationIdInput = $("#application_id");
+
+                patientIdSelect.empty().append('<option value="">Select Patient ID</option>');
+                applicationIdInput.val('');
+
+                data.forEach(function (item) {
+                    patientIdSelect.append(
+                        `<option value="${item.patient_id}" data-appid="${item.appointment_id}">
+                            ${item.patient_id}
+                        </option>`
+                    );
+                });
+
+                patientIdSelect.off('change').on('change', function () {
+                    const selectedOption = $(this).find("option:selected");
+                    const appId = selectedOption.data("appid") || '';
+                    applicationIdInput.val(appId);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching patient data: ", error);
+            }
+        });
+    }
+
+//  { form edit buitton click form data show }
+function editPatientAllocation(
+    investigation_id, patient_id, application_id, department_name,
+    test_name, charge, prescribed_by, remarks
+) {
+    $("#investigation_id").val(investigation_id);
+    $("#patient_id").val(patient_id);
+    $("#application_id").val(application_id);
+    $("#department_name").val(department_name);
+    // $("#test_name").val(test_name).trigger("change");
+    // $("#charge").val(charge);
+    $("#prescribed_by").val(prescribed_by);
+    $("#remarks").val(remarks);
+
+    // Split test names and charges into arrays
+    const testNames = test_name.split(',').map(t => t.trim());
+    const charges = charge.split(',').map(c => c.trim());
+
+    // Clear existing entries if needed
+    medicineArray = [];
+
+    // Add each pair to the array
+    for (let i = 0; i < testNames.length; i++) {
+        const medData = {
+            test_name: testNames[i],
+            charge: charges[i] || '', // handle mismatch length
+            investigation_id: investigation_id
+        };
+        medicineArray.push(medData);
+    }
+
+    if (!tableCreated) {
+        let table = $('<table id="medicineTable"></table>').css({
+            'font-size': '12px',
+            'width': '100%',
+            'border-collapse': 'collapse',
+            'border': '1px solid #ccc',
+            'margin-top': '10px'
+        });
+
+        let thead = $('<thead></thead>').append(
+            $('<tr></tr>').append(
+                $('<th>S.No</th>'),
+                $('<th>Test Name</th>'),
+                $('<th>Charge</th>'),
+                $('<th>Action</th>')
+            )
+        );
+
+        thead.find('th').css({
+            'padding': '8px',
+            'border': '1px solid #ddd',
+            'background': 'lightblue',
+            'text-align': 'center',
+            'font-weight': 'bold'
+        });
+
+        let tbody = $('<tbody></tbody>').css({ 'padding': '2px', 'margin': '0' });
+
+        table.append(thead).append(tbody);
+        $('#medicineTableWrapper').append(table);
+        tableCreated = true;
+    }
+
+    rebuildTable();
+}
+
+
+
+ function GetRoomAllocation() {
+    $.ajax({
+        url: 'ajax/investigation/getdata.php',
+        type: 'GET',
+        success: function(data) {
+            // console.log(data);
+            var org_id = '<?=$SessionOrgId ?>';
+            if(data) {
+                $("#showMenusData").html(data);
+                document.getElementById("investagiationFrom").reset();
+                var buttons_array= [0, 1, 2, 3, 4, 5, 6,7, 8, 9];
+                if(org_id == "0"){
+                        buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+                    }
+                
+                $("#tableExport1").dataTable({
+                    retrieve: true,
+                    dom: 'lBrftip',
+                    buttons: [
+                    {
+                        extend: 'copy',
+                        exportOptions: {
+                        columns: buttons_array,
+                        },
+                    },
+                    {
+                        extend: 'excel',
+                        exportOptions: {
+                        columns: buttons_array,
+                        },
+                    },
+                    {
+                        extend: 'csv',
+                        exportOptions: {
+                        columns: buttons_array,
+                        },
+                    },
+                    {
+                        extend: 'pdf',
+                        exportOptions: {
+                        columns: buttons_array,
+                        },
+                    },
+                    {
+                        extend: 'print',
+                        exportOptions: {
+                        columns: buttons_array,
+                        },
+                    },
+                        ],
+                });
+            }
+        },
+        error: function(err)  {
+            console.log(err);
+        }
+    });
+    }
+  // { delete functionality}
+   function deleteRoomAllocation(investigation_id, patient_id, org_id) {
+    if (!investigation_id) {
+        Swal.fire('Error', 'Invalid Room ID.', 'error');
+        return;
+    }
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: `Do you want to delete room allocation: "${investigation_id}"?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: 'ajax/investigation/invdelete.php',
+                type: 'POST',
+                data: { investigation_id: investigation_id , org_id : org_id},
+                success: function(response) {
+                    response = response.trim();
+                    // console.log("Server Response:", response);  
+
+                    if (response === '1') {
+                        Swal.fire('Deleted!', 'Room allocation has been deleted.', 'success')
+                        .then(() => location.reload());  
+                    } else if (response === 'NO_ROWS_AFFECTED') {
+                        Swal.fire('Warning', 'No matching record found or already deleted.', 'warning');
+                    } else if (response.startsWith("SQL_ERROR")) {
+                        Swal.fire('Error', 'Database error: ' + response, 'error');
+                    } else if (response === 'DB_CONN_ERROR') {
+                        Swal.fire('Error', 'Database connection failed.', 'error');
+                    } else {
+                        Swal.fire('Error', 'Unexpected response: ' + response, 'error');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("AJAX Error:", status, error);
+                    Swal.fire('Error', 'AJAX request failed.', 'error');
+                }
+            });
+        }
+    });
+}  
+
+
+                    var allTests = [];
+
+                    function gettests() {
+                        $.ajax({
+                            url: 'ajax/investigation/getTests.php',
+                            type: 'GET',  // GET request
+                            dataType: 'json',
+                            success: function (data) {
+                                allTests = data;
+                                var options = '<option value="">Select Test Name</option>';
+                                data.forEach(function(test) {
+                                    options += `<option value="${test.test_name}" data-price="${test.test_price}">${test.test_name}</option>`;
+                                });
+                                $('#test_name').html(options);
+                            },
+                            error: function(err) {
+                                console.error("Error fetching tests:", err);
+                            }
+                        });
+                    }
+
+                    $('#test_name').on('change', function() {
+                        var selectedTestName = $(this).val();
+                        var selectedTest = allTests.find(t => t.test_name === selectedTestName);
+                        if (selectedTest) {
+                            $('#charge').val(selectedTest.test_price);
+                        } else {
+                            $('#charge').val('');
+                        }
+                      });
+
+
+
+
+    function loadDepartments(selectedDeptName = null) {
+    var orgId = $("#organizations").val();
+
+    $.ajax({
+        url: 'ajax/investigation/departmentfetechingdata.php',
+        type: 'GET',
+        dataType: 'json',
+        data: {
+            orgId: orgId
+        },
+        success: function(data) {
+            console.log("Departments loaded:", data);
+
+            let options = '<option value="">Select Department</option>';
+
+            if (data.error) {
+                options += `<option disabled>Error loading departments</option>`;
+            } else if (data.length === 0) {
+                options += `<option disabled>No departments found</option>`;
+            } else {
+                $.each(data, function(index, dept) {
+                    let selected = (dept.departmentName === selectedDeptName) ? 'selected' : '';
+                    options += `<option value="${dept.departmentName}" ${selected}>${dept.departmentName}</option>`;
+                });
+            }
+
+            $('#department_name').html(options);
+        },
+        error: function(xhr, status, error) {
+            console.error("AJAX error loading departments:", error);
+            $('#department_name').html('<option disabled>Error loading departments</option>');
+        }
+    });
+}
+
+function loadDoctorsByDepartment() {
+    var orgId = $("#organizations").val();
+    var department = $("#department_name").val();
+
+    $.ajax({
+        url: 'ajax/investigation/doctorfeteching.php',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+            orgId: orgId,
+            department: department
+        },
+        success: function(data) {
+            console.log("Doctors loaded:", data);
+
+            let options = '<option value="">Select Doctor</option>';
+
+            if (data.error) {
+                options += `<option disabled>Error loading doctors</option>`;
+            } else if (data.length === 0) {
+                options += `<option disabled>No doctors found</option>`;
+            } else {
+                $.each(data, function(index, doc) {
+                    options += `<option value="${doc.doctor_name}">${doc.doctor_name}</option>`;
+                });
+            }
+
+            $('#prescribed_by').html(options);
+        },
+        error: function(xhr, status, error) {
+            console.error("AJAX error loading doctors:", error);
+            $('#prescribed_by').html('<option disabled>Error loading doctors</option>');
+        }
+    });
+}
+
+
+</script>
+

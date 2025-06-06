@@ -1,0 +1,20 @@
+<?php
+require_once("../../config/functions.php");
+
+$patient_id = $_GET['patient_id'] ?? '';
+$response = [];
+
+if (!empty($patient_id)) {
+    $query = "SELECT appointment_id FROM inp_patient_registration WHERE patient_id = ? AND status1='1'";
+    $stmt = $conn->prepare($query);
+    $stmt->bind_param("s", $patient_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    while ($row = $result->fetch_assoc()) {
+        $response = $row;
+    }
+}
+
+header('Content-Type: application/json');
+echo json_encode($response);
