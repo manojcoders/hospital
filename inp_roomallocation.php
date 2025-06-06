@@ -39,142 +39,163 @@ $SessionOrgId = $_SESSION['org_id'];
         <!-- {   body  } -->
         <div class="col-12 col-md-12 col-lg-12">
             <div class="tab-content" id="pills-tabContent">
-    <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
-   <div class="card">
-    <div class="card-header">
-        <h4>Room Allocation </h4>
-    </div>
-    <form method="POST" id="roomAllocationForm" action="" enctype="multipart/form-data" class="">
-        <input type="hidden" id="room_allocation_id" name="room_allocation_id">
-        <div class="card-body">
-            <div class="row">
-                <?php 
-
-                    if($SessionUserId == "1" && $SessionRoleId=="1"){
-                    ?>
-                <div class="form-group col-lg-3 col-sm-12">
-                    <label for="Organization" class="Organization"> Organization <span
-                            class="text-danger">*</span></label>
-                    <select class="form-control form-select" name="organizations" id="organizations"
-                        onchange="GetOrgByIds();GetOrgByDoctor(); fetchPatientNameMobile()">
-                        <option value="">Select Organization</option>
-                        <?php
-                            $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                            while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                            ?>
-                        <option value="<?= $ResOrganization->org_id?>">
-                            <?= $ResOrganization->organization_name?></option>
-                        <?php
-                            }
-                            ?>
-                    </select>
-                </div>
-                <?php
-                    } else {
-                    ?>
-                 <input type="hidden" name="organizations" id="organizations" value="<?php echo $_SESSION['org_id']; ?>" />
-                <?php 
-                    }
-                    ?>
-               <div class="form-group col-lg-3 col-sm-12">
-                <label for=""> Patient ID <span class="text-danger">*</span> </label>
-                <select class="form-control form-select" name="patient_id" id="patient_id" >
-                    <option value="">Select Patient ID</option>
-                </select>
-            </div>
-
-            <div class="form-group col-lg-3 col-sm-12">
-                <label for=""> Application ID <span class="text-danger">*</span> </label>
-                <input type="text" class="form-control" name="application_id" id="application_id" readonly>
-            </div>
-             
-                <div class="row">
-                    <div class="form-group col-lg-4 col-sm-12">
-                        <label for="datetime">Start Date <span class="text-danger">*</span> </label>
-                        <input type="datetime-local" class="form-control" name="start_date" id="start_date" />
-                    </div>
-                    <div class="form-group col-lg-4 col-sm-12">
-                        <label for="datetime">End Date <span class="text-danger">*</span> </label>
-                        <input type="datetime-local" class="form-control" name="end_date" id="end_date" />
-                    </div>
-                    <div class="form-group col-lg-4 col-sm-12">
-                        <label for="">Allocated Room <span class="text-danger">*</span>
-                        </label>
-                        <input type="text" class="form-control" name="previousroom" id="previousroom">
-                    
-                    </div>
-                </div>
-                 <div class="row">
-                    <div class="col-lg-2 col-sm-12"> 
-                      <div class="btn btn-primary" onclick="showUpgradedModal()">Upgraded</div>
-
-
-                </div>
-                </div>
-                <div class="row">
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="ward_name">Ward Name <span class="text-danger">*</span></label>
-                            <select class="form-control form-select" name="ward_name" id="ward_name">
-                                <option value="">Select Ward Name</option>
-                            </select>
+                <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Room Allocation </h4>
                         </div>
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="room_name">Room Number <span class="text-danger">*</span></label>
-                            <select class="form-control form-select" name="room_name" id="room_name">
-                                <option value="">Select Room Number</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-lg-2 col-sm-12">
-                            <label for="bed_type">Bed Type <span class="text-danger">*</span></label>
-                            <select class="form-control form-select" name="bed_type" id="bed_type">
-                                <option value="">Select Bed Type</option>
-                            </select>
-                        </div>
-                    
-                        <div class="form-group col-lg-2 col-sm-12">
+                        <form method="POST" id="roomAllocationForm" action="" enctype="multipart/form-data" class="">
+                            <input type="hidden" id="room_allocation_id" name="room_allocation_id">
+                            <div class="card-body">
+                                <div class="row">
+                                    <?php 
+
+                                        if($SessionUserId == "1" && $SessionRoleId=="1"){
+                                        ?>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="Organization" class="Organization"> Organization <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="organizations" id="organizations">
+                                            <option value="">Select Organization</option>
+                                            <?php
+                                                $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                                while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+                                                ?>
+                                            <option value="<?= $ResOrganization->org_id?>">
+                                                <?= $ResOrganization->organization_name?></option>
+                                            <?php
+                                                }
+                                                ?>
+                                        </select>
+                                    </div>
+                                    <?php
+                                        } else {
+                                        ?>
+                                    <input type="hidden" name="organizations" id="organizations" value="<?php echo $_SESSION['org_id']; ?>" />
+                                    <?php 
+                                        }
+                                    ?>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
+                                            <option value="">Select Patient ID</option>
+                                            <?php
+                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+
+                                            ?>
+                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="application_id">Application ID <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                                
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="datetime">Start Date <span class="text-danger">*</span> </label>
+                                        <input type="datetime-local" class="form-control" name="start_date" id="start_date" />
+                                    </div>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="datetime">End Date <span class="text-danger">*</span> </label>
+                                        <input type="datetime-local" class="form-control" name="end_date" id="end_date" />
+                                    </div>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="">Allocated Room <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" name="previousroom" id="previousroom">
+                                    
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-2 col-sm-12"> 
+                                        <div class="btn btn-primary" onclick="showUpgradedModal()">Upgraded</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="floor_num">Floor Number <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="floor_num" id="floor_num">
+                                            <option value="">Select Floor Number</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="ward_name">Ward Name <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="ward_name" id="ward_name">
+                                            <option value="">Select Ward Name</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="room_name">Room Number <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="room_name" id="room_name">
+                                            <option value="">Select Room Number</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        <label for="bed_type">Bed Type <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="bed_type" id="bed_type">
+                                            <option value="">Select Bed Type</option>
+                                        </select>
+                                    </div>
+                                
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        
+                                        <label for="bed_number">Bed Number <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="bed_number" id="bed_number">
+                                            <option value="">Select Bed Number</option>
+                                        </select>
+                                    </div>             
+                                    <div class="form-group col-lg-2 col-sm-12">
+                                        
+                                        <label for="bed_price">Charge <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control " name="bed_price" id="bed_price" readonly>
+                                            
+                                    </div>
+                                </div>
                             
-                            <label for="bed_number">Bed Number <span class="text-danger">*</span></label>
-                            <select class="form-control form-select" name="bed_number" id="bed_number">
-                                <option value="">Select Bed Number</option>
-                            </select>
-                        </div>             
-                        <div class="form-group col-lg-2 col-sm-12">
-                            
-                            <label for="bed_price">Charge <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control " name="bed_price" id="bed_price" readonly>
-                              
-                        </div>
+
+                                <div class="row">
+                                    
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="">Amount </label>
+                                        <input type="text" class="form-control" name="final_charge" id="final_charge">
+                                    </div>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="">Extra Charge Amount </label>
+                                        <input type="text" class="form-control" name="extra_charge" id="extra_charge">
+                                    </div>
+                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="">final Charge Amount </label>
+                                        <input type="text" class="form-control" name="total_charge" id="total_charge">
+                                    </div>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="">Note</label>
+                                        <textarea class="form-control" name="note" id="note"></textarea>
+                                    </div>
+
+                                    <div class="card-footer text-center">
+                                        <button class="btn btn-primary" name="submitBtn" id="submitBtn" value="">Submit</button>
+                                    </div>
+                                </div>
                             </div>
-           </div>
-
-                    <div class="row">
-                        
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="">Amount </label>
-                            <input type="text" class="form-control" name="final_charge" id="final_charge">
-                        </div>
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="">Extra Charge Amount </label>
-                            <input type="text" class="form-control" name="extra_charge" id="extra_charge">
-                        </div>
-                         <div class="form-group col-lg-3 col-sm-12">
-                            <label for="">final Charge Amount </label>
-                            <input type="text" class="form-control" name="total_charge" id="total_charge">
-                        </div>
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="">Note</label>
-                            <textarea class="form-control" name="note" id="note"></textarea>
-                        </div>
-
-                        <div class="card-footer text-center">
-                            <button class="btn btn-primary" name="submitBtn" id="submitBtn" value="">Submit</button>
-                        </div>
-                </form>
+                        </form>
+                    </div>
+                </div>
             </div>
- </div>
- </div>
-             
- </section>
+        </div>
+    </section>
+</div>
+
  <div class="modal fade" id="upgradedModal" tabindex="-1" role="dialog" aria-labelledby="upgradedModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
@@ -250,18 +271,38 @@ $SessionOrgId = $_SESSION['org_id'];
 </div>
 
 <?php require_once("ajax/footer.php") ?>
-    <script>
+<script>
 
-GetRoomAllocation();
-editRoomAllocation();
-fetchPatientdId();
-fetchRoomData();
-// fetchPatientdId();
+$(document).ready(function() {
+    $('#patient_id').select2({
+        placeholder: "Select Patient ID",
+        allowClear: true
+    });
+
+    fetchRoomData();
+    fetchfloornumbers();
+    GetRoomAllocation();
+
+    $('#organizations').on('change', function () {
+        fetchRoomData();
+        fetchfloornumbers();
+    });
+
+    $('#floor_num').on('change', function () {
+        fetchwardname();
+    });
+
+    $('#ward_name').on('change', function () {
+        fetchroomnumber();
+    });
+
+    $('#room_name').on('change', function () {
+        fetchbedtype();
+    });
 
 
-        // { form sumbit and insert data}
-       $(document).ready(function() {
-       $('#roomAllocationForm').on('submit', function(e) {
+
+    $('#roomAllocationForm').on('submit', function(e) {
         e.preventDefault();
         
         $.ajax({
@@ -305,11 +346,231 @@ fetchRoomData();
     });
 });
 
- function showUpgradedModal() {
-     
-     fetchRoomData();
+// { load application ids based on patient id}
+
+function loadApplicationIds() {
+    const patientId = $('#patient_id').val();
+
+    if (patientId !== "") {
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_application_ids.php',
+            type: 'GET',
+            data: { patient_id: patientId },
+            dataType: 'json',
+            success: function(data) {
+                console.log("Application IDs:", data); // Debugging output
+                $('#application_id').val(data.appointment_id);
+                $('#application_id').prop('readonly', true);
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+}
+function enableAppIdEdit() {
+    $('#application_id').prop('readonly', false).focus();
+}
+function checkApplicationId() {
+    const appId = $('#application_id').val().trim();
+    if (appId === "") {
+        alert("Please enter Application ID");
+        return;
+    }
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/get_patient_id.php',
+        type: 'GET',
+        data: { appointment_id: appId },
+        success: function (response) {
+            console.log("Response:", response); 
+            if (response.status === 'success') {
+                $('#patient_id').val(response.patient_id).trigger('change');
+                $('application_id').prop('readonly', true);
+                $('#editAppIdBtn').show();
+                $('#patient_id').prop('disabled', false);
+            } else {
+                $('#patient_id').val('').trigger('change.select2');
+                alert("No matching patient found for this Application ID.");
+            }
+        },
+        error: function () {
+            alert("Error while fetching patient data.");
+        }
+    });
+}
+function loadPatientIdFromApplication() {
+    const appointmentId = $('#application_id').val();
+
+    if (appointmentId !== "") {
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appointmentId },
+            dataType: 'json',
+            success: function(data) {
+                if (data.patient_id) {
+                    $('#patient_id').val(data.patient_id);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+}
+
+// { load application ids based on patient id}
+
+// Fetch floor numbers based on organization ID
+function fetchfloornumbers () {
+    var orgId = $("#organizations").val();
+    if(orgId){
+        $.ajax({
+            url: "ajax/patientinve/roomfeteching.php",
+            method: "GET",
+            dataType: "json",
+            data: { org_id: orgId , action : '1' },
+            success: function (data) {
+                const floorSelect = $("#floor_num");
+                floorSelect.empty().append('<option value="">Select Floor Number</option>');
+                
+                data.forEach(function (floor) {
+                    floorSelect.append(`<option value="${floor}">${floor}</option>`);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching floor numbers:", error);
+            }
+        });
+    } else {
+        $("#floor_num").empty().append('<option value="">Select Floor Number</option>');
+    }
+}
+
+// Fetch ward names based on organization ID and floor number
+function fetchwardname(){
+    var orgId = $("#organizations").val();
+    var floorNum = $("#floor_num").val();
+    if (!floorNum) {
+        Swal.fire('Error', 'Please select a floor number first.', 'error');
+        $("#ward_name").empty().append('<option value="">Select Ward Name</option>');
+        return; 
+    }
+    if(orgId && floorNum){
+        $.ajax({
+            url: "ajax/patientinve/roomfeteching.php",
+            method: "GET",
+            dataType: "json",
+            data: { org_id: orgId , action : '2' , floor_number : floorNum },
+            success: function (data) {
+                console.log("Ward Data fetched:", data); // Debugging output
+                const wardSelect = $("#ward_name");
+                wardSelect.empty().append('<option value="">Select Ward Name</option>');
+                
+                data.forEach(function (ward) {
+                    wardSelect.append(`<option value="${ward.ward_id}">${ward.ward_name}</option>`);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching floor numbers:", error);
+            }
+        });
+    } else {
+        $("#ward_name").empty().append('<option value="">Select Ward Name</option>');
+    }
+}
+
+// Fetch room numbers based on organization ID and ward name
+function fetchroomnumber (){
+    var orgId = $("#organizations").val();
+    var wardId = $("#ward_name").val();
+    var floorNum = $("#floor_num").val();
+
+    if (!wardId) {
+        Swal.fire('Error', 'Please select a ward name first.', 'error');
+        $("#room_name").empty().append('<option value="">Select Room Number</option>');
+        return; 
+    }
+
+    if(wardId){
+        $.ajax({
+            url: "ajax/patientinve/roomfeteching.php",
+            method: "GET",
+            dataType: "json",
+            data: { org_id: orgId, action : '3', ward_id : wardId, floor_number : floorNum },
+            success: function (data) {
+                const roomSelect = $("#room_name");
+                roomSelect.empty().append('<option value="">Select Room Number</option>');
+                
+                data.forEach(function (room) {
+                    roomSelect.append(`<option value="${room}">${room}</option>`);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching room numbers:", error);
+            }
+        });
+    } else {
+        $("#room_name").empty().append('<option value="">Select Room Number</option>');
+    }
+
+}
+// Fetch bed types based on organization ID and room number
+function fetchbedtype (){
+    var orgId = $("#organizations").val();
+    var wardId = $("#ward_name").val();
+    var floorNum = $("#floor_num").val();
+    var roomNumber = $("#room_name").val();
+
+
+    if (!roomNumber) {
+        Swal.fire('Error', 'Please select a room number first.', 'error');
+        $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
+        return; 
+    }
+
+    if(orgId && roomNumber){
+        $.ajax({
+            url: "ajax/patientinve/roomfeteching.php",
+            method: "GET",
+            dataType: "json",
+            data: { org_id: orgId, action : '4', ward_id : wardId, floor_number : floorNum, room_number : roomNumber },
+            success: function (data) {
+                
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching bed types:", error);
+            }
+        });
+    } else {
+        $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function showUpgradedModal() {
+    fetchRoomData();
     $('#upgradedModal').modal('show');
-  }
+}
 
 // {data table feteching data table}
 function editRoomAllocation (
@@ -334,11 +595,10 @@ function editRoomAllocation (
     $("#previousroom").val(previousroom);
 
 }
-// console.log(editRoomAllocation);
 
 
 
-    function GetRoomAllocation() {
+function GetRoomAllocation() {
     $.ajax({
         url: 'ajax/patientinve/getpatientinv.php',
         type: 'GET',
@@ -395,10 +655,10 @@ function editRoomAllocation (
             console.log(err);
         }
     });
-    }
+}
     
     // { delete functionality}
-   function deleteRoomAllocation(room_allocation_id, patient_id, org_id) {
+function deleteRoomAllocation(room_allocation_id, patient_id, org_id) {
     if (!room_allocation_id) {
         Swal.fire('Error', 'Invalid Room ID.', 'error');
         return;
@@ -444,42 +704,42 @@ function editRoomAllocation (
 }
 
 // { feteching name and application id}
-function fetchPatientdId() {
-        var orgId = $("#organizations").val();
+// function fetchPatientdId() {
+//     var orgId = $("#organizations").val();
 
-        $.ajax({
-            url: "ajax/patientinve/bedfeteching.php",
-            method: "GET",
-            dataType: "json",
-            data: { org_id: orgId },
-            success: function (data) {
-                console.log(data);
+//     $.ajax({
+//         url: "ajax/patientinve/bedfeteching.php",
+//         method: "GET",
+//         dataType: "json",
+//         data: { org_id: orgId },
+//         success: function (data) {
+//             console.log(data);
 
-                const patientIdSelect = $("#patient_id");
-                const applicationIdInput = $("#application_id");
+//             const patientIdSelect = $("#patient_id");
+//             const applicationIdInput = $("#application_id");
 
-                patientIdSelect.empty().append('<option value="">Select Patient ID</option>');
-                applicationIdInput.val('');
+//             patientIdSelect.empty().append('<option value="">Select Patient ID</option>');
+//             applicationIdInput.val('');
 
-                data.forEach(function (item) {
-                    patientIdSelect.append(
-                        `<option value="${item.patient_id}" data-appid="${item.appointment_id}">
-                            ${item.patient_id}
-                        </option>`
-                    );
-                });
+//             data.forEach(function (item) {
+//                 patientIdSelect.append(
+//                     `<option value="${item.patient_id}" data-appid="${item.appointment_id}">
+//                         ${item.patient_id}
+//                     </option>`
+//                 );
+//             });
 
-                patientIdSelect.off('change').on('change', function () {
-                    const selectedOption = $(this).find("option:selected");
-                    const appId = selectedOption.data("appid") || '';
-                    applicationIdInput.val(appId);
-                });
-            },
-            error: function (xhr, status, error) {
-                console.error("Error fetching patient data: ", error);
-            }
-        });
-    }
+//             patientIdSelect.off('change').on('change', function () {
+//                 const selectedOption = $(this).find("option:selected");
+//                 const appId = selectedOption.data("appid") || '';
+//                 applicationIdInput.val(appId);
+//             });
+//         },
+//         error: function (xhr, status, error) {
+//             console.error("Error fetching patient data: ", error);
+//         }
+//     });
+// }
 
 // {  feteching data room and bed}
 let roomDataCache = [];  // Global cache for room data
@@ -597,10 +857,7 @@ function calculateModalFinalCharge() {
 
 $(document).ready(function () {
     // Initial fetch of room data on page load and org change
-    fetchRoomData();
-    $('#organizations').on('change', function () {
-        fetchRoomData();
-    });
+    
 
     // Update bed price and recalc total charge when main form bed number changes
     $('#bed_number').on('change', function () {
