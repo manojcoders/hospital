@@ -151,7 +151,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                     <h4> Appointment New Patient </h4>
                 </div>
                 <form method="POST" id="Myform" action="" enctype="multipart/form-data" class="">
-                    <input type="text" name="patientRegId" id="patientRegId" value="">
+                    <input type="hidden" name="patientRegId" id="patientRegId" value="">
                     <input type="hidden" name="bill_id" id="bill_id" value="">
                     <input type="hidden" name="validto" id="validto">
                     <input type="hidden" name="appstatus" id="appstatus">
@@ -604,7 +604,7 @@ function getPatientUnicode() {
             orgId: orgId,
         },
         success: function(response) {
-            console.log(response);
+            // console.log(response);
 
             var data = JSON.parse(response);
             $("#patientId").val(data.patientUnicode);
@@ -618,20 +618,37 @@ function getPatientUnicode() {
 function existingPatientID() {
     var name = $("#fullName").val();
     var mobile = $("#mobileNumber").val();
+    var orgId = $("#organizations").val();
 
     $.ajax({
         url: 'ajax/inPatientRegistration/getExistingPatientId.php',
         method: 'POST',
         data: {
+            orgId: orgId,
             name: name,
             mobile: mobile,
         },
         dataType:'json',
         success: function(response ){
-            // console.log(response);
+            console.log(response);
             // console.log(response.patientId);
             if(response.patientId != '') {
                 $("#patientId").val(response.patientId);
+                $("#age").val(response.age);
+                $("input[name='gender'][value='" + response.gender + "']").prop('checked', true);
+                $("#aadharNumber").val(response.aadhar);
+                $("#occupation").val(response.occupation);
+                $("#maritalStatus").val(response.maritalStatus);
+                $("#nationality").val(response.nationality);
+                $("#email").val(response.email);
+                $("#bloodGroup").val(response.bloodGroup);
+                $("#address").val(response.address);
+                $("#allergies").val(response.allergies);
+                $("#medicalHistory").val(response.medicalHistory);
+                $("#emergencyContactName").val(response.emergencyContactName);
+                $("#emergencyContactRelation").val(response.emergencyContactRelation);
+                $("#emergencyContact    ").val(response.emergencyContact    );
+
             } else {
                 getPatientUnicode()
             }

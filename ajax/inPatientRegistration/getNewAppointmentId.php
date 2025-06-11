@@ -42,7 +42,7 @@ if (empty($maxPatUnicode)) {
     $nextCountVal = (int)$matches[0] + 1;
 }
 
-$currentDate = date('Ymd');
+$currentDate = date('ymd');
 $prefix = "I" . $currentDate;
 $patientUnicode = $prefix . str_pad($nextCountVal, 4, '0', STR_PAD_LEFT);
 

@@ -8,7 +8,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 $results = [];
 
-// Apply org_id filter unless user is superadmin (ID = 1)
+
 $adminQry = " AND org_id='$SessionOrgId'";
 if ($SessionUserId == "1") {
     $adminQry = "";

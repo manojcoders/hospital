@@ -41,7 +41,7 @@ try {
         }
     }
 
-    // Escape all inputs for safe DB insertion
+  
     $orgId              = mysqli_real_escape_string($conn, $orgId);
     $shift_name         = mysqli_real_escape_string($conn, $shift_name);
     $shift_type         = mysqli_real_escape_string($conn, $shift_type);
@@ -52,7 +52,7 @@ try {
     $shiftId            = mysqli_real_escape_string($conn, $shiftId);
 
     if (!empty($shiftId)) {
-        // UPDATE existing shift
+        
         $query = "UPDATE inp_shift_details SET
                     org_id = '$orgId',
                     shift_name = '$shift_name',
@@ -65,7 +65,7 @@ try {
                   WHERE shift_id = '$shiftId'";
     $action = "updated";
     } else {
-        // INSERT new shift
+        
         $query = "INSERT INTO inp_shift_details (
                     org_id, shift_name, shift_type, dept_id, start_time, end_time, shift_days, created_at
                   ) VALUES (

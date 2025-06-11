@@ -2,17 +2,17 @@
 require_once("../../config/functions.php");
 session_start();
 
-// Session-based org filtering
+
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId  = $_SESSION['org_id'];
 
 $orgFilter = " AND s.org_id='" . mysqli_real_escape_string($conn, $SessionOrgId) . "'";
 if ($SessionUserId == "1") {
-    $orgFilter = ""; // Admin sees all
+    $orgFilter = ""; 
 }
 
-// SQL with joins
+
 $sql = "SELECT s.*, o.organization_name, d.departmentName, r.roles_name 
         FROM inp_staff_details s
         LEFT JOIN organization o ON s.org_id = o.org_id

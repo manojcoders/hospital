@@ -1,41 +1,47 @@
 <?php
 require_once("../../../config/functions.php");
+
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
-$SessionOrgId = $_SESSION['org_id'];
+$SessionOrgId  = $_SESSION['org_id'];
 
-    $doctor_type = $_POST['doctor_type'] ?? '';
-    $patientId = $_POST['patientId'] ?? '';
-    $response = [];
+$doctor_type = $_POST['doctor_type'] ?? '';
+$patientId   = $_POST['patientId'] ?? '';
+$response    = [];
 
-    if ($doctor_type === '1') {
-        $stmt = $conn->prepare("SELECT doctor_name FROM inp_doctor_allocation WHERE patient_id = ?");
-        $stmt->bind_param("s", $patientId);
-        $stmt->execute();
-        $result = $stmt->get_result();
+if (!empty($doctor_type) && !empty($patientId)) {
 
-        while ($row = $result->fetch_assoc()) {
-            $response[] = [
-                // 'id' => $row['doctor_id'],
-                'name' => $row['doctor_name']
-            ];
-        }
+    if ($doctor_type === 'General Doctor') {
+        // From doctor allocation table
+        $stmt = $conn->prepare("
+            SELECT d.doctor_name, d.doc_id
+            FROM inp_doctor_allocation a
+            JOIN doctors d ON a.doctor_name = d.doc_id
+            WHERE a.patient_id = ? AND d.status = '1' AND d.org_id = ?
+        ");
     } else {
-        $stmt = $conn->prepare("SELECT doctor_name FROM inp_doctor_visit_logs WHERE patient_id = ?");
-        $stmt->bind_param("s", $patientId);
+        // From doctor visit logs
+        $stmt = $conn->prepare("
+            SELECT d.doctor_name, d.doc_id
+            FROM inp_doctor_visit_logs v
+            JOIN doctors d ON v.doctor_name = d.doc_id
+            WHERE v.patient_id = ? AND d.status = '1' AND d.org_id = ?
+        ");
+    }
 
-        $stmt->execute();
-        $result = $stmt->get_result();
-        while ($row = $result->fetch_assoc()) {
-            $response[] = [
-                // 'id' => $row['doctor_id'],
-                'name' => $row['doctor_name']
-            ];
-        }
+    $stmt->bind_param("si", $patientId, $SessionOrgId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    while ($row = $result->fetch_assoc()) {
+        $response[] = [
+            'id'   => $row['doc_id'],
+            'name' => $row['doctor_name']
+        ];
     }
 
     $stmt->close();
-
+}
 
 echo json_encode($response);
 ?>

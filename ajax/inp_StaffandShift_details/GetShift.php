@@ -2,18 +2,18 @@
 require_once("../../config/functions.php");
 session_start();
 
-// Session data
+
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId  = $_SESSION['org_id'];
 
-// Org filter
+
 $orgFilter = " AND s.org_id='" . mysqli_real_escape_string($conn, $SessionOrgId) . "'";
 if ($SessionUserId == "1") {
-    $orgFilter = ""; // Admin access
+    $orgFilter = ""; 
 }
 
-// SQL with joins
+
 $sql = "SELECT s.*, o.organization_name, d.departmentName 
         FROM inp_shift_details s
         LEFT JOIN organization o ON s.org_id = o.org_id

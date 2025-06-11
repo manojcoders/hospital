@@ -8,20 +8,21 @@ $SessionUserId = $_SESSION['security_id'] ?? null;
 $SessionRoleId = $_SESSION['role_id'] ?? null;
 $SessionOrgId  = $_SESSION['org_id'] ?? null;
 
-// Initialize response
+
 $response = ['success' => false, 'message' => ''];
 
 try {
-    // Determine organization ID
+    
     $orgId = $_POST['orgId'] ?? $SessionOrgId;
     if (empty($orgId)) {
         throw new Exception('Organization ID is required.');
     }
 
-    // Handle file upload
+   
     $profile = '';
     if (!empty($_FILES['profileFile']['name'])) {
-        $uploadDir = '../../uploads/staff/';
+        $uploadDir =  __DIR__ . '/staff/';
+
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0777, true);
         }
@@ -35,7 +36,7 @@ try {
         $profile = $fileName;
     }
 
-    // Sanitize inputs
+    
     $staffId       = mysqli_real_escape_string($conn, $_POST['staff_id'] ?? '');
     $fullName      = mysqli_real_escape_string($conn, $_POST['fullName'] ?? '');
     $gender        = mysqli_real_escape_string($conn, $_POST['gender'] ?? '');
@@ -47,7 +48,7 @@ try {
     $joiningDate   = mysqli_real_escape_string($conn, $_POST['joiningDate'] ?? '');
     $notes         = mysqli_real_escape_string($conn, $_POST['notes'] ?? '');
 
-    // Validate required fields
+   
     $required = [
         'fullName' => 'Full name',
         'gender' => 'Gender',
@@ -64,14 +65,14 @@ try {
         }
     }
 
-    // Email validation
+   
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new Exception("Invalid email format.");
     }
 
-    // Build query
+    
     if (!empty($staffId)) {
-        // UPDATE
+        
         $query = "UPDATE inp_staff_details SET
             org_id = '$orgId',
             fullname = '$fullName',
@@ -92,7 +93,7 @@ try {
         $query .= " WHERE staff_id = '$staffId'";
         $action = "updated";
     } else {
-        // INSERT
+       
         $query = "INSERT INTO inp_staff_details (
             org_id, fullname, gender, contact, email, role, dept_id,
             qualification, joining_date, profile, note, created_at

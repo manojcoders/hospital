@@ -1,31 +1,29 @@
 <?php
-// ajax/Inp_Clinical_Supervision/deleteClinicalSupervision.php
 
 require_once("../../config/functions.php");
-// (functions.php must call session_start() and set up $conn)
 
 $SessionUserId = $_SESSION['security_id'] ?? '';
-$SessionRoleId = $_SESSION['role_id']   ?? '';
-$SessionOrgId  = $_SESSION['org_id']    ?? '';
+$SessionRoleId = $_SESSION['role_id'] ?? '';
+$SessionOrgId  = $_SESSION['org_id'] ?? '';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['mode'], $_POST['record_id'])) {
-    echo '0'; // failure
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST['mode']) || empty($_POST['record_id'])) {
+    echo '0'; 
     exit;
 }
 
-$mode     = $_POST['mode'];       // 'Medicines' | 'Investigations' | 'Procedures'
+$modeRaw  = strtolower(trim($_POST['mode'])); 
 $recordId = intval($_POST['record_id']);
 
-switch ($mode) {
-    case 'Medicines':
+switch ($modeRaw) {
+    case 'medicines':
         $table = 'inp_medication';
         $pk    = 'id';
         break;
-    case 'Investigations':
+    case 'investigations':
         $table = 'inp_investigations';
         $pk    = 'investigation_id';
         break;
-    case 'Procedures':
+    case 'procedures':
         $table = 'inp_patient_procedures';
         $pk    = 'patient_procedure_id';
         break;
@@ -34,12 +32,14 @@ switch ($mode) {
         exit;
 }
 
-// Soft‐delete by setting status1 = '0'
 $delSql = "
-  UPDATE `{$table}`
-  SET status1 = '0'
-  WHERE `{$pk}` = '{$recordId}'
+    UPDATE `{$table}`
+    SET status1 = '0',
+        modified_by = '{$SessionUserId}',
+        updated_at = NOW()
+    WHERE `{$pk}` = {$recordId}
 ";
+
 if (mysqli_query($conn, $delSql)) {
     echo '1';
 } else {

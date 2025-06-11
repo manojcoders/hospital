@@ -24,11 +24,10 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
             <?php if($SessionUserId=="1"){ ?>
             <th>Organization</th>
             <?php } ?>
-            <th>Room Number</th>
+            <th>Action</th>
             <th>Allocated Room</th>
             <th>Start Date</th>
             <th>End Date</th>
-            <th>Action</th>
         </tr>
     </thead>
     <tbody class="text-center">
@@ -41,20 +40,16 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                 <?php if($SessionUserId=="1"){ ?>
                 <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
                 <?php } ?>
-
-                <td><?=htmlspecialchars($row->room_number)?></td>
-                <td><?=$row->previousroom ?></td>
-                <td><?=htmlspecialchars($row->allocation_start)?></td>
-                <td><?=htmlspecialchars($row->allocation_end)?></td>
                 <td>
                     <a href="#" onclick="editRoomAllocation(
                         '<?=$row->room_allocation_id ?>',
                         '<?= $row->patient_id ?>',
                         '<?= $row->application_id ?>',
                         '<?= $row->previousroom ?>',
+                        '<?= htmlspecialchars($row->floor_number) ?>',
                         '<?= htmlspecialchars($row->room_number) ?>',
                         '<?= htmlspecialchars($row->bed_number) ?>',
-                        '<?= htmlspecialchars($row->room_type) ?>',
+                        '<?= htmlspecialchars($row->bed_type) ?>',
                         '<?= $row->bed_id ?>',
                         '<?= htmlspecialchars($row->scheme_type) ?>',
                         '<?= $row->is_upgrade ?>',
@@ -69,6 +64,9 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                     &nbsp;&nbsp;
                     <a href="#" class="text-danger" onclick="deleteRoomAllocation('<?=$row->room_allocation_id?>', '<?= $row->patient_id ?>','<?= $row->org_id ?>')"><i class="fa fa-trash fa-lg"></i></a>
                 </td>
+                <td id="bed-detail-<?= $row->bed_id ?>" data-bed-id="<?= $row->bed_id ?>"></td>
+                <td><?=htmlspecialchars($row->allocation_start)?></td>
+                <td><?=htmlspecialchars($row->allocation_end)?></td>
             </tr>
         <?php } ?>
     </tbody>

@@ -31,17 +31,17 @@ require_once("ajax/header.php");
 
     .input-group {
         flex-wrap: nowrap !important;
-        
+
     }
 
     .input-group-prepend {
         flex-shrink: 0;
-        
+
     }
 
     .input-group-text {
         white-space: nowrap;
-        
+
     }
 </style>
 <!-- Main Content -->
@@ -226,6 +226,54 @@ require_once("ajax/header.php");
                                 <input type="number" class="form-control" id="medicineTotal" readonly>
                             </div>
 
+                            <h6 class="mt-4"><strong>Procedures used :</strong></h6>
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label for="procedure" class="form-label"><strong><b> Procedure</b></strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-activity"></i>
+                                        </span>
+                                        <select id="procedure" class="form-select">
+                                            <option value="">Select Procedure</option>
+                                            <!-- Options will be populated via AJAX -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="procedureCost" class="form-label"><strong>Procedure Cost (₹)</strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-currency-rupee"></i>
+                                        </span>
+                                        <input type="number" class="form-control" id="procedureCost" placeholder="Enter cost">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2 d-flex align-items-end">
+                                    <button type="button" id="addProcedureBtn" class="btn btn-primary">Add</button>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <table class="table table-bordered" id="procedureTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Procedure Name</th>
+                                                <th>Cost (₹)</th>
+                                                <th style="width: 50px;">Remove</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="procedureTotal" class="form-label"><i class="fas fa-calculator"></i> Total Procedure Cost (₹)</label>
+                                    <input type="number" class="form-control" id="procedureTotal" readonly>
+                                </div>
+                            </div>
+
                             <h6 class="mt-2"><strong>Test Details :</strong></h6>
 
                             <div class="form-group row">
@@ -276,7 +324,7 @@ require_once("ajax/header.php");
                                 <input type="number" class="form-control" id="testTotal" readonly>
                             </div>
 
-                            <h6 class="mt-2"><strong>Facility Details :</strong></h6>
+                            <!-- <h6 class="mt-2"><strong>Facility Details :</strong></h6>
                             <div class="col-lg-4 col-sm-9">
                                 <label for="wardtype"><strong> Ward Type</strong> <span class="text-danger">*</span> </label>
                                 <div class="input-group">
@@ -297,6 +345,63 @@ require_once("ajax/header.php");
                                         </div>
                                     </div>
                                     <input class="form-control" name="staylength" id="staylength" required>
+                                </div>
+                            </div> -->
+                            <h6 class="mt-2"><strong>Facility Details :</strong></h6>
+
+                            <!-- Row 1: Ward Type, Bed Type, Bed Cost -->
+                            <div class="row mb-3">
+                                <!-- Ward Type -->
+                                <div class="col-md-4">
+                                    <label for="wardtype" class="form-label"><strong>Ward Type <span class="text-danger">*</span></strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-bed"></i></span>
+                                        <select class="form-select" name="wardtype" id="wardtype" required>
+                                            <option value="">Select</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Bed Type -->
+                                <div class="col-md-4">
+                                    <label for="bedtype" class="form-label"><strong>Bed Type <span class="text-danger">*</span></strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-procedures"></i></span>
+                                        <select class="form-select" name="bedtype" id="bedtype" required>
+                                            <option value="">Select</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Bed Cost -->
+                                <div class="col-md-4">
+                                    <label for="bedcost" class="form-label"><strong>Bed Cost (₹)</strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-rupee-sign"></i></span>
+                                        <input type="number" class="form-control" name="bedcost" id="bedcost" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Length of Stay, Total Cost -->
+                            <div class="row mb-3">
+                                <!-- Length of Stay -->
+                                <div class="col-md-4">
+                                    <label for="staylength" class="form-label"><strong>Length of Stay <span class="text-danger">*</span></strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                        <input type="number" class="form-control" name="staylength" id="staylength" placeholder="Days" required>
+                                    </div>
+                                </div>
+
+                                <!-- Total Cost -->
+                                <div class="col-md-4">
+                                    <input type="hidden" id="totalCost" value="0">
+                                    <label for="totalcost" class="form-label"><strong>Total Cost (₹)</strong></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-calculator"></i></span>
+                                        <input type="number" class="form-control" name="totalcost" id="totalcost" readonly>
+                                    </div>
                                 </div>
                             </div>
 
@@ -391,7 +496,7 @@ require_once("ajax/header.php");
                                     </div>
                                     <div class="card-footer text-end">
                                         <button type="reset" class="btn btn-secondary">Clear</button>
-                                        <button type="button" class="btn btn-primary" name="saveData" id="saveData" value="" onclick="arrayinsert()">Submit</button>
+                                        <button type="button" class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>
                                     </div>
                                 </div>
                             </div>
@@ -418,15 +523,15 @@ require_once("ajax/header.php");
                                     <thead>
                                         <tr>
                                             <th>S.No</th>
-                                            <th>package id</th>
-                                            <th>Organization_id</th>
+                                            <?php if ($_SESSION['role_id'] == '1') { ?>
+                                                <th>Organization</th>
+                                            <?php } ?>
                                             <th>Department</th>
                                             <th>Package Name</th>
                                             <th>Package Type</th>
-                                            <th>Description</th>
                                             <th>Medicines</th>
+                                            <th>Procedures</th>
                                             <th>Tests</th>
-                                            <th>Treatment</th>
                                             <th>Final Price</th>
                                             <th>Action</th>
                                         </tr>
@@ -447,7 +552,7 @@ require_once("ajax/header.php");
             <form action="" method="POST" id="deleteFormId">
                 <input type="hidden" name="deleteID" id="deleteID" value="" />
             </form>
-
+        </div>
     </section>
 </div>
 
@@ -463,6 +568,10 @@ require_once("ajax/header.php");
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
+    // Helper function to safely parse integers
+    function safeParseInt(val) {
+        return val && val.trim() !== '' ? parseInt(val) : 0;
+    }
     $(document).ready(function() {
         // Initialize Select2 for better dropdowns
         $('.form-select').select2();
@@ -481,7 +590,7 @@ require_once("ajax/header.php");
             loadPackageTypes(newOrgId);
         });
     });
-    
+
     function fetchMedicines() {
         $.ajax({
             url: 'ajax/packages/get_medicines.php',
@@ -500,7 +609,26 @@ require_once("ajax/header.php");
         });
     }
 
-    
+
+    function fetchProcedures() {
+        $.ajax({
+            url: 'ajax/packages/get_procedures.php',
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                console.log(data);
+                let options = '<option value="">Select Procedure</option>';
+                data.forEach(proc => {
+                    options += `<option value="${proc.procedure_id}" data-cost="${proc.procedure_cost}">${proc.procedure_name}</option>`;
+                });
+                $('#procedure').html(options);
+            },
+            error: function(xhr, status, error) {
+                console.error("Error fetching procedures:", error);
+            }
+        });
+    }
+
     function fetchTests() {
         $.ajax({
             url: 'ajax/packages/get_tests.php',
@@ -519,7 +647,7 @@ require_once("ajax/header.php");
         });
     }
 
-   
+
 
 
     function getorganization(id, value = null) {
@@ -544,8 +672,9 @@ require_once("ajax/header.php");
         });
     }
 
-   
+
     fetchMedicines();
+    fetchProcedures();
     fetchTests();
 
 
@@ -555,8 +684,13 @@ require_once("ajax/header.php");
         const cost = selected.data('cost') || 0;
         $('#medicineCost').val(cost);
     });
+    $(document).on('change', '#procedure', function() {
+        const selectedOption = $(this).find('option:selected');
+        const cost = selectedOption.data('cost');
+        $('#procedureCost').val(cost);
+    });
 
-    
+
     $('#addMedicineBtn').click(function() {
         const selectedOption = $('#type option:selected');
         const medicineId = selectedOption.val();
@@ -608,18 +742,71 @@ require_once("ajax/header.php");
 
         $('#medicineTable tbody').append(row);
         updateMedicineTotal();
-         $('#type').val(null).trigger('change');
+        $('#type').val(null).trigger('change');
         $('#medicineCost').val('');
     });
 
-   
+    // ADD PROCEDURE BUTTON HANDLER
+    $(document).on('click', '#addProcedureBtn', function() {
+        const procedureSelect = $('#procedure');
+        const procedureId = procedureSelect.val();
+        const procedureName = procedureSelect.find('option:selected').text();
+        const procedureCost = $('#procedureCost').val();
+
+        if (!procedureId || !procedureCost) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Validation Error',
+                text: 'Please select a procedure and enter cost.',
+                showConfirmButton: true
+            });
+            return;
+        }
+
+        let duplicate = false;
+        $('#procedureTable tbody tr').each(function() {
+            if ($(this).data('id') == procedureId) {
+                duplicate = true;
+            }
+        });
+
+        if (duplicate) {
+            Swal.fire({
+                icon: 'info',
+                title: 'Duplicate Entry',
+                text: 'This procedure has already been added.',
+                showConfirmButton: true
+            });
+            return;
+        }
+
+        const row = `
+        <tr data-id="${procedureId}">
+            <td>${procedureName}</td>
+            <td>${procedureCost}</td>
+            <td><button type="button" class="btn btn-danger btn-sm remove-procedure"><i class="bi bi-trash"></i></button></td>
+        </tr>
+    `;
+        $('#procedureTable tbody').append(row);
+
+        $('#procedure').val('');
+        $('#procedureCost').val('');
+
+        updateProcedureTotal();
+    });
+
+    // DELETE HANDLER (ADD THIS BELOW)
+    $(document).on('click', '.remove-procedure', function() {
+        $(this).closest('tr').remove();
+        updateProcedureTotal();
+    });
     $('#facility').on('change', function() {
         const selectedOption = $(this).find('option:selected');
         const cost = parseFloat(selectedOption.data('cost')) || 0;
         $('#facilityCost').val(cost.toFixed(2));
     });
 
-    
+
     $('#addfacilityBtn').on('click', function() {
         const selectedOption = $('#facility option:selected');
         const facilityId = selectedOption.val();
@@ -647,7 +834,7 @@ require_once("ajax/header.php");
             return;
         }
 
-        
+
         if ($(`#facilityTable tbody tr[data-id="${facilityId}"]`).length > 0) {
             Swal.fire({
                 icon: 'info',
@@ -658,7 +845,7 @@ require_once("ajax/header.php");
             return;
         }
 
-        
+
         const rowHtml = `
         <tr data-id="${facilityId}" data-cost="${enteredCost}">
             <td>${facilityName}</td>
@@ -672,16 +859,16 @@ require_once("ajax/header.php");
     `;
         $('#facilityTable tbody').append(rowHtml);
 
-        
+
         updateFacilityTotal();
 
-        
+
         $('#facility').val(null).trigger('change');
 
         $('#facilityCost').val('');
     });
 
-    
+
     function updateFacilityTotal() {
         let total = 0;
         $('#facilityTable tbody tr').each(function() {
@@ -692,7 +879,7 @@ require_once("ajax/header.php");
         updateAllTotals();
     }
 
-    
+
     $(document).on('click', '#facilityTable .remove-row', function() {
         $(this).closest('tr').remove();
         updateFacilityTotal();
@@ -700,14 +887,14 @@ require_once("ajax/header.php");
     });
 
 
-    
+
     $('#test').on('change', function() {
         const selected = $('#test option:selected');
         const cost = selected.data('cost') || 0;
         $('#testCost').val(cost);
     });
 
-   
+
     $('#addtestBtn').click(function() {
         const selectedOption = $('#test option:selected');
         const testId = selectedOption.val();
@@ -759,18 +946,18 @@ require_once("ajax/header.php");
 
         $('#testTable tbody').append(row);
         updateTestTotal();
-         $('#test').val(null).trigger('change');
+        $('#test').val(null).trigger('change');
         $('#testCost').val('');
     });
 
-    
+
     $(document).on('click', '.remove-row', function() {
         $(this).closest('tr').remove();
         updateMedicineTotal();
         updateTestTotal();
     });
 
- 
+
     function updateMedicineTotal() {
         let total = 0;
         $('#medicineTable tbody tr').each(function() {
@@ -780,7 +967,15 @@ require_once("ajax/header.php");
         updateAllTotals();
     }
 
- 
+    function updateProcedureTotal() {
+        let total = 0;
+        $('#procedureTable tbody tr').each(function() {
+            total += parseFloat($(this).find('td:eq(1)').text()) || 0;
+        });
+        $('#procedureTotal').val(total.toFixed(2));
+        updateAllTotals();
+    }
+
     function updateTestTotal() {
         let total = 0;
         $('#testTable tbody tr').each(function() {
@@ -793,27 +988,31 @@ require_once("ajax/header.php");
 
 
     function updateAllTotals() {
-        let medicineTotal = 0;
-        $('#medicineTable tbody tr').each(function() {
-            medicineTotal += parseFloat($(this).find('td:eq(1)').text()) || 0;
-        });
+    // Get all individual totals
+    const medicineTotal = parseFloat($('#medicineTotal').val()) || 0;
+    const testTotal = parseFloat($('#testTotal').val()) || 0;
+    const facilityTotal = parseFloat($('#facilityTotal').val()) || 0;
+    const procedureTotal = parseFloat($('#procedureTotal').val()) || 0;
+    const stayCost = parseFloat($('#totalcost').val()) || 0;
 
-        let testTotal = 0;
-        $('#testTable tbody tr').each(function() {
-            testTotal += parseFloat($(this).find('td:eq(1)').text()) || 0;
-        });
-
-        let facilityTotal = 0;
-        $('#facilityTable tbody tr').each(function() {
-            facilityTotal += parseFloat($(this).data('cost')) || 0; // <-- Use data attribute here
-        });
-
-        const grandTotal = medicineTotal + testTotal + facilityTotal;
-
-        $('#price').val(grandTotal.toFixed(2));
-        calculateFinalPrice();
-    }
-
+    // Calculate grand total
+    const grandTotal = medicineTotal + testTotal + facilityTotal + procedureTotal + stayCost;
+    
+    // Update the price field
+    $('#price').val(grandTotal.toFixed(2));
+    
+    // Trigger final price calculation
+    calculateFinalPrice();
+    
+    console.log("Updated totals:", {
+        medicine: medicineTotal,
+        test: testTotal,
+        facility: facilityTotal,
+        procedure: procedureTotal,
+        stay: stayCost,
+        grandTotal: grandTotal
+    });
+}
 
     function calculateFinalPrice() {
         const price = parseFloat($('#price').val()) || 0;
@@ -838,90 +1037,40 @@ require_once("ajax/header.php");
         calculateFinalPrice();
     });
 
-    // Function to populate the form for editing
-    // function populateForm(data) {
-    // $('#organizations').val(data.orgId);
-    // $('#package_id').val(data.package_id);
-    // $('#packagename').val(data.package_name);
-    // $('#depertment').val(data.department).trigger('change');
-    // $('#packagetype').val(data.package_type);
-    // $('#packagecategory').val(data.package_category);
-    // $('#notes').val(data.description);
-    // $('#surgeryname').val(data.surgery);
-    // $('#staylength').val(data.stay_length);
-    // $('#price').val(data.price);
-    // $('#discount').val(data.discount);
-    // $('#finalPrice').val(data.final_price);
-    // $('#advanceAmount').val(data.advance);
-    // $('#roomtype').val(data.room_type).trigger('change');
-    // $('#nurseCharges').val(data.nurse_charges).trigger('change');
-    // $('#otCharges').val(data.ot_charges).trigger('change');
-    // $('#icuCharges').val(data.icu_charges).trigger('change');
-    // $('#medicalConsumption').val(data.medical_consumption).trigger('change');
+    $('#wardtype').on('change', function() {
+        const selectedOption = $(this).find(':selected');
+        const bedCost = parseFloat(selectedOption.data('cost')) || 0;
+        const stayLength = parseInt($('#staylength').val()) || 0;
+        const totalCost = bedCost * stayLength;
 
-    // // Handle consultation checkboxes
-    // const consultations = data.consultation ? data.consultation.split(',') : [];
-    // $('#preSurgery').prop('checked', consultations.includes('preSurgery'));
-    // $('#postSurgery').prop('checked', consultations.includes('postSurgery'));
-    // $('#dailyRounds').prop('checked', consultations.includes('dailyRounds'));
+        $('#totalCost').val(totalCost.toFixed(2));
+        updateAllTotals();
+    });
 
-    // // Populate medicines
-    // $('#medicineTable tbody').empty();
-    // if (data.medicines) {
-    //     const medicines = JSON.parse(data.medicines);
-    //     medicines.forEach(medicine => {
-    //         const row = `
-    //             <tr data-id="${medicine.id}">
-    //                 <td>${medicine.name}</td>
-    //                 <td>${medicine.cost}</td>
-    //                 <td class="text-center">
-    //                     <button type="button" class="btn btn-sm btn-danger remove-row">
-    //                         <i class="fas fa-trash-alt"></i>
-    //                     </button>
-    //                 </td>
-    //             </tr>
-    //         `;
-    //         $('#medicineTable tbody').append(row);
-    //     });
-    //     $('#medicineTotal').val(data.total_medicine_cost || '0');
-    // }
+    $('#staylength').on('input', function() {
+        const selectedOption = $('#wardtype').find(':selected');
+        const bedCost = parseFloat(selectedOption.data('cost')) || 0;
+        const stayLength = parseInt($(this).val()) || 0;
+        const totalCost = bedCost * stayLength;
 
-    // // Populate tests
-    // $('#testTable tbody').empty();
-    // if (data.tests) {
-    //     const tests = JSON.parse(data.tests);
-    //     tests.forEach(test => {
-    //         const row = `
-    //             <tr data-id="${test.test_id}">
-    //                 <td>${test.test_name}</td>
-    //                 <td>${test.test_price}</td>
-    //                 <td class="text-center">
-    //                     <button type="button" class="btn btn-sm btn-danger remove-row">
-    //                         <i class="fas fa-trash-alt"></i>
-    //                     </button>
-    //                 </td>
-    //             </tr>
-    //         `;
-    //         $('#testTable tbody').append(row);
-    //     });
-    //     $('#testTotal').val(data.total_tests_cost || '0');
-    // }
-    // }
+        $('#totalCost').val(totalCost.toFixed(2));
+        updateAllTotals();
+    });
 
-    
     function resetForm() {
         $('#FormId')[0].reset();
         $('.form-select').val('').trigger('change');
         $('#medicineTable tbody').empty();
         $('#testTable tbody').empty();
         $('#facilityTable tbody').empty();
+        $('#procedureTable tbody').empty();
         $('#medicineTotal').val('');
         $('#testTotal').val('');
         $('#formMode').val('add');
         $('#saveData').text('Submit');
         $('.charge-toggle').prop('checked', false);
 
-       
+
         $('.cost-input').val('');
 
     }
@@ -929,9 +1078,19 @@ require_once("ajax/header.php");
 
 
     // save function
-    $('#saveData').click(function() {
+    $('#saveData').click(function(event) {
         event.preventDefault();
-        if (!$('#treatmentname').val() || !$('#packagename').val() || !$('#department').val() || !$('#packagetype').val() || !$('#wardtype').val() || !$('#staylength').val()) {
+
+        // Basic validation
+        if (
+            !$('#treatmentname').val() ||
+            !$('#packagename').val() ||
+            !$('#department').val() ||
+            !$('#packagetype').val() ||
+            !$('#wardtype').val() ||
+            !$('#bedtype').val() ||
+            !$('#staylength').val()
+        ) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Validation Error',
@@ -941,30 +1100,41 @@ require_once("ajax/header.php");
             return;
         }
 
-
         const formData = {
             organizations: $('#organizations').val(),
             package_id: $('#package_id').val(),
             packagename: $('#packagename').val(),
             department: $('#department').val(),
-            packagetype: $('#packagetype').val(),
-            notes: $('#notes').val(),
-            treatmentname: $('#treatmentname').val(),
-            staylength: $('#staylength').val(),
-            price: $('#price').val(),
-            gst: $('#gst').val(),
-            finalPrice: $('#finalPrice').val(),
-            wardtype: $('#wardtype').val(),
-            facilities: [],
+            packagetype: parseInt($('#packagetype').val()) || 0,
+            description: $('#notes').val(),
             medicines: [],
+            total_medicine_cost: safeParseInt($('#medicineTotal').val()),
+            procedures: [],
+            total_procedure_cost: safeParseInt($('#procedureTotal').val()),
             tests: [],
-            testtotal: $('#testTotal').val(),
-            medicinetotal: $('#medicineTotal').val(),
-            facilitytotal: $('#facilityTotal').val(),
+            total_tests_cost: safeParseInt($('#testTotal').val()),
+            facilities: [],
+            total_facility_cost: safeParseInt($('#facilityTotal').val()),
+            treatment: $('#treatmentname').val(),
+            ward_type: $('#wardtype').val(),
+            bed_type: $('#bedtype').val(),
+            stay_length: safeParseInt($('#staylength').val()),
+            total_cost: safeParseInt($('#totalCost').val()),
+            price: safeParseInt($('#price').val()),
+            gst: parseFloat($('#gst').val()) || 0,
+            finalprice: parseFloat($('#finalPrice').val()) || 0,
+            created_by: parseInt($('#userid').val()) || 0
         };
 
         $('#medicineTable tbody tr').each(function() {
             formData.medicines.push({
+                id: $(this).data('id'),
+                name: $(this).find('td:eq(0)').text(),
+                cost: $(this).find('td:eq(1)').text()
+            });
+        });
+        $('#procedureTable tbody tr').each(function() {
+            formData.procedures.push({
                 id: $(this).data('id'),
                 name: $(this).find('td:eq(0)').text(),
                 cost: $(this).find('td:eq(1)').text()
@@ -986,6 +1156,7 @@ require_once("ajax/header.php");
             });
         });
         formData.medicines_json = JSON.stringify(formData.medicines);
+        formData.procedures_json = JSON.stringify(formData.procedures);
         formData.tests_json = JSON.stringify(formData.tests);
         formData.facilities_json = JSON.stringify(formData.facilities);
         const mode = $('#formMode').val();
@@ -997,95 +1168,89 @@ require_once("ajax/header.php");
             data: formData,
             dataType: 'json',
             success: function(response) {
-                console.log(response);
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: mode === 'edit' ? 'Package updated successfully' : 'Package saved successfully',
-                        showConfirmButton: true,
-                    });
-                    resetForm();
-                    fetchPackageList();
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: response.message,
-                        showConfirmButton: true,
-                    });
-                }
-            },
-            error: function(xhr, status, error) {
-                console.log(error);
-                Swal.fire({
-                    icon: 'error',
-                    title: 'AJAX Error',
-                    text: error,
-                    showConfirmButton: true,
-                });
-            }
+    console.log("Server response:", response);
+    if (response && response.success) {
+        Swal.fire({
+            icon: 'success',
+            title: mode === 'edit' ? 'Updated!' : 'Saved!',
+            text: response.message || (mode === 'edit' ? 'Package updated successfully' : 'Package saved successfully'),
+            showConfirmButton: true,
+        });
+        resetForm();
+        fetchPackageList();
+    } else {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: response ? response.message : 'Unknown error occurred',
+            showConfirmButton: true,
+        });
+    }
+},
+error: function(xhr, status, error) {
+    console.error("AJAX Error:", status, error);
+    let errorMsg = "An error occurred while processing your request.";
+    try {
+        const response = JSON.parse(xhr.responseText);
+        errorMsg = response.message || errorMsg;
+    } catch (e) {
+        errorMsg = xhr.responseText || errorMsg;
+    }
+    Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: errorMsg,
+        showConfirmButton: true,
+    });
+}
         });
 
     });
 
     fetchPackageList();
 
-
-
-    //edit function
-    // $(document).on('click', '.edit-package', function() {
-    //     const packageId = $(this).data('id');
-    //     $.ajax({
-    //         url: 'ajax/packages/get_package_by_id.php',
-    //         type: 'POST',
-    //         data: { package_id: packageId },
-    //         dataType: 'json',
-    //         success: function(data) {
-    //             if (data.success && data.package) {
-    //                 populateForm(data.package);
-    //                 $('#formMode').val('edit');
-    //                 $('#saveData').text('Update');
-    //                 // Scroll to the form
-    //                 $('html, body').animate({
-    //                     scrollTop: $("#FormId").offset().top
-    //                 }, 500);
-    //             } else {
-    //                 alert('Error fetching package: ' + (data.message || 'Unknown error'));
-    //             }
-    //         },
-    //         error: function(xhr, status, error) {
-    //             alert('Error fetching package: ' + error);
-    //         }
-    //     });
-    // });
     $(document).on('click', '.edit-package', function() {
-        const data = $(this).data();
-        $('html, body').animate({
-            scrollTop: $("#FormId").offset().top
-        }, 100);
+    const data = $(this).data();
+    $('#formMode').val('edit');
+    
+    // Scroll to form
+    $('html, body').animate({ scrollTop: $("#FormId").offset().top }, 100);
 
-        // console.log(data.package.org_id);
-        console.log(data.package.total_facility_cost);
-        $('#organizations').val(data.package.org_id).trigger('change.select2');
-        $('#package_id').val(data.package.package_id);
-        $('#packagename').val(data.package.package_name);
-        loadDepartments(data.package.org_id);
-        loadPackageTypes(data.package.org_id);
-        loadwardTypes(data.package.org_id);
-        loadFacilities(data.package.org_id);
+    // Set basic fields
+    $('#organizations').val(data.package.org_id).trigger('change.select2');
+    $('#package_id').val(data.package.package_id);
+    $('#packagename').val(data.package.package_name);
+    $('#treatmentname').val(data.package.treatment || '');
+    $('#staylength').val(data.package.stay_length || '');
+    $('#notes').val(data.package.description || '');
 
+    // Load dependent dropdowns
+    loadDepartments(data.package.org_id);
+    loadPackageTypes(data.package.org_id);
+    loadwardTypes(data.package.org_id);
+    loadFacilities(data.package.org_id);
+
+    // Set dropdown values after they're loaded
+    setTimeout(() => {
+        $('#department').val(data.package.department).trigger('change.select2');
+        $('#packagetype').val(data.package.package_type).trigger('change.select2');
+        $('#wardtype').val(data.package.ward_type).trigger('change.select2');
+        $('#wardtype').trigger('change');
+        // Wait for wardtype change to complete
         setTimeout(() => {
-            $('#department').val(data.package.department).trigger('change.select2');
-            $('#packagetype').val(data.package.package_type).trigger('change.select2');
-            $('#wardtype').val(data.package.ward_type).trigger('change.select2');
-        }, 1000);
-        $('#notes').val(data.package.description);
-        $('#treatmentname').val(data.package.treatment);
-        $('#facilityTotal').val(data.package.total_facility_cost);
-        $('#staylength').val(data.package.stay_length);
-        $('#price').val(data.package.price);
-        $('#gst').val(data.package.gst);
-        $('#finalPrice').val(data.package.final_price);
+            $('#bedtype').val(data.package.bed_type).trigger('change');
+            
+            // Set financial fields after everything else is loaded
+            setTimeout(() => {
+                $('#price').val(data.package.price || '');
+                $('#gst').val(data.package.gst || '');
+                $('#finalPrice').val(data.package.final_price || '');
+                
+                // Force calculation of totals
+               
+            }, 300);
+        }, 300);
+    }, 300);
 
 
 
@@ -1108,6 +1273,26 @@ require_once("ajax/header.php");
                 $('#medicineTable tbody').append(row);
             });
             $('#medicineTotal').val(data.package.total_medicine_cost || '0');
+        }
+
+        if (data.package.procedures) {
+            const procedures = JSON.parse(data.package.procedures);
+            $('#procedureTable tbody').empty();
+            procedures.forEach(proc => {
+                const row = `
+            <tr data-id="${proc.id}">
+                <td>${proc.name}</td>
+                <td>${proc.cost}</td>
+                <td>
+    <button type="button" class="btn btn-danger btn-sm remove-procedure">
+        <i class="bi bi-trash"></i>
+    </button>
+</td>
+            </tr>
+        `;
+                $('#procedureTable tbody').append(row);
+            });
+            $('#procedureTotal').val(data.package.total_procedure_cost);
         }
 
         // Populate tests
@@ -1206,6 +1391,59 @@ require_once("ajax/header.php");
             }
         });
     });
+
+
+    $(document).ready(function() {
+        // When Ward Type changes → fetch Bed Types
+        $('#wardtype').on('change', function() {
+            const wardId = $(this).val();
+            if (wardId) {
+                $.post('ajax/packages/get_bed_type.php', {
+                    ward_id: wardId
+                }, function(data) {
+                    $('#bedtype').html(data);
+                    $('#bedcost').val('');
+                    $('#totalcost').val('');
+                });
+            } else {
+                $('#bedtype').html('<option value="">Select</option>');
+                $('#bedcost').val('');
+                $('#totalcost').val('');
+            }
+        });
+    });
+
+    // When Bed Type changes → fetch Bed Cost
+    $('#bedtype').on('change', function() {
+        const cost = $('option:selected', this).data('cost') || 0;
+        $('#bedcost').val(cost);
+        calculateTotalCost();
+    });
+
+    $('#staylength').on('input', function() {
+        calculateTotalCost();
+    });
+
+    function calculateTotalCost() {
+        const costPerDay = parseFloat($('#bedcost').val()) || 0;
+        const days = parseInt($('#staylength').val()) || 0;
+        const total = costPerDay * days;
+        $('#totalCost').val(total.toFixed(2));
+        $('#totalcost').val(total.toFixed(2)); // visible field
+        updateAllTotals(); // if you want it to affect final price
+    }
+
+
+    // function calculateTotalCost() {
+    //     const bedCost = parseFloat(document.getElementById('bedcost').value) || 0;
+    //     const stayLength = parseFloat(document.getElementById('staylength').value) || 0;
+    //     const total = bedCost * stayLength;
+    //     document.getElementById('totalcost').value = total.toFixed(2);
+    // }
+
+    // Run calculation when either input changes
+    document.getElementById('bedcost').addEventListener('input', calculateTotalCost);
+    document.getElementById('staylength').addEventListener('input', calculateTotalCost);
 
     //table disply
     function fetchPackageList() {

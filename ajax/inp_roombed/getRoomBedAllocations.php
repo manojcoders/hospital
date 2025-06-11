@@ -25,13 +25,27 @@ $SessionOrgId = $_SESSION['org_id'];
     <tbody class="text-center">
 <?php
 
+// $query = "
+//     SELECT rb.*, d.dept_id AS d.departmentName, rt.ward_name AS ward_name, rt.ward_id AS ward_id, o.organization_name
+//     FROM inp_rooms_beds rb
+//     LEFT JOIN department d ON rb.department = d.dept_id
+//     LEFT JOIN inp_wards rt ON rb.ward_id = rt.ward_id
+//     LEFT JOIN organization o ON rb.org_id = o.org_id
+//     WHERE rb.status1 = '1'
+// ";
+
 $query = "
-    SELECT rb.*, d.departmentName, rt.ward_name AS ward_name, rt.ward_id AS ward_id, o.organization_name
-    FROM inp_rooms_beds rb
-    LEFT JOIN department d ON rb.department = d.dept_id
-    LEFT JOIN inp_wards rt ON rb.ward_name = rt.ward_id  -- Keep original table/column names here
-    LEFT JOIN organization o ON rb.org_id = o.org_id
-    WHERE rb.status1 = '1'
+    SELECT 
+    rb.*, 
+    d.departmentName AS departmentName,  -- Correct column and alias
+    rt.ward_name AS ward_name, 
+    rt.ward_id AS ward_id, 
+    o.organization_name
+FROM inp_rooms_beds rb
+LEFT JOIN department d ON rb.dept_id = d.dept_id
+LEFT JOIN inp_wards rt ON rb.ward_id = rt.ward_id
+LEFT JOIN organization o ON rb.org_id = o.org_id
+WHERE rb.status1 = '1'
 ";
 
 if (!($SessionUserId == "1" && $SessionRoleId == "1")) {
@@ -52,23 +66,22 @@ while ($room = mysqli_fetch_object($getRooms)) {
         <?php } ?>
         <td><?= $room->departmentName ?></td>
         <td><?= $room->floor_number ?></td>
-        <td><?= $room->ward_name ?></td> <!-- Display room_type value as Ward Name -->
+        <td><?= $room->ward_name ?></td>
         <td><?= $room->room_number ?></td>
         <td><?= $room->number_of_beds ?></td>
         <td><?= $room->gender_restriction ?></td>
         <td>
             <a class="has-icon me-3" style="cursor:pointer;" onclick="editRoomBed(
-                `<?= $room->room_bed_id ?>`,
-                `<?= $room->department ?>`,
-                `<?= $room->floor_number ?>`,
-                `<?= $room->ward_id ?>`,   
-                `<?= $room->room_number ?>`,
-                `<?= $room->number_of_beds ?>`,
-                `<?= $room->gender_restriction ?>`,
-                `<?= htmlspecialchars($room->beds ?: '[]', ENT_QUOTES, 'UTF-8') ?>`,
-                `<?= $room->org_id ?>`,
-                `<?= htmlspecialchars($room->room_features, ENT_QUOTES, 'UTF-8') ?>`
-            )"><i class="fa fa-edit fa-lg"></i></a>
+  '<?= $room->room_bed_id ?>',
+  '<?= $room->dept_id ?>',
+  '<?= $room->floor_number ?>',
+  '<?= $room->ward_id ?>',
+  '<?= $room->room_number ?>',
+  '<?= $room->number_of_beds ?>',
+  '<?= $room->gender_restriction ?>',
+  '<?= $room->org_id ?>',
+  `<?= htmlspecialchars($room->room_features, ENT_QUOTES, 'UTF-8') ?>`
+)"><i class="fa fa-edit fa-lg"></i></a>
 
             <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteRoomBed('<?= $room->room_bed_id ?>', '<?= $room->room_number ?>')">
                 <i class="fa fa-trash fa-lg"></i>

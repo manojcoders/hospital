@@ -11,7 +11,7 @@ try {
     $patientId = $_POST['patientId'] ?? null;
     $applicationId = $_POST['applicationId'] ?? null;
     $dateOfNote = $_POST['date_of_note'] ?? null;
-    $visitType = $_POST['visit_type'] ?? null;
+    $visitType = $_POST['doctor_type'] ?? null;
     $doctorName = $_POST['doctor_name'] ?? null;
     $patientStatus = $_POST['patient_status'] ?? null;
     $clinicalNote = $_POST['clinical_note'] ?? null;
@@ -27,8 +27,8 @@ try {
 
     if (empty($doctor_note_id)) {
         // INSERT new note
-        $query = "INSERT INTO inp_doctor_notes (org_id, patient_id, application_id, date_of_note, visit_type, doctor_name, patient_status, clinical_note)
-                  VALUES ('$orgId', '$patientId', '$applicationId', '$dateOfNote', '$visitType', '$doctorName', '$patientStatus', '$clinicalNote')";
+        $query = "INSERT INTO inp_doctor_notes (org_id, patient_id, application_id, date_of_note, doctor_type, doctor_name, patient_status, clinical_note, created_by)
+                  VALUES ('$orgId', '$patientId', '$applicationId', '$dateOfNote', '$visitType', '$doctorName', '$patientStatus', '$clinicalNote', '$SessionUserId')";
 
         if (mysqli_query($conn, $query)) {
             echo json_encode([
@@ -45,8 +45,8 @@ try {
         // UPDATE existing note
         $query = "UPDATE inp_doctor_notes 
                   SET org_id='$orgId', patient_id='$patientId', application_id='$applicationId', 
-                      date_of_note='$dateOfNote', visit_type='$visitType', doctor_name='$doctorName', 
-                      patient_status='$patientStatus', clinical_note='$clinicalNote'
+                      date_of_note='$dateOfNote', doctor_type='$visitType', doctor_name='$doctorName', 
+                      patient_status='$patientStatus', clinical_note='$clinicalNote', modified_by='$SessionUserId'
                   WHERE doctor_note_id='$doctor_note_id'";
 
         if (mysqli_query($conn, $query)) {

@@ -12,7 +12,11 @@ $orgId = $_GET['orgId'];
 if ($SessionUserId == "1" && $SessionRoleId == "1") {
     $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
 } else {
+    if($orgId){
     $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE org_id='$orgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
+    }else{
+        $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE org_id='$SessionOrgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
+    }
 }
 
 ?>

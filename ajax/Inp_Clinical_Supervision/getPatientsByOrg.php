@@ -1,0 +1,31 @@
+<?php
+require_once("../../config/functions.php");
+
+// get org_id, guard non-superadmin
+$SessionRoleId = $_SESSION['role_id'] ?? '';
+$SessionOrgId  = $_SESSION['org_id']   ?? '';
+$orgId = intval($_GET['org_id'] ?? ($SessionRoleId !== '1' ? $SessionOrgId : 0));
+
+// build query
+$sql = "
+  SELECT DISTINCT appointment_id AS application_id,
+         patient_id,
+         full_name
+  FROM inp_patient_registration
+  WHERE status1='1'
+    AND org_id = {$orgId}
+  ORDER BY full_name ASC
+";
+$res = mysqli_query($conn, $sql) or die(mysqli_error($conn));
+
+$out = [];
+while ($r = mysqli_fetch_assoc($res)) {
+    $out[] = [
+      'patient_id'     => $r['patient_id'],
+      'application_id' => $r['application_id'],
+      'full_name'      => $r['full_name']
+    ];
+}
+
+header('Content-Type: application/json');
+echo json_encode($out);

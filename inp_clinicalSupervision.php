@@ -1,31 +1,24 @@
 <?php
-// clinical_supervision.php
-
 require_once("ajax/header.php");
 
-// Pull session info
 $SessionUserId = $_SESSION['security_id'] ?? '';
 $SessionRoleId = $_SESSION['role_id']   ?? '';
 $SessionOrgId  = $_SESSION['org_id']    ?? '';
 
-// If the super-admin has pre-selected an org via GET (optional), capture it here:
 $selectedOrg = isset($_GET['OrgId']) ? intval($_GET['OrgId']) : '';
 if ($SessionRoleId !== '1') {
-    // force to session org if not super-admin
     $selectedOrg = $SessionOrgId;
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Clinical Supervision</title>
+
+  
 
   <!-- Bootstrap Icons -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     rel="stylesheet"
   >
+
 
   <!-- Choices.js CSS for searchable multi-select -->
   <link
@@ -39,33 +32,47 @@ if ($SessionRoleId !== '1') {
     href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
   />
 
-  <!-- DataTables CSS -->
-  <link
-    rel="stylesheet"
-    href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css"
-  >
-  <link
-    rel="stylesheet"
-    href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css"
-  >
+  
 
   <style>
     .hidden { display: none; }
     .form-group { margin-bottom: 1rem; }
     .mt-4 { margin-top: 1.5rem; }
+    .dataTables_wrapper .dataTables_length {
+          float: none !important;
+      }
+
+      .no-edit {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+      }
+
+  /* For Choices.js wrapper */
+.choices.no-edit .choices__inner {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+      
   </style>
-</head>
-<body>
+
 <div class="main-content">
   <section class="section">
     <!-- Breadcrumb -->
-    <ul class="breadcrumb breadcrumb-style">
-      <li class="breadcrumb-item">
-        <h4 class="page-title m-b-0">Clinical Supervision</h4>
-      </li>
-      <li class="breadcrumb-item"><a href="dashboard.php"><i class="bi bi-house-fill"></i></a></li>
-      <li class="breadcrumb-item">Clinical</li>
-      <li class="breadcrumb-item">Supervision</li>
+    <ul class="breadcrumb breadcrumb-style ">
+            <li class="breadcrumb-item">
+              <h4 class="page-title m-b-0">Clinical Supervision</h4>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="dashboard.php">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+            </li>
+            <li class="breadcrumb-item">Clinical</li>
+            <li class="breadcrumb-item">Supervision</li>
     </ul>
 
     <!-- Form Card -->
@@ -230,7 +237,7 @@ if ($SessionRoleId !== '1') {
               >
             </div>
 
-            <!-- 9) Prescribed By (server-populated) -->
+           <!-- 9) Prescribed By (server-populated) -->
             <div class="form-group col-lg-3 col-sm-12">
               <label for="prescribed_by">Prescribed By <span class="text-danger">*</span></label>
               <select
@@ -258,7 +265,6 @@ if ($SessionRoleId !== '1') {
               </select>
             </div>
 
-            <!-- 10) Performed By (server‐populated with staff) -->
             <div class="form-group col-lg-3 col-sm-12">
               <label for="performed_by">Performed By <span class="text-danger">*</span></label>
               <select
@@ -317,16 +323,14 @@ if ($SessionRoleId !== '1') {
           </div> <!-- /.row -->
 
           <div class="card-footer text-center">
+
             <button type="submit" class="btn btn-primary" id="submitBtn">Submit</button>
-            <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">Cancel Edit</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">Cancel</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- ==========================
-         Clinical Supervision List
-         ========================== -->
     <div class="row mt-4">
       <div class="col-12">
         <div class="card">
@@ -339,7 +343,6 @@ if ($SessionRoleId !== '1') {
                 id="tableExport_wrapper"
                 class="dataTables_wrapper container-fluid dt-bootstrap4 no-footer"
               >
-                <!-- The AJAX call will inject a <table id="tableExport1">…</table> here -->
               </div>
             </div>
           </div>
@@ -353,30 +356,18 @@ if ($SessionRoleId !== '1') {
 
 <?php require_once("ajax/footer.php"); ?>
 
-<!-- jQuery (needed for DataTables, AJAX, etc.) -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- DataTables JS + Buttons extension -->
-<script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
-
-<!-- Choices.js library for searchable selects -->
 <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
-<!-- SweetAlert2 JS -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
 $(function() {
-  // Initialize Choices.js on #procedure_details
+
   let choicesProcedure = new Choices('#procedure_details', {
     searchEnabled: true,
     removeItemButton: true,
     shouldSort: false
   });
 
-  // When “Patient” is selected, fetch its application_id via AJAX
   $('#patient_select').on('change', function() {
     const pid = $(this).val();
     if (!pid) {
@@ -398,14 +389,12 @@ $(function() {
     .done(function(data) {
       $('#application_id').val(data.appointment_id);
 
-      // If a treatment type is already selected, reload its items
       const treatment = $('#treatment_type').val();
       if (
         treatment === 'medicines' ||
         treatment === 'investigations' ||
         treatment === 'procedures'
       ) {
-        // No callback needed here, since this is just a manual reload
         loadItems(data.appointment_id, orgId, treatment);
       }
     })
@@ -424,7 +413,6 @@ $(function() {
     });
   });
 
-  // When “Treatment Type” changes
   $('#treatment_type').on('change', function() {
     const treatment = $(this).val();
     const appId     = $('#application_id').val().trim();
@@ -469,21 +457,12 @@ $(function() {
     }
   });
 
-  // ————————————————————————————————————————————————————————————————————————
-  // loadItems(appId, orgId, treatmentType, doneCallback)
-  //
-  // This replaces your previous loadItems(…) so that we can invoke a callback
-  // immediately after the <option> tags arrive and Choices.js has been re-initialized.
-  // doneCallback() is optional; if provided, it is called once the new
-  // <option> elements are present in the DOM.
-  // ————————————————————————————————————————————————————————————————————————
   function loadItems(appId, orgId, treatmentType, doneCallback) {
     const url = 'ajax/Inp_Clinical_Supervision/get_prescription_options.php'
               + '?application_id=' + encodeURIComponent(appId)
               + '&org_id=' + encodeURIComponent(orgId)
               + '&treatment_type=' + encodeURIComponent(treatmentType);
 
-    // We use jQuery .load() into a dummy <div> just like before
     $('<div>').load(url, function(response, status) {
       if (status === 'error') {
         const msg = (treatmentType === 'medicines')
@@ -527,12 +506,11 @@ $(function() {
     });
   }
 
-  // Intercept form submission for Add vs. Update
   $('#clinicalForm').on('submit', function(e) {
     e.preventDefault();
 
-    const recordType   = $('#edit_record_type').val();   // "", "medicines", "investigations" or "procedures"
-    const recordId     = $('#edit_record_id').val();     // if >0, we’re editing
+    const recordType   = $('#edit_record_type').val();  
+    const recordId     = $('#edit_record_id').val();    
     const treatment    = $('#treatment_type').val();
     const patientId    = $('#patient_select').val();
     const appId        = $('#application_id').val().trim();
@@ -542,6 +520,7 @@ $(function() {
     const status       = $('#treatment_status').val().trim();
     const remarks      = $('#observations').val().trim();
     const selectedItems= $('#procedure_details').val() || [];
+    const performed_on = $('#performed_on').val() || '';
 
     // Basic validation
     if (!patientId) {
@@ -559,6 +538,7 @@ $(function() {
 
     // PROCEDURES
     if (treatment === 'procedures') {
+      
       if (selectedItems.length === 0) {
         Swal.fire({ icon:'warning', title:'Missing Field', text:'Please select at least one procedure.' });
         return;
@@ -588,14 +568,17 @@ $(function() {
         record_id:      recordId,
         patient_id:     patientId,
         application_id: appId,
-        procedure_ids:  selectedItems,
+        items:  selectedItems,
         prescribed_by:  prescribedBy,
         performed_by:   performedBy,
         performed_from: performedFrom,
         performed_to:   performedTo,
         remarks:        remarks,
-        org_id:         orgId
+        treatsment_status: status,
+        org_id:         orgId,
+        performed_on:   performed_on
       };
+
       
 
       $.post(endpoint, payload, function(resp) {
@@ -628,6 +611,8 @@ $(function() {
 
     // MEDICINES or INVESTIGATIONS
     if (treatment === 'medicines' || treatment === 'investigations') {
+     
+
       if (selectedItems.length === 0) {
         Swal.fire({
           icon:'warning',
@@ -657,7 +642,7 @@ $(function() {
                      ? 'ajax/Inp_Clinical_Supervision/add_medication.php'
                      : 'ajax/Inp_Clinical_Supervision/add_investigation.php';
       }
-
+      console.log('Endpoint:', endpoint);
 
       let payload = {
         mode:           treatment,
@@ -667,17 +652,17 @@ $(function() {
         application_id: appId,
         prescribed_by:  prescribedBy,
         performed_by:   performedBy,
-        status:         status,
+        treatsment_status: status,
         remarks:        remarks,
         org_id:         orgId,
-        items:          selectedItems
+        items:          selectedItems,
+        performed_on:   performed_on,
+        original_mode: treatment
       };
-      console.log(payload);
-exit();
+      console.log('Payload:', payload);
 
       $.post(endpoint, payload, function(resp) {
-        console.log(resp);
-        resp = resp + ''; // ensure string
+        resp = resp + '';
         switch (resp.trim()) {
           case '1':
             Swal.fire({
@@ -707,52 +692,127 @@ exit();
     Swal.fire({ icon:'error', title:'Error', text:'Unknown treatment type selected.' });
   });
 
-  // Cancel Edit button resets form
   $('#cancelEditBtn').on('click', function() {
     resetForm();
-  });
+  });                   
 
-  // Immediately load the Clinical Supervision List on page load
   $(document).ready(GetAppointment);
 
-  // ============================
-  // get Show Data
-  // ============================
+  // Organization change handler: load patients, doctors, and staff
+$('#organization_select').on('change', function() {
+  const orgId = $(this).val();
+
+  // Reset downstream fields
+  $('#patient_select').empty().append('<option value="">Select Patient</option>');
+  $('#prescribed_by').empty().append('<option value="">Select Prescriber</option>');
+  $('#performed_by').empty().append('<option value="">Select Performer</option>');
+  $('#application_id').val('').prop('readonly', true);
+  const $staff = $('#staff_select');
+  if ($staff.length) {
+    $staff.empty().append('<option value="">Select Staff</option>');
+  }
+  if (typeof choicesProcedure !== 'undefined') {
+    choicesProcedure.clearStore();
+    choicesProcedure.setChoices(
+      [{ id:'', label:'— Select a patient first —', disabled: true }],
+      'id','label', true
+    );
+  }
+
+  if (!orgId) return;
+
+  // Load patients
+  $.getJSON('ajax/Inp_Clinical_Supervision/getPatientsByOrg.php', { org_id: orgId })
+    .done(function(list) {
+      list.forEach(item => {
+        $('#patient_select').append(
+          `<option value="${item.patient_id}" data-app-id="${item.application_id}">
+             ${item.patient_id} — ${item.full_name}
+           </option>`
+        );
+      });
+    })
+    .fail(function() {
+      Swal.fire({ icon: 'error', title: 'Error', text: 'Could not load patients.' });
+    });
+
+  // Load doctors for prescribed_by and performed_by
+  $.getJSON('ajax/Inp_Clinical_Supervision/getDoctorsByOrg.php', { org_id: orgId })
+    .done(function(doctors) {
+      doctors.forEach(d => {
+        $('#prescribed_by').append(`<option value="${d.id}">${d.name}</option>`);
+        $('#performed_by').append(`<option value="${d.id}">${d.name}</option>`);
+      });
+    })
+    .fail(function() {
+      console.error('Failed to load doctors.');
+    });
+
+  // Load staff if applicable
+  if ($staff.length) {
+    $.getJSON('ajax/Inp_Clinical_Supervision/getStaffByOrg.php', { org_id: orgId })
+      .done(function(staffList) {
+        staffList.forEach(s => {
+          $staff.append(`<option value="${s.id}">${s.name}</option>`);
+        });
+      })
+      .fail(function() {
+        console.error('Failed to load staff.');
+      });
+  }
+});
+
+
   function GetAppointment() {
     $.ajax({
       url: 'ajax/Inp_Clinical_Supervision/getClinicalSupervisionData.php',
       type: 'GET',
       success: function(data) {
         var org_id = '<?= $SessionOrgId ?>';
-        if (data) {
-          $("#showMenusData").html(data);
-          document.getElementById("clinicalForm").reset();
-          $('#cancelEditBtn').addClass('hidden');
-          $('#submitBtn').text('Submit');
-
-          // Reset Choices placeholder
-          choicesProcedure.clearStore();
-          choicesProcedure.setChoices(
-            [{ id:'', label:'— Select a patient & “Medicines” —', disabled: true }],
-            'id','label', true
-          );
-
-          var buttons_array = [0,1,2,3,4,5,6,7,8];
-          if (org_id === "0") {
-            buttons_array = [0,1,2,3,4,5,6,7,8,9];
-          }
-          $("#tableExport1").DataTable({
-            retrieve: true,
-            dom: 'lBrftip',
-            buttons: [
-              { extend: 'copy',  exportOptions:{ columns: buttons_array } },
-              { extend: 'excel', exportOptions:{ columns: buttons_array } },
-              { extend: 'csv',   exportOptions:{ columns: buttons_array } },
-              { extend: 'pdf',   exportOptions:{ columns: buttons_array } },
-              { extend: 'print', exportOptions:{ columns: buttons_array } },
-            ]
-          });
-        }
+        if(data) {
+                    $("#tableExport_wrapper").html(data);
+                    var buttons_array= [0, 1, 2, 3, 4 , 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+                        if(org_id == "0"){
+                                buttons_array = [0, 1, 2, 3, 4 , 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+                        }
+                    $("#tableExport1").dataTable({
+                        retrieve: true,
+                        dom: 'lBrftip',
+                        buttons: [
+                        {
+                            extend: 'copy',
+                            exportOptions: {
+                            columns: buttons_array
+                            },
+                        }, 
+                        {
+                            extend: 'excel',
+                            exportOptions: {
+                            columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'csv',
+                            exportOptions: {
+                            columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'pdf',
+                            exportOptions: {
+                            columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'print',
+                            exportOptions: {
+                            columns: buttons_array
+                            },
+                        },
+                        ],
+                    });
+                }
+        
       },
       error: function(err) {
         console.log(err);
@@ -761,67 +821,119 @@ exit();
   }
 
   
-  window.editClinical = function(type, id) {
-    $.getJSON('ajax/Inp_Clinical_Supervision/getSingleClinicalRecord.php', {
-      mode: type,
-      record_id: id
-    }).done(function(rec) {
-      $('#edit_record_type').val(type);
-      $('#edit_record_id').val(id);
-
-      $("#organization_select").val(rec.org_id);
-
-      $("#patient_select").val(rec.patient_id).trigger('change');
-          setTimeout(function() {
-        $("#treatment_type").val(rec.mode).trigger('change');
-
-      }, 1000);
-        const origLoadItems = loadItems;
-        loadItems = function(appId, orgId, treatmentType) {
-          origLoadItems(appId, orgId, treatmentType, function() {
-            let arr = rec.items;
-            // choicesProcedure.clearStore();
-            choicesProcedure.setChoiceByValue(arr);
 
 
-            loadItems = origLoadItems;
+
+
+ window.editClinical = function(type, id) {
+  $.getJSON('ajax/Inp_Clinical_Supervision/getSingleClinicalRecord.php', {
+    mode: type,
+    record_id: id
+  })
+  .done(function(rec) {
+    $('#edit_record_type').val(type);
+    $('#edit_record_id').val(id);
+
+    // 1) Organization: set, disable, trigger change to populate patient/prescriber/etc.
+    $('#organization_select')
+      .val(rec.org_id)
+      .prop('disabled', true)
+      .addClass('no-edit')
+      .trigger('change');
+
+    // 2) Override loadItems now so any subsequent trigger uses rec.items
+    if (typeof loadItems === 'function' && typeof choicesProcedure !== 'undefined') {
+      const origLoad = loadItems;
+      loadItems = function(appId, orgId, treatmentType, callback) {
+        origLoad(appId, orgId, treatmentType, function() {
+          choicesProcedure.setChoiceByValue(rec.items || []);
+          choicesProcedure.disable();
+          $('#procedure_details').siblings('.choices').addClass('no-edit');
+          loadItems = origLoad;  // restore
+          if (callback) callback();
+        });
+      };
+    }
+
+    // 3) Load & set patient
+    $.getJSON('ajax/Inp_Clinical_Supervision/getPatientsByOrg.php', { org_id: rec.org_id })
+      .done(function(patients) {
+        const $pat = $('#patient_select').empty().append('<option value="">Select Patient</option>');
+        patients.forEach(item => {
+          $pat.append(
+            `<option value="${item.patient_id}" data-app-id="${item.application_id}">
+               ${item.patient_id} — ${item.full_name}
+             </option>`
+          );
+        });
+        $pat.val(rec.patient_id).prop('disabled', true).addClass('no-edit');
+        // 4) Application ID
+        $('#application_id').val(rec.application_id || '').prop('readonly', true);
+
+        // 5) Treatment Type: set and trigger change (which will call our overridden loadItems)
+        setTimeout(function() {
+          $('#treatment_type')
+            .val(rec.mode)
+            .prop('disabled', true)
+            .addClass('no-edit')
+            .trigger('change');
+        }, 50);
+
+        // 6) Load prescriber (doctors) and performer (staff)
+        $.getJSON('ajax/Inp_Clinical_Supervision/getDoctorsByOrg.php', { org_id: rec.org_id })
+          .done(function(doctors) {
+            const $pres = $('#prescribed_by').empty().append('<option value="">Select Prescriber</option>');
+            doctors.forEach(d => $pres.append(`<option value="${d.id}">${d.name}</option>`));
+            $pres.val(rec.prescribed_by_id || '');
           });
-        };
-        // alert(rec.status);
+        $.getJSON('ajax/Inp_Clinical_Supervision/getStaffByOrg.php', { org_id: rec.org_id })
+          .done(function(staffList) {
+            const $perf = $('#performed_by').empty().append('<option value="">Select Performer</option>');
+            staffList.forEach(s => $perf.append(`<option value="${s.id}">${s.name}</option>`));
+            $perf.val(rec.performed_by_id || '');
+          });
 
-            $("#treatment_status").val(rec.status);
-
-
-      $("#prescribed_by").val(rec.prescribed_by_id);
-      $("#performed_by").val(rec.performed_by_id);
-
-      if (type === 'procedures') {
-        $('#prescribed_date_div').hide();
-        $('#start_datetime_div, #end_datetime_div').show();
-        $("#start_datetime").val(rec.performed_from);
-        $("#end_datetime").val(rec.performed_to);
-      } else {
-        $('#prescribed_date_div').show();
-        $('#start_datetime_div, #end_datetime_div').hide();
-        if (rec.performed_on) {
-          $("#performed_on").val(rec.performed_on.replace(' ', 'T').substring(0, 16));
+        // 7) Status, remarks, dates
+        $('#treatment_status').val(rec.status);
+        $('#observations').val(rec.remarks);
+        if (type === 'procedures') {
+          $('#prescribed_date_div').hide().find('input').prop('required', false);
+          $('#start_datetime_div, #end_datetime_div').show().find('input').prop('required', true);
+          $('#start_datetime').val(rec.performed_from || '');
+          $('#end_datetime').val(rec.performed_to || '');
+        } else {
+          $('#prescribed_date_div').show().find('input').prop('required', true);
+          $('#start_datetime_div, #end_datetime_div').hide().find('input').prop('required', false);
+          if (rec.performed_on) {
+            $('#performed_on').val(rec.performed_on.replace(' ', 'T').substr(0,16));
+          }
         }
-      }
 
-      // 8) Swap the buttons to “Update” mode
-      $('#submitBtn').text('Update');
-      $('#cancelEditBtn').removeClass('hidden');
+        // 8) Finalize
+        $('#submitBtn').text('Update');
+        $('#cancelEditBtn').removeClass('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .fail(function() {
+        Swal.fire({ icon: 'error', title: 'Error', text: 'Could not load patients.' });
+      });
+  })
+  .fail(function() {
+    Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to fetch record details.' });
+  });
+};
 
-      // 9) Scroll up so the user sees the form
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }).fail(function() {
-      Swal.fire({ icon:'error', title:'Error', text:'Failed to fetch record details for editing.' });
+
+
+ $(document).on('mousedown', '.no-edit, .choices.no-edit .choices__inner', function(e) {
+    e.preventDefault();
+    Swal.fire({
+      icon: 'warning',
+      title: 'Cannot Edit',
+      text: 'You cannot update this field directly. To change it you must delete the record and add a new one.'
     });
-  };
+  });
 
-  // ============================
-  // Delete one record:
-  // ============================
   window.deleteClinical = function(type, id) {
     Swal.fire({
       title: 'Confirm Delete?',
@@ -847,25 +959,39 @@ exit();
     });
   };
 
-  // Reset everything back to “Add New” mode
-  function resetForm() {
-    $('#edit_record_type').val('');
-    $('#edit_record_id').val('');
-    $('#clinicalForm')[0].reset();
-    $('#cancelEditBtn').addClass('hidden');
-    $('#submitBtn').text('Submit');
+   function resetForm() {
+  // 1. Reset hidden values and form
+  $('#edit_record_type').val('');
+  $('#edit_record_id').val('');
+  $('#clinicalForm')[0].reset();
 
-    // Reset “Details” placeholder in Choices.js
-    choicesProcedure.clearStore();
-    choicesProcedure.setChoices(
-      [{ id:'', label:'— Select a patient & “Medicines” —', disabled: true }],
-      'id','label', true
-    );
+  // 2. Reset buttons
+  $('#cancelEditBtn').addClass('hidden');
+  $('#submitBtn').text('Submit');
 
-    // Show “performed_on” by default, hide “from/to”
-    $('#prescribed_date_div').show().find('input').prop('required', true);
-    $('#start_datetime_div, #end_datetime_div').hide().find('input').prop('required', false);
-  }
+  // 3. Re-enable and remove .no-edit on all dropdowns
+  $('#organization_select').prop('disabled', false).removeClass('no-edit');
+  $('#patient_select').prop('disabled', false).removeClass('no-edit');
+  $('#treatment_type').prop('disabled', false).removeClass('no-edit');
+  $('#prescribed_by').prop('disabled', false).removeClass('no-edit');
+  $('#performed_by').prop('disabled', false).removeClass('no-edit');
+  $('#treatment_status').prop('disabled', false).removeClass('no-edit');
+
+  // 4. Reset Choices.js for procedure_details
+  choicesProcedure.enable();
+  choicesProcedure.clearStore();
+  choicesProcedure.setChoices(
+    [{ id: '', label: '— Select a patient & “Medicines” —', disabled: true }],
+    'id', 'label', true
+  );
+  $('#procedure_details')
+    .siblings('.choices')
+    .removeClass('no-edit');
+
+  // 5. Reset date fields visibility to default (optional)
+  $('#prescribed_date_div').show().find('input').prop('required', true);
+  $('#start_datetime_div, #end_datetime_div').hide().find('input').prop('required', false);
+}
 
 });
 </script>

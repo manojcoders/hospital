@@ -21,8 +21,6 @@ $SessionOrgId = $_SESSION['org_id'];
             <th>Doctor Name</th>
             <th>Patient Status</th>
             <th>Clinical Note</th>
-            <th>Created By</th>
-            <th>Status</th>
         </tr>
     </thead>
     <tbody class="text-center">
@@ -30,7 +28,7 @@ $SessionOrgId = $_SESSION['org_id'];
 <?php
 $query = "SELECT * FROM inp_doctor_notes ";
 if ($SessionUserId != "1") {
-    $query .= "WHERE org_id = '$SessionOrgId'";
+    $query .= "WHERE org_id = '$SessionOrgId' AND status1= '1'";
 }
 $query .= " ORDER BY doctor_note_id DESC";
 
@@ -38,6 +36,9 @@ $getNotes = mysqli_query($conn, $query) or die(mysqli_error($conn));
 $i = 1;
 
 while ($res = mysqli_fetch_object($getNotes)) {
+    $procedureDoctorQuery = mysqli_query($conn, "SELECT doctor_name FROM doctors WHERE doc_id='$res->doctor_name' AND status='1'") or die(mysqli_error($conn));
+            $doctorData = mysqli_fetch_assoc($procedureDoctorQuery);
+            $doctorName = $doctorData['doctor_name'] ?? 'N/A';
 ?>
     <tr>
         <td><?= $i++; ?></td>
@@ -49,7 +50,7 @@ while ($res = mysqli_fetch_object($getNotes)) {
                                                                     `<?= $res->patient_id ?>`,
                                                                      `<?= $res->application_id ?>`, 
                                                                      `<?= $res->date_of_note ?>`, 
-                                                                     `<?= $res->visit_type ?>`, 
+                                                                     `<?= $res->doctor_type ?>`, 
                                                                      `<?= $res->doctor_name ?>`, 
                                                                      `<?= $res->patient_status ?>`, 
                                                                      `<?= htmlspecialchars($res->clinical_note, ENT_QUOTES) ?>`
@@ -60,12 +61,10 @@ while ($res = mysqli_fetch_object($getNotes)) {
         <td><?= $res->patient_id ?></td>
         <td><?= $res->application_id ?></td>
         <td><?= $res->date_of_note ?></td>
-        <td><?= $res->visit_type ?></td>
-        <td><?= $res->doctor_name ?></td>
+        <td><?= $res->doctor_type ?></td>
+        <td><?= $doctorName ?></td>
         <td><?= $res->patient_status ?></td>
         <td><?= $res->clinical_note ?></td>
-        <td><?= $res->created_by ?></td>
-        <td><?= $res->status1 ?></td>
     </tr>
 <?php } ?>
 

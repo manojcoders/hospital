@@ -1,6 +1,6 @@
 <?php
 // ajax/Inp_Clinical_Supervision/inp_Patient_Details.php
-require_once("../../config/functions.php");  // loads $conn and $_SESSION
+require_once("../../config/functions.php");  
 
 $SessionUserId = $_SESSION['security_id'] ?? '';
 $SessionRoleId = $_SESSION['role_id']   ?? '';

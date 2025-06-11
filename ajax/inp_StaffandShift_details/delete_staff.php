@@ -4,7 +4,7 @@ require_once("../../config/functions.php");
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $staffId = mysqli_real_escape_string($conn, $_POST['staff_id']);
 
-    // Soft delete (set status = 0)
+  
     $query = "UPDATE inp_staff_details SET status = '0' WHERE staff_id = '$staffId'";
 
     if (mysqli_query($conn, $query)) {

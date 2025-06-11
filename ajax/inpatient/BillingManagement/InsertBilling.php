@@ -1,5 +1,6 @@
 <?php
 require_once("../../../config/functions.php");
+
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
@@ -12,13 +13,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $patient_id = mysqli_real_escape_string($conn, $_POST['patientId']);
     $application_id = mysqli_real_escape_string($conn, $_POST['applicationId']);
     $bill_number = !empty($_POST['bill_number']) ? mysqli_real_escape_string($conn, $_POST['bill_number']) : uniqid("BILL-");
-    $bill_category = mysqli_real_escape_string($conn, $_POST['bill_category']);
+    $bill_category = isset($_POST['bill_category']) ? mysqli_real_escape_string($conn, $_POST['bill_category']) : '';
     $billing_date = date("Y-m-d H:i:s");
 
     $total_amount = mysqli_real_escape_string($conn, $_POST['total_amount']);
     $discount_amount = mysqli_real_escape_string($conn, $_POST['discount_amount']);
     $paid_amount = mysqli_real_escape_string($conn, $_POST['paid_amount']);
-    $additional_charges = mysqli_real_escape_string($conn, $_POST['additional_charges']);
+    $additional_charges = mysqli_real_escape_string($conn, $_POST['total_additional_charges']);
     $pending_amount = mysqli_real_escape_string($conn, $_POST['pending_amount']);
     $tax_amount = mysqli_real_escape_string($conn, isset($_POST['tax_amount']) ? $_POST['tax_amount'] : 0);
     $net_amount = mysqli_real_escape_string($conn, isset($_POST['net_amount']) ? $_POST['net_amount'] : 0);
@@ -42,13 +43,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $query = "INSERT INTO inp_billing (
             patient_id, application_id, bill_number, bill_category, billing_date,
             total_amount, tax_amount, discount_amount, net_amount, paid_amount,
-            balance_amount, payment_status, payment_mode, org_id, generated_by,
-            billing_note, created_by, modified_by, created_at, updated_at, status1
+            additional_charges, balance_amount, payment_status, payment_mode,
+            org_id, generated_by, billing_note, created_by, modified_by, created_at,
+            updated_at, status1
         ) VALUES (
             '$patient_id', '$application_id', '$bill_number', '$bill_category', '$billing_date',
             '$total_amount', '$tax_amount', '$discount_amount', '$net_amount', '$paid_amount',
-            '$balance_amount', '$payment_status', '$payment_mode', '$org_id', '$generated_by',
-            '$billing_note', '$created_by', '$modified_by', '$created_at', '$updated_at', '$status1'
+            '$additional_charges', '$balance_amount', '$payment_status', '$payment_mode',
+            '$org_id', '$generated_by', '$billing_note', '$created_by', '$modified_by', '$created_at',
+            '$updated_at', '$status1'
         )";
 
         $msgSuccess = 'Billing record inserted successfully.';
@@ -65,6 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             discount_amount = '$discount_amount',
             net_amount = '$net_amount',
             paid_amount = '$paid_amount',
+            additional_charges = '$additional_charges',
             balance_amount = '$balance_amount',
             payment_status = '$payment_status',
             payment_mode = '$payment_mode',

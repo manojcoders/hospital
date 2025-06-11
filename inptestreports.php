@@ -92,42 +92,28 @@ if (!empty($patient_id)) {
 
                     <div class="row">
                         <div class="form-group col-lg-3 col-sm-12">
-                            <label><i class="bi bi-card-checklist"></i> Application ID <span class="text-danger">*</span></label>
-                            <?php if (!empty($registrationData['appointment_id'])): ?>
-                                <input 
-                                    type="text" 
-                                    class="form-control readonly-field" 
-                                    name="appointment_id" 
-                                    id="appointment_id" 
-                                    value="<?= htmlspecialchars($registrationData['appointment_id']) ?>" 
-                                    readonly 
-                                />
-                            <?php else: ?>
-                                <select class="form-control form-select appointment_id" name="appointment_id" id="appointment_id">
-                                    <option value="" selected disabled>Select Application ID</option>
-                                </select>
-                            <?php endif; ?>
+                            <label for=""> Patient ID <span class="text-danger">*</span> </label>
+                            <select class="form-control form-select" name="patient_id" id="patient_id" onchange="loadApplicationIds()" required>
+                                <option value="">Select Patient ID</option>
+                                 <?php
+                                    $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+                                    ?>
+                                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                    <?php } ?>
+                            </select>
                         </div>
 
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label><i class="bi bi-person-vcard"></i> Patient ID <span class="text-danger">*</span></label>
-                            <?php if (!empty($patient_id)): ?>
-                                <input 
-                                    type="text" 
-                                    class="form-control readonly-field" 
-                                    name="patient_id"
-                                    id="patient_id" 
-                                    value="<?= htmlspecialchars($patient_id) ?>" 
-                                    readonly 
-                                />
-                            
-                            <?php else: ?>
-                                <select class="form-control form-select patient_id" name="patient_id" id="patient_id">
-                                    <option value="" selected disabled>Select Patient ID</option>
+                        <div class="form-group col-lg-4 col-sm-12">
+                                <label for=""> Application ID <span class="text-danger">*</span> </label>
+                                <div class="input-group">
+                                <input type="text" class="form-control" name="appointment_id" id="appointment_id" placeholder="Enter Application ID">
+                                <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
                                     
-                                </select>
-                            <?php endif; ?>
-                        </div>
+                            </div>
+                            </div>
 
                     <div class="row">
                        <div class="form-group col-lg-4 col-sm-12" >
@@ -183,10 +169,23 @@ if (!empty($patient_id)) {
                         <div class="form-group col-md-3 col-sm-12">
                             <label for="unit" class="d-flex justify-content-between align-items-center">
                                 <span>
-                                <i class="fa-solid fa-flask-vial"></i> LAB Unit
+                                <i class="fa-solid fa-flask-vial"></i> Department Name
                                 </span>
                             </label>
-                            <input type="text" class="form-control" name="Lab_unit" id="Laab_unit">
+                            <select  class="form-control form-select" name="Lab_unit" id="Laab_unit" onchange="loadLabTechniciansByDept(this.value)">
+                            <option value="">Select Departments</option>
+                                <?php
+                                if ($SessionUserId == "1" && $SessionRoleId == "1") {
+                                    $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC");
+                                } else {
+                                    $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' AND org_id='$SessionOrgId' ORDER BY dept_id DESC");
+                                }
+                                while ($resMenus = mysqli_fetch_object($getMenus)) {
+                                ?>
+                                    <option value="<?= $resMenus->dept_id ?>"><?= $resMenus->departmentName ?></option>
+                                <?php } ?>
+                            </select>
+                            
                         </div>
 
                         <div class="form-group col-md-3 col-sm-12">
@@ -195,7 +194,8 @@ if (!empty($patient_id)) {
                                    <i class="bi bi-person-fill"></i> Lab Technician
                                 </span>
                             </label>
-                            <input type="text" class="form-control" name="lab_technician" id="lab_technician">
+                            <select class="form-control" name="lab_technician" id="lab_technician">
+                                </select>
                         </div>
 
 
@@ -218,7 +218,7 @@ if (!empty($patient_id)) {
                                 
                     <div class="row">
                         <div class="card-footer text-center">
-                       <button type="button" class="btn btn-primary" id="saveData">Upload</button>
+                       <button type="button" class="btn btn-primary" id="saveData" onclick="savedata()">Upload</button>
                         </div>
                     </div>
                 </form>
@@ -258,14 +258,14 @@ $(document).ready(function(){
 
     // Initialize Select2
     $('#patient_id').select2();
-    $('#appointment_id').select2();
+    // $('#appointment_id').select2();
 
     // Fetch patient details
-    fetchpatientdetails();
-
+    // fetchpatientdetails();
+});
  
     // Handle Upload button click
-    $('#saveData').on('click', function() {
+   function savedata() {
         console.log("Upload button clicked at", new Date().toISOString());
 
         // Client-side validation
@@ -346,13 +346,94 @@ $(document).ready(function(){
             
         });
         
-    });
+    };
+    function loadApplicationIds() {
+        const patientId = $('#patient_id').val();
+        // const appSelect = $('#applicationID');
+        // appSelect.html('<option value="">Select Application ID</option>');
+
+        if (patientId !== "") {
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                type: 'GET',
+                data: { patient_id: patientId },
+                dataType: 'json',
+                success: function(data) {
+                    $('#appointment_id').val(data.appointment_id);
+                    $('#appointment_id').prop('readonly', true);
+                    // fetchpatientprocedures();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        }
+    }
+
+    var org_id = '<?=$SessionOrgId ?>';
+
+    function checkApplicationId() {
+        const appId = $('#appointment_id').val().trim();
+        if (appId === "") {
+            alert("Please enter Application ID");
+            return;
+        }
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appId },
+            success: function (response) {
+                if (response.status === 'success') {
+                    $('#patient_id').val(response.patient_id).trigger('change');
+                    $('#appointment_id').prop('readonly', true);
+                    $('#editAppIdBtn').show();
+                    $('#patient_id').prop('disabled', false);
+                } else {
+                    alert("No matching patient found for this Application ID.");
+                }
+            },
+            error: function () {
+                alert("Error while fetching patient data.");
+            }
+        });
+    }
+    function enableAppIdEdit() {
+        $('#appointment_id').prop('readonly', false).focus();
+    }
     
-});
+
 
 var Tests = new Choices('#test_name', {
     removeItemButton: true,
 });
+
+function loadLabTechniciansByDept(deptId) {
+    if (!deptId){ 
+    return;
+    }
+
+    $.ajax({
+        url: 'ajax/inptestreports/fetch_lab_technitians.php',
+        type: 'POST',
+        data: { dept_id: deptId },
+        dataType: 'json',
+        success: function(response) {
+            $('#lab_technician').empty().append('<option value="">Select Lab Technician</option>');
+
+            if (response.length > 0) {
+                response.forEach(function(staff) {
+                    $('#lab_technician').append('<option value="' + staff.staff_id + '">' + staff.fullname + '</option>');
+                });
+            } else {
+                $('#lab_technician').append('<option value="">No technicians found</option>');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error("Error loading lab technicians:", error);
+        }
+    });
+}
+
 
 
 function fetchpatientdetails() {

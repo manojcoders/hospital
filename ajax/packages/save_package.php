@@ -1,127 +1,128 @@
 <?php
-require_once ("../../config/functions.php");
+error_reporting(0); // Disable error reporting for production
+header('Content-Type: application/json');
+require_once("../../config/functions.php");
 session_start();
 
-header('Content-Type: application/json');
+global $conn;
 
+// Get the raw POST data
+$input = file_get_contents('php://input');
+$packageData = json_decode($input, true) ?? $_POST;
 
-$packageData = $_POST;
-if(isset($_SESSION['org_id']) && !empty($_SESSION['org_id']) && 
-   (!isset($packageData['organizations']) || empty($packageData['organizations']))) {
-   
-    $orgId = $_SESSION['org_id'];
-} elseif(isset($packageData['organizations']) && !empty($packageData['organizations'])) {
-  
-    $orgId = $packageData['organizations'];
-} else {
-    
-    $orgId = isset($_SESSION['org_id']) ? $_SESSION['org_id'] : null;
-    if(!$orgId) {
-        echo json_encode([
-            'success' => false,
-            'message' => 'Organization ID is required'
-        ]);
-        exit;
-    }
+// Helper to sanitize strings
+function esc($conn, $val) {
+    return mysqli_real_escape_string($conn, trim($val));
 }
 
-$department = isset($packageData['department']) ? $packageData['department'] : '1';
-
-
-$packageId = isset($packageData['package_id']) && !empty($packageData['package_id']) ? $packageData['package_id'] : null;
-
-if ($packageId) {
-    
-    $qry = mysqli_query($conn, "UPDATE inp_package SET
-        org_id = '" . mysqli_real_escape_string($conn, $orgId) . "',
-        package_name = '" . mysqli_real_escape_string($conn, $packageData['packagename']) . "',
-        department = '" . mysqli_real_escape_string($conn, $department) . "',
-        package_type = '" . mysqli_real_escape_string($conn, $packageData['packagetype']) . "',
-
-        description = '" . mysqli_real_escape_string($conn, $packageData['notes']) . "',
-        medicines = '" . mysqli_real_escape_string($conn, $packageData['medicines_json']) . "',
-        total_medicine_cost = '" . mysqli_real_escape_string($conn, $packageData['medicinetotal'] ?? '0') . "',
-        tests = '" . mysqli_real_escape_string($conn, $packageData['tests_json']) . "',
-        total_tests_cost = '" . mysqli_real_escape_string($conn, $packageData['testtotal'] ?? '0') . "',
-        treatment = '" . mysqli_real_escape_string($conn, $packageData['treatmentname']) . "',
-        ward_type = '" . mysqli_real_escape_string($conn, $packageData['wardtype']) . "', 
-        facilities = '" . mysqli_real_escape_string($conn, $packageData['facilities_json']) . "',
-        total_facility_cost='" . mysqli_real_escape_string($conn, $packageData['facilitytotal']) . "',
-        stay_length = '" . mysqli_real_escape_string($conn, $packageData['staylength']) . "',
-        price = '" . mysqli_real_escape_string($conn, $packageData['price']) . "',
-        gst = '" . mysqli_real_escape_string($conn, $packageData['gst']) . "',
-        final_price = '" . mysqli_real_escape_string($conn, $packageData['finalPrice']) . "',
-        updated_at = NOW()
-        
-    WHERE package_id = '" . mysqli_real_escape_string($conn, $packageId) . "'");
-
-    if (!$qry) {
-        echo json_encode([
-            'success' => false,
-            'message' => 'Database error: ' . mysqli_error($conn)
-        ]);
-        exit;
+try {
+    // Validate organization ID
+    if (isset($_SESSION['org_id']) && !empty($_SESSION['org_id']) && 
+        (!isset($packageData['organizations']) || empty($packageData['organizations']))) {
+        $orgId = (int)$_SESSION['org_id'];
+    } elseif (!empty($packageData['organizations'])) {
+        $orgId = (int)$packageData['organizations'];
+    } else {
+        throw new Exception('Organization ID is required');
     }
 
-    echo json_encode([
-        'success' => true,
-        'message' => 'Package updated successfully'
-    ]);
-} else {
-   
-    $qry = mysqli_query($conn, "INSERT INTO inp_package (
-        org_id,
-        package_name,
-        department,
-        package_type,
-        description,
-        medicines,
-        total_medicine_cost,
-        tests,
-        total_tests_cost,
-        treatment,
-        ward_type,
-        facilities,
-        total_facility_cost,
-        stay_length,
-        price,
-        gst,
-        final_price,
-        created_at
+    // Assign and sanitize all variables
+    $packageId = isset($packageData['package_id']) ? (int)$packageData['package_id'] : null;
+    $packagename = esc($conn, $packageData['packagename'] ?? '');
+    $department = (int)($packageData['department'] ?? 1);
+    $packagetype = (int)($packageData['packagetype'] ?? 0);
+    $description = esc($conn, $packageData['description'] ?? '');
+    $treatment = esc($conn, $packageData['treatment'] ?? '');
+    $ward_type = (int)($packageData['ward_type'] ?? 0);
+    $bed_type = (int)($packageData['bed_type'] ?? 0);
+    $stay_length = (int)($packageData['stay_length'] ?? 0);
+    $total_cost = (float)($packageData['total_cost'] ?? 0);
+    $price = (float)($packageData['price'] ?? 0);
+    $gst = (float)($packageData['gst'] ?? 0);
+    $final_price = (float)($packageData['finalprice'] ?? 0);
     
-    ) VALUES (
-        '" . mysqli_real_escape_string($conn, $orgId) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['packagename']) . "',
-        '" . mysqli_real_escape_string($conn, $department) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['packagetype']) . "',
-        
-        '" . mysqli_real_escape_string($conn, $packageData['notes']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['medicines_json']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['medicinetotal'] ?? '0') . "',
-        '" . mysqli_real_escape_string($conn, $packageData['tests_json']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['testtotal'] ?? '0') . "',
-        '" . mysqli_real_escape_string($conn, $packageData['treatmentname']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['wardtype']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['facilities_json']) . "',
-         '" . mysqli_real_escape_string($conn, $packageData['facilitytotal']) . "',
-         '" . mysqli_real_escape_string($conn, $packageData['staylength']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['price']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['gst']) . "',
-        '" . mysqli_real_escape_string($conn, $packageData['finalPrice']) . "',
-        NOW()
-    )");
+    $created_by = isset($packageData['created_by']) && is_numeric($packageData['created_by'])
+        ? (int)$packageData['created_by']
+        : (isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0);
 
-    if (!$qry) {
-        echo json_encode([
-            'success' => false,
-            'message' => 'Database error: ' . mysqli_error($conn)
-        ]);
-        exit;
+    $medicines = isset($packageData['medicines_json']) ? json_encode(json_decode($packageData['medicines_json'], true)) : '[]';
+    $procedures = isset($packageData['procedures_json']) ? json_encode(json_decode($packageData['procedures_json'], true)) : '[]';
+    $tests = isset($packageData['tests_json']) ? json_encode(json_decode($packageData['tests_json'], true)) : '[]';
+    $facilities = isset($packageData['facilities_json']) ? json_encode(json_decode($packageData['facilities_json'], true)) : '[]';
+
+    $totalMedicineCost = (float)($packageData['total_medicine_cost'] ?? 0);
+    $procedure_cost = (float)($packageData['total_procedure_cost'] ?? 0);
+    $test_cost = (float)($packageData['total_tests_cost'] ?? 0);
+    $facility_cost = (float)($packageData['total_facility_cost'] ?? 0);
+
+    if ($packageId) {
+        // Update query
+        $qry = mysqli_query($conn, "UPDATE inp_package SET
+            org_id = '$orgId',
+            package_name = '$packagename',
+            department = '$department',
+            package_type = '$packagetype',
+            description = '$description',
+            medicines = '$medicines',
+            total_medicine_cost = '$totalMedicineCost',
+            procedures = '$procedures',
+            total_procedure_cost = '$procedure_cost',
+            tests = '$tests',
+            total_tests_cost = '$test_cost',
+            facilities = '$facilities',
+            total_facility_cost = '$facility_cost',
+            treatment = '$treatment',
+            ward_type = '$ward_type',
+            bed_type = '$bed_type',
+            stay_length = '$stay_length',
+            total_cost = '$total_cost',
+            price = '$price',
+            gst = '$gst',
+            final_price = '$final_price',
+            updated_at = NOW(),
+            updated_by = '$created_by'
+        WHERE package_id = '$packageId'");
+        
+        if (!$qry) {
+            throw new Exception('Update failed: ' . mysqli_error($conn));
+        }
+
+        $response = ['success' => true, 'message' => 'Package updated successfully'];
+    } else {
+        // Insert query
+        $qry = mysqli_query($conn, "INSERT INTO inp_package (
+            org_id, package_name, department, package_type, description,
+            medicines, total_medicine_cost,
+            procedures, total_procedure_cost,
+            tests, total_tests_cost,
+            facilities, total_facility_cost,
+            treatment, ward_type, bed_type,
+            stay_length, total_cost, price, gst, final_price,
+            created_at, created_by
+        ) VALUES (
+            '$orgId', '$packagename', '$department', '$packagetype', '$description',
+            '$medicines', '$totalMedicineCost',
+            '$procedures', '$procedure_cost',
+            '$tests', '$test_cost',
+            '$facilities', '$facility_cost',
+            '$treatment', '$ward_type', '$bed_type',
+            '$stay_length', '$total_cost', '$price', '$gst', '$final_price',
+            NOW(), '$created_by'
+        )");
+
+        if (!$qry) {
+            throw new Exception('Insert failed: ' . mysqli_error($conn));
+        }
+
+        $response = ['success' => true, 'message' => 'Package added successfully'];
     }
 
-    echo json_encode([
-        'success' => true,
-        'message' => 'Package saved successfully'
-    ]);
+    // Ensure no output before this
+    echo json_encode($response);
+    exit;
+
+} catch (Exception $e) {
+    // Ensure no output before this
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    exit;
 }
-?>

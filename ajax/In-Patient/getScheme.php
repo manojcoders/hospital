@@ -16,6 +16,7 @@ $SessionOrgId = $_SESSION['org_id'];
             <?php
             }
             ?>
+            <th> Action </th>
             <th> Application Id </th>
             <th> Patient Id </th>
             <th> Scheme Name </th>
@@ -26,7 +27,6 @@ $SessionOrgId = $_SESSION['org_id'];
             <th> Scheme Status </th>
             <th> Approved Status </th>
             <th> Created At </th>
-            <th> Action </th>
         </tr>
     </thead>
     <tbody  class="text-center">
@@ -52,16 +52,6 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
         <?php
         }
         ?>
-        <td> <?=$resAdminDepartment->application_id?> </td>
-        <td> <?=$resAdminDepartment->patient_id?> </td>
-        <td> <?=$resAdminDepartment->scheme_name?> </td>
-        <td> <?=$resAdminDepartment->scheme_type?> </td>
-        <td> <?=$resAdminDepartment->policy_number?> </td>
-        <td> <?=$resAdminDepartment->valid_from?> </td>
-        <td> <?=$resAdminDepartment->valid_to?> </td>
-        <td> <?=$resAdminDepartment->scheme_status?> </td>
-        <td> <?=$resAdminDepartment->approved_status?> </td>
-        <td> <?=date("d-m-Y h:i A", strtotime($resAdminDepartment->created_at))?> </td>
         <td class="text-center">
             <a class="has-icon me-3" style="cursor:pointer;"
             onclick='editSchemes(`<?=$resAdminDepartment->id?>`, `<?=$resAdminDepartment->application_id?>`, `<?=$resAdminDepartment->patient_id?>`, `<?=$resAdminDepartment->scheme_name?>`, `<?=$resAdminDepartment->scheme_type ?>`, `<?=$resAdminDepartment->policy_number ?>`, `<?=$resAdminDepartment->valid_from ?>`, `<?=$resAdminDepartment->valid_to ?>`, `<?=$resAdminDepartment->scheme_status ?>`, `<?=$resAdminDepartment->approved_status ?>`, `<?=$resAdminDepartment->org_id ?>`)'>
@@ -72,6 +62,17 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
                 <i class="fa fa-trash fa-lg"></i> 
             </a>
         </td>
+        <td> <?=$resAdminDepartment->application_id?> </td>
+        <td> <?=$resAdminDepartment->patient_id?> </td>
+        <td> <?=$resAdminDepartment->scheme_name?> </td>
+        <td> <?=$resAdminDepartment->scheme_type?> </td>
+        <td> <?=$resAdminDepartment->policy_number?> </td>
+        <td> <?=$resAdminDepartment->valid_from?> </td>
+        <td> <?=$resAdminDepartment->valid_to?> </td>
+        <td> <?=$resAdminDepartment->scheme_status?> </td>
+        <td> <?=$resAdminDepartment->approved_status?> </td>
+        <td> <?=date("d-m-Y h:i A", strtotime($resAdminDepartment->created_at))?> </td>
+        
     </tr>
 <?php } ?>
     </tbody>                            

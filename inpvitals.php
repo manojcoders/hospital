@@ -132,7 +132,7 @@ if (!empty($orgId)) {
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Billing</li>
+            <li class="breadcrumb-item">IP Doctor Portal</li>
             <li class="breadcrumb-item">Add & Modify Vitals</li>
         </ul>
 
@@ -521,7 +521,7 @@ if (!empty($orgId)) {
                 success: function(data) {
                     $('#applicationID').val(data.appointment_id);
                     $('#applicationID').prop('readonly', true);
-                    fetchpatientprocedures();
+                    fetchvitals();
                 },
                 error: function(xhr, status, error) {
                     console.error('Error:', error);
@@ -543,7 +543,7 @@ if (!empty($orgId)) {
                 success: function(data) {
                     if (data.patient_id) {
                         $('#PatientID').val(data.patient_id);
-                        fetchpatientprocedures();
+                        fetchvitals();
                     }
                 },
                 error: function(xhr, status, error) {

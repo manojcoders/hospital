@@ -1,10 +1,15 @@
 <?php
-require_once("../../config/functions.php"); 
+require_once("../../config/functions.php");
 
-if (isset($_POST['org_id']) && !empty($_POST['org_id'])) {
-    $org_id = $_POST['org_id']; 
+if (!empty($_POST['org_id'])) {
+    $org_id = mysqli_real_escape_string($conn, $_POST['org_id']);
 
-    $query = mysqli_query($conn, "SELECT dept_id, departmentName FROM department WHERE status='1' AND org_id='$org_id' ORDER BY departmentName ASC") or die(mysqli_error($conn));
+    $query = mysqli_query($conn, "
+        SELECT dept_id, departmentName 
+        FROM department
+        WHERE status='1' AND org_id='$org_id' 
+        ORDER BY departmentName ASC
+    ") or die(mysqli_error($conn));
 
     echo '<option value="">Select Department</option>';
     while ($row = mysqli_fetch_assoc($query)) {

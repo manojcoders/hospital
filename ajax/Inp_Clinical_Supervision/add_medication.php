@@ -27,7 +27,7 @@ $applicationId     = isset($_POST['application_id'])
                      ? mysqli_real_escape_string($conn, $_POST['application_id']) 
                      : '';
 
-$selectedMedicines = $_POST['medicines'] ?? [];
+$selectedMedicines = $_POST['items'] ?? [];
 if (!is_array($selectedMedicines)) {
     $selectedMedicines = [];
 }
@@ -44,21 +44,29 @@ $performedOn       = isset($_POST['performed_on'])
                      ? mysqli_real_escape_string($conn, $_POST['performed_on']) 
                      : '';
 
+$status            = isset($_POST['treatsment_status']) 
+                     ? mysqli_real_escape_string($conn, $_POST['treatsment_status']) 
+                     : ''; 
+
+$remarks           = isset($_POST['remarks']) 
+                     ? mysqli_real_escape_string($conn, $_POST['remarks']) 
+                     : '';                     
+
 $orgId             = isset($_POST['org_id']) 
                      ? intval($_POST['org_id']) 
                      : intval($SessionOrgId);
 
 // 3) Basic validation
-if (empty($applicationId) 
-    || empty($prescribedBy) 
-    || empty($selectedMedicines) 
-    || empty($performedOn)
-) {
-    // Code 3 = “Missing required fields”
-    $msg = 3;
-    echo $msg;
-    exit;
-}
+// if (empty($applicationId) 
+//     || empty($prescribedBy) 
+//     || empty($selectedMedicines) 
+//     || empty($performedOn)
+// ) {
+//     // Code 3 = “Missing required fields”
+//     $msg = 3;
+//     echo $msg;
+//     exit;
+// }
 
 // 4) Loop through each selected medicine and insert
 $insertedCount = 0;
@@ -99,6 +107,7 @@ foreach ($selectedMedicines as $rawName) {
         prescribed_by,
         performed_by,
         performed_on,
+        observations,
         medication_status,
         org_id,
         created_by,
@@ -111,7 +120,8 @@ foreach ($selectedMedicines as $rawName) {
         '{$prescribedBy}',
         '{$performedBy}',
         '{$performedOn}',
-        'Prescribed',
+        '{$remarks}',
+        '{$status}', 
         '{$orgId}',
         '{$SessionUserId}',
         '{$SessionUserId}',

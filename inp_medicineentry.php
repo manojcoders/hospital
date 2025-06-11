@@ -61,19 +61,31 @@ $SessionOrgId = $_SESSION['org_id'];
                                         <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
                                     <?php } ?>
 
-                                     <div class="form-group col-lg-3 col-sm-12">
-                                        <label for=""> Patient ID <span class="text-danger">*</span> </label>
-                                        <select class="form-control form-select" name="appoint_unicode" id="appoint_unicode" required>
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="appoint_unicode">Patient ID <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="appoint_unicode" id="appoint_unicode" style="width: 100%;" onchange="loadApplicationIds()">
                                             <option value="">Select Patient ID</option>
+                                            <?php
+                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+                                            ?>
+                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                            <?php } ?>
                                         </select>
                                     </div>
 
-                                    <div class="form-group col-lg-3 col-sm-12">
-                                        <label for=""> Application ID <span class="text-danger">*</span> </label>
-                                        <input type="text" class="form-control" name="appointID" id="appointID" readonly required>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="appointID">Application ID <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="appointID" id="appointID" placeholder="Enter Application ID">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                                
+                                        </div>
                                     </div>
 
-                                    
+                                                                        
                                 </div>
 
                                 <div class="row mt-3">
@@ -261,7 +273,7 @@ $(document).ready(function() {
     getMedichines('');
     getUnit('');
     getpriscription();
-    fetchPatientdId();
+    // fetchPatientdId();
 });
 
 function handleDosageChange(selectedDose, callback) {
@@ -274,6 +286,81 @@ function handleDosageChange(selectedDose, callback) {
         }
     }
 };
+function loadApplicationIds() {
+        const patientId = $('#appoint_unicode').val();
+        // const appSelect = $('#applicationID');
+        // appSelect.html('<option value="">Select Application ID</option>');
+
+        if (patientId !== "") {
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                type: 'GET',
+                data: { patient_id: patientId },
+                dataType: 'json',
+                success: function(data) {
+                    $('#appointID').val(data.appointment_id);
+                    $('#appointID').prop('readonly', true);
+                    fetchpatientprocedures();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        }
+    }
+
+
+    // function loadPatientIdFromApplication() {
+    //     const appointmentId = $('#appointID').val();
+
+    //     if (appointmentId !== "") {
+    //         $.ajax({
+    //             url: 'ajax/inpvitalsinfo/get_patient_id.php',
+    //             type: 'GET',
+    //             data: { appointment_id: appointmentId },
+    //             dataType: 'json',
+    //             success: function(data) {
+    //                 if (data.patient_id) {
+    //                     $('#PatientID').val(data.patient_id);
+    //                     fetchpatientprocedures();
+    //                 }
+    //             },
+    //             error: function(xhr, status, error) {
+    //                 console.error('Error:', error);
+    //             }
+    //         });
+    //     }
+    // }
+    var org_id = '<?=$SessionOrgId ?>';
+
+    function checkApplicationId() {
+        const appId = $('#appointID').val().trim();
+        if (appId === "") {
+            alert("Please enter Application ID");
+            return;
+        }
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appId },
+            success: function (response) {
+                if (response.status === 'success') {
+                    $('#appoint_unicode').val(response.patient_id).trigger('change');
+                    $('#appointID').prop('readonly', true);
+                    $('#editAppIdBtn').show();
+                    $('#appoint_unicode').prop('disabled', false);
+                } else {
+                    alert("No matching patient found for this Application ID.");
+                }
+            },
+            error: function () {
+                alert("Error while fetching patient data.");
+            }
+        });
+    }
+    function enableAppIdEdit() {
+        $('#applicationID').prop('readonly', false).focus();
+    }
 
 function getMedichines(id, value) {
     var org_id = $("#organizations").val();

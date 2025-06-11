@@ -1,104 +1,112 @@
 <?php
 require_once("../../config/functions.php");
 
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
+$orgId = isset($_POST['organizations']) && !empty($_POST['organizations']) ? $_POST['organizations'] : $SessionOrgId;
+$created_by = $SessionUserId;
+$modified_by = $SessionUserId;
 
-$SessionOrgId = $_SESSION['org_id'];
-$SessionUserId = $_SESSION['user_id'];
-
-// Get POST data
-$patient_id       = $_POST['patient_id'] ?? '';
-$application_id   = $_POST['application_id'] ?? '';
-$patient_name     = $_POST['patient_name'] ?? '';
-$room_number      = $_POST['room_name'] ?? '';
-$bed_number       = $_POST['bed_number'] ?? '';
-$room_type        = $_POST['bed_type'] ?? '';
-$bed_id           = $_POST['bed_id'] ?? '';
-$extra_charge     = $_POST['extra_charge'] ?? '';
-$final_room       = $_POST['final_charge'] ?? '';
-$allocation_start = $_POST['start_date'] ?? '';
-$allocation_end   = $_POST['end_date'] ?? '';
-$ward_name        = $_POST['ward_name'] ?? '';
-$note             = $_POST['note'] ?? '';
-$previousroom     = $_POST['previousroom'] ?? '';
 $room_allocation_id = $_POST['room_allocation_id'] ?? '';
+$patient_id         = $_POST['patient_id'] ?? '';
+$application_id     = $_POST['application_id'] ?? '';
+$floor_number       = $_POST['floor_num'] ?? '';
+$room_number        = $_POST['room_name'] ?? '';
+$bed_number         = $_POST['bed_number'] ?? '';
+$bed_type           = $_POST['bed_type'] ?? '';
+$bed_id             = $_POST['bed_id'] ?? ''; 
+$allocation_start   = $_POST['start_date'] ?? '';
+$allocation_end     = $_POST['end_date'] ?? '';
+$ward_name          = $_POST['ward_name'] ?? '';
+$note               = $_POST['note'] ?? '';
 
-$patient_id       = mysqli_real_escape_string($conn, $patient_id);
-$application_id   = mysqli_real_escape_string($conn, $application_id);
-$patient_name     = mysqli_real_escape_string($conn, $patient_name);
-$room_number      = mysqli_real_escape_string($conn, $room_number);
-$bed_number       = mysqli_real_escape_string($conn, $bed_number);
-$room_type        = mysqli_real_escape_string($conn, $room_type);
-$bed_id           = mysqli_real_escape_string($conn, $bed_id);
-$extra_charge     = mysqli_real_escape_string($conn, $extra_charge);
-$final_room       = mysqli_real_escape_string($conn, $final_room);
-$allocation_start = mysqli_real_escape_string($conn, $allocation_start);
-$allocation_end   = mysqli_real_escape_string($conn, $allocation_end);
-$ward_name        = mysqli_real_escape_string($conn, $ward_name);
-$note             = mysqli_real_escape_string($conn, $note);
-$previousroom     = mysqli_real_escape_string($conn, $previousroom);
-$room_allocation_id = mysqli_real_escape_string($conn, $room_allocation_id);
+$extra_charge  = isset($_POST['extra_charge']) && trim($_POST['extra_charge']) !== '' ? trim($_POST['extra_charge']) : 0;
+$final_charge  = isset($_POST['amount']) && trim($_POST['amount']) !== '' ? trim($_POST['amount']) : 0;
+// $total_charge  = isset($_POST['total_charge']) && trim($_POST['total_charge']) !== '' ? trim($_POST['total_charge']) : 0;
+// $charge        = isset($_POST['bed_price']) && trim($_POST['bed_price']) !== '' ? trim($_POST['bed_price']) : 0;
+$amount             = $final_charge; 
 
-// 🔍 Duplicate Check in inp_room_allocation
+$estimated_end_date = null;
+
 $check_duplicate_query = "SELECT * FROM inp_room_allocation 
     WHERE allocation_start = '$allocation_start'
       AND allocation_end = '$allocation_end'
-      AND patient_name  = '$patient_name'
       AND patient_id = '$patient_id'
       AND application_id = '$application_id'
       AND room_number = '$room_number'
       AND bed_id = '$bed_id'
-      AND org_id = '$SessionOrgId'
-      AND modified_by = '$SessionUserId'";
+      AND org_id = '$orgId'
+      AND modified_by = '$modified_by'";
 
 $check_result = mysqli_query($conn, $check_duplicate_query);
-
 if (mysqli_num_rows($check_result) > 0) {
-    echo 'duplicate'; //  Duplicate allocation found
+    echo 'duplicate'; 
     mysqli_close($conn);
     exit;
 }
 
-//  Insert or Update
 if (!empty($room_allocation_id)) {
-    // Update existing allocation
+    // UPDATE
     $sql = "UPDATE inp_room_allocation SET
             patient_id = '$patient_id',
             application_id = '$application_id',
-            patient_name = '$patient_name',
+            floor_number = '$floor_number',
             room_number = '$room_number',
             bed_number = '$bed_number',
-            room_type = '$room_type',
+            bed_type = '$bed_type',
             bed_id = '$bed_id',
+            amount = '$amount',
             extra_charge = '$extra_charge',
-            final_room = '$final_room',
             allocation_start = '$allocation_start',
+            estimated_end_date = " . ($estimated_end_date ? "'$estimated_end_date'" : "NULL") . ",
             allocation_end = '$allocation_end',
+            allocation_status = '1',
             ward_name = '$ward_name',
             note = '$note',
-            previousroom = '$previousroom'
+            status1 = '1',
+            org_id = '$orgId',
+            modified_by = '$modified_by',
+            updated_at = NOW()
             WHERE room_allocation_id = '$room_allocation_id'";
 
     if (mysqli_query($conn, $sql)) {
-        echo 2; // Updated successfully
+        $bedsQuery = "UPDATE inp_beds 
+                    SET occupancy_status = '1' 
+                    WHERE bed_id = '$bed_id' 
+                        AND org_id = '$orgId' 
+                        AND status = '1'";
+        
+        if (mysqli_query($conn, $bedsQuery)) {
+            echo 2;
+        } else {
+            echo 'error (bed update): ' . mysqli_error($conn);
+        }
     } else {
         echo 'error: ' . mysqli_error($conn);
     }
 } else {
-    // Insert new allocation
+   // INSERT into inp_room_allocation
     $sql = "INSERT INTO inp_room_allocation 
-            (patient_id, application_id,patient_name, room_number, bed_number, room_type, bed_id, extra_charge, final_room, allocation_start, allocation_end, ward_name, note, previousroom, org_id, modified_by) 
+            (patient_id, application_id, floor_number, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, modified_by, created_at, updated_at)
             VALUES
-            ('$patient_id', '$application_id','$patient_name', '$room_number', '$bed_number', '$room_type', '$bed_id', '$extra_charge', '$final_room', '$allocation_start', '$allocation_end', '$ward_name', '$note', '$previousroom', '$SessionOrgId', '$SessionUserId')";
+            ('$patient_id', '$application_id', '$floor_number', '$room_number', '$bed_number', '$bed_type', '$bed_id', 0, '$amount', '$extra_charge', '$allocation_start', " . 
+            ($estimated_end_date ? "'$estimated_end_date'" : "NULL") . ", 
+            '$allocation_end', '1', '$ward_name', '$note', '1', '$orgId', '$created_by', '$modified_by', NOW(), NOW())";
 
     if (mysqli_query($conn, $sql)) {
-        echo 1; // Inserted successfully
+        // UPDATE inp_beds to mark bed as occupied
+        $bedsQuery = "UPDATE inp_beds 
+                    SET occupancy_status = '1' 
+                    WHERE bed_id = '$bed_id' 
+                        AND org_id = '$orgId' 
+                        AND status = '1'";
+        
+        if (mysqli_query($conn, $bedsQuery)) {
+            echo 1;
+        } else {
+            echo 'error (bed update): ' . mysqli_error($conn);
+        }
     } else {
-        echo 'error: ' . mysqli_error($conn);
+        echo 'error (insert): ' . mysqli_error($conn);
     }
-}
 
-mysqli_close($conn);
+}
 ?>

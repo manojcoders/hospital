@@ -60,7 +60,7 @@ if (!empty($orgId)) {
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Registration And Billing</li>
+            <li class="breadcrumb-item">IP Doctor Portal</li>
             <li class="breadcrumb-item">Add & Modify Procedures</li>
         </ul>
 

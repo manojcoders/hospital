@@ -36,165 +36,182 @@ $SessionOrgId = $_SESSION['org_id'];
                 <div class="card-header">
                     <h4>Billing Mode</h4>
                 </div>
+            <input type="hidden" name="total_additional_charges" id="hidden_total_additional_charges">
                 
-                <form method="POST" id="regisformid" action="" enctype="multipart/form-data">
-                    <input type="hidden" name="billing_id" id="billing_id" value="">
-                    <div class="card-body">                       
-                        <div class="row" id="packageFields">
-                             <?php 
+               <form method="POST" id="regisformid" action="" enctype="multipart/form-data">
+                <input type="hidden" name="billing_id" id="billing_id" value="">
+                <div class="card-body">
+                    <div class="row" id="packageFields">
+                        <?php 
+                        if ($SessionUserId == "1" && $SessionRoleId == "1") {
+                        ?>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                            <select class="form-control form-select" name="organizations" id="organizations" onchange="fetchPatientRegistrationDetails()">
+                                <option value="">Select Organization</option>
+                                <?php
+                                $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
+                                ?>
+                                <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                <?php } ?>
+                            </select>
+                        </div>
+                        <?php } else { ?>
+                        <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>"/>
+                        <?php } ?>
 
-                            if($SessionUserId == "1" && $SessionRoleId=="1"){
-                            ?>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations">
-                                    <option value="">Select Organization</option>
-                                    <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                                    ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
-                                    <?php
-                                    }
-                                    ?>
-                                </select>
-                            </div>
-                            <?php
-                            } else {
-                            ?>
-                            <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?> "/>
-                            <?php 
-                            }
-                            ?>
-                            <div class="text-right mb-3" id="newPaymentBtnContainer" style="display: none;">
-                                <button type="button" class="btn btn-success" onclick="NewPaymentModal()">
-                                    <i class="fas fa-plus"></i> New Payment
-                                </button>
+                        <div class="text-right mb-3" id="newPaymentBtnContainer" style="display: none;">
+                            <button type="button" class="btn btn-success" onclick="NewPaymentModal()">
+                                <i class="fas fa-plus"></i> New Payment
+                            </button>
+                        </div>
+
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="patientId"> Patient ID <span class="text-danger">*</span> </label>
+                            <select class="form-control form-select patientId" name="patientId" id="patientId" placeholder="Select Patient Id" onchange="fetchPatientDetails()">
+                                <option value="">Select Patient Id</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="applicationId"> Application ID <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="applicationId" id="applicationId" value="" readonly>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="bill_number"> Bill Number <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="bill_number" id="bill_number" value="" readonly>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="package_name" class="package_name">Package Name</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text"><i class="bi bi-cash"></i></div>
                                 </div>
-
-
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="patientId"> Patient ID <span class="text-danger">*</span> </label>
-                                <select type="text" class="form-control form-select patientId"  name="patientId" id="patientId"  placeholder="Select Patient Id" onchange="fetchPatientDetails()" >
-                                    <option value="" >Select Patient Id</option>
-                                </select>
-                                <!-- <input type="text" class="form-control" name="patientId" id="patientId" value=""> -->
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="applicationId"> Application ID <span class="text-danger">*</span> </label>
-                                <!-- <select type="text" class="form-control form-select applicationId"  name="applicationId" id="applicationId"  placeholder="Select Application Id" >
-                                    <option value="" >Select Application Id</option>
-                                </select> -->
-                                <input type="text" class="form-control" name="applicationId" id="applicationId" value="" readonly>
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="bill_number"> Bill Number <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="bill_number" id="bill_number" value="" readonly>
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="package_name" class="package_name">Package Name</label>
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text"><i class="bi bi-cash"></i></div>
-                                    </div>
-                                    <!-- <select class="form-control form-select package_name" name="package_name" id="package_name">
-                                        <option value="">Select Package</option>
-                                    </select> -->
                                 <input type="text" class="form-control" name="package_name" id="package_name" value="" readonly>
-
-                                </div>
-                            </div>
-                            <!-- <div class="form-group col-lg-3 col-sm-12">
-                                <label for="bill_category" class="bill_category">Bill category</label>
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text"><i class="bi bi-cash"></i></div>
-                                    </div>
-                                   <select class="form-control form-select" name="bill_category" id="bill_category" required>
-                                        <option value="" disabled selected>Select Category</option>
-                                        <option value="new">new</option>
-                                    </select>
-
-                                </div>
-                            </div> -->
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="total_amount"> Total Amount <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="total_amount" id="total_amount" value="" readonly/>
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="additional_charges"> Additional Charges <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="additional_charges" id="additional_charges" value="" readonly/>
-                            </div>
-                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="tax_amount"> Tax Amount <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="tax_amount" id="tax_amount" value="" />
-                            </div>
-                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="discount_amount"> Discount Amount <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="discount_amount" id="discount_amount" value="" />
-                            </div>
-                              <div class="form-group col-lg-3 col-sm-12">
-                                <label for="net_amount"> Net Amount <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="net_amount" id="net_amount" value="" readonly/>
-                            </div>  
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="paid_amount"> Paid Amount <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="paid_amount" id="paid_amount" value="" readonly/>
-                            </div>                          
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="pending_amount"> Pending Amount <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="pending_amount" id="pending_amount" value="" readonly />
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="amount_method" class="amount_method">Payment Method</label>
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text"><i class="bi bi-cash"></i></div>
-                                    </div>
-                                    <select class="form-control form-select" name="amount_method" id="amount_method">
-                                        <option value="">Select Payment Method</option>
-                                        <option value="cash">Cash</option>
-                                        <option value="upi">UPI</option>
-                                        <!-- <?php
-                                        $getPayment_method = mysqli_query($conn, "SELECT payment_method_id, payment_method FROM payment_method WHERE status='1' ORDER BY payment_method_id ASC") or die(mysqli_error($conn));
-                                        while ($resPayment = mysqli_fetch_object($getPayment_method)) {
-                                            echo "<option value=\"$resPayment->payment_method\">$resPayment->payment_method</option>";
-                                        }
-                                        ?> -->
-                                    </select>
-                                </div>
                             </div>
                         </div>
-
-                        <div class="row">
-                            <div class="form-group col-lg-9 col-sm-12">
-                                <label for="Billing_note">Billing Note</label>
-                                <textarea class="form-control" name="billing_note" id="billing_note" rows="6"></textarea>
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label class="form-label">Billing Summary</label>
-                                <div class="table-responsive">
-                                    <table class="mb-0">
-                                        <tbody>
-                                            <tr><th>Total Bill</th><td>$0.00</td></tr>
-                                            <tr><th>Tax Amount</th><td>$0.00</td></tr>
-                                            <tr><th>Discount Amount</th><td>$0.00</td></tr>
-                                            <tr><th>Net Amount</th><td>$0.00</td></tr>
-                                            <tr><th>Paid Amount</th><td>$0.00</td></tr>
-                                            <tr><th>Balance</th><td>$0.00</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="total_amount"> Total Amount <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="total_amount" id="total_amount" value="" readonly/>
                         </div>
-                         <hr class="mt-lg-5"> 
-                            <div class="form-group col-lg-12 col-sm-12" id="packageTableWrapper"></div>
-
-                        <div class="card-footer text-center">
-                            <button class="btn btn-primary" name="regisdata" id="regisdata" value="">Submit</button>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="tax_amount"> Tax Amount <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="tax_amount" id="tax_amount" value=""/>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="discount_amount"> Discount Amount <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="discount_amount" id="discount_amount" value=""/>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="net_amount"> Net Amount <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="net_amount" id="net_amount" value="" readonly/>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="paid_amount"> Paid Amount <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="paid_amount" id="paid_amount" value="" readonly/>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="pending_amount"> Pending Amount <span class="text-danger">*</span> </label>
+                            <input type="text" class="form-control" name="pending_amount" id="pending_amount" value="" readonly/>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label for="amount_method" class="amount_method">Payment Method</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text"><i class="bi bi-cash"></i></div>
+                                </div>
+                                <select class="form-control form-select" name="amount_method" id="amount_method">
+                                    <option value="">Select Payment Method</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="upi">UPI</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                </form>
+                   <!-- Consolidated Charges Card -->
+                    <div class="card mb-4">
+                        <div class="card-header text-white d-flex justify-content-between align-items-center" 
+                            style="background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);">
+                            <h5 class="mb-0 fw-semibold">Additional Charges</h5>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <div class="d-flex gap-2">
+                                    <button id="reportsBtn" 
+                                        class="btn btn-light fw-bold shadow-sm" 
+                                        type="button" 
+                                        onclick="toggleReportStatus();" 
+                                        style="border-radius: 5px;
+                                            border: 1px solid rgba(255,255,255,0.3);
+                                            color: #1e40af;" value="1">
+                                        Yes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+          
+                        <div class="card-body">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="font-weight-bold">Room Allocation Charge:</span>
+                                        <span>₹<span id="room_allocation">0</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="font-weight-bold">Medicine Charges:</span>
+                                        <span>₹<span id="medicines">0</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="font-weight-bold">Consultation Charges:</span>
+                                        <span>₹<span id="consultation">0</span></span>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="font-weight-bold">Lab Charges:</span>
+                                        <span>₹<span id="lab">0</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="font-weight-bold">Total Additional Charges:</span>
+                                        <span>₹<span id="total_additional_charges">0</span></span>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-lg-9 col-sm-12">
+                            <label for="Billing_note">Billing Note</label>
+                            <textarea class="form-control" name="billing_note" id="billing_note" rows="6"></textarea>
+                        </div>
+                        <div class="form-group col-lg-3 col-sm-12">
+                            <label class="form-label">Billing Summary</label>
+                            <div class="table-responsive" id="billingSummaryTable">
+                                <table class="mb-0">
+                                    <tbody>
+                                        <tr><th>Total Bill</th><td>₹0.00</td></tr>
+                                        <tr><th>Tax Amount</th><td>₹0.00</td></tr>
+                                        <tr><th>Discount Amount</th><td>₹0.00</td></tr>
+                                        <tr><th>Net Amount</th><td>₹0.00</td></tr>
+                                        <tr><th>Paid Amount</th><td>₹0.00</td></tr>
+                                        <tr><th>Balance</th><td>₹0.00</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="mt-lg-5">
+                    <div class="form-group col-lg-12 col-sm-12" id="packageTableWrapper"></div>
+
+                    <div class="card-footer text-center">
+                        <button class="btn btn-primary" name="regisdata" id="regisdata" value="">Submit</button>
+                    </div>
+                </div>
+            </form>
+
             </div>
         </div>
     </section>
@@ -291,6 +308,7 @@ $(document).ready(function() {
     getPatientUniqueID();
     GetBillingData();
     updateBillingSummary();
+    $('#roomChargeCard, #prescriptionCard, #medicineCard, #labCard, #radiologyCard, #othersCard').hide();
 
     $('#total_amount, #additional_charges, #paid_amount, #tax_amount, #discount_amount').on('input', updateBillingSummary);
 });
@@ -342,11 +360,39 @@ $('#newPaymentForm').on('submit', function (e) {
     });
 });
 
-function NewPaymentModal() {
-    const Bill_id = $('#bill_number').val();
-    $('#newPaymentModal').modal('show');
-    $('#modal_bill_id').val(Bill_id);
-}
+    function NewPaymentModal() {
+        const Bill_id = $('#bill_number').val();
+        $('#newPaymentModal').modal('show');
+        $('#modal_bill_id').val(Bill_id);
+    }
+    function toggleReportStatus() {
+        var button = document.getElementById("reportsBtn");
+        if (button.value === "1") {
+            button.innerText = "No";
+            button.value = "2";
+        } else {
+            button.innerText = "Yes";
+            button.value = "1";
+        }
+        calculateNetAmount();
+    }
+
+    function calculateNetAmount() {
+        const baseAmount = parseFloat($('#net_amount').val()) || 0;
+        const pending_amount = parseFloat($('#pending_amount').val()) || 0;
+        const paidAmount = parseFloat($('#paid_amount').val()) || 0;
+        const additionalCharges = parseFloat($('#hidden_total_additional_charges').val()) || 0;
+        const includeAdditional = $('#reportsBtn').val() === "1";
+            
+        const netAmount = includeAdditional ? (baseAmount + additionalCharges) : (baseAmount - additionalCharges);
+
+        const pendingAmount = netAmount - paidAmount;
+        
+        $('#net_amount').val(netAmount.toFixed(2));
+        $('#pending_amount').val(pendingAmount.toFixed(2));
+        // updateBillingSummary();
+    }
+
 
 function fetchPatientDetails() {
     var orgId = $("#organizations").val();
@@ -355,7 +401,16 @@ function fetchPatientDetails() {
     $('#newPaymentBtnContainer').hide();
     $('#tax_amount, #discount_amount').val('').prop('readonly', false);
     $('#net_amount,#paid_amount, #pending_amount, #total_amount, #additional_charges').val('');
+
     // $('#regisformid')[0].reset();
+    const fieldsToReset = [
+        'room_allocation', 'medicines', 'consultation', 'lab', 'total_additional_charges'
+    ];
+    fieldsToReset.forEach(id => $('#' + id).text('0'));
+    $('input[name="total_additional_charges"]').val('');
+      $('#billingSummaryTable td').each(function () {
+                        $(this).text('₹0.00');
+                    });
 
     $.ajax({
         url: "ajax/inpatient/BillingManagement/fetch_patient_details.php",
@@ -377,16 +432,22 @@ function fetchPatientDetails() {
                 }
                 $('#package_name').val(item.package_name || '');
                 $('#total_amount').val(item.final_price || '');
-                $('#additional_charges').val(item.additional_charges || 0);
+                // $('#additional_charges').val(item.additional_charges || 0);
                 $('#paid_amount').val(item.paid_amount || 0);
                 if (item.tax_amount != null) {
                     $('#tax_amount').val(item.tax_amount).prop('readonly', true);
                 }
+                $('#room_allocation').text(item.room_diff || 0);
+                $('#medicines').text(item.medicine_diff || 0);
+                $('#consultation').text(item.prescription_diff || 0);
+                $('#lab').text(item.lab_diff || 0);
+
+                $('#total_additional_charges').text(item.total_diff || 0);
+                $('#hidden_total_additional_charges').val(item.total_diff || 0);
                 if (item.discount_amount != null) {
                     $('#discount_amount').val(item.discount_amount).prop('readonly', true);
                 }
                 updateBillingSummary();
-
                
 
             } else {
@@ -400,9 +461,19 @@ function fetchPatientDetails() {
     });
 }
 
+
 $('#regisformid').on('submit', function(e) {
     e.preventDefault();
+    let reportBtnVal = $('#reportsBtn').val();
     let datalist = $(this).serialize();
+
+    if (reportBtnVal === "1") {
+        let totalAdditionalCharges = $('#hidden_total_additional_charges').val() || 0;
+        datalist += '&total_additional_charges=' + encodeURIComponent(totalAdditionalCharges);
+    }
+    
+    console.log("Form Data:", datalist);
+    
     $.ajax({
         url: "ajax/inpatient/BillingManagement/InsertBilling.php",
         type: "POST",
@@ -410,9 +481,16 @@ $('#regisformid').on('submit', function(e) {
         dataType: "json",
         success: function(response) {
             if (response.status == 'success') {
-                Swal.fire('Success!', response.message, 'success');
-                $('#regisformid')[0].reset();
-                GetBillingData();
+                Swal.fire({
+                    title: 'Success!',
+                    text: response.message,
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    timer: 2000,  // Auto close after 2 seconds
+                    timerProgressBar: true
+                }).then(() => {
+                    location.reload();  // Page reload after success
+                });
             } else {
                 Swal.fire('Error!', response.message, 'error');
             }
@@ -461,33 +539,28 @@ function updateBillingSummary() {
     let totalAmount = parseFloat($('#total_amount').val()) || 0;
     let additionalCharges = parseFloat($('#additional_charges').val()) || 0;
     let paidAmount = parseFloat($('#paid_amount').val()) || 0;
-    let taxPercent = parseFloat($('#tax_amount').val()) || 0;       // Percentage value
-    let discountPercent = parseFloat($('#discount_amount').val()) || 0; // Percentage value
+    let taxPercent = parseFloat($('#tax_amount').val()) || 0;
+    let discountPercent = parseFloat($('#discount_amount').val()) || 0;
+    let additionalChargesInput = parseFloat($('#hidden_total_additional_charges').val()) || 0;
 
-    let baseAmount = totalAmount + additionalCharges;
-
-    // Calculate tax and discount amounts based on percentages of baseAmount
+    let baseAmount = totalAmount + additionalChargesInput;
     let taxAmount = (baseAmount * taxPercent) / 100;
     let discountAmount = (baseAmount * discountPercent) / 100;
 
-    // Calculate net amount
     let netAmount = baseAmount + taxAmount - discountAmount;
 
-    // Calculate balance (pending amount)
     let balance = netAmount - paidAmount;
 
-    // Update fields and summary table
     $('#net_amount').val(netAmount.toFixed(2));
-    $('#pending_amount').val(balance.toFixed(2)); // Optional, if you want to update pending amount too
+    $('#pending_amount').val(balance.toFixed(2));
 
-    // Update Billing Summary table
     let rows = $('label:contains("Billing Summary")').closest('.form-group').find('table tbody tr');
-    rows.eq(0).find('td').text(`$${baseAmount.toFixed(2)}`); //  Amount (calculated)
-    rows.eq(1).find('td').text(`$${taxAmount.toFixed(2)}`);            // Tax Amount (calculated)
-    rows.eq(2).find('td').text(`$${discountAmount.toFixed(2)}`);       // Discount Amount (calculated)
-    rows.eq(3).find('td').text(`$${netAmount.toFixed(2)}`); // Net Amount 
-    rows.eq(4).find('td').text(`$${paidAmount.toFixed(2)}`);           // Paid Amount
-    rows.eq(5).find('td').text(`$${balance.toFixed(2)}`);         // Balance Amount (calculated)   
+    rows.eq(0).find('td').text(`₹${baseAmount.toFixed(2)}`);
+    rows.eq(1).find('td').text(`₹${taxAmount.toFixed(2)}`);
+    rows.eq(2).find('td').text(`₹${discountAmount.toFixed(2)}`);
+    rows.eq(3).find('td').text(`₹${netAmount.toFixed(2)}`);
+    rows.eq(4).find('td').text(`₹${paidAmount.toFixed(2)}`);
+    rows.eq(5).find('td').text(`₹${balance.toFixed(2)}`);
 }
 
 function editBilling(billing_id, patient_id, application_id, bill_category, total_amount, discount_amount, paid_amount, additional_charges, pending_amount, tax_amount, net_amount, payment_mode, billing_note, bill_number) {

@@ -126,10 +126,15 @@ require_once("ajax/header.php");
                                         </select>
                                     </div>
 
-                                    <div class="form-group col-lg-3 col-sm-12">
-                                        <label for=""> Application ID <span class="text-danger">*</span> </label>
-                                        <input type="text" class="form-control" name="application_id" id="application_id" readonly required>
-                                    </div>
+                                      <div class="form-group col-lg-4 col-sm-12">
+                                                <label for=""> Application ID <span class="text-danger">*</span> </label>
+                                                <div class="input-group">
+                                                <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
+                                                <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                                    
+                                            </div>
 
                                 </div>
 
@@ -2275,6 +2280,46 @@ require_once("ajax/header.php");
             }
         });
     }
+    function enableAppIdEdit() {
+    $('#application_id').prop('readonly', false).focus();
+}
+function checkApplicationId() {
+    const appId = $('#application_id').val().trim();
+    if (appId === "") {
+        alert("Please enter Application ID");
+        return;
+    }
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/get_patient_id.php',
+        type: 'GET',
+        data: { appointment_id: appId },
+        success: function (response) {
+            console.log("Response:", response); 
+            if (response.status === 'success') {
+                $('#patient_id').val(response.patient_id).trigger('change');
+                $('application_id').prop('readonly', true);
+                $('#editAppIdBtn').show();
+                $('#patient_id').prop('disabled', false);
+            } else {
+                $('#patient_id').val('').trigger('change.select2');
+                  Swal.fire({
+                icon: 'warning',
+                title: 'Patient Not Found',
+                text: 'No matching patient found for this Application ID.',
+                confirmButtonColor: '#3085d6'
+              });
+            }
+        },
+        error: function () {
+              Swal.fire({
+                    icon: 'error',
+                    title: 'Fetch Error',
+                    text: 'Error while fetching patient data.',
+                    confirmButtonColor: '#d33'
+    });
+        }
+    });
+}
 
     function fetchPatientdId() {
         var orgId = $("#organizations").val();

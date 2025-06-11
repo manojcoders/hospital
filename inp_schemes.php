@@ -78,16 +78,29 @@ require_once("ajax/header.php");
                                         ?>
 
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for=""> Patient ID <span class="text-danger">*</span> </label>
-                                            <select class="form-control form-select" name="patient_id" id="patient_id" required>
-                                                <option value="">Select Patient ID</option>
-                                            </select>
-                                        </div>
+                                        <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
+                                            <option value="">Select Patient ID</option>
+                                            <?php
+                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
 
-                                        <div class="form-group col-lg-3 col-sm-12">
-                                            <label for=""> Application ID <span class="text-danger">*</span> </label>
-                                            <input type="text" class="form-control" name="application_id" id="application_id" readonly required>
+                                            ?>
+                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="application_id">Application ID <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                                
                                         </div>
+                                    </div>
 
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <!-- <label for="scheme_id"> Scheme ID <span class="text-danger">*</span> </label> -->
@@ -449,8 +462,8 @@ require_once("ajax/header.php");
 
     document.addEventListener("DOMContentLoaded", function () {
         const today = new Date().toISOString().split("T")[0];
-        document.getElementById("valid_from").setAttribute("min", today);
-        document.getElementById("valid_to").setAttribute("min", today);
+        // document.getElementById("valid_from").setAttribute("min", today);
+        // document.getElementById("valid_to").setAttribute("min", today);
     });
 
     function fetchPatientdId() {
@@ -489,6 +502,79 @@ require_once("ajax/header.php");
             }
         });
     }
+
+// { load application ids based on patient id}
+
+function loadApplicationIds() {
+    const patientId = $('#patient_id').val();
+
+    if (patientId !== "") {
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_application_ids.php',
+            type: 'GET',
+            data: { patient_id: patientId },
+            dataType: 'json',
+            success: function(data) {
+                console.log("Application IDs:", data); // Debugging output
+                $('#application_id').val(data.appointment_id);
+                $('#application_id').prop('readonly', true);
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+}
+function enableAppIdEdit() {
+    $('#application_id').prop('readonly', false).focus();
+}
+function checkApplicationId() {
+    const appId = $('#application_id').val().trim();
+    if (appId === "") {
+        alert("Please enter Application ID");
+        return;
+    }
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/get_patient_id.php',
+        type: 'GET',
+        data: { appointment_id: appId },
+        success: function (response) {
+            console.log("Response:", response); 
+            if (response.status === 'success') {
+                $('#patient_id').val(response.patient_id).trigger('change');
+                $('application_id').prop('readonly', true);
+                $('#editAppIdBtn').show();
+                $('#patient_id').prop('disabled', false);
+            } else {
+                $('#patient_id').val('').trigger('change.select2');
+                alert("No matching patient found for this Application ID.");
+            }
+        },
+        error: function () {
+            alert("Error while fetching patient data.");
+        }
+    });
+}
+function loadPatientIdFromApplication() {
+    const appointmentId = $('#application_id').val();
+
+    if (appointmentId !== "") {
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appointmentId },
+            dataType: 'json',
+            success: function(data) {
+                if (data.patient_id) {
+                    $('#patient_id').val(data.patient_id);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+}
 
     function handleApprovalStatus() {
         $('#approved_status').on('change', function () {
