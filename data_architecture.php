@@ -86,6 +86,9 @@ require_once("ajax/header.php");
                         <input class="nav-link active" id="pills-ward-tab" data-bs-toggle="pill" data-bs-target="#pills-ward" name="add_ward_name" type="button" role="tab" aria-controls="pills-ward" aria-selected="true" value="Add Ward Name">
                     </li>
                     <li class="nav-item" role="presentation">
+                        <input class="nav-link" id="pills-room-tab" data-bs-toggle="pill" data-bs-target="#pills-room" name="add_room_type" type="button" role="tab" aria-controls="pills-room" aria-selected="false" value="Add Room Type">
+                    </li>
+                    <li class="nav-item" role="presentation">
                         <input class="nav-link" id="pills-bed-tab" data-bs-toggle="pill" data-bs-target="#pills-bed" name="add_bed_type" type="button" role="tab" aria-controls="pills-bed" aria-selected="false" value="Add Bed Type">
                     </li>
                     <li class="nav-item" role="presentation">
@@ -162,6 +165,62 @@ require_once("ajax/header.php");
 
                         <div class="card-body" id="showWardNameData">
                             <div class="col-12 col-md-12 table-responsive">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add Room Type -->
+                <div class="tab-pane fade" id="pills-room" role="tabpanel" aria-labelledby="pills-room-tab" tabindex="0">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Add Room Type</h4>
+                        </div>
+
+                        <div class="tab-pane active" id="add_room_type">
+                            <form method="POST" id="RoomTypeForm" action="" enctype="multipart/form-data">
+                                <input type="hidden" id="room_type_id" name="room_type_id">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
+                                            <div class="form-group col-lg-6 col-sm-12">
+                                                <label for="organizations_room">Organization <span class="text-danger">*</span></label>
+                                                <select class="form-control form-select" name="organizations_room" id="organizations_room">
+                                                    <option value="">Select Organization</option>
+                                                    <?php
+                                                    $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                                    while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
+                                                    ?>
+                                                        <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+                                        <?php } else { ?>
+                                            <input type="hidden" name="organizations" id="organizations_room" value="<?= $SessionOrgId ?>">
+                                        <?php } ?>
+
+                                        <div class="form-group col-lg-6 col-sm-12">
+                                            <label for="room_type">Room Type <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" name="room_type" id="room_type" placeholder="Enter Room Type" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer text-center">
+                                    <button type="submit" class="btn btn-primary" name="saveRoomType" id="saveRoomType">Submit</button>
+                                    <button type="button" id="redSaveRoomType" class="btn btn-danger" style="display: none;">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h4>Room Type List</h4>
+                        </div>
+
+                        <div class="card-body" id="showRoomTypeData">
+                            <div class="col-12 col-md-12 table-responsive">
+                                <!-- Room Type table will be shown here via AJAX -->
                             </div>
                         </div>
                     </div>
@@ -362,6 +421,7 @@ require_once("ajax/header.php");
 
                         <div class="tab-pane active" id="add_facilities">
                             <form method="POST" id="FacilitiesForm" action="" enctype="multipart/form-data">
+                                <input type="hidden" id="facility_id" name="facility_id">
                                 <div class="card-body">
                                     <div class="row">
                                         <?php
@@ -449,8 +509,8 @@ require_once("ajax/header.php");
                                         <?php } ?>
 
                                         <div class="form-group col-lg-6 col-sm-12">
-                                            <label for="procedure_type">Procedure Type <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" name="procedure_type" id="procedure_type" placeholder="Enter Procedure Type" required>
+                                            <label for="procedure_type_name">Procedure Type <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" name="procedure_type_name" id="procedure_type_name" placeholder="Enter Procedure Type" required>
                                         </div>
                                     </div>
                                 </div>
@@ -539,6 +599,9 @@ require_once("ajax/header.php");
             <!-- </div>   -->
             <form action="" method="POST" id="deleteWardNameForm">
                 <input type="hidden" name="deleteWardNameForm" id="deleteWardNameForm" value="" />
+            </form>
+            <form action="" method="POST" id="deleteRoomTypeForm">
+                <input type="hidden" name="deleteRoomTypeForm" id="deleteRoomTypeForm" value="" />
             </form>
             <form action="" method="POST" id="deleteBedTypeForm">
                 <input type="hidden" name="deleteBedTypeForm" id="deleteBedTypeForm" value="" />
@@ -687,6 +750,10 @@ require_once("ajax/header.php");
     });
 
     function editWard(id, name, orgId) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $('#ward_id').val(id);
         $('#ward_name').val(name);
         if ($("#organizations_ward").length > 0) {
@@ -716,6 +783,146 @@ require_once("ajax/header.php");
                     },
                     error: function() {
                         swal('', 'Error deleting ward.', 'error');
+                    }
+                });
+            }
+        });
+    }
+
+    $(document).ready(function() {
+        GetRoomType(); // Load room types initially
+    });
+
+    // Fetch and show room types
+    function GetRoomType() {
+        var org_id = '<?= $SessionOrgId ?>';
+
+        $.ajax({
+            url: 'ajax/inp_dataarchitecture/GetRoomType.php',
+            type: 'GET',
+            success: function(data) {
+                console.log(data);
+                if (data) {
+                    $("#showRoomTypeData").html(data);
+                    document.getElementById("RoomTypeForm").reset();
+
+                    var buttons_array = [0, 1, 2];
+                    if (org_id == "0") {
+                        buttons_array = [0, 1, 2, 3];
+                    }
+
+                    $("#tableExport8").DataTable({
+                        retrieve: true,
+                        dom: 'lBrftip',
+                        buttons: [{
+                                extend: 'copy',
+                                exportOptions: {
+                                    columns: buttons_array
+                                }
+                            },
+                            {
+                                extend: 'excel',
+                                exportOptions: {
+                                    columns: buttons_array
+                                }
+                            },
+                            {
+                                extend: 'csv',
+                                exportOptions: {
+                                    columns: buttons_array
+                                }
+                            },
+                            {
+                                extend: 'pdf',
+                                exportOptions: {
+                                    columns: buttons_array
+                                }
+                            },
+                            {
+                                extend: 'print',
+                                exportOptions: {
+                                    columns: buttons_array
+                                }
+                            }
+                        ]
+                    });
+                }
+            },
+            error: function(err) {
+                console.log("Fetch Error: ", err);
+            }
+        });
+    }
+
+    // Submit Room Type
+    $('#RoomTypeForm').on('submit', function(e) {
+        e.preventDefault();
+        console.log("Room Type:", $('#room_type').val());
+        console.log("Org ID:", $('#organizations_room').val());
+
+        $.ajax({
+            url: 'ajax/inp_dataarchitecture/UpdateRoomType.php',
+            type: 'POST',
+            data: {
+                room_type: $('#room_type').val(), // ✅ required
+                room_type_id: $('#room_type_id').val(), // optional
+                organizations_room: $('#organizations_room').val() // ✅ required
+            },
+            success: function(response) {
+                console.log(response);
+                if (response == 1) {
+                    swal('', 'Room Type added successfully!', 'success');
+                } else if (response == 2) {
+                    swal('', 'Room Type updated successfully!', 'success');
+                } else if (response == 3) {
+                    swal('', 'Room Type already exists!', 'warning');
+                } else {
+                    swal('', 'Error saving data.', 'error');
+                }
+                GetRoomType();
+            },
+            error: function() {
+                swal('', 'AJAX error.', 'error');
+            }
+        });
+    });
+
+    // Edit Room Type
+    function editRoomType(id, name, org_id) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+        $('#room_type_id').val(id);
+        $('#room_type').val(name);
+        $('#organizations_room').val(org_id).change();
+    }
+
+    // Delete Room Type
+    function deleteRoomType(id, name) {
+        swal({
+            title: `Are you sure you want to delete the room type: ${name}?`,
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: 'ajax/inp_dataarchitecture/DeleteRoomType.php',
+                    type: 'POST',
+                    data: {
+                        room_type_id: id
+                    },
+                    success: function(response) {
+                        if (response === 'success') {
+                            GetRoomType();
+                            swal('', 'Room Type deleted successfully.', 'success');
+                        } else {
+                            swal('', 'Deletion failed.', 'error');
+                        }
+                    },
+                    error: function() {
+                        swal('', 'AJAX error.', 'error');
                     }
                 });
             }
@@ -787,6 +994,10 @@ require_once("ajax/header.php");
     }
 
     function editBedType(id, name, org_id) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $('#bed_type_id').val(id);
         $('#bed_type').val(name);
         $('#organizations_bed').val(org_id).change();
@@ -936,6 +1147,10 @@ require_once("ajax/header.php");
     });
 
     function editPackageType(id, name, orgId) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $("#package_type").val(name);
         $("#organizations_package").val(orgId);
         $('<input>').attr({
@@ -1097,6 +1312,10 @@ require_once("ajax/header.php");
     });
 
     function editSchemeType(id, name, orgId) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $('#scheme_type_id').val(id);
         $('#scheme_type').val(name);
         if ($("#organizations_scheme").length > 0) {
@@ -1144,8 +1363,6 @@ require_once("ajax/header.php");
                     $("#showFacilitiesData").html(data);
                     document.getElementById("FacilitiesForm").reset();
                     $("#facility_id").val('');
-                    $("#saveFacilities").show();
-                    $("#redSaveFacilities").hide();
 
                     var buttons_array = [0, 1, 2];
                     if (org_id == "0") {
@@ -1247,8 +1464,7 @@ require_once("ajax/header.php");
 
                     $("#FacilitiesForm")[0].reset();
                     $("#facility_id").val('');
-                    $("#saveFacilities").show();
-                    $("#redSaveFacilities").hide();
+
                     GetFacilities();
                 },
                 error: function(xhr, status, error) {
@@ -1257,15 +1473,13 @@ require_once("ajax/header.php");
                 }
             });
         });
-
-        // For update button if used
-        $(document).on("click", "#redSaveFacilities", function(e) {
-            e.preventDefault();
-            $("#saveFacilities").trigger("click");
-        });
     });
 
     function editFacility(id, name, cost, org_id) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $('#facility_id').val(id);
         $('#facility_name').val(name);
         $('#facility_cost').val(cost);
@@ -1275,9 +1489,6 @@ require_once("ajax/header.php");
         } else {
             $("#organizations").val(org_id);
         }
-
-        $("#saveFacilities").hide();
-        $("#redSaveFacilities").show();
     }
 
     function deleteFacility(id, name) {
@@ -1385,18 +1596,18 @@ require_once("ajax/header.php");
             e.preventDefault();
 
             var procedure_type_id = $("#procedure_type_id").val();
-            var procedure_type = $("#procedure_type").val().trim();
+            var procedure_type_name = $("#procedure_type_name").val().trim();
             var org_id = ($("#organizations_procedure").length > 0) ?
                 $("#organizations_procedure").val() :
                 $("#organizations").val();
 
             console.log({
                 procedure_type_id,
-                procedure_type,
+                procedure_type_name,
                 org_id
             });
 
-            if (procedure_type == "") {
+            if (procedure_type_name == "") {
                 swal('', "Please Enter Procedure Type", 'warning');
                 return false;
             }
@@ -1411,7 +1622,7 @@ require_once("ajax/header.php");
                 type: 'POST',
                 data: {
                     procedure_type_id: procedure_type_id,
-                    procedure_type: procedure_type,
+                    procedure_type: procedure_type_name,
                     org_id: org_id
                 },
                 success: function(data) {
@@ -1440,8 +1651,12 @@ require_once("ajax/header.php");
     });
 
     function editProcedureType(id, name, orgId) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $('#procedure_type_id').val(id); // Must be set here
-        $('#procedure_type').val(name);
+        $('#procedure_type_name').val(name);
         if ($("#organizations_procedure").length > 0) {
             $("#organizations_procedure").val(orgId);
         } else {
@@ -1588,6 +1803,10 @@ require_once("ajax/header.php");
     });
 
     function editRoleName(id, name, orgId) {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
         $('#role_name_id').val(id);
         $('#role_name').val(name);
         if ($("#organizations_role").length > 0) {

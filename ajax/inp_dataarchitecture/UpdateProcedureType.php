@@ -24,7 +24,7 @@ if ($SessionUserId == "1") {
 }
 
 // Check for duplicate procedure type within same org and active status
-$checkQuery = "SELECT procedure_type_id FROM inp_procedure_types WHERE procedure_type = '$procedure_type' AND status = '1' $addorgid";
+$checkQuery = "SELECT procedure_type_id FROM inp_procedure_type WHERE procedure_type_name = '$procedure_type' AND status = '1' $addorgid";
 if ($procedure_type_id != '') {
     $checkQuery .= " AND procedure_type_id != '$procedure_type_id'";
 }
@@ -40,7 +40,7 @@ $currentTime = date("Y-m-d H:i:s");
 if ($procedure_type_id == '') {
     // Insert new procedure type
     $insertQuery = "
-        INSERT INTO inp_procedure_types (procedure_type, org_id, created_at, created_by, status)
+        INSERT INTO inp_procedure_type (procedure_type_name, org_id, created_at, created_by, status)
         VALUES ('$procedure_type', '$org_id', '$currentTime', '$SessionUserId', '1')
     ";
     $insertResult = mysqli_query($conn, $insertQuery);
@@ -48,8 +48,8 @@ if ($procedure_type_id == '') {
 } else {
     // Update existing procedure type
     $updateQuery = "
-        UPDATE inp_procedure_types 
-        SET procedure_type = '$procedure_type', org_id = '$org_id', modified_at = '$currentTime', modified_by = '$SessionUserId'
+        UPDATE inp_procedure_type
+        SET procedure_type_name = '$procedure_type', org_id = '$org_id', modified_at = '$currentTime', modified_by = '$SessionUserId'
         WHERE procedure_type_id = '$procedure_type_id'
     ";
     $updateResult = mysqli_query($conn, $updateQuery);

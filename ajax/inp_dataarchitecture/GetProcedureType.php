@@ -20,7 +20,7 @@ $SessionOrgId  = (int)$_SESSION['org_id'];
     <tbody class="text-center">
         <?php
         $query = "SELECT ipt.*, o.organization_name 
-                  FROM inp_procedure_types ipt
+                  FROM inp_procedure_type ipt
                   LEFT JOIN organization o ON ipt.org_id = o.org_id
                   WHERE ipt.status = '1'";
 
@@ -40,12 +40,12 @@ $SessionOrgId  = (int)$_SESSION['org_id'];
                 <?php if ($SessionUserId == 1) { ?>
                     <td><?= htmlspecialchars($procedure->organization_name) ?></td>
                 <?php } ?>
-                <td><?= htmlspecialchars($procedure->procedure_type) ?></td>
+                <td><?= htmlspecialchars($procedure->procedure_type_name) ?></td>
                 <td>
                     <a class="has-icon me-3" style="cursor:pointer;" 
                        onclick="editProcedureType(
                          '<?= $procedure->procedure_type_id ?>',
-                         '<?= htmlspecialchars($procedure->procedure_type, ENT_QUOTES, 'UTF-8') ?>',
+                         '<?= htmlspecialchars($procedure->procedure_type_name, ENT_QUOTES, 'UTF-8') ?>',
                          '<?= $procedure->org_id ?>'
                        )">
                        <i class="fa fa-edit fa-lg"></i>

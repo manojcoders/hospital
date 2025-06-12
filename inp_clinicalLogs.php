@@ -171,9 +171,33 @@ require_once("ajax/header.php");
                                         <?php } else { ?>
                                             <input type="hidden" name="organizations" id="staff_organizations" value="<?= $SessionOrgId ?>" />
                                         <?php } ?>
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="row">
+                                            <div class="form-group col-lg-3 col-sm-12">
+                                                <label for="patientId">Patient ID <span class="text-danger">*</span></label>
+                                                <select class="form-control form-select" name="patientId" id="patientId" style="width: 100%;" onchange="getAppointmentId()">
+                                                    <option value="">Select Patient ID</option>
+                                                    <?php
+                                                    $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+
+                                                    ?>
+                                                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-lg-4 col-sm-12">
+                                                <label for="applicationId">Application ID <span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control" name="applicationId" id="applicationId" placeholder="Enter Application ID">
+                                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+
+                                                </div>
+                                            </div>
+                                        <!-- <div class="form-group col-lg-3 col-sm-12">
                                             <label for="staff_patient_id">Patient ID <span class="text-danger">*</span></label>
-                                            <!-- <input type="text" class="form-control" id="staff_patient_id" name="patient_id" required> -->
                                             <select name="patientId" id="patientId" class="form-select" onchange="getAppointmentId()">
                                                 <option value="">Select Patient ID</option>
                                             </select>
@@ -181,7 +205,8 @@ require_once("ajax/header.php");
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="staff_application_id">Application ID <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="applicationId" name="applicationId" readOnly>
-                                            <!-- <select name="applicationId" id="applicationId" class="form-select">Select Application ID</select> -->
+                                            <select name="applicationId" id="applicationId" class="form-select">Select Application ID</select>
+                                        </div> -->
                                         </div>
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="staff_bed_number">Bed Number <span class="text-danger">*</span></label>
@@ -281,7 +306,33 @@ require_once("ajax/header.php");
                                         <?php } else { ?>
                                             <input type="hidden" name="organizations" id="doctor_organizations" value="<?= $SessionOrgId ?>" />
                                         <?php } ?>
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="row">
+                                            <div class="form-group col-lg-3 col-sm-12">
+                                                <label for="doc_patient_id">Patient ID <span class="text-danger">*</span></label>
+                                                <select class="form-control form-select" name="doc_patient_id" id="doc_patient_id" style="width: 100%;" onchange="getDoctorPatientDetails()">
+                                                    <option value="">Select Patient ID</option>
+                                                    <?php
+                                                    $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+
+                                                    ?>
+                                                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-lg-4 col-sm-12">
+                                                <label for="doc_application_id">Application ID <span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control" name="doc_application_id" id="doc_application_id" placeholder="Enter Application ID">
+                                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEditdoc()" id="editAppIdBtndoc"><i class="fa fa-edit"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-primary" onclick="checkApplicationIddoc()"><i class="bi bi-check2-circle"></i></button>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doc_patient_id">Patient ID <span class="text-danger">*</span></label>
                                             <select name="doc_patient_id" id="doc_patient_id" class="form-select" onchange="getDoctorPatientDetails()">
                                                 <option value="">Select Patient ID</option>
@@ -290,7 +341,7 @@ require_once("ajax/header.php");
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doc_application_id">Application ID <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="doc_application_id" name="application_id" readonly>
-                                        </div>
+                                        </div> -->
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doc_bed_id">Bed Number <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="doc_bed_id" name="bed_id" readonly>
@@ -357,7 +408,7 @@ require_once("ajax/header.php");
     </script>
     <script>
         $(document).ready(function() {
-            getPatientIds();
+            // getPatientIds();
             getStaffRole();
             GetStaffLogs();
             getDoctorPatientIds();
@@ -387,6 +438,78 @@ require_once("ajax/header.php");
                 },
                 error: function(error) {
                     console.log(error);
+                }
+            });
+        }
+
+        
+
+        function enableAppIdEdit() {
+            $('#applicationId').prop('readonly', false).focus();
+        }
+
+        function checkApplicationId() {
+            const appId = $('#applicationId').val().trim();
+            if (appId === "") {
+                alert("Please enter Application ID");
+                return;
+            }
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_patient_id.php',
+                type: 'GET',
+                data: {
+                    appointment_id: appId
+                },
+                success: function(response) {
+                    console.log("Response:", response);
+                    if (response.status === 'success') {
+                        $('#patientId').val(response.patient_id).trigger('change');
+                        $('#applicationId').prop('readonly', true);
+                        $('#editAppIdBtn').show();
+                        $('#patientId').prop('disabled', false);
+                        
+                    } else {
+                        $('#patientId').val('').trigger('change.select2');
+                        alert("No matching patient found for this Application ID.");
+                    }
+                },
+                error: function() {
+                    alert("Error while fetching patient data.");
+                }
+            });
+        }
+
+        function enableAppIdEditdoc() {
+            $('#doc_application_id').prop('readonly', false).focus();
+        }
+
+        function checkApplicationIddoc() {
+            const appId = $('#doc_application_id').val().trim();
+            if (appId === "") {
+                alert("Please enter Application ID");
+                return;
+            }
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_patient_id.php',
+                type: 'GET',
+                data: {
+                    appointment_id: appId
+                },
+                success: function(response) {
+                    console.log("Response:", response);
+                    if (response.status === 'success') {
+                        $('#doc_patient_id').val(response.patient_id).trigger('change');
+                        $('#doc_application_id').prop('readonly', true);
+                        $('#editAppIdBtndoc').show();
+                        $('#doc_patient_id').prop('disabled', false);
+                        
+                    } else {
+                        $('#doc_patient_id').val('').trigger('change.select2');
+                        alert("No matching patient found for this Application ID.");
+                    }
+                },
+                error: function() {
+                    alert("Error while fetching patient data.");
                 }
             });
         }
@@ -473,6 +596,7 @@ require_once("ajax/header.php");
 
                     if (applicationId.length > 0 && applicationId[0].appId) {
                         $('#applicationId').val(applicationId[0].appId);
+                        $('#applicationId').prop('readonly', true);
                         // $('#staff_bed_number').val(applicationId[0].bedId);
                         // $("#bedNumber").html('<option>123456</option');
                         $('#bedNumber').append(
@@ -712,7 +836,6 @@ require_once("ajax/header.php");
         function getDoctorPatientDetails() {
             var orgId = $("#doctor_organizations").val();
             var patId = $("#doc_patient_id").val();
-
             $.ajax({
                 url: 'ajax/inPatientClinicalLogs/getdocIds.php',
                 method: 'POST',
@@ -725,6 +848,7 @@ require_once("ajax/header.php");
                     var result = JSON.parse(response);
                     if (result.length > 0) {
                         $('#doc_application_id').val(result[0].appId);
+                        $('#doc_application_id').prop('readonly', true);
                         $('#doc_bed_id').val(result[0].bedLabel);
                         $('#doctor_name').val(result[0].doctorName);
                     } else {
