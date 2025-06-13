@@ -90,7 +90,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                     </div>
 
                                     <div class="form-group col-lg-4 col-sm-12">
-                                        <label for="application_id">Application ID <span class="text-danger">*</span></label>
+                                        <label for="application_id">Application Number <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
                                             <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i>
@@ -146,26 +146,32 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </select>
                                     </div>
                                     <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="room_type">Room Type <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="room_type" id="room_type">
+                                            <option value="">Select Room Type</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-3 col-sm-12">
                                         <label for="room_name">Room Number <span class="text-danger">*</span></label>
                                         <select class="form-control form-select" name="room_name" id="room_name">
                                             <option value="">Select Room Number</option>
                                         </select>
                                     </div>
-                                    <div class="form-group col-lg-2 col-sm-12">
+                                    <div class="form-group col-lg-3 col-sm-12">
                                         <label for="bed_type">Bed Type <span class="text-danger">*</span></label>
                                         <select class="form-control form-select" name="bed_type" id="bed_type">
                                             <option value="">Select Bed Type</option>
                                         </select>
                                     </div>
 
-                                    <div class="form-group col-lg-2 col-sm-12">
+                                    <div class="form-group col-lg-3 col-sm-12">
 
                                         <label for="bed_number">Bed Number <span class="text-danger">*</span></label>
                                         <select class="form-control form-select" name="bed_number" id="bed_number">
                                             <option value="">Select Bed Number</option>
                                         </select>
                                     </div>
-                                    <div class="form-group col-lg-2 col-sm-12">
+                                    <div class="form-group col-lg-3 col-sm-12">
 
                                         <label for="bed_price">Charge <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control " name="bed_price" id="bed_price" value="0" readonly>
@@ -300,11 +306,18 @@ $SessionOrgId = $_SESSION['org_id'];
 
         $('#floor_num').on('change', function() {
             fetchwardname();
+            
         });
 
         $('#ward_name').on('change', function() {
-            fetchroomnumber();
+            fetchroomtype();
+            
         });
+         $('#room_type').on('change', function() {
+            fetchroomnumber();
+            
+        });
+        
 
         $('#room_name').on('change', function() {
             fetchbedtype();
@@ -563,7 +576,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     floorSelect.empty().append('<option value="">Select Floor Number</option>');
 
                     data.forEach(function(floor) {
-                        floorSelect.append(`<option value="${floor}">${floor}</option>`);
+                        floorSelect.append(`<option value="${floor.floor_id}">${floor.floor_name}</option>`);
                     });
                 },
                 error: function(xhr, status, error) {
@@ -592,7 +605,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 data: {
                     org_id: orgId,
                     action: '2',
-                    floor_number: floorNum
+                    floor_id: floorNum
                 },
                 success: function(data) {
                     const wardSelect = $("#ward_name");
@@ -611,11 +624,52 @@ $SessionOrgId = $_SESSION['org_id'];
         }
     }
 
+    function fetchroomtype() {
+        var orgId = $("#organizations").val();
+        var floorNum = $("#floor_num").val();
+        var wardId = $("#ward_name").val();
+        var schemename = $("#underscheme").val();
+        if (!floorNum) {
+            Swal.fire('Error', 'Please select a floor number first.', 'error');
+            $("#room_type").empty().append('<option value="">Select Room Type</option>');
+            return;
+        }
+        if (orgId && floorNum) {
+            $.ajax({
+                url: "ajax/patientinve/roomfeteching.php",
+                method: "GET",
+                dataType: "json",
+                data: {
+                    org_id: orgId,
+                    action: '7',
+                    floor_id: floorNum,
+                    ward_id:wardId,
+                    scheme_name:schemename
+                },
+                success: function(data) {
+                    console.log(data);
+                    const roomtypeSelect = $("#room_type");
+                    roomtypeSelect.empty().append('<option value="">Select Room Type</option>');
+
+                    data.forEach(function(roomtype) {
+                        roomtypeSelect.append(`<option value="${roomtype.room_type_id}">${roomtype.room_type_name}</option>`);
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error fetching floor numbers:", error);
+                }
+            });
+        } else {
+            $("#ward_name").empty().append('<option value="">Select Ward Name</option>');
+        }
+    }
+
     // Fetch room numbers based on organization ID and ward name
     function fetchroomnumber() {
         var orgId = $("#organizations").val();
         var wardId = $("#ward_name").val();
         var floorNum = $("#floor_num").val();
+        var roomtype = $("#room_type").val();
 
         if (!wardId) {
             Swal.fire('Error', 'Please select a ward name first.', 'error');
@@ -632,14 +686,16 @@ $SessionOrgId = $_SESSION['org_id'];
                     org_id: orgId,
                     action: '3',
                     ward_id: wardId,
-                    floor_number: floorNum
+                    floor_id: floorNum,
+                    room_type_id:roomtype
+
                 },
                 success: function(data) {
                     const roomSelect = $("#room_name");
                     roomSelect.empty().append('<option value="">Select Room Number</option>');
 
                     data.forEach(function(room) {
-                        roomSelect.append(`<option value="${room}">${room}</option>`);
+                        roomSelect.append(`<option value="${room.room_no_id}">${room.room_no_name}</option>`);
                     });
                 },
                 error: function(xhr, status, error) {
@@ -652,60 +708,63 @@ $SessionOrgId = $_SESSION['org_id'];
 
     }
     // Fetch bed types based on organization ID and room number
-    function fetchbedtype() {
-        var orgId = $("#organizations").val();
-        var wardId = $("#ward_name").val();
-        var floorNum = $("#floor_num").val();
-        var roomNumber = $("#room_name").val();
+   function fetchbedtype() {
+    var orgId = $("#organizations").val();
+    var wardId = $("#ward_name").val();
+    var floorNum = $("#floor_num").val();
+    var roomtype = $("#room_type").val();
+    var roomNumber = $("#room_name").val();
 
+    if (!roomNumber) {
+        Swal.fire('Error', 'Please select a room number first.', 'error');
+        $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
+        return;
+    }
 
-        if (!roomNumber) {
-            Swal.fire('Error', 'Please select a room number first.', 'error');
-            $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
-            return;
-        }
+    if (orgId && wardId && floorNum && roomtype && roomNumber) {
+        $.ajax({
+            url: "ajax/patientinve/roomfeteching.php",
+            method: "GET",
+            dataType: "json",
+            data: {
+                org_id: orgId,
+                action: '4',
+                ward_id: wardId,
+                floor_id: floorNum,
+                room_type_id: roomtype,
+                room_id: roomNumber
+            },
+            success: function(data) {
+                const bedTypeSelect = $("#bed_type");
+                bedTypeSelect.empty().append('<option value="">Select Bed Type</option>');
 
-        if (orgId && roomNumber) {
-            $.ajax({
-                url: "ajax/patientinve/roomfeteching.php",
-                method: "GET",
-                dataType: "json",
-                data: {
-                    org_id: orgId,
-                    action: '4',
-                    ward_id: wardId,
-                    floor_number: floorNum,
-                    room_number: roomNumber
-                },
-                success: function(data) {
-                    const bedTypeSelect = $("#bed_type");
-                    bedTypeSelect.empty().append('<option value="">Select Bed Type</option>');
-
+                if (Array.isArray(data)) {
                     data.forEach(function(item) {
                         bedTypeSelect.append(`<option value="${item.bed_type_id}">${item.bed_type_name}</option>`);
                     });
-                },
-                error: function(xhr, status, error) {
-                    console.error("Error fetching bed types:", error);
+                } else {
+                    console.error("Unexpected response:", data);
+                    Swal.fire('Error', 'Failed to fetch bed types.', 'error');
                 }
-            });
-        } else {
-            $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
-        }
-
+            },
+            error: function(xhr, status, error) {
+                console.error("Error fetching bed types:", error);
+            }
+        });
+    } else {
+        $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
     }
+}
+
 
     // Fetch bed numbers based on organization ID and bed type
     function fetchbednumbers(bed_type) {
         var orgId = $("#organizations").val();
         var wardId = $("#ward_name").val();
         var floorNum = $("#floor_num").val();
+        var roomtype = $("#room_type").val();
         var roomNumber = $("#room_name").val();
-         console.log(wardId);
-          console.log(floorNum);
-           console.log(roomNumber);
-            console.log(bed_type);
-        // var bed_type = $("#bed_type").val();
+        var bed_type = $("#bed_type").val();
 
         if (!bed_type) {
             Swal.fire('Error', 'Please select a bed type first.', 'error');
@@ -722,9 +781,10 @@ $SessionOrgId = $_SESSION['org_id'];
                     org_id: orgId,
                     action: '5',
                     ward_id: wardId,
-                    floor_number: floorNum,
-                    room_number: roomNumber,
-                    bed_type: bed_type
+                    floor_id: floorNum,
+                    room_type_id: roomtype,
+                    room_id: roomNumber,
+                    bed_type_id: bed_type
                 },
                 success: function(data) {
                     console.log(data);

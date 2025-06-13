@@ -203,7 +203,7 @@ $SessionOrgId = $_SESSION['org_id'];
                             </div> -->
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label for="applicationId"> Application ID <span class="text-danger">*</span> </label>
+                                <label for="applicationId"> Application Number <span class="text-danger">*</span> </label>
                                 <div class="input-group">
                                    <input type="text" id="applicationId" name="applicationId" class="form-control" >
                                     <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>

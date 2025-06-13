@@ -89,7 +89,7 @@ require_once("ajax/header.php");
                             </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="appoint_unicode"><i class="bi bi-postcard-fill"></i> Appointment ID <span class="text-danger">*</span> </label>
+                                <label for="appoint_unicode"><i class="bi bi-postcard-fill"></i> Application Number <span class="text-danger">*</span> </label>
                                 <select type="text" class="form-control form-select appoint_register_id" name="appoint_register_id" id="appoint_register_id">
                                     <option value="">Select Appointment ID</option>
                                 </select>

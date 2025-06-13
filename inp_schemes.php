@@ -57,7 +57,7 @@ require_once("ajax/header.php");
                                         ?>
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="organizations" id="organizations" onchange="fetchPatientdId()">
+                                            <select class="form-control form-select" name="organizations" id="organizations" onchange="fetchPatientdId();">
                                                 <option value="">Select Organization</option>
                                                 <?php
                                                 $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -92,7 +92,7 @@ require_once("ajax/header.php");
                                     </div>
 
                                     <div class="form-group col-lg-4 col-sm-12">
-                                        <label for="application_id">Application ID <span class="text-danger">*</span></label>
+                                        <label for="application_id">Application Number<span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
                                             <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
@@ -121,7 +121,8 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-tag"></i> 
                                                     </span>
                                                 </div>
-                                                <input type="text" class="form-control" id="scheme_name" name="scheme_name" placeholder="Enter Scheme Name" required>
+                                                <select class="form-control form-select" id="scheme_name" name="scheme_name" required onchange="fetchschemetypes(this.value);">
+                                                    </select>
                                             </div>
                                         </div>
 
@@ -135,13 +136,9 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-sitemap"></i> 
                                                     </span>
                                                 </div>
-                                                <select class="form-control" id="scheme_type" name="scheme_type" required>
+                                                <select class="form-control" id="scheme_type" name="scheme_type" required disabled>
                                                     <option value="">-- Select Type --</option>
-                                                    <option value="Govn">Government</option>
-                                                    <option value="Private">Private</option>
-                                                    <option value="Corporate">Corporate</option>
-                                                    <option value="Other">Other</option>
-                                                </select>
+                                            </select>
                                             </div>
                                         </div>
 
@@ -282,11 +279,72 @@ require_once("ajax/header.php");
 <script>
 
     $("document").ready(function() {
-        $('#remarkDiv').hide();  
+        $('#remarkDiv').hide(); 
         GetScheme();
         fetchPatientdId();
         handleApprovalStatus();
     });
+
+    function fetchschemenames(){
+        var orgId = $("#organizations").val();
+
+        $.ajax({
+            url: "ajax/In-Patient/getschemenames.php",
+            method: "GET",
+            dataType: "json",
+            data: { org_id: orgId },
+            success: function (data) {
+                const schemenameSelect = $("#scheme_name");
+
+                schemenameSelect.empty().append('<option value="">Select Scheme Name</option>');
+
+                data.forEach(function (item) {
+                    schemenameSelect.append(
+                        `<option value="${item.scheme_management_id}" >
+                            ${item.scheme_name}
+                        </option>`
+                    );
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching patient data: ", error);
+            }
+        });
+
+    }
+
+   function fetchschemetypes(schemename) {
+    var orgId = $("#organizations").val();
+
+    $.ajax({
+        url: "ajax/In-Patient/getschemetype.php",
+        method: "GET",
+        dataType: "json",
+        data: {
+            org_id: orgId,
+            scheme_name: schemename
+        },
+        success: function (data) {
+            console.log(data);
+            const schemetypeSelect = $("#scheme_type");
+            schemetypeSelect.empty(); // Clear previous options
+
+            if (data.scheme_type_id && data.scheme_type_name) {
+                schemetypeSelect.append(
+                    `<option value="${data.scheme_type_id}" selected>
+                        ${data.scheme_type_name}
+                    </option>`
+                );
+            } else {
+                schemetypeSelect.append('<option value="">No Scheme Type Found</option>');
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error("Error fetching scheme type: ", error);
+        }
+    });
+}
+
 
     function GetScheme() {
         $.ajax({
@@ -496,6 +554,7 @@ require_once("ajax/header.php");
                     const appId = selectedOption.data("appid") || '';
                     applicationIdInput.val(appId);
                 });
+                fetchschemenames(); 
             },
             error: function (xhr, status, error) {
                 console.error("Error fetching patient data: ", error);

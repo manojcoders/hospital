@@ -193,7 +193,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                             </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="applicationId"> Application ID <span class="text-danger">*</span>
+                                <label for="applicationId"> Application Number <span class="text-danger">*</span>
                                 </label>
                                 <input type="hidden" class="form-control" name="appointVal" id="appointVal" value=""
                                     readOnly>

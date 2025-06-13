@@ -130,7 +130,7 @@ $patientList = [];
                                         </div>
                                         
                                         <div class="col-md-6">
-                                            <label for="applicationID" class="form-label">Application ID <span class="text-danger">*</span></label>
+                                            <label for="applicationID" class="form-label">Application Number <span class="text-danger">*</span></label>
                                             <div class="input-group">
                                                 <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
                                                 <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn">

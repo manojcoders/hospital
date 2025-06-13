@@ -187,7 +187,7 @@ require_once("ajax/header.php");
                                             </div>
 
                                             <div class="form-group col-lg-4 col-sm-12">
-                                                <label for="applicationId">Application ID <span class="text-danger">*</span></label>
+                                                <label for="applicationId">Application Number <span class="text-danger">*</span></label>
                                                 <div class="input-group">
                                                     <input type="text" class="form-control" name="applicationId" id="applicationId" placeholder="Enter Application ID">
                                                     <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i>
@@ -322,7 +322,7 @@ require_once("ajax/header.php");
                                             </div>
 
                                             <div class="form-group col-lg-4 col-sm-12">
-                                                <label for="doc_application_id">Application ID <span class="text-danger">*</span></label>
+                                                <label for="doc_application_id">Application Number<span class="text-danger">*</span></label>
                                                 <div class="input-group">
                                                     <input type="text" class="form-control" name="doc_application_id" id="doc_application_id" placeholder="Enter Application ID">
                                                     <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEditdoc()" id="editAppIdBtndoc"><i class="fa fa-edit"></i>

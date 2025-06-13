@@ -1,0 +1,6 @@
+Array
+(
+    [bed_id] => 
+    [bed_number] => Bed-02
+    [organizations_bed_no] => 1
+)

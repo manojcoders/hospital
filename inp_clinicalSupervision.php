@@ -124,47 +124,33 @@ if ($SessionRoleId !== '1') {
             <?php endif; ?>
 
             <!-- 2) Patient ID / Name (server-populated) -->
-            <div class="form-group col-lg-3 col-sm-12">
-              <label for="patient_select">Patient ID / Name <span class="text-danger">*</span></label>
-              <select
-                id="patient_select"
-                class="form-control"
-                name="patient_select"
-                required
-              >
-                <option value="">Select Patient</option>
-                <?php
-                $orgToQuery  = intval($selectedOrg);
-                $patientSql  = "
-                  SELECT DISTINCT patient_id, full_name
-                  FROM inp_patient_registration
-                  WHERE status1 = '1'
-                    AND org_id = '{$orgToQuery}'
-                  ORDER BY full_name ASC
-                ";
-                $patientRes = mysqli_query($conn, $patientSql) or die(mysqli_error($conn));
-                while ($prow = mysqli_fetch_assoc($patientRes)) {
-                    $pid   = htmlspecialchars($prow['patient_id'], ENT_QUOTES, 'UTF-8');
-                    $pname = htmlspecialchars($prow['full_name'], ENT_QUOTES, 'UTF-8');
-                    echo "<option value=\"{$pid}\">{$pid} — {$pname}</option>";
-                }
-                ?>
-              </select>
+             <div class="row">
+              <div class="form-group col-lg-3 col-sm-12">
+                <label for="patient_select">Patient ID <span class="text-danger">*</span></label>
+                <select class="form-control form-select" name="patient_select" id="patient_select" style="width: 100%;" >
+                    <option value="">Select Patient ID</option>
+                    <?php
+                    $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+
+                    ?>
+                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                    <?php } ?>
+                </select>
             </div>
 
-            <!-- 3) Application ID (auto-filled via AJAX) -->
-            <div class="form-group col-lg-3 col-sm-12">
-              <label for="application_id">Application ID <span class="text-danger">*</span></label>
-              <input
-                type="text"
-                class="form-control"
-                id="application_id"
-                name="application_id"
-                readonly
-                required
-              >
-            </div>
+            <div class="form-group col-lg-4 col-sm-12">
+                <label for="application_id">Application Number <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
+                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
 
+                </div>
+            </div>
+            
+              </div>
             <!-- 4) Treatment Type -->
             <div class="form-group col-lg-3 col-sm-12">
               <label for="treatment_type">Treatment Type <span class="text-danger">*</span></label>
@@ -310,7 +296,7 @@ if ($SessionRoleId !== '1') {
             </div>
 
             <!-- 12) Remarks / Observations -->
-            <div class="form-group col-lg-3 col-sm-12">
+            <div class="form-group col-lg-6 col-sm-12">
               <label for="observations">Remarks</label>
               <textarea
                 id="observations"
@@ -371,7 +357,7 @@ $(function() {
   $('#patient_select').on('change', function() {
     const pid = $(this).val();
     if (!pid) {
-      $('#application_id').val('');
+      // $('#application_id').val('');
       choicesProcedure.clearStore();
       choicesProcedure.setChoices(
         [{ id:'', label:'— Select a patient & “Medicines” —', disabled: true }],
@@ -382,12 +368,16 @@ $(function() {
 
     const orgId = $('#organization_select').val() || '<?= $SessionOrgId ?>';
 
+    // loadApplicationIds();
+
     $.getJSON('ajax/Inp_Clinical_Supervision/get_app_id.php', {
       patient_id: pid,
       org_id: orgId
     })
     .done(function(data) {
       $('#application_id').val(data.appointment_id);
+      $('#application_id').prop('readonly', true);
+
 
       const treatment = $('#treatment_type').val();
       if (
@@ -413,6 +403,7 @@ $(function() {
     });
   });
 
+  
   $('#treatment_type').on('change', function() {
     const treatment = $(this).val();
     const appId     = $('#application_id').val().trim();
@@ -456,6 +447,62 @@ $(function() {
       );
     }
   });
+
+      window.enableAppIdEdit = function() {
+        $('#application_id').prop('readonly', false).focus();
+      };
+      
+
+        // function enableAppIdEdit() {
+        //     $('#application_id').prop('readonly', false).focus();
+        // }
+
+      window.checkApplicationId = function() {
+      const appId = $('#application_id').val().trim();
+
+      if (appId === "") {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Missing Application ID',
+          text: 'Please enter an Application ID.'
+        });
+        return;
+      }
+
+      $.ajax({
+        url: 'ajax/inpvitalsinfo/get_patient_id.php',
+        type: 'GET',
+        data: { appointment_id: appId },
+        success: function(response) {
+          console.log("Response:", response);
+
+          if (response.status === 'success') {
+            $('#patient_select').val(response.patient_id).trigger('change');
+            $('#application_id').prop('readonly', true);
+            $('#editAppIdBtn').show();
+            $('#patient_select').prop('disabled', false);
+          } else {
+            $('#patient_select').val('').trigger('change.select2');
+            Swal.fire({
+              icon: 'error',
+              title: 'Not Found',
+              text: 'No matching patient found for this Application ID.'
+            });
+          }
+        },
+        error: function() {
+          Swal.fire({
+            icon: 'error',
+            title: 'Request Failed',
+            text: 'Error while fetching patient data.'
+          });
+        }
+      });
+    };
+
+
+    
+
 
   function loadItems(appId, orgId, treatmentType, doneCallback) {
     const url = 'ajax/Inp_Clinical_Supervision/get_prescription_options.php'
@@ -505,6 +552,8 @@ $(function() {
       }
     });
   }
+
+  
 
   $('#clinicalForm').on('submit', function(e) {
     e.preventDefault();
@@ -706,7 +755,7 @@ $('#organization_select').on('change', function() {
   $('#patient_select').empty().append('<option value="">Select Patient</option>');
   $('#prescribed_by').empty().append('<option value="">Select Prescriber</option>');
   $('#performed_by').empty().append('<option value="">Select Performer</option>');
-  $('#application_id').val('').prop('readonly', true);
+  $('#application_id').val('').prop('readonly', false);
   const $staff = $('#staff_select');
   if ($staff.length) {
     $staff.empty().append('<option value="">Select Staff</option>');
@@ -868,7 +917,7 @@ $('#organization_select').on('change', function() {
         });
         $pat.val(rec.patient_id).prop('disabled', true).addClass('no-edit');
         // 4) Application ID
-        $('#application_id').val(rec.application_id || '').prop('readonly', true);
+        $('#application_id').val(rec.application_id || '').prop('readonly', false);
 
         // 5) Treatment Type: set and trigger change (which will call our overridden loadItems)
         setTimeout(function() {

@@ -84,13 +84,15 @@ require_once("ajax/header.php");
               </div>
 
               <!-- Floor Number with Icon -->
-              <div class="form-group col-lg-4">
-                <label for="floor_number">Floor Number <span class="text-danger">*</span></label>
-                <div class="input-group">
-                  <span class="input-group-text"><i class="bi bi-building"></i></span>
-                  <input type="number" class="form-control" id="floor_number" name="floor_number" required>
-                </div>
-              </div>
+<div class="form-group col-lg-4">
+  <label for="floor_number">Floor Number <span class="text-danger">*</span></label>
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-building"></i></span>
+    <select class="form-control" id="floor_number" name="floor_number" required>
+      <option value="">Select Floor</option>
+    </select>
+  </div>
+</div>
 
               <!-- Ward Name with Icon -->
               <div class="form-group col-lg-4">
@@ -104,14 +106,27 @@ require_once("ajax/header.php");
                 </div>
               </div>
 
-              <!-- Room Number with Icon -->
               <div class="form-group col-lg-4">
-                <label for="room_number">Room Number <span class="text-danger">*</span></label>
+                <label for="room_type">Room Type <span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <span class="input-group-text"><i class="bi bi-door-closed"></i></span>
-                  <input type="text" class="form-control" id="room_number" name="room_number" required>
+                  <span class="input-group-text"><i class="bi bi-door-open"></i></span>
+                  <select name="room_type_id" id="room_type_id" class="form-control">
+                    <option value="">Select Room Type</option>
+                  </select>
                 </div>
               </div>
+
+              <!-- Room Number with Icon -->
+             <div class="form-group col-lg-4">
+  <label for="room_number">Room Number <span class="text-danger">*</span></label>
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-door-closed"></i></span>
+    <select class="form-control" id="room_number" name="room_number" required>
+      <option value="">Select Room</option>
+    </select>
+  </div>
+</div>
+
 
               <!-- Number of Beds with Icon -->
               <div class="form-group col-lg-4">
@@ -151,7 +166,6 @@ require_once("ajax/header.php");
               <button type="submit" class="btn btn-success">Save Room & Beds</button>
             </div>
             </div>
-            <!-- card -->
 
     </form>
   </section>
@@ -162,7 +176,7 @@ require_once("ajax/header.php");
 
     <div class="card-body" id="showRoomBedData">
       <div class="col-12 col-md-12 table-responsive">
-        <!-- Table data will be loaded here via AJAX -->
+      
       </div>
     </div>
   </div>
@@ -171,16 +185,91 @@ require_once("ajax/header.php");
 
 <?php require_once("ajax/footer.php"); ?>
 <script>
+
+
+
+$('#organizations').on('change', function () {
+  var orgId = $(this).val();
+  loadFloors(orgId);
+      loadRoomNumbers(orgId);
+
+});
+
+$(document).ready(function () {
+  var orgId = $('#organizations').val();
+  if (orgId !== '') {
+    loadFloors(orgId);
+    loadRoomNumbers(orgId);
+
+  }
+});
+
+
+function loadFloors(orgId, callback) {
+  if (orgId !== '') {
+    $.ajax({
+      url: 'ajax/inp_roombed/getfloors.php',
+      type: 'POST',
+      data: { org_id: orgId },
+      dataType: 'json',
+      success: function (response) {
+        console.log("Floors:", response);
+        $('#floor_number').html('<option value="">Select Floor</option>');
+        $.each(response, function (index, floor) {
+          $('#floor_number').append(
+            '<option value="' + floor.floor_id + '">' + floor.floor_name + '</option>'
+          );
+        });
+
+        if (typeof callback === 'function') callback(); 
+      },
+      error: function (xhr, status, error) {
+        console.error("AJAX Error:", error);
+      }
+    });
+  } else {
+    $('#floor_number').html('<option value="">Select Floor</option>');
+    if (typeof callback === 'function') callback();
+  }
+}
+
+function loadRoomNumbers(orgId, callback) {
+  $.ajax({
+    url: 'ajax/inp_roombed/getroomnumbers.php',
+    type: 'POST',
+    data: { org_id: orgId },
+    dataType: 'json',
+    success: function (response) {
+      console.log("Rooms:", response);
+      $('#room_number').html('<option value="">Select Room</option>');
+      $.each(response, function (index, room) {
+        $('#room_number').append(
+          '<option value="' + room.room_no_id + '">' + room.room_no_name + '</option>'
+        );
+      });
+
+      if (typeof callback === 'function') callback(); 
+    },
+    error: function (xhr, status, error) {
+      console.error("Room AJAX Error:", error);
+      if (typeof callback === 'function') callback();
+    }
+  });
+}
+
+
   $(document).ready(function() {
     const orgId = $('#organizations').val();
     loadDepartments(orgId);
     loadWards(orgId);
+    loadRoomTypes(orgId);
     GetRoomBedAllocations();
 
     $('#organizations').on('change', function() {
       const newOrgId = $(this).val();
       loadDepartments(newOrgId);
       loadWards(newOrgId);
+      loadRoomTypes(newOrgId);
     });
 
     $("#RoomFormId").submit(function(event) {
@@ -193,6 +282,7 @@ require_once("ajax/header.php");
       var dept_id = $("#dept_id").val().trim();
       var floor_number = $("#floor_number").val().trim();
       var ward_id = $("#ward_id").val().trim();
+      var room_type_id = $("#room_type_id").val().trim();
       var room_number = $("#room_number").val().trim();
       var number_of_beds = $("#number_of_beds").val().trim();
       var gender_restriction = $("#gender_restriction").val().trim();
@@ -213,6 +303,10 @@ require_once("ajax/header.php");
       }
       if (!ward_id) {
         swal('', 'Please select Ward Name!', 'warning');
+        return;
+      }
+      if (!room_type_id) {
+        swal('', 'Please select Room Type!', 'warning');
         return;
       }
       if (!room_number) {
@@ -243,7 +337,7 @@ require_once("ajax/header.php");
           } else if (data.status == 2) {
             swal('', 'Room and Beds Updated Successfully', 'success').then(() => {
               $('#RoomFormId')[0].reset();
-            GetRoomBedAllocations();
+              GetRoomBedAllocations();
             });
           } else if (data.status == 0) {
             swal('', 'All fields Required!', 'warning');
@@ -266,60 +360,41 @@ require_once("ajax/header.php");
   });
 
 
+function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender, orgId, features, room_type_id) {
+  console.log("Calling editRoomBed with:", {
+    floor, room_number, room_type_id
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  $('#room_bed_id').val(id);
+  $('#organizations').val(orgId).trigger('change');
+
+  loadDepartments(orgId);
+  loadWards(orgId);
+  loadFloors(orgId, function () {
+    $('#floor_number').val(floor).trigger('change');
+  });
+
+  loadRoomNumbers(orgId, function () {
+    $('#room_number').val(room_number).trigger('change');
+  });
+
+  loadRoomTypes(orgId, function () {
+    $('#room_type_id').val(room_type_id).trigger('change');
+  });
+
+  $('#number_of_beds').val(bedsCount);
+  $('#gender_restriction').val(gender);
+  $('#room_features').val(features);
+
+  setTimeout(() => {
+    $('#dept_id').val(dept_id).trigger('change');
+    $('#ward_id').val(ward_id).trigger('change');
+  }, 300);
+}
 
 
-  function fetchWardNames(org_id) {
-    if (!org_id) {
-      $('#ward_name').html('<option value="">Select Ward Name</option>');
-      return;
-    }
-
-    $.ajax({
-      url: 'ajax/get_ward_name.php', // Your PHP script
-      method: 'GET',
-      data: {
-        org_id: org_id
-      },
-      dataType: 'json',
-      success: function(data) {
-        let options = '<option value="">Select Ward Name</option>';
-        data.forEach(ward => {
-          options += `<option value="${ward.ward_id}">${ward.ward_name}</option>`;
-        });
-        $('#ward_name').html(options);
-      },
-      error: function() {
-        $('#ward_name').html('<option value="">Select Ward Name</option>');
-      }
-    });
-  }
-
-  function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender, orgId, features) {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-
-    $('#room_bed_id').val(id);
-    $('#organizations').val(orgId).trigger('change');
-
-    loadDepartments(orgId);
-    setTimeout(() => {
-      $('#dept_id').val(dept_id);
-    }, 500); // Delay to wait for AJAX response
-
-    $('#floor_number').val(floor);
-
-    loadWards(orgId);
-    setTimeout(() => {
-      $('#ward_id').val(ward_id);
-    }, 500); // Delay to wait for AJAX response
-
-    $('#room_number').val(room_number);
-    $('#number_of_beds').val(bedsCount);
-    $('#gender_restriction').val(gender);
-    $('#room_features').val(features);
-  }
 
   function deleteRoomBed(room_bed_id, room_number) {
     swal({
@@ -466,4 +541,32 @@ require_once("ajax/header.php");
       }
     });
   }
+
+  function loadRoomTypes(orgId, callback) {
+  const $roomTypeSelect = $('#room_type_id');
+
+  if (!orgId) {
+    $roomTypeSelect.html('<option value="">Select Room Type</option>');
+    if (callback) callback();
+    return;
+  }
+
+  console.log("loadRoomTypes() sending org_id =", orgId);
+
+  $.ajax({
+    url: 'ajax/inp_roombed/get_room_type.php',
+    type: 'POST',
+    data: {
+      org_id: orgId
+    },
+    success: function(response) {
+      $roomTypeSelect.html(response); // Now dropdown is populated
+      if (callback) callback();       // Now safe to set value
+    },
+    error: function() {
+      $roomTypeSelect.html('<option value="">Select Room Type</option>');
+      if (callback) callback();
+    }
+  });
+}
 </script>

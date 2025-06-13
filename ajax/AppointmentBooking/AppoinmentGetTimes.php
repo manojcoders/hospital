@@ -1,8 +1,5 @@
 <?php
 require_once("../../config/functions.php");
-
-$interval = 15;
-
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
@@ -27,6 +24,14 @@ $getDoctorTime = mysqli_query($conn, "SELECT m.doctors_time_id, mr.starting_Time
       AND mr.org_id='$organizations' 
       AND m.org_id=mr.org_id 
     ORDER BY m.doctors_time_id DESC") or die(mysqli_error($conn));
+// ✅ Fetch dynamic interval (time_slot_duration) from doctor table
+$getDoctor = mysqli_query($conn, "SELECT time_slot_duration FROM doctors 
+    WHERE status='1' 
+    AND doc_id='$doctorName_registrationNumber' 
+    AND org_id='$organizations'") or die(mysqli_error($conn));
+
+$doctorData = mysqli_fetch_assoc($getDoctor);
+$interval = isset($doctorData['time_slot_duration']) ? intval($doctorData['time_slot_duration']) : 15;
 
 $count = 1;
 

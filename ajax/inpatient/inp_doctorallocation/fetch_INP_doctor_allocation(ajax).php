@@ -25,6 +25,7 @@ $CurrentDate = date('Y-m-d');
             <th>Assign Date </th>
             <th> Start Date </th>
             <th> End Date </th>
+            <th>Remarks</th>
         </tr>
     </thead>
     <tbody class="text-center">
@@ -64,7 +65,7 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
 )">
     <i class="fa fa-edit fa-lg"></i>
 </a>
-    <!-- <i class="fa fa-edit fa-lg"></i> -->
+
 </a>&nbsp;&nbsp;&nbsp;
 
             <a class="text-danger has-icon" style="cursor:pointer;" onclick="deleteAppointment('<?=$resAppointmentData->doctor_allocation_id?>', '<?=$resAppointmentData->patient_name?>')"> <i class="fa fa-trash fa-lg"></i>  </a>
@@ -79,7 +80,6 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
         <td> <?=$resAppointment->departmentName?> </td>
 
         <?php
-        // ✅ Updated multi-select logic for doctor_name
         $doctor_ids = explode(',', $resAppointmentData->doctor_name);
         $sanitized_doctor_ids = array_map(function($id) use ($conn) {
             return mysqli_real_escape_string($conn, trim($id));
@@ -100,6 +100,7 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
         <td><?= isset($resAppointmentData->assign_date) ? explode(' ', $resAppointmentData->assign_date)[0] : '' ?></td>
         <td> <?=$resAppointmentData->start_date?> </td>
         <td> <?=$resAppointmentData->end_date?> </td>
+        <td> <?=$resAppointmentData->remarks?> </td>
     </tr>
 
 <?php } ?>

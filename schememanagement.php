@@ -1,5 +1,8 @@
 <?php
 require_once("ajax/header.php");
+session_start();
+$SessionRoleId = $_SESSION['role_id'];
+$showOrgColumn = ($SessionRoleId == "1"); 
 ?>
 
 <head>
@@ -23,7 +26,7 @@ require_once("ajax/header.php");
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Scheme Management</li>
+            <li class="breadcrumb-item">Services</li>
             <li class="breadcrumb-item">Add & Modify Services</li>
         </ul>
 
@@ -47,6 +50,7 @@ require_once("ajax/header.php");
                     <input type="hidden" name="deleteID" id="deleteID" value="">
                     <div class="card-body">
                         <div class="row">
+                            <?php if ($_SESSION['security_id'] == "1") { ?>
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label>Organization Name <span id="name" class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -68,7 +72,10 @@ require_once("ajax/header.php");
 
                                 </div>
                             </div>
-
+                            <?php } else { ?>
+    <!-- Admin: hidden org_id -->
+    <input type="hidden" name="org_id" id="org_id" value="<?php echo $_SESSION['org_id']; ?>">
+<?php } ?>
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label>Scheme Name<span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -78,7 +85,6 @@ require_once("ajax/header.php");
                                     <input type="text" class="form-control" name="scheme_name" id="scheme_name"
                                         placeholder="e.g., Aarogyasri" value="" required />
                                 </div>
-
                             </div>
 
                             <div class="form-group  col-lg-4 col-sm-12 ">
@@ -104,12 +110,8 @@ require_once("ajax/header.php");
                                             echo "<option value='{$ResSchemeType->scheme_type_id}'>{$ResSchemeType->scheme_type_name}</option>";
                                         }
                                         ?>
-
-
-
                                     </select>
                                 </div>
-
                             </div>
 
 
@@ -122,12 +124,10 @@ require_once("ajax/header.php");
                                     </span>
                                     <select class="form-control form-select" name="dept_id" id="dept_id">
                                         <option value="">Select Department</option>
-
-
-
                                     </select>
                                 </div>
                             </div>
+
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label> Department Eligibility<span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -141,8 +141,33 @@ require_once("ajax/header.php");
                                         <option value="No">No</option>
                                     </select>
                                 </div>
-
                             </div>
+
+                            <div class="form-group col-lg-4 col-sm-12"> 
+    <label>Room Type<span class="text-danger">*</span></label>
+    <div class="input-group">
+        <span class="input-group-text">
+            <i class="bi bi-door-open"></i>
+        </span>
+        <select class="form-select" name="room_type" id="room_type">
+            <option value="">-- Select --</option>
+            <?php
+            $GetRoomType = mysqli_query(
+                $conn,
+                "SELECT room_type_id, room_type_name 
+                 FROM inp_room_types
+                 WHERE status = '1' 
+                 ORDER BY room_type_name ASC"
+            ) or die(mysqli_error($conn));
+
+            while ($ResRoomType = mysqli_fetch_object($GetRoomType)) {
+                echo "<option value='{$ResRoomType->room_type_id}'>{$ResRoomType->room_type_name}</option>";
+            }
+            ?>
+        </select>
+    </div>
+</div>
+
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label>Description<span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -173,11 +198,7 @@ require_once("ajax/header.php");
 
                                 </div>
 
-                            </div>
-
-
-
-
+        </div>
                         </div>
                     </div>
 
@@ -194,43 +215,44 @@ require_once("ajax/header.php");
                 <div class="card-body" id="showSchemeData">
                     <div class="col-12 col-md-12 table-responsive">
                         <table class="table" id="schemeTable" style="width:100%;">
-                            <thead class="text-center">
-                                <tr id="schemeRow">
-                                    <th>S.No</th>
-                                    <th>Organization</th>
-                                    <th>Scheme Name</th>
-                                    <th>Scheme Type</th>
-                                    <th>Department</th>
-                                    <th>Description</th>
-                                    <th>is_department_eligible</th>
-                                    <th>Approved Amount</th>
-                                    <th>Issue Date</th>
-                                    <th>Action</th>
-
-                                </tr>
-                            </thead>
+                           <thead class="text-center">
+    <tr id="schemeRow">
+        <th>S.No</th>
+        <?php if ($showOrgColumn) { ?>
+            <th>Organization</th>
+        <?php } ?>
+        <th>Scheme Name</th>
+        <th>Scheme Type</th>
+        <th>Department</th>
+        <th>Description</th>
+        <th>is_department_eligible</th>
+        <th>Room Type</th>
+        <th>Approved Amount</th>
+        <th>Issue Date</th>
+        <th>Action</th>
+    </tr>
+</thead>
                             <tbody id="schemeTableBody">
                             </tbody>
                         </table>
-
                     </div>
                 </div>
-
             </div>
-
-
     </section>
     <?php require_once("ajax/footer.php") ?>
-
 </div>
-
 <script>
+
+    
+$(document).ready(function () {
+    const orgId = $('#org_id').val(); 
+    loadDepartments(orgId);
+});
 
     $(document).ready(function () {
         loadSchemes();
         const org_id = $('#organizations').val();
         loadDepartments(org_id);
-
         $('#organizations').on('change', function () {
             const newOrgId = $(this).val();
             loadDepartments(newOrgId);
@@ -253,7 +275,7 @@ require_once("ajax/header.php");
 
 
         $.ajax({
-            url: 'ajax/dashbord/getdepartment.php',
+            url: 'ajax/inp_scheme_management/getdepartment.php',
             method: 'GET',
             dataType: 'json',
             success: function (data) {
@@ -280,7 +302,7 @@ require_once("ajax/header.php");
         console.log(formDataObj);
 
         $.ajax({
-            url: 'ajax/inp_scheme_management/UpdateScheme.php', // your backend PHP file
+            url: 'ajax/inp_scheme_management/UpdateScheme.php', 
             type: 'POST',
             data: formData,
             contentType: false,
@@ -294,8 +316,8 @@ require_once("ajax/header.php");
                 icon: 'success',
                 title: 'Success!',
                 text: 'Data submitted successfully.',
-                confirmButtonColor: '#28a745', // green
-                timer: 2000, // auto close after 2 seconds
+                confirmButtonColor: '#28a745',
+                timer: 2000, 
                 showConfirmButton: true
             });
 
@@ -308,15 +330,13 @@ require_once("ajax/header.php");
                 icon: 'error',
                 title: 'Error!',
                 text: 'Failed to submit data. Please try again.',
-                confirmButtonColor: '#dc3545' // red
+                confirmButtonColor: '#dc3545' 
             });
-
-
-
-
             }
         });
     });
+
+
 
     function loadSchemes() {
         $.ajax({
@@ -326,9 +346,7 @@ require_once("ajax/header.php");
                 if ($.fn.DataTable.isDataTable('#schemeTable')) {
                     $('#schemeTable').DataTable().destroy();
                 }
-
                 $('#schemeTableBody').html(data);
-
                 $('#schemeTable').DataTable({
                     dom: 'Bfrtip',
                     buttons: [
@@ -358,6 +376,9 @@ require_once("ajax/header.php");
         });
 
     }
+
+
+
 
     function deleteScheme(scheme_id) {
         $("#deleteID").val(scheme_id);
@@ -408,51 +429,61 @@ require_once("ajax/header.php");
             }
         });
     }
+  
+
     function updateScheme(
-        scheme_id, org_id, scheme_name, scheme_type,
-        dept_id, description, is_dept_eligible,
-        approved_amount, issue_date
-    ) {
-        $("#scheme_id").val(scheme_id);
-        $("#org_id").val(org_id);
-        loadDepartments(org_id);
-        setTimeout(() => {
-            $("#dept_id").val(dept_id);
-        }, 500);
-        $("input[name='scheme_name']").val(scheme_name);
-        $("#scheme_type").val(scheme_type);
+    scheme_id, org_id, scheme_name, scheme_type, room_type,
+    dept_id, description, is_dept_eligible,
+    approved_amount, issue_date
+) {
+    $("#scheme_id").val(scheme_id);
+    $("#org_id").val(org_id);
 
-        loadDepartments(org_id);
-        $("input[name='description']").val(description);
-        $("#is_department_eligible").val(is_dept_eligible);
-        $("input[name='approved_amount']").val(approved_amount);
-        $("input[name='issue_date']").val(issue_date);
+    loadDepartments(org_id);
+    setTimeout(() => {
+        $("#dept_id").val(dept_id).trigger('change');
+    }, 500);
 
-        $('html, body').animate({
-            scrollTop: 0
-        }, 100);
+    $("input[name='scheme_name']").val(scheme_name);
+    $("#scheme_type").val(scheme_type).trigger('change');
+    $("#room_type").val(room_type).trigger('change'); 
 
+    $("input[name='description']").val(description);  
+    $("#is_department_eligible").val(is_dept_eligible).trigger('change');  
+    $("input[name='approved_amount']").val(approved_amount);
+    $("input[name='issue_date']").val(issue_date);
+
+    $('html, body').animate({
+        scrollTop: 0
+    }, 100);
+}
+
+
+
+$('#org_id').on('change', function () {
+    let orgId = $(this).val();
+    loadDepartments(orgId);
+});
+    function loadDepartments(org_id) {
+        // const $deptSelect = $('#department');
+        const $deptSelect = $('#dept_id');
+
+         
+        if (!org_id) {
+        $deptSelect.html('<option value="">Select Department</option>');
+        return;
     }
 
-    function loadDepartments(org_id) {
-        const $deptSelect = $('#department');
-
-        if (!org_id) {
-            $deptSelect.html('');
-            return;
-        }
-
         $.ajax({
-            url: 'ajax/dashbord/getdepartment.php',
+            url: 'ajax/inp_scheme_management/getdepartment.php',
             type: 'POST',
             data: { org_id: org_id },
             dataType: 'html',
             success: function (response) {
-
-                
                 console.log(response);
                 $deptSelect.html(response);
             },
+            
             error: function (error) {
                 console.log(error);
                 $deptSelect.html('');

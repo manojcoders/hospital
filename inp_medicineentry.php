@@ -35,6 +35,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
                         <form method="POST" id="Myform" action="" enctype="multipart/form-data">
                             <input type="hidden" name="prescription_id" id="prescription_id" value="">
+                            <input type="hidden" class="form-control" id="total_cost" name="total_cost" readonly>
                             <input type="hidden" name="patient_id" id="patient_id" value="">
                             <input type="hidden" name="appoint_id" id="appoint_id" value="">
                             <input type="hidden" name="bill_id" id="bill_id" value="">
@@ -62,37 +63,30 @@ $SessionOrgId = $_SESSION['org_id'];
                                     <?php } ?>
 
                                     <div class="form-group col-lg-3 col-sm-12">
-                                        <label for="appoint_unicode">Patient ID <span class="text-danger">*</span></label>
-                                        <select class="form-control form-select" name="appoint_unicode" id="appoint_unicode" style="width: 100%;" onchange="loadApplicationIds()">
+                                        <label for=""> Patient ID <span class="text-danger">*</span> </label>
+                                        <select class="form-control form-select" name="appoint_unicode" id="appoint_unicode">
                                             <option value="">Select Patient ID</option>
-                                            <?php
-                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
-                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-                                            ?>
-                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                            <?php } ?>
                                         </select>
                                     </div>
 
                                     <div class="form-group col-lg-4 col-sm-12">
-                                        <label for="appointID">Application ID <span class="text-danger">*</span></label>
+                                        <label for=""> Application Number <span class="text-danger">*</span> </label>
                                         <div class="input-group">
                                             <input type="text" class="form-control" name="appointID" id="appointID" placeholder="Enter Application ID">
                                             <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
                                             </button>
                                             <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
-                                                
-                                        </div>
+                                        </div>   
                                     </div>
 
-                                                                        
-                                </div>
-
-                                <div class="row mt-3">
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for="reviewCalculatedDate">Prescription Date <span class="text-danger med">*</span></label>
                                         <input type="date" class="form-control" id="reviewCalculatedDate" name="reviewCalculatedDate">
                                     </div>
+                                    
+                                </div>
+
+                                <div class="row mt-3">
 
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for="medicineName">Medicine Name <span class="text-danger med">*</span></label>
@@ -100,11 +94,16 @@ $SessionOrgId = $_SESSION['org_id'];
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="bi bi-capsule"></i></span>
                                             </div>
-                                            <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)">
+                                            <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this);">
                                             <datalist id="drugNameDatalist">
                                                 <option value="">
                                             </datalist>
                                         </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-3 col-sm-12">
+                                        <label for=""> Medicine Price  <span class="text-danger">*</span> </label>
+                                        <input type="text"  class="form-control" name="price" id="price">
                                     </div>
 
                                     <div class="form-group col-lg-3 col-sm-12">
@@ -131,6 +130,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 </span>
                                             </div>
                                               <select class="form-control route" id="route" name="route">
+                                                <option value="">--- Select ---</option>
                                                 <option value="Oral">Oral</option>
                                                 <option value="Intravenous">Intravenous</option>
                                                 <option value="Topical">Topical</option>
@@ -204,7 +204,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
                                 <div class="row mt-3">
 
-                                <div class="form-group col-lg-3 col-sm-12">
+                                    <div class="form-group col-lg-3 col-sm-12">
                                         <label for="medicinestatus">Medicine Status <span class="text-danger med">*</span></label>
                                         <div class="input-group">
                                             <div class="input-group-prepend">
@@ -213,12 +213,14 @@ $SessionOrgId = $_SESSION['org_id'];
                                                 </span>
                                             </div>
                                             <select class="form-control medicinestatus" id="medicinestatus" name="medicinestatus">
+                                                <option value="">--- Select Status ---</option>
                                                 <option value="CONTINUE">Continue</option>
                                                 <option value="STAT">Stat</option>
                                                 <option value="STOP">Stop</option>
                                             </select>
                                         </div>
                                     </div>
+                                    
                                     <div class="form-group col-lg-6 col-sm-12">
                                         <label for="testnotes">Remarks</label>
                                         <textarea class="form-control" name="testnotes" id="testnotes"></textarea>
@@ -267,197 +269,198 @@ $SessionOrgId = $_SESSION['org_id'];
 <?php require_once("ajax/footer.php") ?>
 
 <script>
-$(document).ready(function() {
-    getDosages();
-    getInTakePeriod('');
-    getMedichines('');
-    getUnit('');
-    getpriscription();
-    // fetchPatientdId();
-});
+    $(document).ready(function() {
+        getDosages();
+        getInTakePeriod('');
+        getMedichines('');
+        getUnit('');
+        getpriscription();
+        fetchPatientdId();
+    });
 
-function handleDosageChange(selectedDose, callback) {
-    if (selectedDose !== "") {
-        getTimeForDose(selectedDose, '', callback);
-    } else {
-        $("#time").html('<option value="">Select Time</option>');
-        if (typeof callback === 'function') {
-            callback();
-        }
-    }
-};
-function loadApplicationIds() {
-        const patientId = $('#appoint_unicode').val();
-        // const appSelect = $('#applicationID');
-        // appSelect.html('<option value="">Select Application ID</option>');
+    function getmedicinetypeandunit(input) {
+        let inputVal = input.value;
+        let selectedOption = $('#drugNameDatalist option[value="' + inputVal + '"]');
+        let medicineId = selectedOption.data('id');
 
-        if (patientId !== "") {
-            $.ajax({
-                url: 'ajax/inpvitalsinfo/get_application_ids.php',
-                type: 'GET',
-                data: { patient_id: patientId },
-                dataType: 'json',
-                success: function(data) {
-                    $('#appointID').val(data.appointment_id);
-                    $('#appointID').prop('readonly', true);
-                    fetchpatientprocedures();
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error:', error);
-                }
-            });
-        }
-    }
-
-
-    // function loadPatientIdFromApplication() {
-    //     const appointmentId = $('#appointID').val();
-
-    //     if (appointmentId !== "") {
-    //         $.ajax({
-    //             url: 'ajax/inpvitalsinfo/get_patient_id.php',
-    //             type: 'GET',
-    //             data: { appointment_id: appointmentId },
-    //             dataType: 'json',
-    //             success: function(data) {
-    //                 if (data.patient_id) {
-    //                     $('#PatientID').val(data.patient_id);
-    //                     fetchpatientprocedures();
-    //                 }
-    //             },
-    //             error: function(xhr, status, error) {
-    //                 console.error('Error:', error);
-    //             }
-    //         });
-    //     }
-    // }
-    var org_id = '<?=$SessionOrgId ?>';
-
-    function checkApplicationId() {
-        const appId = $('#appointID').val().trim();
-        if (appId === "") {
-            alert("Please enter Application ID");
+        if (!medicineId) {
+            document.getElementById('price').value = '';
+            calculateMedicineCost();
             return;
         }
-        $.ajax({
-            url: 'ajax/inpvitalsinfo/get_patient_id.php',
-            type: 'GET',
-            data: { appointment_id: appId },
-            success: function (response) {
-                if (response.status === 'success') {
-                    $('#appoint_unicode').val(response.patient_id).trigger('change');
-                    $('#appointID').prop('readonly', true);
-                    $('#editAppIdBtn').show();
-                    $('#appoint_unicode').prop('disabled', false);
-                } else {
-                    alert("No matching patient found for this Application ID.");
-                }
-            },
-            error: function () {
-                alert("Error while fetching patient data.");
+
+        fetch('ajax/get_medicine_price.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'medicine_id=' + encodeURIComponent(medicineId)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('price').value = data.price;
+            } else {
+                document.getElementById('price').value = '';
             }
+            calculateMedicineCost(); 
+        })
+        .catch(error => {
+            console.error('Fetch error:', error);
+            calculateMedicineCost();
         });
     }
-    function enableAppIdEdit() {
-        $('#applicationID').prop('readonly', false).focus();
+
+    let calcTimeout;
+
+    function calculateMedicineCost() {
+        clearTimeout(calcTimeout);
+
+        calcTimeout = setTimeout(() => {
+            let price = parseFloat(document.getElementById('price').value) || 0;
+            let dosageSelect = document.getElementById('dosage');
+            let dosage = dosageSelect.options[dosageSelect.selectedIndex].text.trim();
+
+            let durationValue = parseInt(document.getElementById('duration_value').value) || 0;
+            let durationUnit = document.getElementById('duration').value;
+
+            if (!dosage || !durationValue || price === 0) {
+                document.getElementById('total_cost').value = '';
+                return;
+            }
+
+            let doseParts = dosage.split('-').map(part => part.trim());
+            let dailyDose = doseParts.filter(part => part === '1').length;
+
+            if (dailyDose === 0) {
+                document.getElementById('total_cost').value = '';
+                return;
+            }
+
+            let days = durationValue;
+            if (durationUnit === 'Weeks') days *= 7;
+            else if (durationUnit === 'Months') days *= 30;
+            else if (durationUnit === 'Till Further Advice') {
+                document.getElementById('total_cost').value = '';
+                return;
+            }
+
+            let totalTablets = dailyDose * days;
+            let totalCost = totalTablets * price;
+
+            document.getElementById('total_cost').value = totalCost.toFixed(2);
+        }, 200);
     }
 
-function getMedichines(id, value) {
-    var org_id = $("#organizations").val();
-    $.ajax({
-        url: 'ajax/Wprescripation/getMedichines.php',
-        type: 'post',
-        data: {
-            'org_id': org_id
-        },
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '';
-            $.each(data, function(index, val) {
-                var displayName = val.medicine_name + ' - (' + val.scientific_name + ')';
-                optionData += '<option value="' + displayName + '" data-id="' + val.medicine_id + '">' + displayName + '</option>';
-            });
-            $("#drugNameDatalist").html(optionData);
-            if (value) {
-                $("#drugName").val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
+    document.getElementById('dosage').addEventListener('change', calculateMedicineCost);
+    document.getElementById('duration_value').addEventListener('input', calculateMedicineCost);
+    document.getElementById('duration').addEventListener('change', calculateMedicineCost);
 
-function getDosages(id = '', value = null) {
-    $.ajax({
-        url: 'ajax/Wprescripation/getDosages.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value="">Select Dosages</option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.dosage_id + '">' + val.dosages + '</option>';
-            });
-            $("#dosage").html(optionData);
-            if (value) {
-                $("#dosage").val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
-
-function getInTakePeriod(id = '', value = null) {
-    $.ajax({
-        url: 'ajax/Wprescripation/getInTakePeriod.php',
-        type: 'get',
-        dataType: 'json',
-        success: function(data) {
-            var optionData = '<option value="">Select Intake Period</option>';
-            $.each(data, function(key, val) {
-                optionData += '<option value="' + val.intake_id + '">' + val.intake_name + '</option>';
-            });
-            $("#when").html(optionData);
-            if (value) {
-                $("#when").val(value);
-            }
-        },
-        error: function(err) {
-            console.log(err);
-        }
-    });
-}
-
-function getTimeForDose(doseId, id = '', callback) {
-    $.ajax({
-        url: 'ajax/Wprescripation/getTime.php',
-        type: 'get',
-        data: { dose_id: doseId },
-        dataType: 'json',
-        success: function(data) {
-            var timeOptions = '';
-            if (data.length === 0) {
-                timeOptions = '<option value="">No available time</option>';
-            } else {
-                $.each(data, function(index, timeItem) {
-                    timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
-                });
-            }
-            $("#time").html(timeOptions).trigger('change');
-            
+    function handleDosageChange(selectedDose, callback) {
+        if (selectedDose !== "") {
+            getTimeForDose(selectedDose, '', callback);
+        } else {
+            $("#time").html('<option value="">Select Time</option>');
             if (typeof callback === 'function') {
                 callback();
             }
-        },
-        error: function(err) {
-            console.error("Error retrieving time data", err);
         }
-    });
-}
+    };
 
-  function getUnit(id = '', value = null) {
+    function getMedichines(id, value) {
+        var org_id = $("#organizations").val();
+        $.ajax({
+            url: 'ajax/Wprescripation/getMedichines.php',
+            type: 'post',
+            data: {
+                'org_id': org_id
+            },
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '';
+                $.each(data, function(index, val) {
+                    var displayName = val.medicine_name + ' - (' + val.scientific_name + ')';
+                    optionData += '<option value="' + displayName + '" data-id="' + val.medicine_id + '">' + displayName + '</option>';
+                });
+                $("#drugNameDatalist").html(optionData);
+                if (value) {
+                    $("#drugName").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    function getDosages(id = '', value = null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getDosages.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '<option value="">Select Dosages</option>';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.dosage_id + '">' + val.dosages + '</option>';
+                });
+                $("#dosage").html(optionData);
+                if (value) {
+                    $("#dosage").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    function getInTakePeriod(id = '', value = null) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getInTakePeriod.php',
+            type: 'get',
+            dataType: 'json',
+            success: function(data) {
+                var optionData = '<option value="">Select Intake Period</option>';
+                $.each(data, function(key, val) {
+                    optionData += '<option value="' + val.intake_id + '">' + val.intake_name + '</option>';
+                });
+                $("#when").html(optionData);
+                if (value) {
+                    $("#when").val(value);
+                }
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    }
+
+    function getTimeForDose(doseId, id = '', callback) {
+        $.ajax({
+            url: 'ajax/Wprescripation/getTime.php',
+            type: 'get',
+            data: { dose_id: doseId },
+            dataType: 'json',
+            success: function(data) {
+                var timeOptions = '';
+                if (data.length === 0) {
+                    timeOptions = '<option value="">No available time</option>';
+                } else {
+                    $.each(data, function(index, timeItem) {
+                        timeOptions += '<option value="' + timeItem.time_id + '">' + timeItem.time + '</option>';
+                    });
+                }
+                $("#time").html(timeOptions).trigger('change');
+                
+                if (typeof callback === 'function') {
+                    callback();
+                }
+            },
+            error: function(err) {
+                console.error("Error retrieving time data", err);
+            }
+        });
+    }
+
+    function getUnit(id = '', value = null) {
         $.ajax({
             url: 'ajax/Wprescripation/getUnit.php',
             type: 'get',
@@ -503,6 +506,8 @@ function saveOrUpdateMedicine() {
     let duration_value = $('#duration_value').val();
     let duration = $('#duration').val();
     let medicineStatus = $('#medicinestatus').val();
+    let price = $('#price').val();
+    let total_cost = $('#total_cost').val();
     let notes = $('#testnotes').val();
     let testNotes = notes.length > 10 ? notes.substring(0, 10) + "..." : notes;
 
@@ -524,25 +529,25 @@ function saveOrUpdateMedicine() {
         whenText,
         timeId,
         timeText,
+        price,
         duration_value, 
         duration, 
+        total_cost,
         notes,
         medicineStatus
     };
 
     const medDisplay = {
-        drugName, unitText, routeText, dosageText, whenText, timeText,
-        duration, duration_value, testNotes, medicineStatus
+        drugName, unitText, routeText, dosageText, whenText, timeText,price,
+        duration, duration_value,total_cost, testNotes, medicineStatus
     };
 
-    // Only add to medicineArray if we're not in edit mode
     if (!$('#prescription_id').val()) {
         medicineArray.push(medData);
         appendRowToTable(medDisplay, medicineArray.length - 1);
-        $('#drugName, #unit, #route, #dosage, #when, #time, #duration_value, #testnotes').val('');
+        $('#drugName, #unit, #route, #dosage, #when, #time, #duration_value,#price,#total_cost, #testnotes').val('');
     } else {
-        // In edit mode, we'll handle the update directly in the saveData click handler
-        medicineArray = [medData]; // Store the single medicine for update
+        medicineArray = [medData]; 
     }
 }
 
@@ -559,6 +564,8 @@ function appendRowToTable(data, index) {
     row.append($('<td></td>').text(data.dosageText));
     row.append($('<td></td>').text(data.whenText));
     row.append($('<td></td>').text(data.timeText));
+    row.append($('<td></td>').text(data.price));
+    row.append($('<td></td>').text(data.total_cost));
     row.append($('<td></td>').text(data.duration_value + ' ' + data.duration));
     row.append($('<td></td>').text(data.medicineStatus));
     row.append($('<td></td>').text(data.testNotes));
@@ -598,6 +605,8 @@ function createMedicineTable() {
             $('<th>Dosage</th>'),
             $('<th>In-take</th>'),
             $('<th>Time</th>'),
+            $('<th>Price</th>'),
+            $('<th>Total Cost</th>'),
             $('<th>Duration</th>'),
             $('<th>Status</th>'),
             $('<th>Note</th>'),
@@ -677,26 +686,26 @@ $(document).on('click', '.edit-btn', function() {
     updateSerialNumbers();
 });
 
-$(document).on('click', '#saveData', function(e) {
+$(document).off('click', '#saveData').on('click', '#saveData', function (e) {
     e.preventDefault();
-    
+
     let appointID = $('#appointID').val();
     let appoint_unicode = $('#appoint_unicode').val();
     let prescriptionDate = $('#reviewCalculatedDate').val();
     let org_id = $('#organizations').val() || '<?= $SessionOrgId ?>';
     let prescriptionId = $('#prescription_id').val();
-let patientId = $('#appoint_unicode').val(); 
+    let patientId = $('#appoint_unicode').val();
     let id = $('#id').val();
-    
+    let total_cost = $('#total_cost').val();
+
     if (!appointID || !appoint_unicode || !prescriptionDate) {
         Swal.fire('Warning', 'Please fill all required patient information fields.', 'warning');
         return;
     }
-    
-    // For edit mode, we'll use the form fields directly instead of medicineArray
+
     let medicineData = [];
+
     if (prescriptionId) {
-        // Create medicine object from form fields for edit mode
         medicineData.push({
             drugName: $('#drugName').val(),
             unitText: $('#unit').val(),
@@ -710,39 +719,42 @@ let patientId = $('#appoint_unicode').val();
             duration_value: $('#duration_value').val(),
             duration: $('#duration').val(),
             notes: $('#testnotes').val(),
+            price: $('#price').val(),
+            total_cost: $('#total_cost').val(),
             medicineStatus: $('#medicinestatus').val(),
             id: id
         });
     } else {
-        // For new entries, use medicineArray
         if (medicineArray.length === 0) {
             Swal.fire('Warning', 'Please add at least one medicine before submitting.', 'warning');
             return;
         }
         medicineData = medicineArray;
     }
-    
+
+    $('#saveData').prop('disabled', true).text('Saving...');
+
     let postData = {
         medicine: medicineData,
-        // patientId: appoint_unicode,
         appoint_register_id: appointID,
         prescription_date: prescriptionDate,
         organizations: org_id,
         prescription_id: prescriptionId,
         patient_id: patientId,
         id: id,
-        isUpdate: prescriptionId ? true : false
+        isUpdate: !!prescriptionId,
+        
     };
-    // console.log(postData);
-    // exit();
-    
+
     $.ajax({
-        url: 'ajax/Wprescripation/saveMedicine.php',
+        url: 'ajax/Wprescripation/saveMedicineNew.php',
         type: 'POST',
         data: JSON.stringify(postData),
         contentType: 'application/json',
         dataType: 'json',
-        success: function(response) {
+        success: function (response) {
+            $('#saveData').prop('disabled', false).text('Submit');
+
             if (response.success) {
                 Swal.fire({
                     title: 'Success',
@@ -756,20 +768,21 @@ let patientId = $('#appoint_unicode').val();
                     $('#saveData').val('').text('Submit');
                     $('#prescription_id').val('');
                     $('#id').val('');
-                    getpriscription();
+                    getpriscription(); 
                 });
             } else {
                 Swal.fire('Error', response.error || 'Failed to save prescription', 'error');
             }
         },
-        error: function(err) {
+        error: function (err) {
+            $('#saveData').prop('disabled', false).text('Submit');
             console.error(err);
             Swal.fire('Error', 'An error occurred while saving', 'error');
         }
     });
 });
 
-function editMedicine(prescriptionId, id, patientId, applicationId, name, dosage, unit, period, time, duration, route, instructions, org_id) {
+function editMedicine(prescriptionId, id, patientId, applicationId, name, price, dosage, unit, period, time, duration, route, medicinestatus, instructions, org_id) {
     window.scrollTo(0, 0);
     medicineArray = [];
     $('#medicineTable').remove();
@@ -779,19 +792,16 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, dosage
     $('#id').val(id);
     $('#patient_id').val(patientId);
 
-    // First set the organization
     if ($('#organizations').length) {
         $('#organizations').val(org_id);
-        fetchPatientdId(); // repopulate patients
+        fetchPatientdId();
     }
 
-    // Wait for patient list to populate before selecting
     setTimeout(function () {
         $('#appoint_unicode').val(patientId).trigger('change');
         $('#appointID').val(applicationId);
-    }, 300); // Wait 300ms – adjust if needed
+    }, 300); 
 
-    // Duration split
     let duration_value = '';
     let duration_unit = 'Days';
     let parts = (duration || '').trim().split(/\s+/);
@@ -801,13 +811,14 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, dosage
     }
 
     $('#drugName').val(name);
+    $('#price').val(price);
     $('#unit').val(unit);
     $('#route').val(route);
+    $('#medicinestatus').val(medicinestatus);
     $('#duration_value').val(duration_value);
     $('#duration').val(duration_unit);
     $('#testnotes').val(instructions);
 
-    // Set dropdowns
     getDosages('', dosage);
     handleDosageChange(dosage, function () {
         getInTakePeriod('', period);
@@ -838,7 +849,7 @@ function deleteMedicine(prescription_id) {
                     if (response.success) {
                         Swal.fire('Deleted!', 'Prescription deleted successfully', 'success')
                             .then(() => {
-                                getpriscription(); // Reload table
+                                getpriscription(); 
                             });
                     } else {
                         Swal.fire('Error!', response.message || 'Failed to delete prescription', 'error');
@@ -853,12 +864,11 @@ function deleteMedicine(prescription_id) {
     });
 }
 
-
 function getpriscription() {
     var org_id = '<?=$SessionOrgId ?>';
 
     $.ajax({
-        url: 'medicine_table.php',
+        url: 'ajax/Wprescripation/medicine_table.php',
         type: 'GET',
         success: function(data) {
             if(data) {
@@ -911,7 +921,7 @@ function getpriscription() {
     });
 }
 
-function fetchPatientdId() {
+    function fetchPatientdId() {
         var orgId = $("#organizations").val();
 
         $.ajax({
@@ -945,6 +955,49 @@ function fetchPatientdId() {
             error: function (xhr, status, error) {
                 console.error("Error fetching patient data: ", error);
             }
-     });
+        });
     }
+
+    function enableAppIdEdit() {
+        $('#appointID').prop('readonly', false).focus();
+    }
+
+    function checkApplicationId() {
+        const appId = $('#appointID').val().trim();
+        if (appId === "") {
+            alert("Please enter Application ID");
+            return;
+        }
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appId },
+            success: function (response) {
+                console.log("Response:", response); 
+                if (response.status === 'success') {
+                    $('#appoint_unicode').val(response.patient_id).trigger('change');
+                    $('appointID').prop('readonly', true);
+                    $('#editAppIdBtn').show();
+                    $('#appoint_unicode').prop('disabled', false);
+                } else {
+                    $('#appoint_unicode').val('').trigger('change.select2');
+                    Swal.fire({
+                    icon: 'warning',
+                    title: 'Patient Not Found',
+                    text: 'No matching patient found for this Application ID.',
+                    confirmButtonColor: '#3085d6'
+                });
+                }
+            },
+            error: function () {
+                Swal.fire({
+                        icon: 'error',
+                        title: 'Fetch Error',
+                        text: 'Error while fetching patient data.',
+                        confirmButtonColor: '#d33'
+        });
+            }
+        });
+    }
+
 </script>
