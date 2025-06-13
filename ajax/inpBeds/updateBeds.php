@@ -15,6 +15,7 @@ $bedId = $_POST["bedId"] ?? "";
 $floor = $_POST["floor"] ?? "";
 $ward = $_POST["ward"] ?? "";
 $room = $_POST["room"] ?? "";
+$roomType = $_POST["roomType"] ?? "";
 $bed = $_POST["bed"] ?? "";
 $type = $_POST["type"] ?? "";
 $price = $_POST["price"] ?? "";
@@ -43,7 +44,7 @@ if ($callType == "del") {
         ]);
     }
 } else {
-    $query = "UPDATE inp_beds SET floor_number = '$floor', ward_id = '$ward', room_number = '$room', bed_number = '$bed', bed_type = '$type', bed_price = '$price', org_id = '$orgId' WHERE bed_id = '$bedId'";
+    $query = "UPDATE inp_beds SET floor_id = '$floor', ward_id = '$ward', room_no_id = '$room', room_type_id = '$roomType', bed_no_id = '$bed', bed_type_id = '$type', bed_price = '$price', org_id = '$orgId' WHERE bed_id = '$bedId'";
     if (mysqli_query($conn, $query)) {
         echo json_encode([
             "status" => "success",
