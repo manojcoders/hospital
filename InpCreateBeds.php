@@ -807,7 +807,9 @@
                         title: 'Success',
                         text: 'All beds inserted successfully.',
                         icon: 'success'
-                    });
+                    }).then(() => {
+                             location.reload(); // Refresh the page after OK is clicked
+                        });
                 }
             },
             error: function (xhr, status, error) {
@@ -969,7 +971,9 @@
                     title: 'Success',
                     text: response.message,
                     icon: 'success'
-                });
+                }).then(() => {
+                             location.reload(); // Refresh the page after OK is clicked
+                        });
                 getBedsTable();
                 $('#updateForm')[0].reset();                
                 $('#exampleModal').modal('hide');
@@ -1010,6 +1014,8 @@
                             title: 'Deleted!',
                             text: response.message,
                             icon: 'success'
+                        }).then(() => {
+                             location.reload(); // Refresh the page after OK is clicked
                         });
                         getBedsTable();
                     },

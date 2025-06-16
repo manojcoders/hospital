@@ -109,18 +109,13 @@ $PreviousMonthArray = explode('-', $previousDate);
             SELECT COUNT(*) AS admitted_count 
             FROM inp_patient_registration 
             WHERE status1 = '1'
-            AND patient_id NOT IN (
-                SELECT patient_id FROM inp_discharge WHERE status1 = '1'
-            )
         ") or die(mysqli_error($conn));
     } else {
         $getAdmitted = mysqli_query($conn, "
             SELECT COUNT(*) AS admitted_count 
             FROM inp_patient_registration 
             WHERE status1 = '1' AND org_id = '$SessionOrgId'
-            AND patient_id NOT IN (
-                SELECT patient_id FROM inp_discharge WHERE status1 = '1' AND org_id = '$SessionOrgId'
-            )
+            
         ") or die(mysqli_error($conn));
     }
 
@@ -338,7 +333,7 @@ echo "Emergency Admissions: " . $emergencyCount;
                   <h4>Newly Admitted Patients</h4>
                   <div class="card-header-form">
                     <form>
-                      <div class="input-group" >
+                      <div class="input-group" disabled>
 <input type="date" class="form-control" name="date" id="date" 
        value="<?php echo date("Y-m-d"); ?>" disabled>
 
@@ -598,6 +593,7 @@ var jsonCountData = <?php echo $jsonCountData; ?>;
 
 
 $("document").ready(function() {
+   $('#date3').val("");
     GetAppointDate();
    GetAdmit();
     GetDischarge();
@@ -754,15 +750,19 @@ function GetAppointDate(){
         }
     });
 }
+// $(document).ready(function () {
+//   GetAdmit(""); // initially load all
 
-function GetAdmit() {
+//   $("#date3").change(function () {
+//     var selectedDate = $(this).val();
+//     GetAdmit(selectedDate); // load by selected date
+//   });
+// });
+function GetAdmit(date) {
     var add_date = $('#date3').val(); 
     console.log("Selected date:", add_date);
 
-    if (!add_date) {
-        alert("Please select a date.");
-        return;
-    }
+   
     $.ajax({
         url: 'ajax/ipdashbord/getadmit.php',
         type: 'POST',

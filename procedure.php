@@ -78,7 +78,7 @@ require_once("ajax/header.php");
                                 <label>Procedure Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-briefcase-fill"></i></span>
-                                    <input type="text" class="form-control" name="procedure_name" id="procedure_name" required>
+                                    <input type="text" class="form-control" name="procedure_name" id="procedure_name" required >
                                 </div>
                             </div>
                             <div class="form-group col-lg-4 col-sm-12">
@@ -147,28 +147,28 @@ require_once("ajax/header.php");
 <script>
     
 $(function () {
-    $("#procedure_name").keypress(function (e) {
-        var keyCode = e.keyCode || e.which;
-        $("#nameId").html("");
-        var regex = /^[A-Za-z ]+$/;
-        var isValid = regex.test(String.fromCharCode(keyCode));
-        if (!isValid) {
-            $("#nameId").html("Only Alphabets Allowed.");
-        }
-        return isValid;
-    });
-    $("#procedure_name").keyup(function () {
-        var name = $(this).val();
-        if (!name.trim()) {
-            $(this).val('');
-        }
-    });
-    $("#procedure_name").on("paste", function (e) {
-        var pasted = e.originalEvent.clipboardData.getData("text/plain");
-        var cleaned = pasted.replace(/[^A-Za-z ]/g, "");
-        document.execCommand("insertText", false, cleaned);
-        e.preventDefault();
-    });
+    // $("#procedure_name").keypress(function (e) {
+    //     var keyCode = e.keyCode || e.which;
+    //     $("#nameId").html("");
+    //     var regex = /^[A-Za-z ]+$/;
+    //     var isValid = regex.test(String.fromCharCode(keyCode));
+    //     if (!isValid) {
+    //         $("#nameId").html("Only Alphabets Allowed.");
+    //     }
+    //     return isValid;
+    // });
+    // $("#procedure_name").keyup(function () {
+    //     var name = $(this).val();
+    //     if (!name.trim()) {
+    //         $(this).val('');
+    //     }
+    // });
+    // $("#procedure_name").on("paste", function (e) {
+    //     var pasted = e.originalEvent.clipboardData.getData("text/plain");
+    //     var cleaned = pasted.replace(/[^A-Za-z ]/g, "");
+    //     document.execCommand("insertText", false, cleaned);
+    //     e.preventDefault();
+    // });
 
     $("#procedure_duration").on("input", function () {
         this.value = this.value.replace(/[^0-9]/g, '');
@@ -233,6 +233,8 @@ $(function () {
         }
     });
 }
+
+
 
     $("#ProcedureFormId").submit(function (event) {
      event.preventDefault();
