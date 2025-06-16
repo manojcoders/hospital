@@ -761,7 +761,22 @@
                         $("#room_" + id).val(room).trigger("change");
 
                         setTimeout(function () {
-                            $("#bedNum").val(bedNo).trigger("change");
+                            const $bedSelect = $("#bedNum");
+
+                            let appendedTemporarily = false;
+                            if ($bedSelect.find("option[value='" + bedNo + "']").length === 0) {
+                                $bedSelect.append(new Option(bedName, bedNo));
+                                appendedTemporarily = true;
+                            }
+
+                            $bedSelect.val(bedNo).trigger("change");
+
+                            if (appendedTemporarily) {
+                                $bedSelect.on("change.temporaryOption", function () {
+                                    $bedSelect.find("option[value='" + bedNo + "']").remove();
+                                    $bedSelect.off("change.temporaryOption");
+                                });
+                            }
 
                             setTimeout(function () {
                                 $("#types").val(type).trigger("change");
