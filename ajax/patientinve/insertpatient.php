@@ -9,6 +9,7 @@ $room_allocation_id = $_POST['room_allocation_id'] ?? '';
 $patient_id         = $_POST['patient_id'] ?? '';
 $application_id     = $_POST['application_id'] ?? '';
 $floor_number       = $_POST['floor_num'] ?? '';
+$room_type        = $_POST['room_type'] ?? '';
 $room_number        = $_POST['room_name'] ?? '';
 $bed_number         = $_POST['bed_number'] ?? '';
 $bed_type           = $_POST['bed_type'] ?? '';
@@ -50,6 +51,7 @@ if (!empty($room_allocation_id)) {
             application_id = '$application_id',
             floor_number = '$floor_number',
             room_number = '$room_number',
+            room_type = '$room_type',
             bed_number = '$bed_number',
             bed_type = '$bed_type',
             bed_id = '$bed_id',
@@ -85,9 +87,9 @@ if (!empty($room_allocation_id)) {
 } else {
    // INSERT into inp_room_allocation
     $sql = "INSERT INTO inp_room_allocation 
-            (patient_id, application_id, floor_number, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, modified_by, created_at, updated_at)
+            (patient_id, application_id, floor_number, room_type, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, modified_by, created_at, updated_at)
             VALUES
-            ('$patient_id', '$application_id', '$floor_number', '$room_number', '$bed_number', '$bed_type', '$bed_id', 0, '$amount', '$extra_charge', '$allocation_start', " . 
+            ('$patient_id', '$application_id', '$floor_number','$room_type', '$room_number', '$bed_number', '$bed_type', '$bed_id', 0, '$amount', '$extra_charge', '$allocation_start', " . 
             ($estimated_end_date ? "'$estimated_end_date'" : "NULL") . ", 
             '$allocation_end', '1', '$ward_name', '$note', '1', '$orgId', '$created_by', '$modified_by', NOW(), NOW())";
 

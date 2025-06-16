@@ -76,24 +76,6 @@ require_once("ajax/header.php");
                             </div>
                         </div>
 
-
-                            <!-- <div class="form-group col-lg-6 col-sm-12">
-                                <label for="status">Department Status <span class="text-danger">*</span> </label>
-                                <select class="form-control form-select" name="departmentStatus" id="departmentStatus" >
-                                    <option value=""> Select </option>
-                                    <option value="In"> In </option>
-                                    <option value="Out"> Out </option>
-                                </select>
-                            </div> -->
-
-                            <div class="form-group col-lg-4 col-sm-12">
-                                <label for="">Patient Type <span class="text-danger">*</span> </label>
-                                <select class="form-control form-select" name="type" id="type" >
-                                    <option value=""> Select </option>
-                                    <option value="Inside Patient"> In-Patient </option>
-                                    <option value="Outside Patient"> Out-Patient </option>
-                                </select>
-                            </div>
                             <?php 
                             $SessionUserId = $_SESSION['security_id'];
                             $SessionRoleId = $_SESSION['role_id'];
@@ -174,15 +156,15 @@ require_once("ajax/header.php");
                 if(data) {
                     $("#showMenusData").html(data);
                     document.getElementById("FormId").reset();
-                    var buttons_array =  [0, 1, 2, 3]; 
+                    var buttons_array =  [0, 1, 2]; 
                     if(org_id == "0"){
-                                buttons_array = [0, 1, 2, 3, 4];
+                                buttons_array = [0, 1, 2, 3];
                         }
                     // $("#tableExport1").dataTable().destroy();
                     $("#tableExport1").dataTable({
                         // destroy: true,
                         retrieve: true,
-                        // paging: false,
+                        // paging: false,
                         dom: 'lBrftip',
                         // dom: '<"top"B>Rt<"bottom"flip><"clear">',
                         buttons: [
@@ -216,7 +198,7 @@ require_once("ajax/header.php");
                                         columns: buttons_array
                                         },
                                     },
-                                    ],
+                                    ],
 
                     });
                 }
@@ -233,7 +215,6 @@ require_once("ajax/header.php");
         var organizations = $("#organizations").val();
         var departmentName = $("#departmentName").val().trim();
         var description = $("#description").val();
-        var type = $("#type").val();
 
 
         if(! departmentName) {
@@ -243,10 +224,6 @@ require_once("ajax/header.php");
         if(! description) {
             swal('', 'Please Enter Your Description!','warning');
             return;
-        }
-        if(! type) {
-            swal('', 'Please Select type!','warning');
-            return;  
         }
 
         if(organizations == "") {
@@ -261,8 +238,7 @@ require_once("ajax/header.php");
                 'dept_id': dept_id,
                 'organizations': organizations,
                 'departmentName': departmentName,
-                'description': description,
-                'type': type
+                'description': description
             },
             success: function(data) {
                 if(data == 1) {
@@ -286,14 +262,13 @@ require_once("ajax/header.php");
         });
     });
 
-    function editDepartment(dept_id, departmentName, description, type, organizations) {
+    function editDepartment(dept_id, departmentName, description, organizations) {
         window.scrollTo(0,0);
         // alert();
         $("#dept_id").val(dept_id);
         $("#organizations").val(organizations);
         $("#departmentName").val(departmentName);
         $("#description").val(description);
-        $("#type").val(type);
     }
 
     function deleteDepartment(dept_id, departmentName) {
@@ -344,8 +319,8 @@ require_once("ajax/header.php");
                     $("#departmentNameResult").html("Only Alphabets Allowed.");
                 }
                 return isValid;
-         });
-        });
+         });
+        });
     $(function () {
         $("#departmentName").keyup(function () {
             var organizationName = $(this).val();

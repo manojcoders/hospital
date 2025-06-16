@@ -2,6 +2,8 @@
 require_once("../../config/functions.php");
 
 $orgId = isset($_GET['org_id']) && !empty($_GET['org_id']) ? $_GET['org_id'] : $SessionOrgId;
+$roomtypeId = $_GET['room_type_id'] ?? null;
+$bedPrice = $_GET['bed_price'] ?? null;
 $action = $_GET['action'] ?? null;
 
 header('Content-Type: application/json');
@@ -13,12 +15,27 @@ function respond($data) {
 
 if ($action === '1') {
     // Step 1: Get distinct floor IDs from inp_beds
+    if($bedPrice){
+        $floorIdQuery = mysqli_query($conn, "
+        SELECT DISTINCT floor_id 
+        FROM inp_beds 
+        WHERE status = '1' AND org_id = '$orgId' AND bed_price > '$bedPrice'
+    ") or die(mysqli_error($conn));
+
+    }elseif($roomtypeId){
+        $floorIdQuery = mysqli_query($conn, "
+        SELECT DISTINCT floor_id 
+        FROM inp_beds 
+        WHERE status = '1' AND org_id = '$orgId' AND room_type_id = '$roomtypeId'
+    ") or die(mysqli_error($conn));
+
+    }else{
     $floorIdQuery = mysqli_query($conn, "
         SELECT DISTINCT floor_id 
         FROM inp_beds 
         WHERE status = '1' AND org_id = '$orgId'
     ") or die(mysqli_error($conn));
-
+    }
     $floorIds = [];
     while ($row = mysqli_fetch_assoc($floorIdQuery)) {
         $floorIds[] = $row['floor_id'];
@@ -47,24 +64,37 @@ if ($action === '1') {
 
     respond($response);
 } elseif ($action === '2') {
+    // Get ward IDs linked to this floor
    $floor_id = $_GET['floor_id'] ?? null;
 
     if (!$floor_id) {
         respond(['error' => 'Missing floor number']);
     }
-
-    // Get ward IDs linked to this floor
-    $wardIdsQuery = mysqli_query($conn, "
-        SELECT DISTINCT ward_id 
-        FROM inp_beds 
-        WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id'
-    ") or die(mysqli_error($conn));
+    if ($bedPrice) {
+        $wardIdsQuery = mysqli_query($conn, "
+            SELECT DISTINCT ward_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'
+        ") or die(mysqli_error($conn));
+    } elseif ($roomtypeId) {
+        $wardIdsQuery = mysqli_query($conn, "
+            SELECT DISTINCT ward_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'
+        ") or die(mysqli_error($conn));
+    } else {
+        $wardIdsQuery = mysqli_query($conn, "
+            SELECT DISTINCT ward_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id'
+        ") or die(mysqli_error($conn));
+    }
 
     $wardIds = [];
     while ($row = mysqli_fetch_assoc($wardIdsQuery)) {
         $wardIds[] = $row['ward_id'];
     }
-
+    // Step 2: Fetch ward_id and ward_name from ward_id
     $response = [];
     if (!empty($wardIds)) {
         $wardIdsStr = "'" . implode("','", $wardIds) . "'";
@@ -86,6 +116,7 @@ if ($action === '1') {
     respond($response);
 
 } elseif ($action === '3') {
+    // Step 1: Get distinct room_no_id from inp_beds
     $wardId = $_GET['ward_id'] ?? null;
     $floor_id = $_GET['floor_id'] ?? null;
     $room_type_id = $_GET['room_type_id'] ?? null;
@@ -93,18 +124,25 @@ if ($action === '1') {
     if (!$wardId || !$floor_id || !$room_type_id) {
         respond(['error' => 'Missing ward ID, floor ID, or room type ID']);
     }
-
-    // Step 1: Get distinct room_no_id from inp_beds
-    $query = mysqli_query($conn, "
-        SELECT DISTINCT room_no_id 
-        FROM inp_beds 
-        WHERE status = '1' 
-        AND org_id = '$orgId' 
-        AND ward_id = '$wardId' 
-        AND floor_id = '$floor_id' 
-        AND room_type_id = '$room_type_id'
-    ") or die(mysqli_error($conn));
-
+    if ($bedPrice) {
+        $query = mysqli_query($conn, "
+            SELECT DISTINCT room_no_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'
+        ") or die(mysqli_error($conn));
+    } elseif ($roomtypeId) {
+        $query = mysqli_query($conn, "
+            SELECT DISTINCT room_no_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'
+        ") or die(mysqli_error($conn));
+    } else {
+        $query = mysqli_query($conn, "
+            SELECT DISTINCT room_no_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id'
+        ") or die(mysqli_error($conn));
+    }
     $roomIds = [];
     while ($row = mysqli_fetch_assoc($query)) {
         $roomIds[] = $row['room_no_id'];
@@ -133,27 +171,36 @@ if ($action === '1') {
 
     respond($response);
 }elseif ($action === '4') {
+    // Step 1: Get distinct bed_type_id from inp_beds
     $room_id = $_GET['room_id'] ?? null;
     $room_type_id = $_GET['room_type_id'] ?? null;
     $wardId = $_GET['ward_id'] ?? null;
     $floor_id = $_GET['floor_id'] ?? null;
-
-    // Corrected condition: should use !empty(...) and fix typo in condition
     if (!$room_id || !$wardId || !$floor_id || !$room_type_id) {
         respond(['error' => 'Missing room number, ward ID, floor number, or room type ID']);
     }
-
-    // Step 1: Get distinct bed_type_id from inp_beds
-    $bedTypesQuery = mysqli_query($conn, "
-        SELECT DISTINCT bed_type_id 
-        FROM inp_beds 
-        WHERE status = '1' 
-        AND org_id = '$orgId' 
-        AND room_no_id = '$room_id' 
-        AND room_type_id = '$room_type_id'
-        AND ward_id = '$wardId' 
-        AND floor_id = '$floor_id'
-    ") or die(mysqli_error($conn));
+    if ($bedPrice) {
+        $bedTypesQuery = mysqli_query($conn, "
+            SELECT DISTINCT bed_type_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND room_no_id = '$room_id' 
+              AND ward_id = '$wardId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'
+        ") or die(mysqli_error($conn));
+    } elseif ($roomtypeId) {
+        $bedTypesQuery = mysqli_query($conn, "
+            SELECT DISTINCT bed_type_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND room_no_id = '$room_id' 
+              AND ward_id = '$wardId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'
+        ") or die(mysqli_error($conn));
+    } else {
+        $bedTypesQuery = mysqli_query($conn, "
+            SELECT DISTINCT bed_type_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' AND room_no_id = '$room_id' 
+              AND ward_id = '$wardId' AND floor_id = '$floor_id'
+        ") or die(mysqli_error($conn));
+    }
 
     $bedTypeIds = [];
     while ($row = mysqli_fetch_assoc($bedTypesQuery)) {
@@ -183,6 +230,7 @@ if ($action === '1') {
 
     respond($response);
 }elseif ($action === '5') {
+    // Step 1: Get available bed entries from inp_beds
     $bed_type = $_GET['bed_type_id'] ?? null;
     $room_id = $_GET['room_id'] ?? null;
     $room_type_id = $_GET['room_type_id'] ?? null;
@@ -192,20 +240,36 @@ if ($action === '1') {
     if (!$room_id || !$wardId || !$floor_id || !$bed_type || !$room_type_id) {
         respond(['error' => 'Missing room number, ward ID, floor number, room type, or bed type']);
     }
-
-    // Step 1: Get available bed entries from inp_beds
-    $query = mysqli_query($conn, "
-        SELECT bed_id, bed_no_id, bed_price
-        FROM inp_beds 
-        WHERE status = '1' 
-        AND org_id = '$orgId'
-        AND room_no_id = '$room_id' 
-        AND room_type_id = '$room_type_id'
-        AND ward_id = '$wardId' 
-        AND floor_id = '$floor_id'
-        AND bed_type_id = '$bed_type'
-        AND occupancy_status = '0'
-    ") or die(mysqli_error($conn));
+    if ($bedPrice) {
+        $query = mysqli_query($conn, "
+            SELECT bed_id, bed_no_id, bed_price
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId'
+              AND room_no_id = '$room_id' AND ward_id = '$wardId'
+              AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
+              AND bed_price > '$bedPrice'
+              AND occupancy_status = '0'
+        ") or die(mysqli_error($conn));
+    } elseif ($roomtypeId) {
+        $query = mysqli_query($conn, "
+            SELECT bed_id, bed_no_id, bed_price
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId'
+              AND room_no_id = '$room_id' AND ward_id = '$wardId'
+              AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
+              AND room_type_id = '$roomtypeId'
+              AND occupancy_status = '0'
+        ") or die(mysqli_error($conn));
+    } else {
+        $query = mysqli_query($conn, "
+            SELECT bed_id, bed_no_id, bed_price
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId'
+              AND room_no_id = '$room_id' AND ward_id = '$wardId'
+              AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
+              AND occupancy_status = '0'
+        ") or die(mysqli_error($conn));
+    }
 
     $response = [];
     $bedNoIds = [];
@@ -237,7 +301,7 @@ if ($action === '1') {
         if (isset($bedNoIds[$id])) {
             $response[] = [
                 'bed_id' => $bedNoIds[$id]['bed_id'],
-                'bed_number' => $row['bed_no_name'], // display name
+                'bed_number' => $row['bed_no_name'],
                 'bed_price' => $bedNoIds[$id]['bed_price']
             ];
         }
@@ -265,29 +329,46 @@ if ($action === '1') {
 
     respond($roomData ? $roomData : ['error' => 'No room allocation found']);
 
-} else if ($action == '7') {
+} elseif ($action == '7') {
     $floor_id = isset($_GET['floor_id']) ? $_GET['floor_id'] : null;
     $ward_id = isset($_GET['ward_id']) ? $_GET['ward_id'] : null;
 
-    if ($floor_id && $ward_id) {
-        // First, fetch distinct room_type_ids from inp_beds
-        $roomtypesQuery = mysqli_query($conn, "
-            SELECT DISTINCT(room_type_id) AS department
-            FROM inp_beds 
-            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND ward_id = '$ward_id'
-        ") or die(json_encode(['error' => mysqli_error($conn)]));
+    if (!$floor_id || !$ward_id) respond(['error' => 'Missing floor or ward']);
 
+
+    if ($bedPrice) {
+        $roomtypesQuery = mysqli_query($conn, "
+            SELECT DISTINCT room_type_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' 
+              AND floor_id = '$floor_id' AND ward_id = '$ward_id'
+              AND bed_price > '$bedPrice'
+        ") or die(mysqli_error($conn));
+    } elseif ($roomtypeId) {
+        $roomtypesQuery = mysqli_query($conn, "
+            SELECT DISTINCT room_type_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' 
+              AND floor_id = '$floor_id' AND ward_id = '$ward_id'
+              AND room_type_id = '$roomtypeId'
+        ") or die(mysqli_error($conn));
+    } else {
+        $roomtypesQuery = mysqli_query($conn, "
+            SELECT DISTINCT room_type_id 
+            FROM inp_beds 
+            WHERE status = '1' AND org_id = '$orgId' 
+              AND floor_id = '$floor_id' AND ward_id = '$ward_id'
+        ") or die(mysqli_error($conn));
+    }
         $roomtypeIds = [];
         while ($row = mysqli_fetch_assoc($roomtypesQuery)) {
-            $roomtypeIds[] = $row['department'];
+            $roomtypeIds[] = $row['room_type_id'];
         }
 
         $response = [];
 
         if (!empty($roomtypeIds)) {
             $roomtypeIdsStr = "'" . implode("','", $roomtypeIds) . "'";
-
-            // Now fetch room type details using the collected IDs
             $roomtypeDetailsQuery = mysqli_query($conn, "
                 SELECT room_type_id, room_type_name 
                 FROM inp_room_types 
@@ -303,11 +384,26 @@ if ($action === '1') {
         }
 
         echo json_encode($response);
-        exit;
-    } else {
-        echo json_encode(['error' => 'Missing floor number']);
-        exit;
+}elseif ($action === '8') {
+    $schemeid = $_GET['scheme_id'] ?? null;
+    $orgId = $_GET['org_id'] ?? $SessionOrgId;
+
+    if (!$schemeid || !$orgId) {
+        respond(['error' => 'Missing scheme ID or org ID']);
     }
-}else {
+
+    $query = mysqli_query($conn, "
+        SELECT room_type 
+        FROM inp_scheme_management 
+        WHERE scheme_management_id = '$schemeid' 
+        AND org_id = '$orgId' 
+        AND status1 = '1'
+    ") or die(mysqli_error($conn));
+
+    $roomData = mysqli_fetch_assoc($query);
+
+    respond($roomData ?: ['error' => 'No room allocation found']);
+}
+else {
     respond(['error' => 'Invalid action']);
 }

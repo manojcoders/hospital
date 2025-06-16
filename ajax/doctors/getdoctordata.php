@@ -99,7 +99,7 @@ $SessionOrgId = $_SESSION['org_id'];
                     <td> <?=$resdoctor->doctor_fee?> </td>
                     <td class="text-center">
                         <a class="has-icon me-3" style="cursor:pointer;"
-                        onclick='editdoctor(`<?=$resdoctor->doc_id?>`,`<?=$resdoctor->doc_registration_number?>`, `<?=$resdoctor->doctor_name ?>`, `<?=$resdoctor->doctor_type ?>`, `<?=$resdoctor->gender ?>`, `<?=$resdoctor->phone_number ?>`, `<?=$resdoctor->email?>`,`<?=$resdoctor->departments?>`, `<?=$resdoctor->doctor_specialization ?>`, `<?=$resdoctor->doctor_services?>`,`<?=$resdoctor->doctor_fee ?>`, `<?=$resdoctor->details?>`,`<?=$resdoctor->org_id?>`)'>
+                        onclick='editdoctor(`<?=$resdoctor->doc_id?>`,`<?=$resdoctor->doc_registration_number?>`, `<?=$resdoctor->doctor_name ?>`, `<?=$resdoctor->doctor_type ?>`, `<?=$resdoctor->gender ?>`, `<?=$resdoctor->phone_number ?>`, `<?=$resdoctor->email?>`,`<?=$resdoctor->departments?>`, `<?=$resdoctor->doctor_specialization ?>`, `<?=$resdoctor->doctor_services?>`,`<?=$resdoctor->doctor_fee?>`,`<?=$resdoctor->doctor_charge ?>`,`<?=$resdoctor->doctor_visit_charge ?>`,`<?=$resdoctor->time_slot_duration ?>`,`<?=$resdoctor->details?>`,`<?=$resdoctor->org_id?>`)'>
                             <i class="fa fa-edit fa-lg"></i> 
                         </a>
                         <a class="has-icon text-danger" style="cursor:pointer;"

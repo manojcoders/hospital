@@ -211,17 +211,7 @@ require_once("ajax/header.php");
                                 <label for="dpic"> Doctor Picture </label><span class="text-danger">*</span>
                                 <input type="file" class="form-control" name="dpic" id="dpic" accept=".jpg, .jpeg, .png" value="">
                             </div>
-                          
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="price">Fee <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                    <i class="bi bi-currency-rupee"></i>
-                                    </span>
-                                    <input type="text" class="form-control" name="price" id="price" required />
-                                </div>
-                            </div>
-                            <div class="form-group col-lg-3 col-sm-12">
+                               <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doctor_type"> Doctor Type <span class="text-danger">*</span></label>
                                             <div class="input-group">
                                                 <span class="input-group-text">
@@ -236,26 +226,51 @@ require_once("ajax/header.php");
                                                 </select>
                                             </div>
                                     </div>
-
+                          
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label> Details  <span class="text-danger">*</span> </label>
-                                <textarea name="details" id="details" class="form-control"></textarea>
+                                <label for="price"> OP Fee <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                    <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="text" class="form-control" name="price" id="price" required />
+                                </div>
                             </div>
-                            </div>
-                       </div>
-                        <div class="row">
-
+                         
+                                    
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="doctor_charge">Fee <span class="text-danger">*</span></label>
+                                <label for="doctor_charge">IP Fee <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text">
                                     <i class="bi bi-currency-rupee"></i>
                                     </span>
                                     <input type="text" class="form-control" name="doctor_charge" id="doctor_charge" value="" required />
                                 </div>
-                            </div>
                         </div>
-
+                        <div class="row">
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="doctor_visit_charge">Visit Fee </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                    <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="number" class="form-control" name="doctor_visit_charge" id="doctor_visit_charge">
+                                 </div>
+                             </div>         
+                         <div class="form-group col-lg-3 col-sm-12">
+                             <label for="time_slot_duration ">Time Slot Duration <span class="text-danger">*</span></label>
+                               <div class="input-group">
+                                <input type="number" class="form-control" name="time_slot_duration" id="time_slot_duration" placeholder="Minutes" required />
+                                <span class="input-group-text">Minute</span>
+                                </div>
+                         </div>
+                          <div class="form-group col-lg-3 col-sm-12">
+                                <label> Details  <span class="text-danger">*</span> </label>
+                                <textarea name="details" id="details" class="form-control"></textarea>
+                           </div>
+                        </div>
+                        </div>
+                     </div>
                     <div class="card-footer text-center">
                         <button class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>
                     </div>
@@ -338,6 +353,23 @@ require_once("ajax/header.php");
             return false;
         }
     });
+    jQuery("#time_slot_duration").keypress(function (e) {
+    var length = jQuery(this).val().length;
+
+    // Allow only digits, backspace (8), delete (46), arrow keys (37-40)
+    if (e.which < 48 || e.which > 57) {
+        if (![8, 0, 37, 38, 39, 40].includes(e.which)) {
+            e.preventDefault();
+        }
+    }
+
+    // Allow only 2 digits
+    if (length >= 2) {
+        swal("Warning", "Only 2 digits are allowed.", "warning");
+        e.preventDefault();
+    }
+});
+
 
     $(function () {
         $("#price").on("paste", function (e) {
@@ -427,6 +459,12 @@ require_once("ajax/header.php");
         var details=$("#details").val();
         if(details == "") {
             swal('',"Please Select Details",'warning')
+            return false;
+        }
+
+        var time_slot_duration=$("#time_slot_duration").val();
+        if(details == "") {
+            swal('',"Please Select Duration",'warning')
             return false;
         }
         
@@ -526,7 +564,9 @@ require_once("ajax/header.php");
         var doc_services = $("#doc_services").val();
         var departments = $("#departments").val();
         var doctor_fee = $("#price").val();
+        var doctor_visit_charge = $("#doctor_visit_charge").val();
         var organizations = $("#organizations").val();
+        var time_slot_duration = $("#time_slot_duration").val();
         var details = $("#details").val();
         var doctor_charge = $("#doctor_charge").val();
        
@@ -605,7 +645,9 @@ require_once("ajax/header.php");
                     'doc_services': doc_services.toString(),
                     'departments':departments,
                     'doctor_fee': doctor_fee,
+                    'doctor_visit_charge': doctor_visit_charge,
                     'organizations': organizations,
+                    'time_slot_duration': time_slot_duration,
                     'details':details,
                     'doctor_charge': doctor_charge,
                     'doc_img' : uploadedLogo
@@ -643,15 +685,12 @@ require_once("ajax/header.php");
 
    
 
-    function editdoctor(doc_id,doc_num, doc_name,doctor_type,gender,phonenumber,doc_email,departments,specialtis,doc_services,doctor_fee,details,doctor_charge,organizations) {
+    function editdoctor(doc_id,doc_num, doc_name,doctor_type,gender,phonenumber,doc_email,departments,specialtis,doc_services,doctor_fee,doctor_charge,doctor_visit_charge,time_slot_duration,details,organizations) {
         window.scrollTo(0,0);
-        
         $("#doc_id").val(doc_id);
         $("#doc_num").val(doc_num);
         $("#doc_name").val(doc_name);
         $("#doctor_type").val(doctor_type);
-
-
         $("#male").prop("checked", gender === "Male");
         $("#female").prop("checked", gender === "Female");
         $("#others").prop("checked", gender === "Other");
@@ -661,9 +700,10 @@ require_once("ajax/header.php");
         $("#doc_services").val(doc_services);
         $("#departments").val(departments);
         $("#price").val(doctor_fee);
+        $("#doctor_visit_charge").val(doctor_visit_charge);
+        $("#time_slot_duration").val(time_slot_duration);  
         $("#details").val(details);
         $("#doctor_charge").val(doctor_charge);
-
         $("#organizations").val(organizations);
         Specialization.removeActiveItems();
         Specialization.setChoiceByValue(specialtis.split(','));

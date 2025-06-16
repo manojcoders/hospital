@@ -1,9 +1,8 @@
-<?php
-require_once("../../config/functions.php");
-
-$SessionUserId = $_SESSION['security_id'];
-$SessionRoleId = $_SESSION['role_id'];
-$SessionOrgId = $_SESSION['org_id'];
+<?php 
+require_once("../../config/functions.php");  
+$SessionUserId = $_SESSION['security_id']; 
+$SessionRoleId = $_SESSION['role_id']; 
+$SessionOrgId = $_SESSION['org_id']; 
 ?>
 <table class="table" id="tableExport1" style="width:100%;">
     <thead class="text-center">
@@ -18,23 +17,19 @@ $SessionOrgId = $_SESSION['org_id'];
             ?>
             <th> Department Name </th>
             <th> Description </th>
-            <th>Patient Type</th>
             <th> Action </th>
         </tr>
     </thead>
     <tbody  class="text-center">
-<?php
+<?php 
+$addorgid= " AND org_id='$SessionOrgId'"; 
+if($SessionUserId == "1"){ 
+    $addorgid=""; 
+}     
 
-$addorgid= " AND org_id='$SessionOrgId'";
-
-if($SessionUserId == "1"){
-$addorgid="";
-}
-
-    $getAdminDepartment = mysqli_query($conn, "SELECT * FROM department WHERE status='1' $addorgid ORDER BY dept_id DESC") or die(mysqli_error($conn));
-
-$i = 1;
-while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
+$getAdminDepartment = mysqli_query($conn, "SELECT * FROM department WHERE status='1' $addorgid ORDER BY dept_id DESC") or die(mysqli_error($conn)); 
+$i = 1; 
+while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){ 
 ?>
     <tr>
         <td> <?=$i++;?> </td>
@@ -44,14 +39,12 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
         <td> <?=getUserNameByOrgId($conn, $resAdminDepartment->org_id)?> </td>
         <?php
         }
-        ?>
-
+        ?> 
         <td> <?=$resAdminDepartment->departmentName?> </td>
         <td> <?=$resAdminDepartment->description?> </td>
-        <td> <?=$resAdminDepartment->type?> </td>
         <td class="text-center">
             <a class="has-icon me-3" style="cursor:pointer;"
-            onclick='editDepartment(`<?=$resAdminDepartment->dept_id?>`, `<?=$resAdminDepartment->departmentName ?>`, `<?=$resAdminDepartment->description ?>`, `<?=$resAdminDepartment->type ?>`,`<?=$resAdminDepartment->org_id ?>`)'>
+            onclick='editDepartment(`<?=$resAdminDepartment->dept_id?>`, `<?=$resAdminDepartment->departmentName ?>`, `<?=$resAdminDepartment->description ?>`, `<?=$resAdminDepartment->org_id ?>`)'>
                 <i class="fa fa-edit fa-lg"></i> 
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;"
@@ -63,8 +56,3 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
 <?php } ?>
     </tbody>                            
 </table>
-
-
-
-
-

@@ -64,6 +64,22 @@ while ($row = mysqli_fetch_assoc($result)) {
        }
    }
 
+   $doctors = '';
+   if (!empty($row['doctors'])) {
+       $doctorArray = json_decode($row['doctors'], true);
+       if (json_last_error() === JSON_ERROR_NONE && is_array($doctorArray)) {
+           $doctors = implode(', ', array_column($doctorArray, 'name'));
+       }
+   }
+
+   $visitingDoctors = '';
+   if (!empty($row['visiting_doctors'])) {
+       $visitDoctorArray = json_decode($row['visiting_doctors'], true);
+       if (json_last_error() === JSON_ERROR_NONE && is_array($visitDoctorArray)) {
+           $visitingDoctors = implode(', ', array_column($visitDoctorArray, 'name'));
+       }
+   }
+
     $dataAttributes = htmlspecialchars(json_encode($row), ENT_QUOTES, 'UTF-8');
 
     if ($SessionRoleId == '1') { // Show organization only to superadmin

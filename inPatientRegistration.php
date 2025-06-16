@@ -474,12 +474,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                     <span class="input-group-text"><i class="bi bi-person-badge-fill"></i></span>
                                     <!-- <input type="text" class="form-control" id="doctorInCharge"
                                         name="doctorInCharge" /> -->
-                                    <select name="doctorInCharge" id="doctorInCharge" class="form-select">
+                                    <select name="doctorInCharge" id="doctorInCharge" onchange="setDoctorCharge()" class="form-select">
                                         <option value="">Select Doctor</option>
                                     </select>
                                 </div>
                             </div>
-
+                                <input type="hidden" name="doctor_charge" id="doctor_charge">
                             <!-- Reason for Admission -->
                             <div class="form-group col-lg-6 col-sm-12">
                                 <label for="reason">Reason for Admission</label>
@@ -747,17 +747,16 @@ function getDoctors() {
     $.ajax({
         url: 'ajax/inPatientregistration/getDoctorsByDept.php',
         method: 'POST',
-        data: {
-            deptId: deptId,
-        },
+        data: { deptId: deptId },
         success: function(response) {
             $('#doctorInCharge').html('<option value="">Select Doctor</option>');
 
             if (response) {
                 var doctors = JSON.parse(response);
                 doctors.forEach(function(doctor) {
-                    $('#doctorInCharge').append('<option value="' + doctor.docId + '">' + doctor
-                        .doctorName + '</option>');
+                    $('#doctorInCharge').append(
+                        `<option value="${doctor.docId}" data-charge="${doctor.doctor_charge}">${doctor.doctorName}</option>`
+                    );
                 });
             } else {
                 $('#doctorInCharge').append('<option value="">No doctors available</option>');
@@ -767,6 +766,11 @@ function getDoctors() {
             console.log(error);
         }
     });
+}
+function setDoctorCharge() {
+    var selectedOption = $('#doctorInCharge option:selected');
+    var charge = selectedOption.data('charge');
+    $('#doctor_charge').val(charge || '');
 }
 
 function getPackages() {

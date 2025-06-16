@@ -47,6 +47,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                         '<?= $row->application_id ?>',
                         '<?= $row->previousroom ?>',
                         '<?= htmlspecialchars($row->floor_number) ?>',
+                        '<?= htmlspecialchars($row->room_type) ?>',
                         '<?= htmlspecialchars($row->room_number) ?>',
                         '<?= htmlspecialchars($row->bed_number) ?>',
                         '<?= htmlspecialchars($row->bed_type) ?>',

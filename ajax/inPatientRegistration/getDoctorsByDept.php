@@ -14,7 +14,8 @@ $doctors = [];
 while ($doctor = mysqli_fetch_object($getDoctors)) {
     $doctors[] = [
         'docId' => $doctor->doc_id,
-        'doctorName' => $doctor->doctor_name
+        'doctorName' => $doctor->doctor_name,
+        'doctor_charge' => $doctor->doctor_charge
     ];
 }
 

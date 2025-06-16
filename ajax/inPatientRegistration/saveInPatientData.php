@@ -6,7 +6,7 @@ $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
 $orgId = $_POST['orgId'];
-if($orgId == "") {
+if ($orgId == "") {
     $orgId = $SessionOrgId;
 }
 
@@ -20,7 +20,7 @@ $age = $_POST['age'];
 $gender = $_POST['gender'];
 $aadharNumber = $_POST['aadharNumber'];
 $occupation = $_POST['occupation'];
-$maritalStatus = $_POST['maritalStatus'];    
+$maritalStatus = $_POST['maritalStatus'];
 $nationality = $_POST['nationality'];
 $email = $_POST['email'];
 $bloodGroup = $_POST['bloodGroup'];
@@ -45,25 +45,28 @@ $fileNameToSave = null;
 if (isset($_FILES['insuranceDoc']) && $_FILES['insuranceDoc']['error'] == 0) {
     $fileTmpPath = $_FILES['insuranceDoc']['tmp_name'];
     $fileName = $_FILES['insuranceDoc']['name'];
-    $fileSize = $_FILES['insuranceDoc']['size'];
-    $fileType = $_FILES['insuranceDoc']['type'];
-            
     $uploadDir = '../../insurance_docs/';
+
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0777, true);
     }
-    
+
     $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
     $newFileName = "INSURANCE_{$patId}.{$fileExtension}";
     $destination = $uploadDir . $newFileName;
-    
-    if (move_uploaded_file($fileTmpPath, $destination)) {            
+
+    if (move_uploaded_file($fileTmpPath, $destination)) {
         $fileNameToSave = $newFileName;
     } else {
         echo json_encode(['status' => 'error', 'message' => 'There was an error uploading the file.']);
         exit;
     }
 }
+
+$createdAt = date('Y-m-d H:i:s');
+$getDoc = mysqli_query($conn, "SELECT doctor_charge FROM doctors WHERE doc_id = '$doctorInCharge'");
+$docData = mysqli_fetch_assoc($getDoc);
+$doctorCharge = $docData['doctor_charge'] ?? 0;
 
 if ($patientRegId == "") {
     $insuranceDocValue = $fileNameToSave ? "'$fileNameToSave'" : "NULL";
@@ -75,11 +78,24 @@ if ($patientRegId == "") {
     )");
 
     if ($insertQry) {
-        echo json_encode(['status' => 'success', 'message' => 'Patient registered successfully.']);
+        $chargeInsert = mysqli_query($conn, "INSERT INTO inp_charges (
+            patient_id, application_id, total_amount, charge_type, charge_name,
+            created_by, org_id, created_at
+        ) VALUES (
+            '$patId', '$applicationId', '$doctorCharge',
+            'Doctor Charge', '$doctorInCharge',
+            '$SessionUserId', '$orgId', '$createdAt'
+        )");
+
+        if (!$chargeInsert) {
+            echo json_encode(['status' => 'error', 'message' => 'Patient saved, but failed to insert doctor charge.']);
+            exit;
+        }
+
+        echo json_encode(['status' => 'success', 'message' => 'Patient registered and charge added.']);
     } else {
         echo json_encode(['status' => 'error', 'message' => 'Error while saving data to the database.']);
     }
-
 } else {
     $updateFields = "
         patient_id = '$patId',
@@ -116,11 +132,38 @@ if ($patientRegId == "") {
     if ($fileNameToSave) {
         $updateFields .= ", insurance_document_url = '$fileNameToSave'";
     }
+    
 
-    $updateQry = mysqli_query($conn, "UPDATE inp_patient_registration SET $updateFields WHERE patient_registration_id = '$patientRegId'");
+    $updateQry = mysqli_query($conn, "UPDATE inp_patient_registration SET $updateFields WHERE patient_registration_id = '$patientRegId'") 
+    or die("Update Error: " . mysqli_error($conn));
     
     if ($updateQry) {
-        echo json_encode(['status' => 'success', 'message' => 'Patient details updated successfully.']);
+        $checkExisting = mysqli_query($conn, "SELECT charge_id FROM inp_charges WHERE patient_id = '$patId' AND application_id = '$applicationId'");
+        
+        if (mysqli_num_rows($checkExisting) > 0) {
+            $chargeUpdate = mysqli_query($conn, "
+                UPDATE inp_charges SET 
+                    total_amount = '$doctorCharge',
+                    charge_type = 'Doctor Charge',
+                    charge_name = '$doctorInCharge',
+                    modified_by = '$SessionUserId',
+                    created_at = '$createdAt'
+                WHERE patient_id = '$patId' AND application_id = '$applicationId'
+        ") or die("Charge Update Error: " . mysqli_error($conn));
+
+
+        } else {
+            $chargeInsert = mysqli_query($conn, "INSERT INTO inp_charges (
+                patient_id, application_id, total_amount, charge_type, charge_name,
+                created_by, org_id, created_at
+            ) VALUES (
+                '$patId', '$applicationId', '$doctorCharge',
+                'Doctor Charge', '$doctorInCharge',
+                '$SessionUserId', '$orgId', '$createdAt'
+            )");
+        }
+
+        echo json_encode(['status' => 'success', 'message' => 'Patient updated and charge saved.']);
     } else {
         echo json_encode(['status' => 'error', 'message' => 'Error while updating data.']);
     }

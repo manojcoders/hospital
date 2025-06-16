@@ -112,7 +112,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                     </div>
                                     <div class="form-group col-lg-4 col-sm-12">
                                         <label for="">Under Scheme</label>
-                                        <input type="text" class="form-control" name="underscheme" id="underscheme" disabled>
+                                        <input type="text" class="form-control" name="underscheme" id="underscheme" readonly>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -235,73 +235,19 @@ $SessionOrgId = $_SESSION['org_id'];
 <form id="deleteFormId" method="POST" action="ajax/patientinve/patientdelete.php">
     <input type="hidden" name="room_allocation_id" id="deleteID" value="">
 </form>
-
-
-<!-- <div class="modal fade" id="upgradedModal" tabindex="-1" role="dialog" aria-labelledby="upgradedModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title" id="upgradedModalLabel">Upgraded Information</h5>
-            </div>
-
-            <div class="modal-body">
-                <div class="row">
-                    <div class="form-group col-lg-3 col-sm-12">
-                        <label for="modal_ward_name">Ward Name <span class="text-danger">*</span></label>
-                        <select class="form-control form-select" id="modal_ward_name" name="modal_ward_name"></select>
-                    </div>
-                    <div class="form-group col-lg-3 col-sm-12">
-                        <label for="modal_room_name">Room Number <span class="text-danger">*</span></label>
-                        <select class="form-control form-select" id="modal_room_name" name="modal_room_name"></select>
-                    </div>
-                    <div class="form-group col-lg-3 col-sm-12">
-                        <label for="modal_bed_type">Bed Type <span class="text-danger">*</span></label>
-                        <select class="form-control form-select" id="modal_bed_type" name="modal_bed_type"></select>
-                    </div>
-                    <div class="form-group col-lg-3 col-sm-12">
-                        <label for="modal_bed_number">Bed Number <span class="text-danger">*</span></label>
-                        <select class="form-control form-select" id="modal_bed_number" name="modal_bed_number"></select>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="form-group col-lg-4 col-sm-12">
-                        <label for="modal_charge">Charge</label>
-                        <input type="number" class="form-control" id="modal_charge" readonly>
-                    </div>
-                    <div class="form-group col-lg-4 col-sm-12">
-                        <label for="modal_extra_charge">Extra Charge</label>
-                        <input type="number" class="form-control" id="modal_extra_charge">
-                    </div>
-                    <div class="form-group col-lg-4 col-sm-12">
-                        <label for="modal_final_charge">Final Charge</label>
-                        <input type="number" class="form-control" id="modal_final_charge" readonly>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" id="submitUpgrade">Submit</button>
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            </div>
-
-        </div>
-    </div>
-</div> -->
-
 <?php require_once("ajax/footer.php") ?>
 <script>
     $(document).ready(function() {
+
         $('#patient_id').select2();
-        
-        fetchfloornumbers();
+        $('#floor_num').select2();
+        $('#ward_name').select2();
+        $('#room_type').select2();
+        $('#room_name').select2();
+        $('#bed_type').select2();
+        $('#bed_number').select2();
         GetRoomAllocation();
 
-        });
-
-        $('#organizations').on('change', function() {
-            fetchfloornumbers();
         });
 
         $('#floor_num').on('change', function() {
@@ -316,8 +262,7 @@ $SessionOrgId = $_SESSION['org_id'];
          $('#room_type').on('change', function() {
             fetchroomnumber();
             
-        });
-        
+        });        
 
         $('#room_name').on('change', function() {
             fetchbedtype();
@@ -345,8 +290,6 @@ $SessionOrgId = $_SESSION['org_id'];
         });
     
 
-    // { load application ids based on patient id}
-
     function loadApplicationIds() {
         const patientId = $('#patient_id').val();
 
@@ -362,7 +305,6 @@ $SessionOrgId = $_SESSION['org_id'];
                     var appointid=data.appointment_id;
                     $('#application_id').val(data.appointment_id);
                     $('#application_id').prop('readonly', true);
-                    // fetchpatientallocatedroom();
                     fetchschemedetails(patientId,appointid);
                 },
                 error: function(xhr, status, error) {
@@ -410,56 +352,31 @@ $SessionOrgId = $_SESSION['org_id'];
     function getroomdetails(currentbed_id, targetCell) {
         fetchBedTypeName(currentbed_id, function(bedTypeName) {
             if (bedTypeName) {
-                const beddetails = `Floor-${bedTypeName.floor_number}/${bedTypeName.ward_name}/Room-${bedTypeName.room_number}/${bedTypeName.bed_type_name}/Bed-${bedTypeName.bed_number}`;
+                const beddetails = `${bedTypeName.floor_name}/${bedTypeName.ward_name}/${bedTypeName.room_type_name}/${bedTypeName.room_no_name}/${bedTypeName.bed_type_name}/${bedTypeName.bed_no_name}`;
                 targetCell.text(beddetails);
             } else {
                 targetCell.text('N/A');
             }
         });
     }
-
-
-    // function loadPatientIdFromApplication() {
-    //     const appointmentId = $('#application_id').val();
-
-    //     if (appointmentId !== "") {
-    //         $.ajax({
-    //             url: 'ajax/inpvitalsinfo/get_patient_id.php',
-    //             type: 'GET',
-    //             data: {
-    //                 appointment_id: appointmentId
-    //             },
-    //             dataType: 'json',
-    //             success: function(data) {
-    //                 if (data.patient_id) {
-    //                     $('#patient_id').val(data.patient_id);
-    //                 }
-    //                 fetchpatientallocatedroom();
-    //             },
-    //             error: function(xhr, status, error) {
-    //                 console.error('Error:', error);
-    //             }
-    //         });
-    //     }
-    // }
-
    
     function fetchschemedetails(patientId,appointid){
         var orgId = $("#organizations").val();
 
          $.ajax({
             url: 'ajax/patientinve/get_scheme_details.php',
-            type: 'POST', // use POST to match PHP
+            type: 'POST', 
             dataType: 'json',
             data: { patient_id: patientId,appoint_id:appointid, org_id:orgId},
             success: function(response) {
                console.log(response);
                 $('#underscheme').val(response.scheme_name);
+                fetchschemebasedroomtype(response.scheme_name);
 
             },
             error: function() {
                 console.error("Failed to fetch bed type name.");
-                callback(null); // On error
+                callback(null); 
             }
         });
 
@@ -469,99 +386,108 @@ $SessionOrgId = $_SESSION['org_id'];
     function fetchBedTypeName(bedId, callback) {
         $.ajax({
             url: 'ajax/patientinve/get_bed_type_name.php',
-            type: 'POST', // use POST to match PHP
+            type: 'POST', 
             dataType: 'json',
             data: { bed_id: bedId },
             success: function(response) {
+                console.log(response);
                 if (response) {
-                    callback(response); // Pass result to callback
+                    callback(response);
                 } else {
-                    callback(null); // If no name found
+                    callback(null); 
                 }
             },
             error: function() {
                 console.error("Failed to fetch bed type name.");
-                callback(null); // On error
+                callback(null); 
             }
         });
     }
     function fetchpatientallocatedroom() {
-     document.getElementById("prbedinfo").style.display = "block";
-     var schemename= $('#underscheme').val();
-     if(schemename){
-        document.getElementById("extrachargediv").style.display = "block";
-     }
-        
-    var appointmentId = $('#application_id').val();
-    var patientId = $('#patient_id').val();
-    var orgId = $("#organizations").val();
+        document.getElementById("prbedinfo").style.display = "block";
+        var schemename= $('#underscheme').val();
+        if(schemename){
+            document.getElementById("extrachargediv").style.display = "block";
+        } 
+        var appointmentId = $('#application_id').val();
+        var patientId = $('#patient_id').val();
+        var orgId = $("#organizations").val();
        
-    if (appointmentId && patientId && orgId) {
-        //  alert(appointmentId);
-        $.ajax({
-            url: "ajax/patientinve/roomfeteching.php",
-            method: "GET",
-            dataType: "json",
-            data: {
-                action: '6',
-                appointment_id: appointmentId,
-                patient_id: patientId,
-                org_id: orgId
-            },
-            success: function(data) {
-                console.log(data);
-                if (data) {
-                    // $('#application_id').val(data.application_id);
-                    // $('#start_date').val(data.allocation_start);
-                    // $('#end_date').val(data.allocation_end);
-
-                    // $('#floor_num').val(data.floor_number).trigger('change');
-                    // setTimeout(() => {
-                    //     $("#ward_name").val(data.ward_name).trigger('change');
-                    // }, 100);
-                    // setTimeout(() => {
-                    //     $("#room_name").val(data.room_number).trigger('change');
-                    // }, 200);
-                    // setTimeout(() => {
-                    //     $("#bed_type").val(data.bed_type).trigger('change');
-
-                    //     // ✅ Fetch bed type name and then compose beddetails string
+        if (appointmentId && patientId && orgId) {
+            //  alert(appointmentId);
+            $.ajax({
+                url: "ajax/patientinve/roomfeteching.php",
+                method: "GET",
+                dataType: "json",
+                data: {
+                    action: '6',
+                    appointment_id: appointmentId,
+                    patient_id: patientId,
+                    org_id: orgId
+                },
+                success: function(data) {
+                    console.log(data);
+                    if (data) {
                         fetchBedTypeName(data.bed_id, function(bedTypeName) {
                             if (bedTypeName) {
-                                const beddetails = "Floor-"+`${bedTypeName.floor_number}/${bedTypeName.ward_name}/Room-${bedTypeName.room_number}/${bedTypeName.bed_type_name}/Bed-${bedTypeName.bed_number}`;
+                                const beddetails = `${bedTypeName.floor_name}/${bedTypeName.ward_name}/${bedTypeName.room_type_name}/${bedTypeName.room_no_name}/${bedTypeName.bed_type_name}/${bedTypeName.bed_no_name}`;
                                 $('#previousbed').val(beddetails);
-                                 $('#previousbed_charge').val(`${bedTypeName.bed_price}`);
+                                    $('#previousbed_charge').val(`${bedTypeName.bed_price}`);
+                                    bedprice=`${bedTypeName.bed_price}`;
+                                    fetchfloornumbers();
                             } else {
                                 // $('#bed_type_name_display').text('N/A');
-                               
+                                
                             }
                         });
 
                     };
-
-                    // $('#amount').val(data.amount);
-                    // $('#total_charge').val(data.final_charge);
-                    // $('#extra_charge').val(data.extra_charge);
                 },
-            error: function(xhr, status, error) {
-                console.error("Error fetching allocated room details:", error);
-            }
-        });
+                error: function(xhr, status, error) {
+                    console.error("Error fetching allocated room details:", error);
+                }
+            });
+        }
     }
-}
 
 
 
 
 
+    var roomtypeid='';
+    var bedprice='';
 
-    // { END load application ids based on patient id}
 
-    //
+    function fetchschemebasedroomtype(schemename) {
+        var orgId = $("#organizations").val();
+        if (orgId && schemename) {
+            $.ajax({
+                url: "ajax/patientinve/roomfeteching.php",
+                method: "GET",
+                dataType: "json",
+                data: {
+                    org_id: orgId,
+                    action: '8',
+                    scheme_id: schemename
+                },
+                success: function(data) {
+                    console.log("Room Type Response:", data);
+                    roomtypeid=data.room_type;
+                    fetchfloornumbers();
+                },
+                error: function(xhr, status, error) {
+                    console.error("AJAX error:", error);
+                }
+            });
+        } else {
+            console.warn("Missing organization ID or scheme name.");
+        }
+    }
 
-    // Fetch floor numbers based on organization ID
     function fetchfloornumbers() {
         var orgId = $("#organizations").val();
+        console.log(bedprice);
+        
         if (orgId) {
             $.ajax({
                 url: "ajax/patientinve/roomfeteching.php",
@@ -569,7 +495,9 @@ $SessionOrgId = $_SESSION['org_id'];
                 dataType: "json",
                 data: {
                     org_id: orgId,
-                    action: '1'
+                    action: '1',
+                    room_type_id:roomtypeid,
+                    bed_price:bedprice
                 },
                 success: function(data) {
                     const floorSelect = $("#floor_num");
@@ -605,7 +533,9 @@ $SessionOrgId = $_SESSION['org_id'];
                 data: {
                     org_id: orgId,
                     action: '2',
-                    floor_id: floorNum
+                    floor_id: floorNum,
+                    room_type_id:roomtypeid,
+                    bed_price:bedprice
                 },
                 success: function(data) {
                     const wardSelect = $("#ward_name");
@@ -628,7 +558,6 @@ $SessionOrgId = $_SESSION['org_id'];
         var orgId = $("#organizations").val();
         var floorNum = $("#floor_num").val();
         var wardId = $("#ward_name").val();
-        var schemename = $("#underscheme").val();
         if (!floorNum) {
             Swal.fire('Error', 'Please select a floor number first.', 'error');
             $("#room_type").empty().append('<option value="">Select Room Type</option>');
@@ -644,7 +573,8 @@ $SessionOrgId = $_SESSION['org_id'];
                     action: '7',
                     floor_id: floorNum,
                     ward_id:wardId,
-                    scheme_name:schemename
+                    room_type_id:roomtypeid,
+                    bed_price:bedprice
                 },
                 success: function(data) {
                     console.log(data);
@@ -687,7 +617,9 @@ $SessionOrgId = $_SESSION['org_id'];
                     action: '3',
                     ward_id: wardId,
                     floor_id: floorNum,
-                    room_type_id:roomtype
+                    room_type_id:roomtype,
+                    room_type_id:roomtypeid,
+                    bed_price:bedprice
 
                 },
                 success: function(data) {
@@ -732,7 +664,9 @@ $SessionOrgId = $_SESSION['org_id'];
                 ward_id: wardId,
                 floor_id: floorNum,
                 room_type_id: roomtype,
-                room_id: roomNumber
+                room_id: roomNumber,
+                room_type_id:roomtypeid,
+                bed_price:bedprice
             },
             success: function(data) {
                 const bedTypeSelect = $("#bed_type");
@@ -784,7 +718,9 @@ $SessionOrgId = $_SESSION['org_id'];
                     floor_id: floorNum,
                     room_type_id: roomtype,
                     room_id: roomNumber,
-                    bed_type_id: bed_type
+                    bed_type_id: bed_type,
+                    room_type_id:roomtypeid,
+                    bed_price:bedprice
                 },
                 success: function(data) {
                     console.log(data);
@@ -827,11 +763,12 @@ $SessionOrgId = $_SESSION['org_id'];
         let endDate = $("#end_date").val();
         let floorNum = $("#floor_num").val();
         let wardName = $("#ward_name").val();
+        let roomType = $("#room_type").val();
         let roomName = $("#room_name").val();
         let bedType = $("#bed_type").val();
         let bedNumber = $("#bed_number").val();
 
-        if (!orgId || !patientId || !applicationId || !startDate || !floorNum || !wardName || !roomName || !bedType || !bedNumber) {
+        if (!orgId || !patientId || !applicationId || !startDate || !floorNum || !wardName || !roomType || !roomName || !bedType || !bedNumber) {
             Swal.fire('Error', 'Please fill in all required fields.', 'error');
             return;
         }
@@ -915,65 +852,6 @@ $SessionOrgId = $_SESSION['org_id'];
         });
     }
 
-
-
-    // function calculateTotalBedCharge() {
-    //     var startDate = $('#start_date').val();
-    //     var endDate = $('#end_date').val();
-    //     var bedPrice = parseFloat($('#bed_price').val());
-    //     var previousbed_charge = null;
-
-    //     // Check if the previous bed charge section is visible and valid
-    //     if ($('#prbedinfo').is(':visible')) {
-    //         var previousbed_charge_val = $('#previousbed_charge').val();
-    //         if (previousbed_charge_val && !isNaN(parseFloat(previousbed_charge_val))) {
-    //             previousbed_charge = parseFloat(previousbed_charge_val);
-    //             console.log("Previous Bed Charge:", previousbed_charge);
-    //         } else {
-    //             console.log("Previous Bed Charge field is visible but has no valid value.");
-    //         }
-    //     } else {
-    //         console.log("Previous Bed Charge section is hidden, skipping value.");
-    //     }
-
-    //     if (startDate && endDate && !isNaN(bedPrice) && bedPrice > 0) {
-    //         var start = new Date(startDate);
-    //         var end = new Date(endDate);
-
-    //         start.setHours(0, 0, 0, 0);
-    //         end.setHours(0, 0, 0, 0);
-
-    //         if (end >= start) {
-    //             var dayCount = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
-    //             var prevtotal=dayCount * previousbed_charge;
-    //             var total = dayCount * bedPrice;
-
-    //             $('#amount').val(prevtotal.toFixed(2));
-    //             $('#total_charge').val(total.toFixed(2));
-
-    //             // Calculate extra charge if applicable
-    //             if (previousbed_charge !== null && previousbed_charge < bedPrice) {
-    //                 var difference = bedPrice - previousbed_charge;
-    //                 var extraCharge = difference * dayCount;
-    //                 $('#extra_charge').val(extraCharge.toFixed(2));
-    //                 console.log("Extra Charge:", extraCharge);
-    //             } else {
-    //                 $('#extra_charge').val('0');
-    //             }
-
-    //         } else {
-    //             $('#amount').val(bedPrice);
-    //             $('#total_charge').val(bedPrice);
-    //             $('#extra_charge').val('0');
-    //             console.log('Invalid date range');
-    //         }
-    //     } else {
-    //         $('#amount').val(bedPrice);
-    //         $('#total_charge').val(bedPrice);
-    //         $('#extra_charge').val('0');
-    //     }
-    // }
-
     function calculateTotalBedCharge() {
         // var startDate = $('#start_date').val();
         // var endDate = $('#end_date').val();
@@ -1012,26 +890,9 @@ $SessionOrgId = $_SESSION['org_id'];
     }
 
 
-    // function calculateFinalBedCharge (){
-    //      var finalCharge = parseFloat($('#amount').val());
-    //      var extraCharge = parseFloat($('#extra_charge').val());
-
-    //      var totalCharge = finalCharge + extraCharge;
-
-    //     $('#total_charge').val(totalCharge);
-
-    // }
-
-
-    // function showUpgradedModal() {
-    //     // fetchRoomData();
-    //     $('#upgradedModal').modal('show');
-    // }
-
-    // {data table feteching data table}
     function editRoomAllocation(
             room_allocation_id, patient_id, application_id, patient_name,
-            floor_number, room_number, bed_number, room_type, bed_id, scheme_type,
+            floor_number,room_type, room_number, bed_number, bed_type, bed_id, scheme_type,
             is_upgrade, extra_charge, final_room, previousroom, 
             allocation_start, allocation_end, ward_name, note
         ) {
@@ -1044,24 +905,29 @@ $SessionOrgId = $_SESSION['org_id'];
                 $("#room_allocation_id").val(room_allocation_id);
                 $("#patient_id").val(patient_id).trigger("change");
                 $("#application_id").val(application_id);
-                $("#patient_name").val(patient_name);
-                $("#floor_num").val(floor_number).trigger("change");
-
+                // $("#patient_name").val(patient_name);
+                
+                 setTimeout(function () {
+                    $("#floor_num").val(floor_number).trigger("change");
+                }, 1000);
                 setTimeout(function () {
                     $("#ward_name").val(ward_name).trigger("change");
-                }, 1000);
-
-                setTimeout(function () {
-                    $("#room_name").val(room_number).trigger("change");
                 }, 2000);
-
                 setTimeout(function () {
-                    $("#bed_type").val(room_type).trigger("change");
+                    $("#room_type").val(room_type).trigger("change");
                 }, 3000);
 
                 setTimeout(function () {
-                    $("#bed_number").val(bed_number).trigger("change");
+                    $("#room_name").val(room_number).trigger("change");
                 }, 4000);
+
+                setTimeout(function () {
+                    $("#bed_type").val(room_type).trigger("change");
+                }, 5000);
+
+                setTimeout(function () {
+                    $("#bed_number").val(bed_number).trigger("change");
+                }, 6000);
 
                 $("#bed_id").val(bed_id);
                 $("#extra_charge").val(extra_charge);
@@ -1188,31 +1054,4 @@ $SessionOrgId = $_SESSION['org_id'];
     }
     
 
-    // // Calculate final charge in modal (bed price + extra charge)
-    // function calculateModalFinalCharge() {
-    //     const charge = parseFloat($("#modal_charge").val()) || 0;
-    //     const extra = parseFloat($("#modal_extra_charge").val()) || 0;
-    //     const total = charge + extra;
-    //     $("#modal_final_charge").val(total.toFixed(2));
-    // }
-
-    // $(document).ready(function() {
-
-    //     // Update modal charge and final charge when modal bed number changes
-    //     $('#modal_bed_number').on('change', function() {
-    //         const selectedBedNumber = $(this).val();
-    //         const bed = roomDataCache.find(b => b.bed_number === selectedBedNumber);
-    //         if (bed && bed.price !== undefined && bed.price !== null) {
-    //             $('#modal_charge').val(bed.price);
-    //         } else {
-    //             $('#modal_charge').val('');
-    //         }
-    //         calculateModalFinalCharge();
-    //     });
-
-    //     // Update modal final charge when extra charge changes
-    //     $('#modal_extra_charge').on('input', function() {
-    //         calculateModalFinalCharge();
-    //     });
-    // });
 </script>

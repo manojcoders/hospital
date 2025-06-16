@@ -176,6 +176,56 @@ require_once("ajax/header.php");
                             </div>
                         </div>
 
+                        <h6 class="mt-4"><strong>Doctors Involved :</strong></h6>
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label for="doctor" class="form-label"><strong><b>Doctor<span class="text-danger">*</span></b></strong></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-person-badge"></i>
+                                    </span>
+                                    <select id="doctor" class="form-select">
+                                        <option value="">Select Doctor</option>
+                                        <!-- Options will be populated via AJAX -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="doctorCharge" class="form-label"><strong>Doctor Charge (₹)<span class="text-danger">*</span></strong></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-currency-rupee"></i>
+                                    </span>
+                                    <input type="number" class="form-control" id="doctorCharge" placeholder="Enter charge">
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="button" id="addDoctorBtn" class="btn btn-primary">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <table class="table table-bordered" id="doctorTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Doctor Name</th>
+                                            <th>Charge (₹)</th>
+                                            <th style="width: 50px;">Remove</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="doctorTotal" class="form-label"><i class="fas fa-calculator"></i> Total Doctor Charges (₹)</label>
+                                <input type="number" class="form-control" id="doctorTotal" readonly>
+                            </div>
+                        </div>
+
                         <h6 class="mt-2"><strong>Medicines used :</strong></h6>
                         <div class="row mb-3">
                             <div class="col-md-3">
@@ -495,6 +545,7 @@ require_once("ajax/header.php");
                                         <input class="form-control" name="finalPrice" id="finalPrice" readonly>
                                     </div>
                                     <div class="card-footer text-end">
+
                                         <button type="reset" class="btn btn-secondary">Clear</button>
                                         <button type="button" class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>
                                     </div>
@@ -599,7 +650,10 @@ require_once("ajax/header.php");
             success: function(data) {
                 let options = '<option value="">Select Medicine</option>';
                 data.forEach(medicine => {
-                    options += `<option value="${medicine.medicine_id}" data-cost="${medicine.price}">${medicine.medicine_name}</option>`;
+                   options += `<option value="${medicine.medicine_id}" data-cost="${medicine.price}">
+    ${medicine.medicine_name} (${medicine.scientific_name || ''} - ${medicine.dosage || ''})
+</option>`;
+
                 });
                 $('#type').html(options);
             },
@@ -676,6 +730,7 @@ require_once("ajax/header.php");
     fetchMedicines();
     fetchProcedures();
     fetchTests();
+    fetchDoctors();
 
 
 
@@ -789,10 +844,11 @@ require_once("ajax/header.php");
     `;
         $('#procedureTable tbody').append(row);
 
-        $('#procedure').val('');
+        $('#procedure').val('').trigger('change');;
         $('#procedureCost').val('');
 
         updateProcedureTotal();
+
     });
 
     // DELETE HANDLER (ADD THIS BELOW)
@@ -988,31 +1044,34 @@ require_once("ajax/header.php");
 
 
     function updateAllTotals() {
-    // Get all individual totals
-    const medicineTotal = parseFloat($('#medicineTotal').val()) || 0;
-    const testTotal = parseFloat($('#testTotal').val()) || 0;
-    const facilityTotal = parseFloat($('#facilityTotal').val()) || 0;
-    const procedureTotal = parseFloat($('#procedureTotal').val()) || 0;
-    const stayCost = parseFloat($('#totalcost').val()) || 0;
+        // Get all individual totals
+        const medicineTotal = parseFloat($('#medicineTotal').val()) || 0;
+        const testTotal = parseFloat($('#testTotal').val()) || 0;
+        const facilityTotal = parseFloat($('#facilityTotal').val()) || 0;
+        const procedureTotal = parseFloat($('#procedureTotal').val()) || 0;
+        const stayCost = parseFloat($('#totalcost').val()) || 0;
+        const doctorCharge = parseFloat($('#doctorTotal').val()) || 0;
 
-    // Calculate grand total
-    const grandTotal = medicineTotal + testTotal + facilityTotal + procedureTotal + stayCost;
-    
-    // Update the price field
-    $('#price').val(grandTotal.toFixed(2));
-    
-    // Trigger final price calculation
-    calculateFinalPrice();
-    
-    console.log("Updated totals:", {
-        medicine: medicineTotal,
-        test: testTotal,
-        facility: facilityTotal,
-        procedure: procedureTotal,
-        stay: stayCost,
-        grandTotal: grandTotal
-    });
-}
+
+
+        // Calculate grand total
+        const grandTotal = medicineTotal + testTotal + facilityTotal + procedureTotal + stayCost + doctorCharge;
+
+        // Update the price field
+        $('#price').val(grandTotal.toFixed(2));
+
+        // Trigger final price calculation
+        calculateFinalPrice();
+
+        console.log("Updated totals:", {
+            medicine: medicineTotal,
+            test: testTotal,
+            facility: facilityTotal,
+            procedure: procedureTotal,
+            stay: stayCost,
+            grandTotal: grandTotal
+        });
+    }
 
     function calculateFinalPrice() {
         const price = parseFloat($('#price').val()) || 0;
@@ -1082,24 +1141,25 @@ require_once("ajax/header.php");
         event.preventDefault();
 
         // Basic validation
-        if (
-            !$('#treatmentname').val() ||
-            !$('#packagename').val() ||
-            !$('#department').val() ||
-            !$('#packagetype').val() ||
-            !$('#wardtype').val() ||
-            !$('#bedtype').val() ||
-            !$('#staylength').val()
-        ) {
+        let missingFields = [];
+
+        if (!$('#treatmentname').val()?.trim()) missingFields.push('Treatment Name');
+        if (!$('#packagename').val()?.trim()) missingFields.push('Package Name');
+        if (!$('#department').val()?.trim()) missingFields.push('Department');
+        if (!$('#packagetype').val()?.trim()) missingFields.push('Package Type');
+        if (!$('#wardtype').val()?.trim()) missingFields.push('Ward Type');
+        // if (!$('#bedtype').val()?.trim()) missingFields.push('Bed Type');
+        if (!$('#staylength').val()?.trim()) missingFields.push('Stay Length');
+
+        if (missingFields.length > 0) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Validation Error',
-                text: 'Please fill all required fields',
+                html: `Please fill the following required fields:<br><strong>${missingFields.join('<br>')}</strong>`,
                 showConfirmButton: true
             });
             return;
         }
-
         const formData = {
             organizations: $('#organizations').val(),
             package_id: $('#package_id').val(),
@@ -1107,25 +1167,27 @@ require_once("ajax/header.php");
             department: $('#department').val(),
             packagetype: parseInt($('#packagetype').val()) || 0,
             description: $('#notes').val(),
+            doctors: [],
+            doctor_total_charge: parseFloat($('#doctorTotal').val()) || 0,
+
             medicines: [],
-            total_medicine_cost: safeParseInt($('#medicineTotal').val()),
+            total_medicine_cost: parseFloat($('#medicineTotal').val()) || 0,
             procedures: [],
-            total_procedure_cost: safeParseInt($('#procedureTotal').val()),
+            total_procedure_cost: parseFloat($('#procedureTotal').val()) || 0,
             tests: [],
-            total_tests_cost: safeParseInt($('#testTotal').val()),
+            total_tests_cost: parseFloat($('#testTotal').val()) || 0,
             facilities: [],
-            total_facility_cost: safeParseInt($('#facilityTotal').val()),
+            total_facility_cost: parseFloat($('#facilityTotal').val()) || 0,
             treatment: $('#treatmentname').val(),
             ward_type: $('#wardtype').val(),
-            bed_type: $('#bedtype').val(),
-            stay_length: safeParseInt($('#staylength').val()),
-            total_cost: safeParseInt($('#totalCost').val()),
-            price: safeParseInt($('#price').val()),
+            bedtype: $('#bedtype').val(),
+            stay_length: parseInt($('#staylength').val()) || 0,
+            total_cost: parseFloat($('#totalcost').val()) || 0,
+            price: parseFloat($('#price').val()) || 0,
             gst: parseFloat($('#gst').val()) || 0,
             finalprice: parseFloat($('#finalPrice').val()) || 0,
             created_by: parseInt($('#userid').val()) || 0
         };
-
         $('#medicineTable tbody tr').each(function() {
             formData.medicines.push({
                 id: $(this).data('id'),
@@ -1155,6 +1217,22 @@ require_once("ajax/header.php");
                 cost: $(this).find('td:eq(1)').text().replace(/[₹,]/g, '') // Remove ₹ and commas if present, so cost is pure number string
             });
         });
+        // Collect doctors
+        $('#doctorTable tbody tr').each(function() {
+            formData.doctors.push({
+                id: $(this).data('id'),
+                name: $(this).find('td:eq(0)').text().trim(),
+                charge: $(this).find('td:eq(1)').text().trim()
+            });
+        });
+
+
+
+
+
+        // Convert arrays to JSON strings
+        formData.doctors_json = JSON.stringify(formData.doctors);
+
         formData.medicines_json = JSON.stringify(formData.medicines);
         formData.procedures_json = JSON.stringify(formData.procedures);
         formData.tests_json = JSON.stringify(formData.tests);
@@ -1168,41 +1246,41 @@ require_once("ajax/header.php");
             data: formData,
             dataType: 'json',
             success: function(response) {
-    console.log("Server response:", response);
-    if (response && response.success) {
-        Swal.fire({
-            icon: 'success',
-            title: mode === 'edit' ? 'Updated!' : 'Saved!',
-            text: response.message || (mode === 'edit' ? 'Package updated successfully' : 'Package saved successfully'),
-            showConfirmButton: true,
-        });
-        resetForm();
-        fetchPackageList();
-    } else {
-        Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: response ? response.message : 'Unknown error occurred',
-            showConfirmButton: true,
-        });
-    }
-},
-error: function(xhr, status, error) {
-    console.error("AJAX Error:", status, error);
-    let errorMsg = "An error occurred while processing your request.";
-    try {
-        const response = JSON.parse(xhr.responseText);
-        errorMsg = response.message || errorMsg;
-    } catch (e) {
-        errorMsg = xhr.responseText || errorMsg;
-    }
-    Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: errorMsg,
-        showConfirmButton: true,
-    });
-}
+                console.log("Server response:", response);
+                if (response && response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: mode === 'edit' ? 'Updated!' : 'Saved!',
+                        text: response.message || (mode === 'edit' ? 'Package updated successfully' : 'Package saved successfully'),
+                        showConfirmButton: true,
+                    });
+                    resetForm();
+                    fetchPackageList();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: response ? response.message : 'Unknown error occurred',
+                        showConfirmButton: true,
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX Error:", status, error);
+                let errorMsg = "An error occurred while processing your request.";
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    errorMsg = response.message || errorMsg;
+                } catch (e) {
+                    errorMsg = xhr.responseText || errorMsg;
+                }
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: errorMsg,
+                    showConfirmButton: true,
+                });
+            }
         });
 
     });
@@ -1210,47 +1288,51 @@ error: function(xhr, status, error) {
     fetchPackageList();
 
     $(document).on('click', '.edit-package', function() {
-    const data = $(this).data();
-    $('#formMode').val('edit');
-    
-    // Scroll to form
-    $('html, body').animate({ scrollTop: $("#FormId").offset().top }, 100);
+        const data = $(this).data();
+        $('#formMode').val('edit');
+        console.log("Package data:", data.package);
 
-    // Set basic fields
-    $('#organizations').val(data.package.org_id).trigger('change.select2');
-    $('#package_id').val(data.package.package_id);
-    $('#packagename').val(data.package.package_name);
-    $('#treatmentname').val(data.package.treatment || '');
-    $('#staylength').val(data.package.stay_length || '');
-    $('#notes').val(data.package.description || '');
+        // Scroll to form
+        $('html, body').animate({
+            scrollTop: $("#FormId").offset().top
+        }, 100);
 
-    // Load dependent dropdowns
-    loadDepartments(data.package.org_id);
-    loadPackageTypes(data.package.org_id);
-    loadwardTypes(data.package.org_id);
-    loadFacilities(data.package.org_id);
+        // Set basic fields
+        $('#organizations').val(data.package.org_id).trigger('change.select2');
+        $('#package_id').val(data.package.package_id);
+        $('#packagename').val(data.package.package_name);
+        $('#treatmentname').val(data.package.treatment || '');
+        $('#staylength').val(data.package.stay_length || '');
+        $('#notes').val(data.package.description || '');
 
-    // Set dropdown values after they're loaded
-    setTimeout(() => {
-        $('#department').val(data.package.department).trigger('change.select2');
-        $('#packagetype').val(data.package.package_type).trigger('change.select2');
-        $('#wardtype').val(data.package.ward_type).trigger('change.select2');
-        $('#wardtype').trigger('change');
-        // Wait for wardtype change to complete
+        // Load dependent dropdowns
+        loadDepartments(data.package.org_id);
+        loadPackageTypes(data.package.org_id);
+        loadwardTypes(data.package.org_id);
+        loadFacilities(data.package.org_id);
+        fetchDoctors();
+
+        // Set dropdown values after they're loaded
         setTimeout(() => {
-            $('#bedtype').val(data.package.bed_type).trigger('change');
-            
-            // Set financial fields after everything else is loaded
+            $('#department').val(data.package.department).trigger('change.select2');
+            $('#packagetype').val(data.package.package_type).trigger('change.select2');
+            $('#wardtype').val(data.package.ward_type).trigger('change.select2');
+            $('#wardtype').trigger('change');
+            // Wait for wardtype change to complete
             setTimeout(() => {
-                $('#price').val(data.package.price || '');
-                $('#gst').val(data.package.gst || '');
-                $('#finalPrice').val(data.package.final_price || '');
-                
-                // Force calculation of totals
-               
+                $('#bedtype').val(data.package.bed_type).trigger('change');
+
+                // Set financial fields after everything else is loaded
+                setTimeout(() => {
+                    $('#price').val(data.package.price || '');
+                    $('#gst').val(data.package.gst || '');
+                    $('#finalPrice').val(data.package.final_price || '');
+
+                    // Force calculation of totals
+
+                }, 300);
             }, 300);
         }, 300);
-    }, 300);
 
 
 
@@ -1318,6 +1400,7 @@ error: function(xhr, status, error) {
 
         $('#facilityTable tbody').empty();
         if (data.package.facilities) {
+            alert();
             const facilities = JSON.parse(data.package.facilities);
             facilities.forEach(facility => {
                 const row = `
@@ -1335,6 +1418,28 @@ error: function(xhr, status, error) {
             });
             $('#facilityTotal').val(data.package.total_facility_cost || '0');
         }
+        $('#doctorTable tbody').empty();
+        // In the edit-package click handler, update the doctors table population:
+        if (data.package.doctors) {
+            const doctors = JSON.parse(data.package.doctors);
+            $('#doctorTable tbody').empty();
+            doctors.forEach(doctor => {
+                const row = `
+            <tr data-id="${doctor.id}" data-charge="${doctor.charge}">
+                <td>${doctor.name}</td>
+                <td>${doctor.charge}</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-danger remove-row">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+                $('#doctorTable tbody').append(row);
+            });
+            $('#doctorTotal').val(data.package.doctor_total_charge || '0');
+        }
+
 
 
 
@@ -1429,7 +1534,7 @@ error: function(xhr, status, error) {
         const days = parseInt($('#staylength').val()) || 0;
         const total = costPerDay * days;
         $('#totalCost').val(total.toFixed(2));
-        $('#totalcost').val(total.toFixed(2)); // visible field
+
         updateAllTotals(); // if you want it to affect final price
     }
 
@@ -1620,4 +1725,106 @@ error: function(xhr, status, error) {
             $('#facilityCost').val('');
         }
     }
+
+    function fetchDoctors() {
+        $.ajax({
+            url: 'ajax/packages/get_doctor.php',
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                let options = '<option value="">Select Doctor</option>';
+                data.forEach(doctor => {
+                    options += `<option value="${doctor.doc_id}" 
+                                     data-name="${doctor.doctor_name}" 
+                                     data-charge="${doctor.doctor_charge}" >
+                                ${doctor.doctor_name}
+                            </option>`;
+                });
+                $('#doctor').html(options);
+
+            },
+            error: function(xhr, status, error) {
+                console.error("Error fetching doctors:", error);
+            }
+        });
+    }
+    $(document).ready(function() {
+        fetchDoctors();
+
+        $('#doctor').on('change', function() {
+            const selected = $('#doctor option:selected');
+            const charge = selected.data('charge') || 0;
+            $('#doctorCharge').val(charge);
+        });
+
+        $('#addDoctorBtn').click(function() {
+            const selectedOption = $('#doctor option:selected');
+            const doctorId = selectedOption.val();
+            const doctorName = selectedOption.text();
+            const enteredCharge = parseFloat($('#doctorCharge').val());
+
+            if (!doctorId) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Doctor Selected',
+                    text: 'Please select a doctor.',
+                    confirmButtonColor: '#3085d6'
+                });
+                return;
+            }
+
+            if (isNaN(enteredCharge) || enteredCharge <= 0) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Invalid Charge',
+                    text: 'Please enter a valid doctor charge.',
+                    confirmButtonColor: '#d33'
+                });
+                return;
+            }
+
+            if ($(`#doctorTable tbody tr[data-id="${doctorId}"]`).length > 0) {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Already Added',
+                    text: 'This doctor is already added.',
+                    confirmButtonColor: '#3085d6'
+                });
+                return;
+            }
+
+            const row = `
+            <tr data-id="${doctorId}" data-charge="${enteredCharge}">
+                <td>${doctorName}</td>
+                <td>${enteredCharge.toFixed(2)}</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-danger remove-row">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+
+            $('#doctorTable tbody').append(row);
+            updateDoctorTotal();
+            $('#doctor').val(null).trigger('change');
+            $('#doctorCharge').val('');
+        });
+
+        // Remove doctor row
+        $('#doctorTable').on('click', '.remove-row', function() {
+            $(this).closest('tr').remove();
+            updateDoctorTotal();
+        });
+
+        function updateDoctorTotal() {
+            let total = 0;
+            $('#doctorTable tbody tr').each(function() {
+                const charge = parseFloat($(this).data('charge')) || 0;
+                total += charge;
+            });
+            $('#doctorTotal').val(total.toFixed(2));
+            updateAllTotals();
+        }
+    });
 </script>
