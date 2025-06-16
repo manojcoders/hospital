@@ -2,6 +2,7 @@
 session_start();
 require_once('../../config/functions.php');
 
+// Debugging: Log received data
 error_log("Received date: " . ($_POST["add_date"] ?? 'NULL'));
 error_log("Session OrgId: " . ($_SESSION['org_id'] ?? 'NULL'));
 
@@ -19,7 +20,7 @@ if ($SessionUserId == "1") {
    $adminQry1 = "";
 }
 
-
+// Debug the final query
 $debugQuery = "SELECT p.*, r.ward_name 
     FROM inp_patient_registration p
     LEFT JOIN inp_room_allocation r ON p.appointment_id = r.application_id
@@ -40,6 +41,7 @@ error_log("Found " . count($FinalData) . " records");
 
 
 
+// ✅ DO NOT output anything before here
 
 if (count($FinalData) === 0) {
   echo '<tr><td colspan="6" class="text-center">No Appointments found</td></tr>';
@@ -55,7 +57,7 @@ foreach ($FinalData as $i => $resappointment) {
   $orgid = $resappointment->org_id;
 $category= mysqli_query($conn,"SELECT category_name FROM inp_category WHERE status1='1' ANd category_id='$resappointment->patient_category' $adminQry1");
 if (!$category) {
-    error_log("Ward Query Failed: " . mysqli_error($conn)); 
+    error_log("Ward Query Failed: " . mysqli_error($conn)); // Log the real SQL error
     $cat = 'N/A';
 } else {
     $rescat = mysqli_fetch_object($category);
@@ -63,18 +65,9 @@ if (!$category) {
 }
 
  $getward = mysqli_query($conn, "SELECT ward_name FROM inp_wards WHERE status='1' AND ward_id='$resappointment->ward_name' $adminQry1");
- $getroom = mysqli_query($conn, "SELECT * FROM inp_beds WHERE status='1' AND bed_id='$resappointment->bed_id' $adminQry1");
 
-$floor = $bed = $room = 'N/A'; 
-
-if ($getroom && mysqli_num_rows($getroom) > 0) {
-    $resroom = mysqli_fetch_object($getroom); 
-    $floor = $resroom->floor_number ?? 'N/A';
-    $bed   = $resroom->bed_number ?? 'N/A';
-    $room  = $resroom->room_number ?? 'N/A';
-}
 if (!$getward) {
-    error_log("Ward Query Failed: " . mysqli_error($conn)); 
+    error_log("Ward Query Failed: " . mysqli_error($conn)); // Log the real SQL error
     $ward_name = 'N/A';
 } else {
     $resward = mysqli_fetch_object($getward);
@@ -88,10 +81,10 @@ if (!$getward) {
             data-appoint-id="' . $appointid . '">
           <td>' . $sno . '</td>
           <td>' . htmlspecialchars($patient_id) . '</td>
-            <td>' . htmlspecialchars($appointRegisterId) . '</td>
-             <td>' . htmlspecialchars($appointment_name) . '</td>
           <td>' . htmlspecialchars($cat) . '</td>
-             <td>' . htmlspecialchars('F-'.$floor.'/'.$ward_name.'/R-'.$room.'/B-'.$bed) . '</td>
+          <td>' . htmlspecialchars($appointment_name) . '</td>
+          <td>' . htmlspecialchars($appointRegisterId) . '</td>
+          <td>' . htmlspecialchars($ward_name) . '</td>
       </tr>';
 }
 ?>

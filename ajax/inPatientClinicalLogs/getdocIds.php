@@ -29,25 +29,26 @@ if ($patId == "") {
     echo json_encode($patientIds);
 } else {
     $getData = mysqli_query($conn, "
-        SELECT 
-            ipr.appointment_id,
-            ipr.doctor_in_charge,
-            doc.doctor_name,
-            ira.bed_id,
-            ib.floor_number,
-            ib.room_number,
-            ib.bed_number,
-            iw.ward_name
-        FROM inp_patient_registration ipr
-        JOIN inp_room_allocation ira ON ipr.patient_id = ira.patient_id
-        JOIN inp_beds ib ON ira.bed_id = ib.bed_id
-        JOIN inp_wards iw ON ib.ward_id = iw.ward_id
-        JOIN doctors doc ON ipr.doctor_in_charge = doc.doc_id
-        WHERE ipr.org_id = '$orgId' 
-        AND ipr.patient_id = '$patId' 
-        AND ipr.status1 = '1'
-        ORDER BY ipr.appointment_id DESC
-        LIMIT 1
+       SELECT 
+    ipr.appointment_id,
+    ipr.doctor_in_charge,
+    doc.doctor_name,
+    ira.bed_id,
+    ib.floor_number,
+    ib.room_number,
+    ib.bed_number,
+    iw.ward_name
+FROM inp_patient_registration ipr
+LEFT JOIN inp_room_allocation ira ON ipr.patient_id = ira.patient_id
+LEFT JOIN inp_beds ib ON ira.bed_id = ib.bed_id
+LEFT JOIN inp_wards iw ON ib.ward_id = iw.ward_id
+LEFT JOIN doctors doc ON ipr.doctor_in_charge = doc.doc_id
+WHERE ipr.org_id = '$orgId' 
+  AND ipr.patient_id = '$patId' 
+  AND ipr.status1 = '1'
+ORDER BY ipr.appointment_id DESC
+LIMIT 1
+
     ") or die(mysqli_error($conn));
 
     $result = [];
@@ -56,7 +57,7 @@ if ($patId == "") {
             "appId"     => $row->appointment_id,
             "bedId"     => $row->bed_id,
             "bedLabel"  => "Floor - {$row->floor_number}/{$row->ward_name}/{$row->room_number}/{$row->bed_number}",
-            "doctorName"=> $row->doctor_name
+            
         ];
     }
 

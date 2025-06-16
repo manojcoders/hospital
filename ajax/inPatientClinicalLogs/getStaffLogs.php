@@ -11,6 +11,7 @@ $SessionOrgId = $_SESSION['org_id'];
   <thead class="text-center">
     <tr>
       <th>S.No</th>
+      <th>Action</th>
       <?php if ($SessionUserId == "1") { ?>
         <th>Organization</th>
       <?php } ?>
@@ -21,7 +22,7 @@ $SessionOrgId = $_SESSION['org_id'];
       <th>Staff Role</th>
       <th>Staff Name</th>
       <th>Visit Date</th>
-      <th>Action</th>
+      
     </tr>
   </thead>
   <tbody class="text-center">
@@ -51,16 +52,6 @@ $SessionOrgId = $_SESSION['org_id'];
     ?>
       <tr>
         <td><?= $i++; ?></td>
-        <?php if ($SessionUserId == "1") { ?>
-          <td><?= $row->organization_name ?></td>
-        <?php } ?>
-        <td><?= $row->patient_id ?></td>
-        <td><?= $row->application_id ?></td>
-        <td><?= $bed_label ?></td>
-        <td><?= $row->shift_id ?></td>
-        <td><?= $row->staff_role_name ?></td>
-        <td><?= $row->staff_fullname ?></td>
-        <td><?= $row->visit_date ?></td>
         <td>
           <a class="has-icon me-3" style="cursor:pointer;" onclick="editStaffLog(
             '<?= $row->id ?>',
@@ -79,6 +70,17 @@ $SessionOrgId = $_SESSION['org_id'];
             <i class="fa fa-trash fa-lg"></i>
           </a>
         </td>
+        <?php if ($SessionUserId == "1") { ?>
+          <td><?= $row->organization_name ?></td>
+        <?php } ?>
+        <td><?= $row->patient_id ?></td>
+        <td><?= $row->application_id ?></td>
+        <td><?= $bed_label ?></td>
+        <td><?= $row->shift_id ?></td>
+        <td><?= $row->staff_role_name ?></td>
+        <td><?= $row->staff_fullname ?></td>
+        <td><?= $row->visit_date ?></td>
+        
       </tr>
     <?php } ?>
   </tbody>

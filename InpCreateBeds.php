@@ -16,7 +16,7 @@
     <section class="section">
         <ul class="breadcrumb breadcrumb-style ">
             <li class="breadcrumb-item">
-                <h4 class="page-title m-b-0">Create Beds</h4>
+                <h4 class="page-title m-b-0">Assign Beds</h4>
             </li>
             <li class="breadcrumb-item">
                 <a href="dashboard.php">
@@ -26,7 +26,7 @@
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Create Beds</li>
+            <li class="breadcrumb-item">Assign Beds</li>
             <li class="breadcrumb-item">Add & Modify Beds</li>
         </ul>
         
@@ -269,46 +269,125 @@
 <script>
     $(document).ready(function() {
         getBedsTable();
+        
         $("#addBedBtn").click(function () {
             const newBedEntry = $(".bed-entry").first().clone();
             
             newBedEntry.find("input").val("");
             newBedEntry.find("select").val("");
+            newBedEntry.find("select").removeData('allOptions'); // Clear stored options
 
             $("#bedContainer").append(newBedEntry);
+            
+            // Update remove button visibility
+            updateRemoveButtonVisibility();
+            
+            // Update bed number options for all entries after adding new one
+            updateBedNumberOptions();
         });
 
-    
         $(document).on("click", ".removeBedBtn", function () {
             if ($(".bed-entry").length > 1) {
                 $(this).closest(".bed-entry").remove();
+                // Update remove button visibility after removal
+                updateRemoveButtonVisibility();
+                // Update options after removal
+                setTimeout(updateBedNumberOptions, 100);
             } else {                
                 Swal.fire({
-                    // title: 'Warning',
                     text: 'At least one bed entry is required.',
                     icon: 'warning'
                 });
             }
         });
+
+        // Update bed number options when selection changes
+        $(document).on('change', '.bednumber-select', function() {
+            updateBedNumberOptions();
+        });
+
         const orgId = <?php echo $SessionOrgId; ?>;
         getFloors(1);
         getBedType();
         getBedNumber();
-        // $('#exampleModal').on('hidden.bs.modal', function () {
-            // setTimeout(function () {
-            //     clearBedsForm();
-            // }, 300); 
-        // });
+        
+        // Initialize remove button visibility
+        updateRemoveButtonVisibility();
 
         $("#closeBtn").click(function () {
             setTimeout(function () {
                 clearBedsForm();
             }, 300); 
         });
-
     });
 
+    // Function to update remove button visibility
+    function updateRemoveButtonVisibility() {
+        const bedEntries = $(".bed-entry");
+        bedEntries.each(function(index) {
+            const removeBtn = $(this).find(".removeBedBtn");
+            if (index === 0) {
+                // Hide remove button for first entry
+                removeBtn.hide();
+            } else {
+                // Show remove button for other entries
+                removeBtn.show();
+            }
+        });
+    }
 
+    // Function to update bed number options excluding already selected ones
+    function updateBedNumberOptions() {
+        // Get all currently selected bed numbers
+        const selectedBedNumbers = [];
+        $(".bednumber-select").each(function() {
+            const selectedValue = $(this).val();
+            if (selectedValue && selectedValue !== "") {
+                selectedBedNumbers.push(selectedValue);
+            }
+        });
+        
+        // Update each bed number dropdown
+        $(".bednumber-select").each(function() {
+            const currentSelect = $(this);
+            const currentValue = currentSelect.val();
+            
+            // Store all options first time (excluding the default option)
+            if (!currentSelect.data('allOptions')) {
+                const allOptions = [];
+                currentSelect.find('option').each(function() {
+                    const optionValue = $(this).val();
+                    const optionText = $(this).text();
+                    // Only store non-empty options (exclude default "Select..." option)
+                    if (optionValue && optionValue !== "") {
+                        allOptions.push({
+                            value: optionValue,
+                            text: optionText
+                        });
+                    }
+                });
+                currentSelect.data('allOptions', allOptions);
+            }
+            
+            // Clear current options
+            currentSelect.empty();
+            currentSelect.append('<option value="">Select Bed Number</option>');
+            
+            // Add back options that aren't selected elsewhere
+            const allOptions = currentSelect.data('allOptions');
+            $.each(allOptions, function(index, option) {
+                if (option.value === currentValue || !selectedBedNumbers.includes(option.value)) {
+                    currentSelect.append($('<option>', {
+                        value: option.value,
+                        text: option.text
+                    }));
+                }
+            });
+            
+            // Restore the current value
+            currentSelect.val(currentValue);
+        });
+    }
 
     function getBedsTable() {
         $("#tableData").load('ajax/inpBeds/bedsTable.php', function(response, status, xhr) {
@@ -358,17 +437,21 @@
     }
 
     function getFloors(id) {    
-        var orgId = $("#organization_" + id).val();  
+        var orgId = $("#organization_" + id).val();
+        if (!orgId || orgId.trim() === "") {
+            orgId = "<?php echo $SessionOrgId; ?>"; 
+        }
+        
         if($("#floor_1").val() == "" ) {
             $("#ward_1").val('');
         }
+        
         $.ajax({
             url: 'ajax/inpBeds/getFloorNumbers.php',
             method: 'POST',
             data: { orgId: orgId, floor: '', action: '1' },
             dataType: 'json',
             success: function(response) {
-                // console.log("Floor Data:", response.data);    
                 $('#floor_' + id).html('<option value="">Select Floor</option>');
                 
                 $.each(response.data, function(index, floorData) {
@@ -388,11 +471,13 @@
 
     function getWards(id) {
         var orgId = $("#organization_" + id).val();
+        if (!orgId || orgId.trim() === "") {
+            orgId = "<?php echo $SessionOrgId; ?>"; 
+        }
+        
         if(id == 2) {
             $("#room_2").empty();
-            $(room_2).html('<option value="">Select Room Number</option>');
-
-
+            $("#room_2").html('<option value="">Select Room Number</option>');
         }
         var floor = $("#floor_" + id).val();
 
@@ -406,17 +491,10 @@
              },
             dataType: 'json',
             success: function(response) {
-                // console.log(response);
                 $('#ward_' + id).html('<option value="">Select Ward Number</option>');
 
                 $.each(response.data, function(index, wardData) {
                     $('#ward_' + id).append(
-                        $('<option>', {
-                            value: wardData.ward,
-                            text: wardData.wardName
-                        })
-                    );
-                    $('#wards').append(
                         $('<option>', {
                             value: wardData.ward,
                             text: wardData.wardName
@@ -440,7 +518,7 @@
         var ward = $('#ward_' + id).val();
 
         if (!orgId) {
-            $$('#room_type_' + id).html('<option value="">Select Room Type</option>');
+            $('#room_type_' + id).html('<option value="">Select Room Type</option>');
             return;
         }
 
@@ -454,9 +532,8 @@
                 action: '3',
                 roomtype: ''
             },
+            dataType: 'json',
             success: function(response) {
-                // console.log("Raw response:", response);
-
                 $('#room_type_' + id).html('<option value="">Select Room Type</option>');
                 
                 $.each(response.data, function(index, roomTypeData) {
@@ -467,7 +544,6 @@
                         })
                     );
                 });
-
             },
             error: function() {
                 $('#room_type_' + id).html('<option value="">Select Room Type</option>');
@@ -476,7 +552,6 @@
     }
 
     function getRooms(id) {    
-        
         var orgId = $("#organization_" + id).val();
         if (!orgId || orgId.trim() === "") {
             orgId = "<?php echo $SessionOrgId; ?>"; 
@@ -505,7 +580,6 @@
             },
             dataType: 'json',
             success: function(response) {                    
-                // console.log(response);                
                 $roomSelect.empty();
                 $roomSelect.html('<option value="">Select Room Number</option>');
                 $.each(response.data, function(index, roomData) {
@@ -525,6 +599,9 @@
 
     function getBedType(id) {
         var orgId = $("#organization_" + id).val();
+        if (!orgId || orgId.trim() === "") {
+            orgId = "<?php echo $SessionOrgId; ?>"; 
+        }
 
         $.ajax({
             url: 'ajax/inpBeds/getBedTypes.php',
@@ -535,11 +612,9 @@
              },
             dataType: 'json',
             success: function(response) {
-                // console.log(response);
-                // $('#bedType').html('<option value="">Select Bed</option>');
                 $('#types').html('<option value="">Select Bed Type</option>');
-
-                $('.bedtype-select').html('<option value="">Select Bed</option>');
+                $('.bedtype-select').html('<option value="">Select Bed Type</option>');
+                
                 $.each(response.data, function(index, bedTypeData) {
                     $('.bedtype-select').append(
                         $('<option>', {
@@ -563,6 +638,9 @@
 
     function getBedNumber(id) {
         var orgId = $("#organization_" + id).val();
+        if (!orgId || orgId.trim() === "") {
+            orgId = "<?php echo $SessionOrgId; ?>"; 
+        }
 
         $.ajax({
             url: 'ajax/inpBeds/getBedTypes.php',
@@ -573,11 +651,12 @@
              },
             dataType: 'json',
             success: function(response) {
-                // console.log(response);
-                // $('#bedType').html('<option value="">Select Bed</option>');
                 $('#bedNum').html('<option value="">Select Bed Number</option>');
-
                 $('.bednumber-select').html('<option value="">Select Bed Number</option>');
+                
+                // Clear stored options data
+                $('.bednumber-select').removeData('allOptions');
+                
                 $.each(response.data, function(index, bedNumData) {
                     $('.bednumber-select').append(
                         $('<option>', {
@@ -592,6 +671,9 @@
                         })
                     );
                 });
+                
+                // Update options after loading new data
+                updateBedNumberOptions();
             },
             error: function(xhr, status, error) {                
                 console.error('AJAX Error:', error);
@@ -600,7 +682,7 @@
     }
 
     function saveBeds(id) {
-        const orgId = $("#organization_" + id).val();
+        const orgId = $("#organization_" + id).val() || "<?php echo $SessionOrgId; ?>";
         const floor = $("#floor_" + id).val();
         const ward = $("#ward_" + id).val();
         const roomType = $("#room_type_" + id).val();
@@ -620,15 +702,6 @@
         const prices = $("input[name='price[]']").map(function () {
             return $(this).val();
         }).get();
-
-        if(orgId == "" && floor == "" && ward == "" && rooms.includes("") && bedNumbers.includes("") && bedTypes.includes("") && prices.includes("")) {
-            Swal.fire({
-                title: 'Error',
-                text: 'Please fill all the required fields.',
-                icon: 'error'
-            });
-            return;
-        }
 
         if (orgId === "") {
             Swal.fire({
@@ -708,8 +781,6 @@
             },
             dataType: 'json',
             success: function (response) {
-                // console.log(response);
-                     
                 const errors = response.filter(r => r.status === 'error');
                 const successes = response.filter(r => r.status === 'success');
 
@@ -726,7 +797,11 @@
                     $('#bedContainer .bed-entry').not(':first').remove();            
                     var $firstBedEntry = $('#bedContainer .bed-entry').first();
                     $firstBedEntry.find('input').val('');
-                    $firstBedEntry.find('select').val('');  
+                    $firstBedEntry.find('select').val('');
+                    $firstBedEntry.find('select').removeData('allOptions');
+                    
+                    // Update remove button visibility after reset
+                    updateRemoveButtonVisibility();
 
                     Swal.fire({
                         title: 'Success',
@@ -742,65 +817,65 @@
     }
 
     function editBeds(bedId, orgId, floor, ward, roomType, room, bedNo, bedName, type, price, id) {
-        $("#organization_" + id).val(orgId).trigger("change");
+        $("#bedId").val(bedId);
+        
+        // Set organization first
+        $("#organization_" + id).val(orgId);
+        
+        // Load floors for the organization
         getFloors(id);
         getBedType(id);
-        $("#bedId").val(bedId);
-       
+        getBedNumber(id);
 
+        // Chain the selections with proper delays
         setTimeout(function () {
-            $("#floor_" + id).val(floor).trigger("change");
+            $("#floor_" + id).val(floor);
+            getWards(id);
 
             setTimeout(function () {
-                $("#ward_" + id).val(ward).trigger("change");
+                $("#ward_" + id).val(ward);
+                loadRoomTypes(id);
 
                 setTimeout(function () {
-                    $("#room_type_" + id).val(roomType).trigger("change");
+                    $("#room_type_" + id).val(roomType);
+                    getRooms(id);
 
                     setTimeout(function () {
-                        $("#room_" + id).val(room).trigger("change");
+                        $("#room_" + id).val(room);
 
                         setTimeout(function () {
+                            // Handle bed number selection
                             const $bedSelect = $("#bedNum");
-
-                            let appendedTemporarily = false;
-                            if ($bedSelect.find("option[value='" + bedNo + "']").length === 0) {
+                            
+                            // Check if the bed number option exists
+                            let bedExists = $bedSelect.find("option[value='" + bedNo + "']").length > 0;
+                            
+                            if (!bedExists) {
+                                // Add the bed number temporarily
                                 $bedSelect.append(new Option(bedName, bedNo));
-                                appendedTemporarily = true;
                             }
-
-                            $bedSelect.val(bedNo).trigger("change");
-
-                            if (appendedTemporarily) {
-                                $bedSelect.on("change.temporaryOption", function () {
-                                    $bedSelect.find("option[value='" + bedNo + "']").remove();
-                                    $bedSelect.off("change.temporaryOption");
-                                });
-                            }
+                            
+                            $bedSelect.val(bedNo);
 
                             setTimeout(function () {
-                                $("#types").val(type).trigger("change");
+                                $("#types").val(type);
+                                $("#bprice").val(price);
+                            }, 200);
 
-                                setTimeout(function () {
-                                    $("#bprice").val(price);
-                                }, 200);
+                        }, 300);
 
-                            }, 100);
-
-                        }, 100);
-
-                    }, 100);
+                    }, 300);
                     
-                }, 100);
+                }, 300);
 
-            }, 100);
+            }, 300);
 
-        }, 100);
+        }, 300);
     }
 
     function updateBeds(id) {
         var bedId = $("#bedId").val();
-        var orgId = $("#organization_" + id).val();
+        var orgId = $("#organization_" + id).val() || "<?php echo $SessionOrgId; ?>";
         var floor = $("#floor_"  + id).val();
         var ward = $("#ward_" + id).val();
         var roomType = $("#room_type_" + id).val();
@@ -890,7 +965,6 @@
             },
             dataType: 'json',
             success: function(response) {
-                // console.log(response);
                 Swal.fire({
                     title: 'Success',
                     text: response.message,
@@ -900,6 +974,13 @@
                 $('#updateForm')[0].reset();                
                 $('#exampleModal').modal('hide');
                 clearBedsForm();
+            },
+            error: function(xhr, status, error) {
+                Swal.fire({
+                    title: 'Error',
+                    text: 'Something went wrong. Please try again later.',
+                    icon: 'error'
+                });
             }
         })
     }
@@ -925,7 +1006,6 @@
                     },
                     dataType: 'json',
                     success: function(response) {
-                        console.log(response);                        
                         Swal.fire({
                             title: 'Deleted!',
                             text: response.message,
@@ -946,10 +1026,14 @@
     }
 
     function clearBedsForm() {        
-        $("#organizations").val('').trigger('change');
-        $("#floor").val('').trigger('change');
-        $("#ward").val('').trigger('change');
+        $("#organization_2").val('');
+        $("#floor_2").html('<option value="">Select Floor</option>');
+        $("#ward_2").html('<option value="">Select Ward Number</option>');
+        $("#room_type_2").html('<option value="">Select Room Type</option>');
+        $("#room_2").html('<option value="">Select Room Number</option>');
+        $("#bedNum").html('<option value="">Select Bed Number</option>');
+        $("#types").html('<option value="">Select Bed Type</option>');
+        $("#bprice").val('');
+        $("#bedId").val('');
     }
-
-
 </script>

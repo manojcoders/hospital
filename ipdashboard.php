@@ -95,175 +95,152 @@ $PreviousMonthArray = explode('-', $previousDate);
                 </div>
             </li>
         </ul>       
+<div class="row ">
+      <div class="col-xl-3 col-lg-6">
+        <div class="card l-bg-style1">
+          <div class="card-statistic-3" style="height: 132px;">
+            <div class="card-icon card-icon-large"><i class="fa fa-calendar-check"></i></div>
+            <div class="card-content" style="margin-top: 4px;">
+              <h4 class="card-title">TOTAL ADMITTED</h4>
+              <?php
+    // Total admitted patients who are not discharged
+    if ($SessionUserId == "1") {
+        $getAdmitted = mysqli_query($conn, "
+            SELECT COUNT(*) AS admitted_count 
+            FROM inp_patient_registration 
+            WHERE status1 = '1'
+            AND patient_id NOT IN (
+                SELECT patient_id FROM inp_discharge WHERE status1 = '1'
+            )
+        ") or die(mysqli_error($conn));
+    } else {
+        $getAdmitted = mysqli_query($conn, "
+            SELECT COUNT(*) AS admitted_count 
+            FROM inp_patient_registration 
+            WHERE status1 = '1' AND org_id = '$SessionOrgId'
+            AND patient_id NOT IN (
+                SELECT patient_id FROM inp_discharge WHERE status1 = '1' AND org_id = '$SessionOrgId'
+            )
+        ") or die(mysqli_error($conn));
+    }
 
-        <div class="row ">
-            <div class="col-xl-3 col-lg-6">
-              <div class="card l-bg-style1">
-                <div class="card-statistic-3" style="height: 132px;">
-                  <div class="card-icon card-icon-large"><i class="fa fa-calendar-check"></i></div>
-                  <div class="card-content" style="margin-top: 4px;">
-                    <h4 class="card-title">APPOINTMENTS</h4>
-                    <?php
-                        // count of status 1 and current date.
-                          
-                        $totalCount = 0;
-                        if($SessionUserId == "1"){
-                            $getAppointCount1 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$currentMonthArray[1]' AND YEAR(admission_date)='$currentMonthArray[0]'" ) or die(mysqli_error($conn));
-                        }else{
-                            $getAppointCount1 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$currentMonthArray[1]' AND YEAR(admission_date)='$currentMonthArray[0]' AND org_id='$SessionOrgId'" ) or die(mysqli_error($conn));
-                        }
-                        $row1 = mysqli_fetch_assoc($getAppointCount1);
-                        $count1 = $row1['count'];
-                        $totalCount += $count1;
-                        // if($SessionUserId == "1"){
-                        //     $getAppointCount2 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$currentMonthArray[1]' AND YEAR(admission_date)='$currentMonthArray[0]'") or die(mysqli_error($conn));
-                        // }else{
-                        //     $getAppointCount2 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$currentMonthArray[1]' AND YEAR(admission_date)='$currentMonthArray[0]' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
-                        // }
-                        // $row2 = mysqli_fetch_assoc($getAppointCount2);
-                        // $count2 = $row2['count'];
-                        // $totalCount += $count2;
-                        
-                        //   // previews month count of status 1.
-                        $totalCountTwo = 0;
-                        if($SessionUserId == "1"){
-                            $getAppointCount5 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$PreviousMonthArray[1]' AND YEAR(admission_date)='$PreviousMonthArray[0]'") or die(mysqli_error($conn));
-                        }else{
-                            $getAppointCount5 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$PreviousMonthArray[1]' AND YEAR(admission_date)='$PreviousMonthArray[0]' AND org_id='$SessionOrgId'") or die(mysqli_error($conn));
-                        }
-                        $row5 = mysqli_fetch_assoc($getAppointCount5);
-                        $count5 = $row5['count'];
-                        $totalCountTwo += $count5;
-                        // if($SessionUserId == "1"){
-                        //     $getAppointCount6 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$PreviousMonthArray[1]' AND YEAR(admission_date)='$PreviousMonthArray[0]'") or die(mysqli_error($conn));
-                        // }else{
-                        //     $getAppointCount6 = mysqli_query($conn, "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE status1='1' AND MONTH(admission_date)='$PreviousMonthArray[1]' AND YEAR(admission_date)='$PreviousMonthArray[0]' AND org_id='$SessionOrgId' ") or die(mysqli_error($conn));
-                        // }
-                        // $row6 = mysqli_fetch_assoc($getAppointCount6);
-                        // $count6 = $row6['count'];
-                        // $totalCountTwo += $count6;
-
-
-                    
-                        $CurrentMonthAD = $totalCount;   
-                        $PreviousMonthAD = $totalCountTwo;
-                        $diff = $CurrentMonthAD - $PreviousMonthAD;
-                        
-                        $percentage = calculatePercentage($diff, $PreviousMonthAD);
-
-                    ?>
-                    <span><?php   echo $totalCount; ?></span>    
-                    <div class="progress mt-2 mb-1" data-height="8">
-                      <div class="progress-bar l-bg-purple" role="progressbar" data-width="<?=$percentage?>%" aria-valuenow="25"
-                        aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    <p class="mb-0 text-sm">
-
-                      <?php
-                         $iconClass = "fa-arrow-up";
-                         $PerText = "Increment";
-                      if($diff < 0){
-                          $iconClass = "fa-arrow-down";
-                          $PerText = "Decrement";
-                      }
-                      ?>
-                      <span class="mr-2"><i class="fa <?=$iconClass?>"></i> <?=$percentage?>% </span>
-                      <span class="text-nowrap"><?=$PerText?></span>
-
-                    </p>
-                  </div>
-                </div>
-              </div>
+    $rowAdmit = mysqli_fetch_assoc($getAdmitted);
+    $admittedCount = $rowAdmit['admitted_count'];
+    echo $admittedCount;
+?>
             </div>
-            <div class="col-xl-3 col-lg-6">
-              <div class="card l-bg-style2">
-                <div class="card-statistic-3" style="height: 131px;">
-                  <div class="card-icon card-icon-large"><i class="fa fa-briefcase"></i></div>
-                  <div class="card-content">
-                    <h4 class="card-title">SERVICES</h4>
-                    
-                    <?php
-                        if($SessionUserId == "1"){
-                      $getservice=mysqli_query($conn,"SELECT COUNT(1) FROM services WHERE status='1'");
-                        }else{
-                          $getservice=mysqli_query($conn,"SELECT COUNT(1) FROM services WHERE status='1' AND org_id='$SessionOrgId'");
-                        }
-                      $resservice=mysqli_fetch_array($getservice);
-                      $countservice=$resservice[0];                      
-                    ?>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-6">
+        <div class="card l-bg-style2">
+          <div class="card-statistic-3" style="height: 131px;">
+            <div class="card-icon card-icon-large"><i class="fa fa-briefcase"></i></div>
+            <div class="card-content">
+          <h4 class="card-title">DISCHARGED PATIENTS</h4>
+<?php
+// Initialize discharged count
+$dischargedCount = 0;
 
-                    <span><?php   echo $countservice; ?></span>
-                    <!-- <div class="progress mt-1 mb-1" data-height="8">
-                      <div class="progress-bar l-bg-orange" role="progressbar" data-width="<?php   echo $countservice; ?>%" aria-valuenow="25"
+if ($SessionUserId == "1") {
+    // Superadmin - show all discharge counts up to today
+    $getDischargeCount = mysqli_query($conn, "
+        SELECT COUNT(*) AS count 
+        FROM inp_discharge
+        WHERE status1 = '1' 
+        AND DATE(discharge_date) <= CURDATE()
+    ") or die(mysqli_error($conn));
+} else {
+    // Filter discharge count based on org and date
+    $getDischargeCount = mysqli_query($conn, "
+        SELECT COUNT(*) AS count 
+        FROM inp_discharge
+        WHERE status1 = '1' 
+        AND org_id = '$SessionOrgId'
+        AND DATE(discharge_date) <= CURDATE()
+    ") or die(mysqli_error($conn));
+}
+
+// Fetch result
+$row = mysqli_fetch_assoc($getDischargeCount);
+$dischargedCount = $row['count'];
+?>
+
+<!-- Display the result -->
+<span style="font-size: 22px; font-weight: bold; color: #5A5A5A;">
+  <?= $dischargedCount; ?>
+</span>
+
+              <!-- <div class="progress mt-1 mb-1" data-height="8">
+                      <div class="progress-bar l-bg-orange" role="progressbar" data-width="<?php echo $countservice; ?>%" aria-valuenow="25"
                         aria-valuemin="0" aria-valuemax="100">
                       </div>
                     </div> -->
-                    <!-- <p class="mb-0 text-sm">
-                      <span class="mr-2"><i class="fa fa-arrow-up"></i> <?php   echo $countservice; ?>%</span>
+              <!-- <p class="mb-0 text-sm">
+                      <span class="mr-2"><i class="fa fa-arrow-up"></i> <?php echo $countservice; ?>%</span>
                       <span class="text-nowrap">Services</span>
                     </p> -->
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="col-xl-3 col-lg-6">
-              <div class="card l-bg-style3">
-                <div class="card-statistic-3" style="height: 131px;">
-                  <div class="card-icon card-icon-large"><i class="fa fa-user-md"></i></div>
-                  <div class="card-content" >
-                    <h4 class="card-title" > DOCTORS</h4>
-                    <?php
-                             if($SessionUserId == "1"){
-                      $getdoctor=mysqli_query($conn,"SELECT COUNT(1) FROM doctors WHERE status='1'");
-                             }else{
-                              $getdoctor=mysqli_query($conn,"SELECT COUNT(1) FROM doctors WHERE status='1' AND org_id='$SessionOrgId'");
-                             }
-                      $resdoctor=mysqli_fetch_array($getdoctor);
-                      $countdocters=$resdoctor[0];                      
-                    ?>
-                    <span><?php   echo $countdocters; ?></span>
-                    <!-- <div class="progress mt-1 mb-1" data-height="8">
-                      <div class="progress-bar l-bg-cyan" role="progressbar" data-width="<?php   echo $countdocters; ?>%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div> -->
-                    <!-- <p class="mb-0 text-sm">
-                      <span class="mr-2"><i class="fa fa-arrow-up"></i> <?php   echo $countdocters; ?>%</span>
-                      <span class="text-nowrap">Doctors</span>
-                    </p> -->
-                  </div>
-                </div>
-              </div>
-            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-6">
+        <div class="card l-bg-style3">
+          <div class="card-statistic-3" style="height: 131px;">
+            <div class="card-icon card-icon-large"><i class="fa fa-user-md"></i></div>
+            <div class="card-content">
 
-            <div class="col-xl-3 col-lg-6">
-              <div class="card l-bg-style4">
-                <div class="card-statistic-3" style="height: 131px;">
-                  <div class="card-icon card-icon-large"><i class="fa fa-id-card-alt"></i></div>
-                  <div class="card-content">
-                    <h4 class="card-title"> DEPARTMENTS</h4>
-                    <?php
-                      if($SessionUserId == "1"){
-                      $getdepartment=mysqli_query($conn,"SELECT COUNT(1) FROM department WHERE status='1'");
-                      }else{
-                        $getdepartment=mysqli_query($conn,"SELECT COUNT(1) FROM department WHERE status='1' AND org_id='$SessionOrgId'"); 
-                      }
-                      $resdepartment=mysqli_fetch_array($getdepartment);
-                      $countdepartments=$resdepartment[0];                      
-                    ?>
-                    <span><?php   echo $countdepartments; ?></span>
-                    <!-- <div class="progress mt-1 mb-1" data-height="8">
-                      <div class="progress-bar l-bg-green" role="progressbar" data-width="<?php   echo $countdepartments; ?>%" aria-valuenow="25"
+              <h4 class="card-title">TODAY ADMITTED</h4>
+
+            <?php
+$today = date('Y-m-d');
+$query = "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE DATE(admission_date) = '$today'";
+$result = mysqli_query($conn, $query) or die(mysqli_error($conn));
+$row = mysqli_fetch_assoc($result);
+echo "Today’s admissions: " . $row['count'];
+?>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-lg-6">
+        <div class="card l-bg-style4">
+          <div class="card-statistic-3" style="height: 131px;">
+            <div class="card-icon card-icon-large"><i class="fa fa-id-card-alt"></i></div>
+            <div class="card-content">
+              <h4 class="card-title"> ICU PATIENTS</h4>
+              <?php
+$today = date('Y-m-d'); // Optional if you want to filter for today
+
+// With today's date filter (optional)
+$sql = "SELECT COUNT(*) AS count FROM inp_patient_registration 
+        WHERE admission_type = 'Emergency' 
+        AND DATE(admission_date) = '$today'";
+
+// Without date filter, all-time emergency patients
+// $sql = "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE admission_type = 'Emergency'";
+
+$result = mysqli_query($conn, $sql) or die(mysqli_error($conn));
+$row = mysqli_fetch_assoc($result);
+$emergencyCount = $row['count'];
+
+echo "Emergency Admissions: " . $emergencyCount;
+?>
+
+              <!-- <div class="progress mt-1 mb-1" data-height="8">
+                      <div class="progress-bar l-bg-green" role="progressbar" data-width="<?php echo $countdepartments; ?>%" aria-valuenow="25"
                         aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <p class="mb-0 text-sm">
-                      <span class="mr-2"><i class="fa fa-arrow-up"></i> <?php   echo $countdepartments; ?>%</span>
+                      <span class="mr-2"><i class="fa fa-arrow-up"></i> <?php echo $countdepartments; ?>%</span>
                       <span class="text-nowrap">Departments</span>
                     </p> -->
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
-
+        </div>
+      </div>
+    </div>
 <!-- Patient Info Card -->
 <div class="row mt-3">
     <div class="col-12">
@@ -354,8 +331,6 @@ $PreviousMonthArray = explode('-', $previousDate);
         </div>
     </div>
 </div>
-
-
           <div class="row">
             <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
               <div class="card">
@@ -364,7 +339,9 @@ $PreviousMonthArray = explode('-', $previousDate);
                   <div class="card-header-form">
                     <form>
                       <div class="input-group" >
-                      <input type="date" class="form-control" name="date" id="date" onchange="GetAppointDate()" value="<?php echo date("Y-m-d"); ?>"> 
+<input type="date" class="form-control" name="date" id="date" 
+       value="<?php echo date("Y-m-d"); ?>" disabled>
+
                       </div>
                     </form>
                   </div>
@@ -431,7 +408,9 @@ $PreviousMonthArray = explode('-', $previousDate);
                   <div class="card-header-form">
                     <form>
                       <div class="input-group" >
-                      <input type="date" class="form-control" name="date1" id="date1" onchange="GetDischarge()" value="<?php echo date("Y-m-d"); ?>"> 
+                      <input type="date" class="form-control" name="date1" id="date1" 
+       value="<?php echo date("Y-m-d"); ?>" disabled>
+
                       </div>
                     </form>
                   </div>
@@ -456,6 +435,7 @@ $PreviousMonthArray = explode('-', $previousDate);
                 </div>
               </div>
             </div>
+
             <div class="col-md-12 col-lg-6 col-xl-6 ">
               <div class="card">
                 <div class="card-header " >
@@ -470,7 +450,6 @@ $PreviousMonthArray = explode('-', $previousDate);
                             $startYear = $currentYear - $yearsToShow;
                             $endYear = $currentYear + $yearsToShow;
                             ?>
-
                             <select class="form-select shadow" name="year" id="year" >
                                 <?php
                                 for ($year = $startYear; $year <= $endYear; $year++) {
@@ -492,6 +471,7 @@ $PreviousMonthArray = explode('-', $previousDate);
     </section>
 </div>
 <?php
+
 function getAppointmentsByYear($conn, $year) {
   $appointments = array(); 
   $getAppoint1 = mysqli_query($conn, "SELECT admission_date FROM inp_patient_registration WHERE  YEAR(admission_date) = '$year' AND status1='1'");
@@ -569,14 +549,16 @@ $(document).ready(function() {
                 cache: true
             }
         });
-    }
+}
     initPatientSelect('#patient_name', 'patient_name');
     initPatientSelect('#mobile_number', 'mobile_number');
     initPatientSelect('#patient_id', 'patient_id');
     initPatientSelect('#appointment_id', 'appointment_id');
     $('#organizations').on('change', function() {
         $('#patient_name, #mobile_number, #patient_id, #appointment_id').val(null).trigger('change');
-    });
+});
+
+
     $('#patient_name, #mobile_number, #patient_id, #appointment_id').on('select2:select', function(e) {
         let patient_registration_id = e.params.data.id;
         if (!patient_registration_id) return;
@@ -611,14 +593,16 @@ $(document).ready(function() {
 });
 
 
-  var jsonMonthsYears = <?php echo $jsonShortMonths; ?>;
-  var jsonCountData = <?php echo $jsonCountData; ?>;
+var jsonMonthsYears = <?php echo $jsonShortMonths; ?>;
+var jsonCountData = <?php echo $jsonCountData; ?>;
 
-  $("document").ready(function() {
+
+$("document").ready(function() {
     GetAppointDate();
    GetAdmit();
     GetDischarge();
     renderChart();
+    $('#year').trigger('change');
   });
 
   function renderChart() {
@@ -706,22 +690,23 @@ $(document).ready(function() {
       },
     };
 
-    var chart = new ApexCharts(document.querySelector("#chart"), options);
-    chart.render();
+
+var chart = new ApexCharts(document.querySelector("#chart"), options);
+chart.render();
 
     $('#year').change(function (e) {
       var id = this.value;
       if(id) {
         $.ajax({
-          url: 'ajax/dashbord/getmonthyear.php',
+          url: 'ajax/ipdashbord/ipgetmonthyear.php',
           type: 'post',
           data: {
             year: id
           },
           success: function(data) {
-            var response = JSON.parse(data);
-            
-            var year = JSON.parse(response.year);
+          var response = JSON.parse(data);
+var year = response.year;  // no JSON.parse
+
 
             chart.updateSeries([
               {
@@ -735,14 +720,9 @@ $(document).ready(function() {
       }
     });
   }
-
   function renderChart1(val) {
-            // alert(val)
-
             var id = val; 
-        // $('#year').on("#chart", function (e) {     
         if(id) {
-          
           chart.updateSeries([
             {
               name: "income",
@@ -750,17 +730,16 @@ $(document).ready(function() {
             }
             ]);
       }       
-  }
+}
+
 function GetAppointDate(){
     var add_date = $('#date').val();
     console.log("Selected date:", add_date);
-    // alert(add_date) // Check the format
-    
+ 
     if (!add_date) {
         alert("Please select a date.");
         return;
     }
-    
     $.ajax({
         url: 'ajax/ipdashbord/getdate.php',
         type: 'POST',
@@ -776,9 +755,6 @@ function GetAppointDate(){
     });
 }
 
-
-
-
 function GetAdmit() {
     var add_date = $('#date3').val(); 
     console.log("Selected date:", add_date);
@@ -787,7 +763,6 @@ function GetAdmit() {
         alert("Please select a date.");
         return;
     }
-
     $.ajax({
         url: 'ajax/ipdashbord/getadmit.php',
         type: 'POST',
@@ -802,18 +777,6 @@ function GetAdmit() {
         }
     });
 }
-
-
-// $(document).on("click" ,".clickable-row" ,function() {
-//     var appointmentId = $(this).data("appoint-register-id");
-//     var orgid=$(this).data("org-id");
-//     var appointid=$(this).data("appoint-id");
-//     if (appointmentId) {
-//         window.location.href = "prescription.php?appointRegisterId=" + appointmentId+"&OrgId=" + orgid+"&AppointId=" + appointid+"";
-//     }
-// });
-
-
 function GetDischarge() {
     var add_date = $('#date1').val(); 
     console.log("Selected date:", add_date);
@@ -822,7 +785,6 @@ function GetDischarge() {
         alert("Please select a date.");
         return;
     }
-
     $.ajax({
         url: 'ajax/ipdashbord/getdischarge.php',
         type: 'POST',
@@ -837,4 +799,5 @@ function GetDischarge() {
         }
     });
 }
+
 </script>           

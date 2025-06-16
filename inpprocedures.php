@@ -162,6 +162,7 @@ if (!empty($orgId)) {
                                         </div>
                                     </div>
                                     <input type="text" class="form-control" name="duration" id="duration" value="" readonly>
+                                    <span class="input-group-text">Hours</span>
                                 </div>
                             </div>
                             <div class="form-group col-lg-3 col-sm-12">

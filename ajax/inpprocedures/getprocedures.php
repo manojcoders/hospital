@@ -57,14 +57,14 @@ $SessionOrgId  = $_SESSION['org_id'];
                 <td>
                     <a href="#" class="has-icon me-3"
                    onclick='editProcedure(
-    "<?= $row->procedure_id ?>",
-    "<?= addslashes($row->procedure_name) ?>",
-    "<?= $row->procedure_duration ?>",
-  "<?= $row->procedure_type ?>",
-    "<?= $row->org_id ?>",
-    "<?= $row->procedure_cost ?>",
-    "<?= addslashes($row->description) ?>"
-)'>
+                    "<?= $row->procedure_id ?>",
+                    "<?= addslashes($row->procedure_name) ?>",
+                    "<?= $row->procedure_duration ?>",
+                    "<?= $row->procedure_type ?>",
+                    "<?= $row->org_id ?>",
+                    "<?= $row->procedure_cost ?>",
+                    "<?= htmlspecialchars($row->procedure_description)?>"
+                )'>
                        <i class="fa fa-edit fa-lg"></i>
                     </a>
                     <a class="text-danger has-icon" style="cursor:pointer;"

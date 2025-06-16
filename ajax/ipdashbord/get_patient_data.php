@@ -1,61 +1,39 @@
 <?php
 require_once("../../config/functions.php");
 
-$search  = isset($_POST['search'])  ? $_POST['search']  : '';
-$field   = isset($_POST['field'])   ? $_POST['field']   : '';
-$orgId   = isset($_POST['org_id'])  ? $_POST['org_id']  : '';
+$response = array();
+$where = [];
 
-// Map frontend field names to DB columns
-$fieldMap = [
-    'patient_name'    => 'full_name',
-    'mobile_number'   => 'mobile_number',
-    'patient_id'      => 'patient_id',
-    'appointment_id'  => 'appointment_id'  
-];
-
-if (!isset($fieldMap[$field])) {
-    echo json_encode([$field => []]);
-    exit;
+// Sanitize and check inputs
+if (!empty($_POST['org_id'])) {
+    $orgId = mysqli_real_escape_string($conn, $_POST['org_id']);
+    $where[] = "org_id = '$orgId'";
 }
 
-$column = $fieldMap[$field];
+if (!empty($_POST['patient_name'])) {
+    $patientName = mysqli_real_escape_string($conn, $_POST['patient_name']);
+    $where[] = "full_name = '$patientName'";
+} elseif (!empty($_POST['mobile_number'])) {
+    $mobileNumber = mysqli_real_escape_string($conn, $_POST['mobile_number']);
+    $where[] = "mobile_number = '$mobileNumber'";
+}
 
-$query = "SELECT DISTINCT patient_registration_id, full_name, mobile_number, patient_id, appointment_id
-          FROM inp_patient_registration
-          WHERE org_id = ? AND $column LIKE ?
-          LIMIT 20";
+// Build the WHERE clause
+if (!empty($where)) {
+    $whereClause = implode(' AND ', $where);
+    
+    $query = "SELECT full_name, mobile_number, patient_id, appointment_id 
+              FROM inp_patient_registration 
+              WHERE $whereClause 
+              LIMIT 1";
 
-$stmt = $conn->prepare($query);
-$searchTerm = "%$search%";
-$stmt->bind_param("ss", $orgId, $searchTerm);
-$stmt->execute();
-$result = $stmt->get_result();
+    $result = mysqli_query($conn, $query);
 
-$data = [];
-while ($row = $result->fetch_assoc()) {
-    $text = '';
-    switch ($field) {
-        case 'patient_name':
-            $text = $row['full_name'];
-            break;
-        case 'mobile_number':
-            $text = $row['mobile_number'];
-            break;
-        case 'patient_id':
-            $text = $row['patient_id'];
-            break;
-        case 'appointment_id':
-            $text = $row['appointment_id'];  
-            break;
-    }
-
-    if ($text) {
-        $data[] = [
-            'id'   => $row['patient_registration_id'],
-            'text' => $text
-        ];
+    if ($result && mysqli_num_rows($result) > 0) {
+        $response = mysqli_fetch_assoc($result);
     }
 }
 
-echo json_encode([$field => $data]);
-exit;
+header('Content-Type: application/json');
+echo json_encode($response);
+?>

@@ -482,6 +482,8 @@ input:checked + .toggle-slider:before {
 <?php require_once("ajax/footer.php") ?>
 <script>
 // Fixed JavaScript - Remove duplicate functions and fix tooltip
+// Complete JavaScript for Billing Management - Replace all billing-related JS with this
+
 $(document).ready(function() {
     const orgId = $('#organizations').val();
     if (orgId && orgId !== "0") {
@@ -491,15 +493,14 @@ $(document).ready(function() {
     GetBillingData();
     updateBillingSummary();
 
-    // Update billing summary when these fields change AND when toggle changes
+    // Update billing summary when these fields change
     $('#total_amount, #additional_charges, #paid_amount, #tax_amount, #discount_amount').on('input', updateBillingSummary);
 
-    // Real-time validation for payment form fields
+    // Real-time validation
     $('#payment_date, #modal_paid_amount, #modal_payment_mode').on('input change', function() {
         $(this).removeClass('is-invalid');
     });
 
-    // Real-time validation for main billing form fields
     $('#patientId, #applicationId, #bill_number, #total_amount, #net_amount, #tax_amount, #discount_amount, #organizations').on('input change', function() {
         $(this).removeClass('is-invalid');
     });
@@ -526,10 +527,126 @@ function getPatientUniqueID(){
     });
 }
 
+// EDIT BILLING FUNCTION
+function editBilling(billing_id, patient_id, application_id, bill_category, total_amount, discount_amount, paid_amount, additional_charges, balance_amount, tax_amount, net_amount, payment_mode, billing_note, bill_number) {
+    window.scrollTo(0, 0);
+    
+    $("#billing_id").val(billing_id);
+    $("#patientId").val(patient_id).trigger('change');
+    $("#applicationId").val(application_id);
+    $("#total_amount").val(total_amount);
+    $("#discount_amount").val(discount_amount);
+    $("#paid_amount").val(paid_amount);
+    $("#pending_amount").val(balance_amount);
+    $("#tax_amount").val(tax_amount);
+    $("#net_amount").val(net_amount);
+    $("#amount_method").val(payment_mode);
+    $("#billing_note").val(billing_note);
+    $("#bill_number").val(bill_number);
+    
+    if (additional_charges) {
+        $("#hidden_total_additional_charges").val(additional_charges);
+        $("#additional_charges").val(additional_charges);
+    }
+    
+    $("#regisdata").text("Update Billing").removeClass("btn-primary").addClass("btn-warning");
+    
+    // Show the new payment button
+    $('#newPaymentBtnContainer').show();
+    
+    updateBillingSummary();
+    console.log('Edit billing loaded for ID:', billing_id);
+}
+
+// DELETE BILLING FUNCTION
+function deleteBilling(billing_id) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'Do you want to delete this billing record? This action cannot be undone!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: 'ajax/inpatient/BillingManagement/deleteBilling.php',
+                type: 'POST',
+                data: {
+                    billing_id: billing_id
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        Swal.fire('Deleted!', response.message, 'success');
+                        GetBillingData();
+                        
+                        // Reset form if this record was being edited
+                        if ($('#billing_id').val() == billing_id) {
+                            resetForm();
+                        }
+                    } else {
+                        Swal.fire('Error!', response.message, 'error');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    Swal.fire('Error!', 'Something went wrong while deleting!', 'error');
+                    console.error('Delete error:', xhr.responseText);
+                }
+            });
+        }
+    });
+}
+
+// GET BILLING DATA FUNCTION
+function GetBillingData() {
+    $.ajax({
+        url: 'ajax/inpatient/BillingManagement/getBillingData.php',
+        type: 'GET',
+        success: function(data) {
+            var org_id = '<?=$SessionOrgId ?>';
+            if (data) {
+                $("#showBillingData").html(data);
+
+                // Destroy existing DataTable if it exists
+                if ($.fn.DataTable.isDataTable('#tableExport1')) {
+                    $('#tableExport1').DataTable().destroy();
+                }
+
+                var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+                if (org_id == "0") {
+                    buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+                }
+
+                $("#tableExport1").DataTable({
+                    destroy: true,
+                    dom: 'lBrftip',
+                    buttons: [
+                        { extend: 'copy', exportOptions: { columns: buttons_array } },
+                        { extend: 'excel', exportOptions: { columns: buttons_array } },
+                        { extend: 'csv', exportOptions: { columns: buttons_array } },
+                        { extend: 'pdf', exportOptions: { columns: buttons_array } },
+                        { extend: 'print', exportOptions: { columns: buttons_array } },
+                    ],
+                    order: [[0, 'desc']],
+                    columnDefs: [
+                        { targets: [2], orderable: false }, // Action column
+                    ]
+                });
+            }
+        },
+        error: function(err) {
+            console.error('Error loading billing data:', err);
+        }
+    });
+}
+
+// NEW PAYMENT MODAL
 $('#newPaymentForm').on('submit', function (e) {
     e.preventDefault();
 
-    // Validate required fields
     const requiredFields = [
         { id: 'payment_date', name: 'Payment Date' },
         { id: 'modal_paid_amount', name: 'Paid Amount' },
@@ -539,7 +656,6 @@ $('#newPaymentForm').on('submit', function (e) {
     let isValid = true;
     let errorMessage = '';
 
-    // Check each required field
     requiredFields.forEach(field => {
         const value = $('#' + field.id).val().trim();
         if (!value) {
@@ -551,7 +667,6 @@ $('#newPaymentForm').on('submit', function (e) {
         }
     });
 
-    // Validate paid amount is a positive number
     const paidAmount = parseFloat($('#modal_paid_amount').val());
     if (isNaN(paidAmount) || paidAmount <= 0) {
         isValid = false;
@@ -559,18 +674,6 @@ $('#newPaymentForm').on('submit', function (e) {
         $('#modal_paid_amount').addClass('is-invalid');
     }
 
-    // Validate payment date is not in the future
-    const paymentDate = new Date($('#payment_date').val());
-    const today = new Date();
-    today.setHours(23, 59, 59, 999); // Set to end of today
-    
-    if (paymentDate > today) {
-        isValid = false;
-        errorMessage += 'Payment Date cannot be in the future.\n';
-        $('#payment_date').addClass('is-invalid');
-    }
-
-    // Show validation errors if any
     if (!isValid) {
         Swal.fire({
             title: 'Validation Error',
@@ -581,7 +684,6 @@ $('#newPaymentForm').on('submit', function (e) {
         return false;
     }
 
-    // Disable submit button to prevent double submission
     const submitBtn = $('#newPaymentForm button[type="submit"]');
     const originalText = submitBtn.text();
     submitBtn.prop('disabled', true).text('Processing...');
@@ -596,7 +698,6 @@ $('#newPaymentForm').on('submit', function (e) {
                 Swal.fire('Success', response.message, 'success');
                 $('#newPaymentModal').modal('hide');
                 $('#newPaymentForm')[0].reset();
-                // Remove validation classes
                 $('.is-invalid').removeClass('is-invalid');
                 GetBillingData();
                 getPatientUniqueID();
@@ -610,7 +711,6 @@ $('#newPaymentForm').on('submit', function (e) {
             console.error(xhr.responseText);
         },
         complete: function() {
-            // Re-enable submit button
             submitBtn.prop('disabled', false).text(originalText);
         }
     });
@@ -638,30 +738,20 @@ function toggleReportStatus() {
         text.innerText = "Yes";
     }
     
-    // Recalculate net amount when toggle changes
     recalculateNetAmountWithToggle();
 }
 
-// Function to calculate doctor charges (additional only)
 function calculateDoctorCharges(data) {
-    // Original package doctor charges
     const originalDoctorCharge = parseFloat(data.original_doctor_charge || 0);
     const originalVisitDoctorCharge = parseFloat(data.original_visit_doctor_charge || 0);
     const totalOriginalDoctor = originalDoctorCharge + originalVisitDoctorCharge;
     
-    // Actual doctor charges from inp_charges
     const actualDoctor = parseFloat(data.actual_doctor || 0);
     const actualInitialDoctor = parseFloat(data.actual_initail_doctor_charge || 0);
     const actualVisitDoctor = parseFloat(data.actual_doctor_visit_charge || 0);
     const totalActualDoctor = actualDoctor + actualInitialDoctor + actualVisitDoctor;
     
-    // Additional doctor charges = Actual - Original (only positive differences)
     const doctorAdditionalCharges = Math.max(0, totalActualDoctor - totalOriginalDoctor);
-    
-    console.log('Doctor Charges Calculation:');
-    console.log('Original Package Doctor Charges:', totalOriginalDoctor);
-    console.log('Total Actual Doctor Charges:', totalActualDoctor);
-    console.log('Additional Doctor Charges (for Additional Charges section):', doctorAdditionalCharges);
     
     return {
         originalTotal: totalOriginalDoctor,
@@ -677,11 +767,9 @@ function updateNetAmountTooltip(data) {
     const consultationCharges = parseFloat(data.original_prescription || 0);
     const labCharges = parseFloat(data.original_lab || 0);
     
-    // Use the calculated doctor charges
     const doctorCalc = calculateDoctorCharges(data);
-    const totalDoctorForDisplay = doctorCalc.actualTotal; // Show total actual doctor charges in tooltip
+    const totalDoctorForDisplay = doctorCalc.actualTotal;
     
-    // Update tooltip content
     let roomDisplay = `₹${roomCharges.toFixed(2)}`;
     if (roomDiff > 0) roomDisplay += ` + ₹${roomDiff.toFixed(2)}`;
     
@@ -690,9 +778,6 @@ function updateNetAmountTooltip(data) {
     $('#tooltip-consultation').text(`₹${consultationCharges.toFixed(2)}`);
     $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
     $('#tooltip-doctor').text(`₹${totalDoctorForDisplay.toFixed(2)}`);
-    
-    // Note: #tooltip-total is commented out in HTML, but keeping this for when you uncomment it
-    // $('#tooltip-total').html(`<strong>₹${totalNetAmount.toFixed(2)}</strong>`);
 }
 
 function fetchPatientDetails() {
@@ -704,7 +789,6 @@ function fetchPatientDetails() {
     $('#tax_amount, #discount_amount').val('').prop('readonly', false);
     $('#net_amount, #paid_amount, #pending_amount, #total_amount, #additional_charges').val('');
 
-    // Reset all charge displays
     const fieldsToReset = ['room_allocation', 'medicines', 'consultation', 'lab', 'doctor', 'total_additional_charges'];
     fieldsToReset.forEach(id => $('#' + id).text('0'));
 
@@ -738,17 +822,14 @@ function fetchPatientDetails() {
                 if (item.discount_amount != null)
                     $('#discount_amount').val(item.discount_amount).prop('readonly', true);
 
-                // Calculate doctor charges properly
                 const doctorCalc = calculateDoctorCharges(item);
                 
-                // Set additional charge breakdowns (showing only additional amounts)
                 $('#room_allocation').text((parseFloat(item.room_diff || 0)).toFixed(2));
                 $('#medicines').text((parseFloat(item.medicine_diff || 0)).toFixed(2));
                 $('#consultation').text((parseFloat(item.prescription_diff || 0)).toFixed(2));
                 $('#lab').text((parseFloat(item.lab_diff || 0)).toFixed(2));
-                $('#doctor').text(doctorCalc.additionalCharges.toFixed(2)); // Show additional doctor charges
+                $('#doctor').text(doctorCalc.additionalCharges.toFixed(2));
                 
-                // Calculate total additional charges
                 const totalAdditionalCharges = (parseFloat(item.room_diff || 0) + 
                                               parseFloat(item.medicine_diff || 0) + 
                                               parseFloat(item.prescription_diff || 0) + 
@@ -759,24 +840,12 @@ function fetchPatientDetails() {
                 $('#hidden_total_additional_charges').val(totalAdditionalCharges.toFixed(2));
                 $('#additional_charges').val(totalAdditionalCharges.toFixed(2));
 
-                // Update item object with corrected values for calculations
                 item.doctor_diff = doctorCalc.additionalCharges;
                 item.total_diff = totalAdditionalCharges;
 
-                // Trigger calculations and UI update
                 calculateNetAmount(item);
                 updateBillingSummary();
-                
-                // Update tooltip with detailed breakdown
                 updateNetAmountTooltip(item);
-                
-                console.log('Additional Charges Breakdown:');
-                console.log('Room Additional:', parseFloat(item.room_diff || 0));
-                console.log('Medicine Additional:', parseFloat(item.medicine_diff || 0));
-                console.log('Consultation Additional:', parseFloat(item.prescription_diff || 0));
-                console.log('Lab Additional:', parseFloat(item.lab_diff || 0));
-                console.log('Doctor Additional:', doctorCalc.additionalCharges);
-                console.log('Total Additional:', totalAdditionalCharges);
             } else {
                 console.warn("No matching patient data found.");
                 $('#applicationId, #package_name, #final_price').val('');
@@ -788,41 +857,27 @@ function fetchPatientDetails() {
     });
 }
 
-// New function to recalculate net amount based on toggle status
 function recalculateNetAmountWithToggle() {
     let totalAmount = parseFloat($('#total_amount').val()) || 0;
     let paidAmount = parseFloat($('#paid_amount').val()) || 0;
     let taxPercent = parseFloat($('#tax_amount').val()) || 0;
     let discountPercent = parseFloat($('#discount_amount').val()) || 0;
     
-    // Check toggle status - if "Yes" (value="1"), include additional charges
     let includeAdditionalCharges = $('#reportsBtn').val() === "1";
     let additionalCharges = includeAdditionalCharges ? (parseFloat($('#hidden_total_additional_charges').val()) || 0) : 0;
     
-    // Calculate base amount
     let baseAmount = totalAmount + additionalCharges;
-    
-    // Calculate tax and discount
     let taxAmount = (baseAmount * taxPercent) / 100;
     let discountAmount = (baseAmount * discountPercent) / 100;
-    
-    // Calculate net amount
     let netAmount = baseAmount + taxAmount - discountAmount;
     let pendingAmount = netAmount - paidAmount;
     
-    // Update the UI
     $('#net_amount').val(netAmount.toFixed(2));
     $('#pending_amount').val(pendingAmount.toFixed(2));
     
-    // Update billing summary table
     updateBillingSummaryTable(baseAmount, taxAmount, discountAmount, netAmount, paidAmount, pendingAmount);
-    
-    console.log('Toggle Status:', includeAdditionalCharges ? 'Yes - Include Additional Charges' : 'No - Exclude Additional Charges');
-    console.log('Additional Charges Applied:', additionalCharges);
-    console.log('Net Amount:', netAmount);
 }
 
-// Helper function to update billing summary table
 function updateBillingSummaryTable(baseAmount, taxAmount, discountAmount, netAmount, paidAmount, balance) {
     let rows = $('label:contains("Billing Summary")').closest('.form-group').find('table tbody tr');
     rows.eq(0).find('td').text(`₹${baseAmount.toFixed(2)}`);
@@ -833,188 +888,21 @@ function updateBillingSummaryTable(baseAmount, taxAmount, discountAmount, netAmo
     rows.eq(5).find('td').text(`₹${balance.toFixed(2)}`);
 }
 
-// Single calculateNetAmount function (updated to work with toggle)
 function calculateNetAmount(item) {
     var totalAmount = parseFloat(item.final_price || 0);
     var taxAmount = parseFloat(item.tax_amount || 0);
     var discountAmount = parseFloat(item.discount_amount || 0);
     
-    // Check toggle status for additional charges
     let includeAdditionalCharges = $('#reportsBtn').val() === "1";
     var additionalCharges = includeAdditionalCharges ? parseFloat(item.total_diff || 0) : 0;
     
-    // Calculate net amount: Total + Additional Charges (if toggle is Yes) + Tax - Discount
     var netAmount = totalAmount + additionalCharges + taxAmount - discountAmount;
     
     $('#net_amount').val(netAmount.toFixed(2));
     
-    // Update pending amount
     var paidAmount = parseFloat(item.paid_amount || 0);
     var pendingAmount = netAmount - paidAmount;
     $('#pending_amount').val(pendingAmount.toFixed(2));
-}
-
-$('#regisformid').on('submit', function(e) {
-    e.preventDefault();
-    
-    // Validate required fields for main billing form
-    const requiredFields = [
-        { id: 'patientId', name: 'Patient ID' },
-        { id: 'applicationId', name: 'Application ID' },
-        { id: 'bill_number', name: 'Bill Number' },
-        { id: 'total_amount', name: 'Total Amount' },
-        { id: 'net_amount', name: 'Net Amount' }
-    ];
-
-    // Add organization validation only if user is admin
-    const sessionUserId = '<?= $SessionUserId ?>';
-    const sessionRoleId = '<?= $SessionRoleId ?>';
-    if (sessionUserId === "1" && sessionRoleId === "1") {
-        requiredFields.unshift({ id: 'organizations', name: 'Organization' });
-    }
-
-    let isValid = true;
-    let errorMessage = '';
-
-    // Check each required field
-    requiredFields.forEach(field => {
-        const value = $('#' + field.id).val();
-        if (!value || value.trim() === '') {
-            isValid = false;
-            errorMessage += `${field.name} is required.\n`;
-            $('#' + field.id).addClass('is-invalid');
-        } else {
-            $('#' + field.id).removeClass('is-invalid');
-        }
-    });
-
-    // Validate numeric fields
-    const numericFields = [
-        { id: 'total_amount', name: 'Total Amount' },
-        { id: 'net_amount', name: 'Net Amount' }
-    ];
-
-    numericFields.forEach(field => {
-        const value = parseFloat($('#' + field.id).val());
-        if (isNaN(value) || value <= 0) {
-            isValid = false;
-            errorMessage += `${field.name} must be a positive number.\n`;
-            $('#' + field.id).addClass('is-invalid');
-        }
-    });
-
-    // Validate tax and discount amounts if provided
-    const taxAmount = $('#tax_amount').val();
-    const discountAmount = $('#discount_amount').val();
-    
-    if (taxAmount && (isNaN(parseFloat(taxAmount)) || parseFloat(taxAmount) < 0)) {
-        isValid = false;
-        errorMessage += 'Tax Amount must be a valid positive number.\n';
-        $('#tax_amount').addClass('is-invalid');
-    }
-
-    if (discountAmount && (isNaN(parseFloat(discountAmount)) || parseFloat(discountAmount) < 0)) {
-        isValid = false;
-        errorMessage += 'Discount Amount must be a valid positive number.\n';
-        $('#discount_amount').addClass('is-invalid');
-    }
-
-    // Show validation errors if any
-    if (!isValid) {
-        Swal.fire({
-            title: 'Validation Error',
-            text: errorMessage,
-            icon: 'warning',
-            confirmButtonText: 'OK'
-        });
-        
-        // Scroll to first invalid field
-        const firstInvalidField = $('.is-invalid').first();
-        if (firstInvalidField.length) {
-            $('html, body').animate({
-                scrollTop: firstInvalidField.offset().top - 100
-            }, 500);
-            firstInvalidField.focus();
-        }
-        return false;
-    }
-
-    // Disable submit button to prevent double submission
-    const submitBtn = $('#regisdata');
-    const originalText = submitBtn.text();
-    submitBtn.prop('disabled', true).text('Processing...');
-
-    let reportBtnVal = $('#reportsBtn').val();
-    let datalist = $(this).serialize();
-
-    if (reportBtnVal === "1") {
-        let totalAdditionalCharges = $('#hidden_total_additional_charges').val() || 0;
-        datalist += '&total_additional_charges=' + encodeURIComponent(totalAdditionalCharges);
-    }
-    
-    $.ajax({
-        url: "ajax/inpatient/BillingManagement/InsertBilling.php",
-        type: "POST",
-        data: datalist,
-        dataType: "json",
-        success: function(response) {
-            if (response.status == 'success') {
-                Swal.fire({
-                    title: 'Success!',
-                    text: response.message,
-                    icon: 'success',
-                    confirmButtonText: 'OK',
-                    timer: 2000,
-                    timerProgressBar: true
-                }).then(() => {
-                    location.reload();
-                });
-            } else {
-                Swal.fire('Error!', response.message, 'error');
-            }
-        },
-        error: function(xhr, status, error) {
-            Swal.fire('Error!', 'Something went wrong!', 'error');
-            console.error(xhr.responseText);
-        },
-        complete: function() {
-            // Re-enable submit button
-            submitBtn.prop('disabled', false).text(originalText);
-        }
-    });
-});
-
-function GetBillingData() {
-    $.ajax({
-        url: 'ajax/inpatient/BillingManagement/getBillingData.php',
-        type: 'GET',
-        success: function(data) {
-            var org_id = '<?=$SessionOrgId ?>';
-            if (data) {
-                $("#showBillingData").html(data);
-
-                var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
-                if (org_id == "0") {
-                    buttons_array.push(17);
-                }
-
-                $("#tableExport1").dataTable({
-                    retrieve: true,
-                    dom: 'lBrftip',
-                    buttons: [
-                        { extend: 'copy', exportOptions: { columns: buttons_array } },
-                        { extend: 'excel', exportOptions: { columns: buttons_array } },
-                        { extend: 'csv', exportOptions: { columns: buttons_array } },
-                        { extend: 'pdf', exportOptions: { columns: buttons_array } },
-                        { extend: 'print', exportOptions: { columns: buttons_array } },
-                    ],
-                });
-            }
-        },
-        error: function(err) {
-            console.error(err);
-        }
-    });
 }
 
 function updateBillingSummary() {
@@ -1023,7 +911,6 @@ function updateBillingSummary() {
     let taxPercent = parseFloat($('#tax_amount').val()) || 0;
     let discountPercent = parseFloat($('#discount_amount').val()) || 0;
     
-    // Check toggle status - if "Yes" (value="1"), include additional charges
     let includeAdditionalCharges = $('#reportsBtn').val() === "1";
     let additionalChargesInput = includeAdditionalCharges ? (parseFloat($('#hidden_total_additional_charges').val()) || 0) : 0;
 
@@ -1037,27 +924,7 @@ function updateBillingSummary() {
     $('#net_amount').val(netAmount.toFixed(2));
     $('#pending_amount').val(balance.toFixed(2));
 
-    // Update billing summary table
     updateBillingSummaryTable(baseAmount, taxAmount, discountAmount, netAmount, paidAmount, balance);
-}
-
-function editBilling(billing_id, patient_id, application_id, bill_category, total_amount, discount_amount, paid_amount, additional_charges, pending_amount, tax_amount, net_amount, payment_mode, billing_note, bill_number) {
-    $("#billing_id").val(billing_id);
-    $("#patientId").val(patient_id);
-    $("#applicationId").val(application_id);
-    $("#bill_category").val(bill_category);
-    $("#total_amount").val(total_amount);
-    $("#discount_amount").val(discount_amount);
-    $("#paid_amount").val(paid_amount);
-    $("#additional_charges").val(additional_charges);
-    $("#pending_amount").val(pending_amount);
-    $("#tax_amount").val(tax_amount);
-    $("#net_amount").val(net_amount);
-    $("#amount_method").val(payment_mode);
-    $("#billing_note").val(billing_note);
-    $("#bill_number").val(bill_number);
-
-    $("#billing_submit").text("Update");
 }
 
 function fetchPatientRegistrationDetails() {
@@ -1098,6 +965,147 @@ function fetchPatientRegistrationDetails() {
         });
     }
 }
+
+function resetForm() {
+    $('#regisformid')[0].reset();
+    $('#billing_id').val('');
+    $('#regisdata').text('Submit').removeClass('btn-warning').addClass('btn-primary');
+    $('#newPaymentBtnContainer').hide();
+    
+    const fieldsToReset = ['room_allocation', 'medicines', 'consultation', 'lab', 'doctor', 'total_additional_charges'];
+    fieldsToReset.forEach(id => $('#' + id).text('0'));
+    
+    $('#billingSummaryTable td').text('₹0.00');
+    getPatientUniqueID();
+}
+
+// FORM SUBMISSION
+$('#regisformid').on('submit', function(e) {
+    e.preventDefault();
+    
+    const billingId = $('#billing_id').val();
+    const isUpdate = billingId && billingId.trim() !== '';
+    
+    const requiredFields = [
+        { id: 'patientId', name: 'Patient ID' },
+        { id: 'applicationId', name: 'Application ID' },
+        { id: 'bill_number', name: 'Bill Number' },
+        { id: 'total_amount', name: 'Total Amount' },
+        { id: 'net_amount', name: 'Net Amount' }
+    ];
+
+    const sessionUserId = '<?= $SessionUserId ?>';
+    const sessionRoleId = '<?= $SessionRoleId ?>';
+    if (sessionUserId === "1" && sessionRoleId === "1") {
+        requiredFields.unshift({ id: 'organizations', name: 'Organization' });
+    }
+
+    let isValid = true;
+    let errorMessage = '';
+
+    requiredFields.forEach(field => {
+        const value = $('#' + field.id).val();
+        if (!value || value.trim() === '') {
+            isValid = false;
+            errorMessage += `${field.name} is required.\n`;
+            $('#' + field.id).addClass('is-invalid');
+        } else {
+            $('#' + field.id).removeClass('is-invalid');
+        }
+    });
+
+    const numericFields = [
+        { id: 'total_amount', name: 'Total Amount' },
+        { id: 'net_amount', name: 'Net Amount' }
+    ];
+
+    numericFields.forEach(field => {
+        const value = parseFloat($('#' + field.id).val());
+        if (isNaN(value) || value <= 0) {
+            isValid = false;
+            errorMessage += `${field.name} must be a positive number.\n`;
+            $('#' + field.id).addClass('is-invalid');
+        }
+    });
+
+    const taxAmount = $('#tax_amount').val();
+    const discountAmount = $('#discount_amount').val();
+    
+    if (taxAmount && (isNaN(parseFloat(taxAmount)) || parseFloat(taxAmount) < 0)) {
+        isValid = false;
+        errorMessage += 'Tax Amount must be a valid positive number.\n';
+        $('#tax_amount').addClass('is-invalid');
+    }
+
+    if (discountAmount && (isNaN(parseFloat(discountAmount)) || parseFloat(discountAmount) < 0)) {
+        isValid = false;
+        errorMessage += 'Discount Amount must be a valid positive number.\n';
+        $('#discount_amount').addClass('is-invalid');
+    }
+
+    if (!isValid) {
+        Swal.fire({
+            title: 'Validation Error',
+            text: errorMessage,
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
+        
+        const firstInvalidField = $('.is-invalid').first();
+        if (firstInvalidField.length) {
+            $('html, body').animate({
+                scrollTop: firstInvalidField.offset().top - 100
+            }, 500);
+            firstInvalidField.focus();
+        }
+        return false;
+    }
+
+    const submitBtn = $('#regisdata');
+    const originalText = submitBtn.text();
+    submitBtn.prop('disabled', true).text(isUpdate ? 'Updating...' : 'Processing...');
+
+    let reportBtnVal = $('#reportsBtn').val();
+    let datalist = $(this).serialize();
+
+    if (reportBtnVal === "1") {
+        let totalAdditionalCharges = $('#hidden_total_additional_charges').val() || 0;
+        datalist += '&total_additional_charges=' + encodeURIComponent(totalAdditionalCharges);
+    }
+        console.log(datalist);
+    
+    $.ajax({
+        url: "ajax/inpatient/BillingManagement/InsertBilling.php",
+        type: "POST",
+        data: datalist,
+        dataType: "json",
+        success: function(response) {
+            if (response.status == 'success') {
+                const actionText = isUpdate ? 'updated' : 'created';
+                Swal.fire({
+                    title: 'Success!',
+                    text: `Billing record ${actionText} successfully!`,
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    timer: 2000,
+                    timerProgressBar: true
+                }).then(() => {
+                    resetForm();
+                    GetBillingData();
+                });
+            } else {
+                Swal.fire('Error!', response.message, 'error');
+            }
+        },
+        error: function(xhr, status, error) {
+            Swal.fire('Error!', 'Something went wrong!', 'error');
+            console.error(xhr.responseText);
+        },
+        complete: function() {
+            submitBtn.prop('disabled', false).text(originalText);
+        }
+    });
+});
 
 
 </script>

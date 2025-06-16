@@ -38,17 +38,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 ?>
 <tr>
     <td><?= $i++; ?></td>
-   <?php if ($showOrgColumn) { ?>
-        <td><?= htmlspecialchars($row['organization_name']); ?></td>
-    <?php } ?>
-    <td><?= htmlspecialchars($row['scheme_name']); ?></td>
-    <td><?= htmlspecialchars($row['scheme_type_name']); ?></td>
-    <td><?= htmlspecialchars($row['departmentName']); ?></td>
-    <td><?= nl2br(htmlspecialchars($row['description'])); ?></td>
-    <td><?= ($row['is_department_eligible'] === 'Yes') ? 'Yes' : 'No'; ?></td>
-    <td><?= htmlspecialchars($row['room_type_name']); ?></td> <!-- New column -->
-    <td>₹<?= number_format((float)$row['approved_amount']); ?></td>
-    <td><?= htmlspecialchars($row['issue_date']); ?></td>
+
     <td>
 
 
@@ -66,15 +56,41 @@ while ($row = mysqli_fetch_assoc($result)) {
         '<?= $row['issue_date']; ?>'
     )"
            
-            class="btn btn-sm-primary" title="Edit">
-            <i class="fa fa-edit fa-lg"></i>
-        </button>
+            
+    
+   class="btn btn-sm" 
+    title="Edit" 
+    style="background: none; border: none; padding: 0; color: #4F46E5;">
+    <i class="fa fa-edit fa-lg"></i>
+</button>
+
         <button 
             onclick="deleteScheme('<?= $row['scheme_management_id']; ?>')" 
-            class="btn btn-sm" title="Delete">
-            <i class="fas fa-trash-alt text-danger"></i>
+    class="btn btn-sm" 
+    title="Delete" 
+    style="background: none; border: none; padding: 0;">
+    <i class="fa fa-trash fa-lg" style="color: #EF4444;"></i>
+    
+    
+
+
+    
         </button>
+
+        
     </td>
+   <?php if ($showOrgColumn) { ?>
+        <td><?= htmlspecialchars($row['organization_name']); ?></td>
+    <?php } ?>
+    <td><?= htmlspecialchars($row['scheme_name']); ?></td>
+    <td><?= htmlspecialchars($row['scheme_type_name']); ?></td>
+    <td><?= htmlspecialchars($row['departmentName']); ?></td>
+    <td><?= nl2br(htmlspecialchars($row['description'])); ?></td>
+    <td><?= ($row['is_department_eligible'] === 'Yes') ? 'Yes' : 'No'; ?></td>
+    <td><?= htmlspecialchars($row['room_type_name']); ?></td> <!-- New column -->
+    <td>₹<?= number_format((float)$row['approved_amount']); ?></td>
+    <td><?= htmlspecialchars($row['issue_date']); ?></td>
+    
 </tr>
 <?php
 }

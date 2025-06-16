@@ -59,7 +59,7 @@ require_once("ajax/header.php");
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Services</li>
+            <li class="breadcrumb-item">Service Management</li>
             <li class="breadcrumb-item">Add & Modify Packages</li>
         </ul>
 
@@ -574,6 +574,7 @@ require_once("ajax/header.php");
                                     <thead>
                                         <tr>
                                             <th>S.No</th>
+                                            <th>Action</th>
                                             <?php if ($_SESSION['role_id'] == '1') { ?>
                                                 <th>Organization</th>
                                             <?php } ?>
@@ -584,7 +585,7 @@ require_once("ajax/header.php");
                                             <th>Procedures</th>
                                             <th>Tests</th>
                                             <th>Final Price</th>
-                                            <th>Action</th>
+                                            
                                         </tr>
                                     </thead>
                                     <tbody id="schemeTableBody">
@@ -650,7 +651,7 @@ require_once("ajax/header.php");
             success: function(data) {
                 let options = '<option value="">Select Medicine</option>';
                 data.forEach(medicine => {
-                   options += `<option value="${medicine.medicine_id}" data-cost="${medicine.price}">
+                    options += `<option value="${medicine.medicine_id}" data-cost="${medicine.price}">
     ${medicine.medicine_name} (${medicine.scientific_name || ''} - ${medicine.dosage || ''})
 </option>`;
 
@@ -1288,61 +1289,76 @@ require_once("ajax/header.php");
     fetchPackageList();
 
     $(document).on('click', '.edit-package', function() {
-        const data = $(this).data();
-        $('#formMode').val('edit');
-        console.log("Package data:", data.package);
+    const data = $(this).data();
+    $('#formMode').val('edit');
+     $('html, body').animate({ scrollTop: $("#FormId").offset().top }, 100);
+    
+    // Set basic fields
+    $('#organizations').val(data.package.org_id).trigger('change.select2');
+    $('#package_id').val(data.package.package_id);
+    $('#packagename').val(data.package.package_name);
+    $('#treatmentname').val(data.package.treatment || '');
+    $('#staylength').val(data.package.stay_length || '');
+    $('#notes').val(data.package.description || '');
+    
+    // Load dependent dropdowns
+    loadDepartments(data.package.org_id);
+    loadPackageTypes(data.package.org_id);
+    loadwardTypes(data.package.org_id);
+    loadFacilities(data.package.org_id);
+    fetchDoctors();
+    fetchMedicines();
+    fetchProcedures();
+    fetchTests();
 
-        // Scroll to form
-        $('html, body').animate({
-            scrollTop: $("#FormId").offset().top
-        }, 100);
-
-        // Set basic fields
-        $('#organizations').val(data.package.org_id).trigger('change.select2');
-        $('#package_id').val(data.package.package_id);
-        $('#packagename').val(data.package.package_name);
-        $('#treatmentname').val(data.package.treatment || '');
-        $('#staylength').val(data.package.stay_length || '');
-        $('#notes').val(data.package.description || '');
-
-        // Load dependent dropdowns
-        loadDepartments(data.package.org_id);
-        loadPackageTypes(data.package.org_id);
-        loadwardTypes(data.package.org_id);
-        loadFacilities(data.package.org_id);
-        fetchDoctors();
-
-        // Set dropdown values after they're loaded
-        setTimeout(() => {
-            $('#department').val(data.package.department).trigger('change.select2');
-            $('#packagetype').val(data.package.package_type).trigger('change.select2');
-            $('#wardtype').val(data.package.ward_type).trigger('change.select2');
-            $('#wardtype').trigger('change');
-            // Wait for wardtype change to complete
+    // Set dropdown values after they're loaded
+    setTimeout(() => {
+        $('#department').val(data.package.department).trigger('change.select2');
+        $('#packagetype').val(data.package.package_type).trigger('change.select2');
+        
+        // Ward type and bed type need special handling
+        if (data.package.ward_type) {
+            $('#wardtype').val(data.package.ward_type).trigger('change');
+            
             setTimeout(() => {
-                $('#bedtype').val(data.package.bed_type).trigger('change');
-
-                // Set financial fields after everything else is loaded
-                setTimeout(() => {
-                    $('#price').val(data.package.price || '');
-                    $('#gst').val(data.package.gst || '');
-                    $('#finalPrice').val(data.package.final_price || '');
-
-                    // Force calculation of totals
-
-                }, 300);
+                if (data.package.bed_type) {
+                    $('#bedtype').val(data.package.bed_type).trigger('change');
+                }
             }, 300);
-        }, 300);
+        }
 
+        // Set financial fields
+        $('#price').val(data.package.price || '');
+        $('#gst').val(data.package.gst || '');
+        $('#finalPrice').val(data.package.final_price || '');
 
+        // Populate all tables
+        populateMedicineTable(data);
+        populateProcedureTable(data);
+        populateTestTable(data);
+        populateFacilityTable(data);
+        populateDoctorTable(data);
 
-        // Populate medicines
-        $('#medicineTable tbody').empty();
-        if (data.package.medicines) {
-            const medicines = JSON.parse(data.package.medicines);
+        // Calculate totals after everything is loaded
+        setTimeout(() => {
+            updateAllTotals();
+        }, 500);
+    }, 300);
+});
+function populateMedicineTable(data) {
+    $('#medicineTable tbody').empty();
+    if (data.package.medicines) {
+        try {
+            // Clean the JSON string first
+            const cleanedJson = data.package.medicines
+                .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Remove control characters
+                .replace(/\\'/g, "'") // Fix escaped single quotes
+                .replace(/\\"/g, '"'); // Fix escaped double quotes
+            
+            const medicines = JSON.parse(cleanedJson);
             medicines.forEach(medicine => {
                 const row = `
-                    <tr data-id="${medicine.id}">
+                    <tr data-id="${medicine.id}" data-cost="${medicine.cost}">
                         <td>${medicine.name}</td>
                         <td>${medicine.cost}</td>
                         <td class="text-center">
@@ -1355,31 +1371,41 @@ require_once("ajax/header.php");
                 $('#medicineTable tbody').append(row);
             });
             $('#medicineTotal').val(data.package.total_medicine_cost || '0');
+        } catch (e) {
+            console.error("Error parsing medicines:", e);
+            console.log("Original medicines data:", data.package.medicines);
         }
-
-        if (data.package.procedures) {
+    }
+}
+function populateProcedureTable(data) {
+    $('#procedureTable tbody').empty();
+    if (data.package.procedures) {
+        try {
             const procedures = JSON.parse(data.package.procedures);
-            $('#procedureTable tbody').empty();
             procedures.forEach(proc => {
                 const row = `
-            <tr data-id="${proc.id}">
-                <td>${proc.name}</td>
-                <td>${proc.cost}</td>
-                <td>
-    <button type="button" class="btn btn-danger btn-sm remove-procedure">
-        <i class="bi bi-trash"></i>
-    </button>
-</td>
-            </tr>
-        `;
+                    <tr data-id="${proc.id}">
+                        <td>${proc.name}</td>
+                        <td>${proc.cost}</td>
+                        <td>
+                            <button type="button" class="btn btn-danger btn-sm remove-procedure">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
                 $('#procedureTable tbody').append(row);
             });
-            $('#procedureTotal').val(data.package.total_procedure_cost);
+            $('#procedureTotal').val(data.package.total_procedure_cost || '0');
+        } catch (e) {
+            console.error("Error parsing procedures:", e);
         }
-
-        // Populate tests
-        $('#testTable tbody').empty();
-        if (data.package.tests) {
+    }
+}
+function populateTestTable(data) {
+    $('#testTable tbody').empty();
+    if (data.package.tests) {
+        try {
             const tests = JSON.parse(data.package.tests);
             tests.forEach(test => {
                 const row = `
@@ -1396,56 +1422,61 @@ require_once("ajax/header.php");
                 $('#testTable tbody').append(row);
             });
             $('#testTotal').val(data.package.total_tests_cost || '0');
+        } catch (e) {
+            console.error("Error parsing tests:", e);
         }
-
-        $('#facilityTable tbody').empty();
-        if (data.package.facilities) {
-            alert();
+    }
+}
+function populateFacilityTable(data) {
+    $('#facilityTable tbody').empty();
+    if (data.package.facilities) {
+        try {
             const facilities = JSON.parse(data.package.facilities);
             facilities.forEach(facility => {
                 const row = `
-            <tr data-id="${facility.id}">
-                <td>${facility.name}</td>
-                <td>${facility.cost}</td>
-                <td class="text-center">
-                    <button type="button" class="btn btn-sm btn-danger remove-row">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                </td>
-            </tr>
-        `;
+                    <tr data-id="${facility.id}">
+                        <td>${facility.name}</td>
+                        <td>${facility.cost}</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-danger remove-row">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
                 $('#facilityTable tbody').append(row);
             });
             $('#facilityTotal').val(data.package.total_facility_cost || '0');
+        } catch (e) {
+            console.error("Error parsing facilities:", e);
         }
-        $('#doctorTable tbody').empty();
-        // In the edit-package click handler, update the doctors table population:
-        if (data.package.doctors) {
+    }
+}
+function populateDoctorTable(data) {
+    $('#doctorTable tbody').empty();
+    if (data.package.doctors) {
+        try {
             const doctors = JSON.parse(data.package.doctors);
-            $('#doctorTable tbody').empty();
             doctors.forEach(doctor => {
                 const row = `
-            <tr data-id="${doctor.id}" data-charge="${doctor.charge}">
-                <td>${doctor.name}</td>
-                <td>${doctor.charge}</td>
-                <td class="text-center">
-                    <button type="button" class="btn btn-sm btn-danger remove-row">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                </td>
-            </tr>
-        `;
+                    <tr data-id="${doctor.id}" data-charge="${doctor.charge}">
+                        <td>${doctor.name}</td>
+                        <td>${doctor.charge}</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-danger remove-row">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
                 $('#doctorTable tbody').append(row);
             });
             $('#doctorTotal').val(data.package.doctor_total_charge || '0');
+        } catch (e) {
+            console.error("Error parsing doctors:", e);
         }
-
-
-
-
-
-    });
-
+    }
+}
 
     //delect function
     $(document).on('click', '.delete-package', function() {
@@ -1527,13 +1558,16 @@ require_once("ajax/header.php");
 
     $('#staylength').on('input', function() {
         calculateTotalCost();
+        console.log("Bed Cost:", $('#bedcost').val());
+console.log("Stay Length:", $('#staylength').val());
+console.log("toatl:",$('#totalcost').val());
     });
 
     function calculateTotalCost() {
         const costPerDay = parseFloat($('#bedcost').val()) || 0;
         const days = parseInt($('#staylength').val()) || 0;
         const total = costPerDay * days;
-        $('#totalCost').val(total.toFixed(2));
+        $('#totalcost').val(total.toFixed(2));
 
         updateAllTotals(); // if you want it to affect final price
     }

@@ -221,6 +221,7 @@ $showOrgColumn = ($SessionRoleId == "1");
         <?php if ($showOrgColumn) { ?>
             <th>Organization</th>
         <?php } ?>
+        <th>Action</th>
         <th>Scheme Name</th>
         <th>Scheme Type</th>
         <th>Department</th>
@@ -229,7 +230,6 @@ $showOrgColumn = ($SessionRoleId == "1");
         <th>Room Type</th>
         <th>Approved Amount</th>
         <th>Issue Date</th>
-        <th>Action</th>
     </tr>
 </thead>
                             <tbody id="schemeTableBody">

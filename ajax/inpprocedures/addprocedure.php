@@ -10,7 +10,7 @@ $procedure_name     = $_POST['procedure_name'];
 $procedure_type     = $_POST['procedure_type'];
 $procedure_duration = $_POST['procedure_duration'];
 $procedure_cost     = !empty($_POST['procedure_cost']) ? $_POST['procedure_cost'] : 0;
-$procedure_description = !empty($_POST['description']) ? $_POST['description'] : '';
+$procedure_description  = !empty($_POST['description']) ? mysqli_real_escape_string($conn, $_POST['description']) : '';
 $org_id             = $_POST['organization_id'];
 $current_time       = date("Y-m-d H:i:s");
 

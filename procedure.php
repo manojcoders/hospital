@@ -40,7 +40,7 @@ require_once("ajax/header.php");
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Procedures</li>
+            <li class="breadcrumb-item">Service Management</li>
             <li class="breadcrumb-item">Add & Modify Procedures</li>
         </ul>
         <div class="col-12 col-md-12 col-lg-12">
@@ -101,6 +101,7 @@ require_once("ajax/header.php");
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-clock-fill"></i></span>
                                     <input type="text" class="form-control" name="procedure_duration" id="procedure_duration" required>
+                                    <span class="input-group-text">Hours</span>
                                 </div>
                             </div>
 
@@ -108,10 +109,9 @@ require_once("ajax/header.php");
                                 <label>Procedure Cost <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
-                                    <input type="number" class="form-control" name="procedure_cost" id="procedure_cost" required>
+                                    <input type="number" class="form-control" name="procedure_cost" id="procedure_cost" required step="0.001" min="0">
                                 </div>
                             </div>
-
                             <div class="form-group col-lg-8 col-sm-12">
                                 <label>Description</label>
                                 <textarea class="form-control" name="description" id="description" rows="3"></textarea>

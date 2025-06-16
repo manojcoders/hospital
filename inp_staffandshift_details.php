@@ -1,9 +1,9 @@
 <?php
 require_once("ajax/header.php");
-
-
 ?>
+
 <style>
+
     .btn-group,
     .btn-group-vertical {
         position: relative;
@@ -90,14 +90,11 @@ require_once("ajax/header.php");
     }
    
 /* Add to your CSS */
-.dataTables_wrapper .dt-buttons {
-    margin-right: 20px;
-}
-
+    .dataTables_wrapper .dt-buttons {
+        margin-right: 20px;
+    }
 
 </style>
-
-
 
 <div class="main-content">
     <section class="section">
@@ -118,9 +115,7 @@ require_once("ajax/header.php");
 
         <ul class="breadcrumb breadcrumb-style">
             <li class="breadcrumb-item" style="z-index: 1; position: absolute; left: 91%; top: 0;">
-                <div class="form-group">
-
-                </div>
+                <div class="form-group"></div>
             </li>
         </ul>
 
@@ -137,8 +132,8 @@ require_once("ajax/header.php");
                             type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Shift</button>
                     </li>
                 </ul>
-
             </div>
+
             <div class="tab-content" id="pills-tabContent">
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                     <div class="card">
@@ -189,15 +184,16 @@ require_once("ajax/header.php");
                                             }
                                             ?>
                                         </div>
+
                                         <div class="row">
+
                                             <div class="form-group col-lg-4 col-sm-12">
                                                 <label>Full Name <span id="name" class="text-danger">*</span></label>
                                                 <div class="input-group">
                                                     <span class="input-group-text">
                                                         <i class="fas fa-user"></i>
                                                     </span>
-                                                    <input type="text" class="form-control" name="service_name"
-                                                        id="service_name" value="">
+                                                    <input type="text" class="form-control" name="service_name" id="service_name" value="">
                                                 </div>
                                             </div>
 
@@ -232,31 +228,24 @@ require_once("ajax/header.php");
                                                 </div>
                                             </div>
 
-
-
-
                                             <div class="form-group  col-lg-4 col-sm-12 ">
                                                 <label for="Percent"> Contact <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="input-group ">
                                                     <span class="input-group-text">
                                                         <i class="bi bi-telephone-fill"></i>
-
                                                     </span>
                                                     <input type="text" class="form-control" id="contact" name="contact">
-
                                                 </div>
-
                                             </div>
+
                                             <div class="form-group col-lg-4 col-sm-12">
                                                 <label>Email <span id="name" class="text-danger">*</span></label>
                                                 <div class="input-group">
                                                     <span class="input-group-text">
                                                         <i class="bi bi-envelope-fill"></i>
-
                                                     </span>
-                                                    <input type="text" class="form-control" name="email" id="email"
-                                                        value="">
+                                                    <input type="text" class="form-control" name="email" id="email" value="">
                                                 </div>
                                             </div>
 
@@ -265,13 +254,10 @@ require_once("ajax/header.php");
                                                 <div class="input-group">
                                                     <span class="input-group-text">
                                                         <i class="bi bi-briefcase-fill"></i>
-
                                                     </span>
                                                     <select class="form-select" id="role_id" name="role_id">
                                                         <option value="">Select Role</option>
-
                                                     </select>
-
                                                 </div>
                                             </div>
 
@@ -282,10 +268,8 @@ require_once("ajax/header.php");
                                                     <span class="input-group-text">
                                                         <i class="bi bi-buildings-fill"></i>
                                                     </span>
-                                                    <select class="form-control form-select" name="department"
-                                                        id="department">
+                                                    <select class="form-control form-select" name="department" id="department">
                                                         <option value="">Select Department</option>
-
                                                     </select>
                                                 </div>
                                             </div>
@@ -296,10 +280,8 @@ require_once("ajax/header.php");
                                                 <div class="input-group">
                                                     <span class="input-group-text">
                                                         <i class="bi bi-mortarboard-fill"></i>
-
                                                     </span>
-                                                    <input type="text" class="form-control" name="qualification"
-                                                        id="qualification" value="">
+                                                    <input type="text" class="form-control" name="qualification" id="qualification" value="">
                                                 </div>
                                             </div>
 
@@ -308,10 +290,8 @@ require_once("ajax/header.php");
                                                 <div class="input-group">
                                                     <span class="input-group-text">
                                                         <i class="bi bi-calendar-event-fill"></i>
-
                                                     </span>
-                                                    <input type="date" class="form-control" name="joining_date"
-                                                        id="joining_date" value="">
+                                                    <input type="date" class="form-control" name="joining_date" id="joining_date" value="">
                                                 </div>
                                             </div>
 
@@ -321,21 +301,18 @@ require_once("ajax/header.php");
                                                     <span class="input-group-text">
                                                         <i class="fas fa-user"></i>
                                                     </span>
-                                                    <input type="file" class="form-control" name="profile_photo"
-                                                        id="profile_photo" value="">
+                                                    <input type="file" class="form-control" name="profile_photo" id="profile_photo" value="">
                                                 </div>
                                             </div>
 
                                             <div class="form-group col-lg-4 col-sm-12">
                                                 <label>Note <span id="" class="text-danger">*</span></label>
                                                 <div class="input-group">
-
-                                                    <textarea class="form-control" id="notes" name="notes"
-                                                        rows="2"></textarea>
-
+                                                    <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
                                                 </div>
                                             </div>
                                         </div>
+
                                         <div class="card-footer text-center">
                                             <button type="Submit" class="btn btn-primary" name="saveData" id="saveData" value="">Submit</button>
                                             <button type="button" id="redSaveData" class="red-button btn btn-danger " style="display: none;">Submit</button>
@@ -373,8 +350,10 @@ require_once("ajax/header.php");
                                 </table>
                             </div>
                         </div>
+
                     </div>
                 </div>
+
                 <!-- Range -->
                 <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                     <div class="card">
@@ -425,28 +404,34 @@ require_once("ajax/header.php");
                                             }
                                     ?>
                                     </div>
+
                                     <div class="row mb-2 ">
-                                        <div class="form-group col-lg-4 col-sm-12">
-                                            <label>Shift Name <span class="text-danger" id="name">*</span> </label>
-                                            <select class="form-select" id="shift_name" name="shift_name">
-                                                <option value="">Select</option>
-                                                <option>General Shift</option>
-                                                <option>Morning Shift</option>
-                                                <option>Afternoon Shift</option>
-                                                <option>Night Shift</option>
-                                            </select>
 
-                                        </div>
                                         <div class="form-group col-lg-4 col-sm-12">
-                                            <label>Shift Type<span class="text-danger">*</span> </label>
-                                            <select class="form-select" id="shift_type" name="shift_type">
-                                                <option value="">Select</option>
-                                                <option>Fixed</option>
-                                                <option>Rotational</option>
-
-                                            </select>
+                                            <label>Shift Name <span class="text-danger" id="name">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-clock"></i></span>
+                                                <select class="form-select" id="shift_name" name="shift_name">
+                                                    <option value="">Select</option>
+                                                    <option>General Shift</option>
+                                                    <option>Morning Shift</option>
+                                                    <option>Afternoon Shift</option>
+                                                    <option>Night Shift</option>
+                                                </select>
+                                            </div>
                                         </div>
 
+                                        <div class="form-group col-lg-4 col-sm-12">
+                                            <label>Shift Type <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-clock-rotate-left"></i></span>
+                                                <select class="form-select" id="shift_type" name="shift_type">
+                                                    <option value="">Select</option>
+                                                    <option>Fixed</option>
+                                                    <option>Rotational</option>
+                                                </select>
+                                            </div>
+                                        </div>
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="department1" class="">Department <span
@@ -458,9 +443,6 @@ require_once("ajax/header.php");
                                                 <select class="form-control form-select" name="department1"
                                                     id="department1">
                                                     <option value="">Select Department</option>
-
-
-
                                                 </select>
                                             </div>
                                         </div>
@@ -484,10 +466,7 @@ require_once("ajax/header.php");
                                         </div>
                                     </div>
 
-
-
                                     <div class="form-group col-lg-5 col-sm-12 p-2">
-
                                         <input type="hidden" id="weekdays" name="weekdays">
                                         <input type="hidden" id="avaliable_dates" name="avaliable_dates">
                                         <input type="hidden" id="selectedDaysIndex" name="selectedDaysIndex">
@@ -509,8 +488,6 @@ require_once("ajax/header.php");
                                         </div>
                                     </div>
 
-
-
                                     <div class="card-footer text-center">
                                         <button type="button" class="btn btn-primary" name="saveData1" id="saveData1"
                                             value="">Submit</button>
@@ -522,37 +499,37 @@ require_once("ajax/header.php");
                         </div>
                     </div>
 
+                </div>
 
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Shift Time Slot</h4>
-                        </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Shift Time Slot</h4>
+                    </div>
 
-                        <div class="card-body" id="showData1">
-                            <div class="col-12 col-md-12 table-responsive">
-                                <table class="table" id="tableExport2" style="width:100%;">
-                                    <thead class="text-center">
-                                        <tr id="staff">
-                                            <th>S.No</th>
-                                            <th>Organization</th>
-                                            <th>Shift Name</th>
-                                            <th>Shift Type</th>
-                                            <th>Department</th>
-                                            <th>Start Time</th>
-                                            <th>End Time</th>
-                                            <th>Shift Day</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="shiftTableBody">
-                                    </tbody>
-                                </table>
-                            </div>
+                    <div class="card-body" id="showData1">
+                        <div class="col-12 col-md-12 table-responsive">
+                            <table class="table" id="tableExport2" style="width: 100%;">
+                                <thead class="text-center">
+                                    <tr class="staff">
+                                        <th>S.No</th>
+                                        <th>Organization</th>
+                                        <th>Shift Name</th>
+                                        <th>Shift Type</th>
+                                        <th>Department</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Shift Day</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="shiftTableBody"></tbody>
+                            </table>
                         </div>
                     </div>
-                </div>
-            </div>
 
+                </div>
+
+            </div>
 
             <!-- </div>   -->
             <form action="" method="POST" id="deleteFormId">
@@ -561,14 +538,14 @@ require_once("ajax/header.php");
             <form action="" method="POST" id="deleteFormId1">
                 <input type="hidden" name="deleteID1" id="deleteID1" value="" />
             </form>
+
     </section>
 </div>
-
-
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <?php require_once("ajax/footer.php") ?>
+
 <script>
     $(document).ready(function() {
         loadStaffData();
@@ -595,24 +572,23 @@ require_once("ajax/header.php");
         const orgId = $(this).val();
         loadDept(orgId);
     });
-   $('a[data-bs-toggle="pill"], button[data-bs-toggle="pill"]').on('shown.bs.tab', function (e) {
-    const target = $(e.target).attr('data-bs-target'); 
 
-    console.log("Switched to tab:", target); 
+    $('a[data-bs-toggle="pill"], button[data-bs-toggle="pill"]').on('shown.bs.tab', function (e) {
+        const target = $(e.target).attr('data-bs-target'); 
 
-    if (target === '#pills-profile') {
-        const orgId = $('#organizations1').val();
-        console.log("Org ID in organizations1:", orgId);
-        if (orgId) {
-            loadDept(orgId);
+        console.log("Switched to tab:", target); 
+
+        if (target === '#pills-profile') {
+            const orgId = $('#organizations1').val();
+            console.log("Org ID in organizations1:", orgId);
+            if (orgId) {
+                loadDept(orgId);
+            }
         }
-    }
-});
     });
+});
 
-    
     function loadStaffData() {
-        // alert();
         $.ajax({
             url: 'ajax/inp_StaffandShift_details/GetStaff.php',
             type: 'GET',
@@ -659,12 +635,6 @@ require_once("ajax/header.php");
                             }
                         }
                     ],
-                    language: {
-                        paginate: {
-                            previous: 'Previous',
-                            next: 'Next'
-                        }
-                    }
                 });
             },
             error: function(xhr, status, error) {
@@ -674,9 +644,7 @@ require_once("ajax/header.php");
         });
     }
 
-
     function loadDepartments(orgId) {
-
         const $deptSelect = $('#department');
 
         if (!orgId) {
@@ -692,7 +660,6 @@ require_once("ajax/header.php");
             },
             dataType: 'html',
             success: function(response) {
-                // console.log(response);
                 $deptSelect.html(response);
             },
             error: function(error) {
@@ -702,7 +669,6 @@ require_once("ajax/header.php");
         });
     }
 
-    // Load roles based on organization
     function loadRoles(orgId) {
         if (!orgId) {
             $('#role_id').html('<option value="">Select Role</option>');
@@ -732,12 +698,10 @@ require_once("ajax/header.php");
     $('#saveData').click(function(event) {
         event.preventDefault();
 
-        // Validate form
         if (!validateForm()) {
             return;
         }
 
-        // Create FormData object
         var formData = new FormData();
         formData.append('orgId', $('#organizations').val());
         formData.append('staff_id', $('#staff_id').val());
@@ -751,7 +715,6 @@ require_once("ajax/header.php");
         formData.append('joiningDate', $('#joining_date').val());
         formData.append('notes', $('#notes').val());
 
-        // Handle file input
         var profileFile = $('#profile_photo')[0].files[0];
         if (profileFile) {
             formData.append('profileFile', profileFile);
@@ -804,17 +767,14 @@ require_once("ajax/header.php");
         $('#profilePreview').attr('src', '').hide();
     }
 
-
     $(document).on('click', '.edit-staff', function() {
         const data = $(this).data('staff');
         console.log('data');
 
-        // Scroll to form
         $('html, body').animate({
             scrollTop: $("#StaffFormId").offset().top
         }, 100);
 
-        // Populate form fields
         $('#staff_id').val(data.staff_id);
         $('#organizations').val(data.org_id).trigger('change.select2');
         $('#service_name').val(data.fullname);
@@ -826,19 +786,18 @@ require_once("ajax/header.php");
             $('#role_id').val(data.role).trigger('change.select2');
             $('#department').val(data.dept_id).trigger('change.select2');
         }, 1000);
+
         $('#qualification').val(data.qualification);
         $('#joining_date').val(data.joining_date);
         $('#notes').val(data.note);
 
-        // Set gender radio button
         if (data.gender) {
             $(`input[name="gender"][value="${data.gender}"]`).prop('checked', true);
         }
 
-        // Profile photo preview (if needed)
         if (data.profile_photo) {
             const imagePath = 'path/to/uploads/' + data.profile_photo;
-            $('#existingProfileImage').attr('src', imagePath).show(); // You need an <img id="existingProfileImage">
+            $('#existingProfileImage').attr('src', imagePath).show(); 
         } else {
             $('#existingProfileImage').hide();
         }
@@ -872,7 +831,7 @@ require_once("ajax/header.php");
                                 title: 'Deleted!',
                                 text: 'Staff deleted successfully.',
                             });
-                            loadStaffData(); // Refresh the table
+                            loadStaffData(); 
                         } else {
                             Swal.fire({
                                 icon: 'error',
@@ -893,16 +852,12 @@ require_once("ajax/header.php");
         });
     });
 
-
-    // Form validation
     function validateForm() {
         let isValid = true;
 
-        // Clear previous errors
         $('.is-invalid').removeClass('is-invalid');
         $('.invalid-feedback').hide();
 
-        // Check required fields
         const requiredFields = [
             '#organizations', '#service_name', '#contact', '#email',
             '#role_id', '#department', '#qualification', '#joining_date'
@@ -915,13 +870,11 @@ require_once("ajax/header.php");
             }
         });
 
-        // Check gender
         if (!$('input[name="gender"]:checked').val()) {
             $('.selectgroup-input-radio').parent().addClass('border border-danger');
             isValid = false;
         }
 
-        // Check email format
         const email = $('#email').val();
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             $('#email').addClass('is-invalid');
@@ -935,11 +888,7 @@ require_once("ajax/header.php");
         return isValid;
     }
 
-
-
-
     function loadDept(orgId) {
-        // alert('Departs');
         const $deptSelect = $('#department1');
 
         if (!orgId) {
@@ -955,7 +904,6 @@ require_once("ajax/header.php");
             },
             dataType: 'html',
             success: function(response) {
-                // console.log(response);
                 $deptSelect.html(response);
             },
             error: function(error) {
@@ -966,7 +914,6 @@ require_once("ajax/header.php");
     }
 
     function loadShiftData() {
-        // alert();
         $.ajax({
             url: 'ajax/inp_StaffandShift_details/GetShift.php',
             type: 'GET',
@@ -1027,9 +974,9 @@ require_once("ajax/header.php");
             }
         });
     }
+
     $('#saveData1').click(function(event) {
         event.preventDefault();
-
 
         const selectedDays = [];
         $('.weekday:checked').each(function() {
@@ -1046,7 +993,6 @@ require_once("ajax/header.php");
             return;
         }
 
-
         const formData = {
             Timeslot_id1: $('#Timeslot_id1').val(),
             orgId: $('#organizations1').val(),
@@ -1059,7 +1005,6 @@ require_once("ajax/header.php");
             selectedDaysIndex: selectedDays.join(',')
         };
 
-        // Determine if this is an edit or create operation
         const isEdit = $('#Timeslot_id1').val() !== '';
         const url = 'ajax/inp_StaffandShift_details/' + (isEdit ? 'saveShift.php' : 'SaveShift.php');
 
@@ -1100,29 +1045,30 @@ require_once("ajax/header.php");
             }
         });
     });
+
     $(document).on('click', '.edit-shift', function() {
         const data = $(this).data('shift');
-        console.log(data); // Optional: to verify data structure
+        console.log(data); 
 
-        // Scroll to shift form
         $('html, body').animate({
             scrollTop: $("#FormId1").offset().top
         }, 100);
 
-        // Populate form fields
-        $('#Timeslot_id1').val(data.shift_id); // Hidden field for edit
+        $('#Timeslot_id1').val(data.shift_id); 
         $('#organizations1').val(data.org_id).trigger('change.select2');
         $('#shift_name').val(data.shift_name);
         $('#shift_type').val(data.shift_type);
         loadDept(data.org_id);
+
         setTimeout(() => {
             $('#department1').val(data.dept_id).trigger('change.select2');
         }, 1000);
+
         $('#available_start_time1').val(data.start_time);
         $('#available_ending_time1').val(data.end_time);
 
-        // Clear and set weekdays checkboxes
-        $('.weekday').prop('checked', false); // Uncheck all first
+        $('.weekday').prop('checked', false); 
+
         if (data.shift_days) {
             const selectedDays = data.shift_days.split(',');
             selectedDays.forEach(day => {
@@ -1130,8 +1076,9 @@ require_once("ajax/header.php");
             });
         }
     });
+
     $(document).on('click', '.delete-shift', function() {
-        const shiftId = $(this).data('id'); // Ensure data-id is set on the delete button
+        const shiftId = $(this).data('id'); 
 
         Swal.fire({
             title: 'Are you sure?',
@@ -1178,4 +1125,5 @@ require_once("ajax/header.php");
             }
         });
     });
+
 </script>

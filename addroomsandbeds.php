@@ -18,15 +18,15 @@ require_once("ajax/header.php");
   <section class="section">
     <ul class="breadcrumb breadcrumb-style">
       <li class="breadcrumb-item">
-        <h4 class="page-title m-b-0">Room Allocation</h4>
+        <h4 class="page-title m-b-0">Add Rooms</h4>
       </li>
       <li class="breadcrumb-item">
         <a href="dashboard.php">
           <i class="feather icon-home"></i>
         </a>
       </li>
-      <li class="breadcrumb-item">Services</li>
-      <li class="breadcrumb-item">Add & Modify Allocation</li>
+      <li class="breadcrumb-item">Service Management</li>
+      <li class="breadcrumb-item">Add & Modify Rooms</li>
     </ul>
 
 
@@ -36,7 +36,7 @@ require_once("ajax/header.php");
 
       <div class="card mb-4">
         <div class="card-header">
-          <h4>Room Allocation</h4>
+          <h4>Add Room</h4>
         </div>
         <div class="card-body">
           <?php
