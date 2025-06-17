@@ -511,6 +511,22 @@ if (!empty($orgId)) {
         const patientId = $('#PatientID').val();
         // const appSelect = $('#applicationID');
         // appSelect.html('<option value="">Select Application ID</option>');
+        $('#bpSit_systolic').val('');
+        $('#bpSit_diastolic').val('');
+        $('#bpStand_systolic').val('');
+        $('#bpStand_diastolic').val('');
+        $('#weight').val('');
+        $('#height').val('');
+        $('#bmi').val('');
+        $('#grbs').val('');
+        $('#heart_rate').val('');
+        $('#temperature').val('');
+        $('#respiration_rate').val('');
+        $('#spO2').val('');
+        $('#overview').val('');
+        $('#recorded_by').val('');
+        $('#recorded_on').val('');
+        $('#vitals_id').val('');
 
         if (patientId !== "") {
             $.ajax({

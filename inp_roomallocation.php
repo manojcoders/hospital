@@ -351,6 +351,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
     function getroomdetails(currentbed_id, targetCell) {
         fetchBedTypeName(currentbed_id, function(bedTypeName) {
+            console.log(bedTypeName);
             if (bedTypeName) {
                 const beddetails = `${bedTypeName.floor_name}/${bedTypeName.ward_name}/${bedTypeName.room_type_name}/${bedTypeName.room_no_name}/${bedTypeName.bed_type_name}/${bedTypeName.bed_no_name}`;
                 targetCell.text(beddetails);
@@ -891,9 +892,9 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
     function editRoomAllocation(
-            room_allocation_id, patient_id, application_id, patient_name,
-            floor_number,room_type, room_number, bed_number, bed_type, bed_id, scheme_type,
-            is_upgrade, extra_charge, final_room, previousroom, 
+            room_allocation_id, patient_id, application_id,
+            floor_number,room_type, room_number, bed_number, bed_type, bed_id,
+            is_upgrade, extra_charge, 
             allocation_start, allocation_end, ward_name, note
         ) {
             console.log(ward_name);
@@ -906,7 +907,9 @@ $SessionOrgId = $_SESSION['org_id'];
                 $("#patient_id").val(patient_id).trigger("change");
                 $("#application_id").val(application_id);
                 // $("#patient_name").val(patient_name);
-                
+                $("#start_date").val(allocation_start);
+                $("#end_date").val(allocation_end);
+                $("#note").val(note);
                  setTimeout(function () {
                     $("#floor_num").val(floor_number).trigger("change");
                 }, 1000);
@@ -922,7 +925,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 }, 4000);
 
                 setTimeout(function () {
-                    $("#bed_type").val(room_type).trigger("change");
+                    $("#bed_type").val(bed_type).trigger("change");
                 }, 5000);
 
                 setTimeout(function () {
@@ -932,9 +935,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 $("#bed_id").val(bed_id);
                 $("#extra_charge").val(extra_charge);
                 $("#final_room").val(final_room);
-                $("#start_date").val(allocation_start);
-                $("#end_date").val(allocation_end);
-                $("#note").val(note);
+                
                 $("#previousroom").val(previousroom);
             });
         }

@@ -790,7 +790,9 @@
                         title: 'Error',
                         text: msg,
                         icon: 'error'
-                    });
+                    }).then(() => {
+                             location.reload();
+                        });
                 } else {
                     getBedsTable();
                     $('#bedsForm')[0].reset();

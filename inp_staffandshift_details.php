@@ -499,9 +499,7 @@ require_once("ajax/header.php");
                         </div>
                     </div>
 
-                </div>
-
-                <div class="card">
+                    <div class="card">
                     <div class="card-header">
                         <h4>Shift Time Slot</h4>
                     </div>
@@ -528,6 +526,10 @@ require_once("ajax/header.php");
                     </div>
 
                 </div>
+
+                </div>
+
+                
 
             </div>
 
@@ -924,7 +926,7 @@ require_once("ajax/header.php");
                 $('#shiftTableBody').html(data);
 
                 $('#tableExport2').DataTable({
-                     scrollX: true,
+                    //  scrollX: true,
 
                   dom: '<"top"lfB>rt<"bottom"ip><"clear">',
 
