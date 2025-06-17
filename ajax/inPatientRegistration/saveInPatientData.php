@@ -56,23 +56,6 @@ if (mysqli_num_rows($aadharCheckQuery) > 0) {
     exit;
 }
 
-$alreadyAdmittedQuery = mysqli_query($conn, "
-    SELECT patient_registration_id 
-    FROM inp_patient_registration 
-    WHERE aadhar_number = '$aadharNumber' 
-      AND org_id = '$orgId' 
-      AND admission_status = 'Admitted' 
-      AND status1 = '1'
-") or die(mysqli_error($conn));
-
-if (mysqli_num_rows($alreadyAdmittedQuery) > 0) {
-    echo json_encode([
-        'status' => 'error',
-        'message' => 'This patient is already admitted.'
-    ]);
-    exit;
-}
-
 if (isset($_FILES['insuranceDoc']) && $_FILES['insuranceDoc']['error'] == 0) {
     $fileTmpPath = $_FILES['insuranceDoc']['tmp_name'];
     $fileName = $_FILES['insuranceDoc']['name'];
@@ -100,6 +83,24 @@ $docData = mysqli_fetch_assoc($getDoc);
 $doctorCharge = $docData['doctor_charge'] ?? 0;
 
 if ($patientRegId == "") {
+    
+    $alreadyAdmittedQuery = mysqli_query($conn, "
+        SELECT patient_registration_id 
+        FROM inp_patient_registration 
+        WHERE aadhar_number = '$aadharNumber' 
+        AND org_id = '$orgId' 
+        AND admission_status = 'Admitted' 
+        AND status1 = '1'
+    ") or die(mysqli_error($conn));
+
+    if (mysqli_num_rows($alreadyAdmittedQuery) > 0) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'This patient is already admitted.'
+        ]);
+        exit;
+    }
+
     $insuranceDocValue = $fileNameToSave ? "'$fileNameToSave'" : "NULL";
 
     $insertQry = mysqli_query($conn, "INSERT INTO inp_patient_registration(
