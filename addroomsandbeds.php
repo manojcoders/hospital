@@ -1,7 +1,6 @@
 <?php
 require_once("ajax/header.php");
 ?>
-
 <style>
   .btn-group,
   .btn-group-vertical {
@@ -14,35 +13,42 @@ require_once("ajax/header.php");
 
   }
 </style>
+
+
 <div class="main-content">
   <section class="section">
     <ul class="breadcrumb breadcrumb-style">
       <li class="breadcrumb-item">
         <h4 class="page-title m-b-0">Add Rooms</h4>
       </li>
-      <li class="breadcrumb-item">
-        <a href="dashboard.php">
-          <i class="feather icon-home"></i>
-        </a>
       </li>
+            <li class="breadcrumb-item">
+                <a href="dashboard.php">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-home">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+            </li>
       <li class="breadcrumb-item">Service Management</li>
       <li class="breadcrumb-item">Add & Modify Rooms</li>
     </ul>
-
-
     <form method="POST" id="RoomFormId" action="">
       <input type="hidden" name="room_bed_id" id="room_bed_id" value="">
       <input type="hidden" name="org_id" id="org_id" value="<?= $SessionOrgId ?>">
-
       <div class="card mb-4">
         <div class="card-header">
           <h4>Add Room</h4>
         </div>
+        
         <div class="card-body">
+           <h5 class="mb-3">Room Details</h5>
           <?php
           if ($SessionUserId == "1" && $SessionRoleId == "1") {
           ?>
-
             <div class="row">
               <div class="row mb-lg-5 mb-sm-3">
                 <div class="form-group col-lg-4 col-sm-12">
@@ -62,7 +68,6 @@ require_once("ajax/header.php");
                   </div>
                 </div>
               </div>
-
             <?php
           } else {
             ?>
@@ -71,18 +76,8 @@ require_once("ajax/header.php");
           }
             ?>
             <!-- Room Details -->
-            <h5 class="mb-3">Room Details</h5>
+            <!-- <h5 class="mb-3">Room Details</h5> -->
             <div class="row">
-              <div class="form-group col-lg-4">
-                <label for="department">Department <span class="text-danger">*</span></label>
-                <div class="input-group">
-                  <span class="input-group-text"><i class="bi bi-diagram-3"></i></span>
-                  <select name="dept_id" id="dept_id" class="form-control" required>
-                    <option value="">Select</option>
-                  </select>
-                </div>
-              </div>
-
               <!-- Floor Number with Icon -->
 <div class="form-group col-lg-4">
   <label for="floor_number">Floor Number <span class="text-danger">*</span></label>
@@ -126,8 +121,6 @@ require_once("ajax/header.php");
     </select>
   </div>
 </div>
-
-
               <!-- Number of Beds with Icon -->
               <div class="form-group col-lg-4">
                 <label for="number_of_beds">Number of Beds <span class="text-danger">*</span></label>
@@ -161,40 +154,32 @@ require_once("ajax/header.php");
               </div>
             </div>
             <!-- card-body -->
-
             <div class="card-footer text-center">
-              <button type="submit" class="btn btn-success">Save Room & Beds</button>
+              <button type="submit" class="btn btn-primary">Save Room & Beds</button>
             </div>
             </div>
-
     </form>
   </section>
   <div class="card">
     <div class="card-header">
       <h4>Room Allocation List</h4>
     </div>
-
     <div class="card-body" id="showRoomBedData">
       <div class="col-12 col-md-12 table-responsive">
-      
       </div>
     </div>
   </div>
-
 </div>
+
 
 <?php require_once("ajax/footer.php"); ?>
 <script>
-
-
-
 $('#organizations').on('change', function () {
   var orgId = $(this).val();
   loadFloors(orgId);
       loadRoomNumbers(orgId);
 
 });
-
 $(document).ready(function () {
   var orgId = $('#organizations').val();
   if (orgId !== '') {
@@ -203,7 +188,6 @@ $(document).ready(function () {
 
   }
 });
-
 
 function loadFloors(orgId, callback) {
   if (orgId !== '') {
@@ -258,28 +242,24 @@ function loadRoomNumbers(orgId, callback) {
 }
 
 
-  $(document).ready(function() {
+$(document).ready(function() {
     const orgId = $('#organizations').val();
-    loadDepartments(orgId);
     loadWards(orgId);
     loadRoomTypes(orgId);
     GetRoomBedAllocations();
 
     $('#organizations').on('change', function() {
       const newOrgId = $(this).val();
-      loadDepartments(newOrgId);
       loadWards(newOrgId);
       loadRoomTypes(newOrgId);
     });
 
     $("#RoomFormId").submit(function(event) {
-      // ... your form submission logic
       event.preventDefault();
       console.log("Submitting form...");
 
       var org_id = $("#organizations").val().trim();
       var room_bed_id = $("#room_bed_id").val();
-      var dept_id = $("#dept_id").val().trim();
       var floor_number = $("#floor_number").val().trim();
       var ward_id = $("#ward_id").val().trim();
       var room_type_id = $("#room_type_id").val().trim();
@@ -291,12 +271,6 @@ function loadRoomNumbers(orgId, callback) {
         swal('', 'Please select Organization!', 'warning');
         return;
       }
-
-      if (!dept_id) {
-        swal('', 'Please select Department!', 'warning');
-        return;
-      }
-
       if (!floor_number) {
         swal('', 'Please enter Floor Number!', 'warning');
         return;
@@ -360,7 +334,7 @@ function loadRoomNumbers(orgId, callback) {
   });
 
 
-function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender, orgId, features, room_type_id) {
+function editRoomBed(id, floor, ward_id, room_number, bedsCount, gender, orgId, features, room_type_id) {
   console.log("Calling editRoomBed with:", {
     floor, room_number, room_type_id
   });
@@ -370,7 +344,6 @@ function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender
   $('#room_bed_id').val(id);
   $('#organizations').val(orgId).trigger('change');
 
-  loadDepartments(orgId);
   loadWards(orgId);
   loadFloors(orgId, function () {
     $('#floor_number').val(floor).trigger('change');
@@ -389,7 +362,6 @@ function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender
   $('#room_features').val(features);
 
   setTimeout(() => {
-    $('#dept_id').val(dept_id).trigger('change');
     $('#ward_id').val(ward_id).trigger('change');
   }, 300);
 }
@@ -414,7 +386,7 @@ function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender
           success: function(data) {
             if (data == 1) {
               swal('', 'Deleted Successfully', 'success').then(() => {
-                $('#RoomFormId')[0].reset(); // Clear form
+                $('#RoomFormId')[0].reset(); 
                 $('#bed-section .bed-entry').not(':first').remove();
                 $('#bed-section .bed-entry:first').find('input[type="text"], input[type="number"], input[type="hidden"]').val('');
                 GetRoomBedAllocations();
@@ -493,31 +465,6 @@ function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender
   $(document).ready(function() {
     GetRoomBedAllocations();
   });
-
-  function loadDepartments(orgId) {
-    const $deptSelect = $('#dept_id');
-
-    if (!orgId) {
-      $deptSelect.html('<option value="">Select Department</option>');
-      return;
-    }
-
-    $.ajax({
-      url: 'ajax/inp_roombed/getDept.php',
-      type: 'POST',
-      data: {
-        org_id: orgId
-      },
-      dataType: 'html',
-      success: function(response) {
-        $deptSelect.html(response);
-      },
-      error: function() {
-        $deptSelect.html('<option value="">Select Department</option>');
-      }
-    });
-  }
-
   function loadWards(orgId) {
     const $wardSelect = $('#ward_id');
 
@@ -560,8 +507,8 @@ function editRoomBed(id, dept_id, floor, ward_id, room_number, bedsCount, gender
       org_id: orgId
     },
     success: function(response) {
-      $roomTypeSelect.html(response); // Now dropdown is populated
-      if (callback) callback();       // Now safe to set value
+      $roomTypeSelect.html(response);
+      if (callback) callback();       
     },
     error: function() {
       $roomTypeSelect.html('<option value="">Select Room Type</option>');

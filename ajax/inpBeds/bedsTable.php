@@ -14,6 +14,7 @@ $SessionOrgId = $_SESSION["org_id"];
             <thead class="text-center">
                 <tr id="schemeRow">
                     <th> S.No </th>
+                    <th> Action </th>
                     <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
                     <th> Organization </th>
                     <?php } ?>
@@ -26,7 +27,6 @@ $SessionOrgId = $_SESSION["org_id"];
                     <th> Price </th>
                     <!-- <th> Date </th>
                     <th> Doctor </th> -->
-                    <th> Action </th>
                 </tr>
             </thead>
             <tbody>
@@ -68,20 +68,6 @@ $SessionOrgId = $_SESSION["org_id"];
                 ) { ?>
                 <tr>
                     <td  class="text-center"> <?= $i++ ?> </td>
-                    <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
-                    <td  class="text-center"> <?= getUserNameByOrgId(
-                        $conn,
-                        $patientData->org_id
-                    ) ?> </td>
-                    <?php } ?>
-
-                    <td class="text-center"><?= $patientData->floor_name ?></td>
-                    <td class="text-center"><?= $patientData->ward_name ?></td>
-                    <td class="text-center"><?= $patientData->room_no_name ?></td>
-                    <td class="text-center"><?= $patientData->room_type_name ?></td>
-                    <td class="text-center"><?= $patientData->bed_no_name ?></td>
-                    <td class="text-center"><?= $patientData->bed_type_name ?></td>
-                    <td class="text-center" ><?= $patientData->bed_price ?></td>
                     <td class="text-center">
                         <a class="has-icon me-3" style="cursor:pointer;"
                             data-bs-toggle="modal" data-bs-target="#exampleModal" 
@@ -106,6 +92,21 @@ $SessionOrgId = $_SESSION["org_id"];
                         </a>
 
                     </td>
+                    <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
+                    <td  class="text-center"> <?= getUserNameByOrgId(
+                        $conn,
+                        $patientData->org_id
+                    ) ?> </td>
+                    <?php } ?>
+
+                    <td class="text-center"><?= $patientData->floor_name ?></td>
+                    <td class="text-center"><?= $patientData->ward_name ?></td>
+                    <td class="text-center"><?= $patientData->room_no_name ?></td>
+                    <td class="text-center"><?= $patientData->room_type_name ?></td>
+                    <td class="text-center"><?= $patientData->bed_no_name ?></td>
+                    <td class="text-center"><?= $patientData->bed_type_name ?></td>
+                    <td class="text-center" ><?= $patientData->bed_price ?></td>
+                    
                 </tr>
                 <?php }
                 ?>

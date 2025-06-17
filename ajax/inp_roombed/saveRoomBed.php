@@ -10,7 +10,6 @@ $datetime        = date('Y-m-d H:i:s');
 
 // Incoming POST variables
 $room_bed_id         = $_POST['room_bed_id'];
-$dept_id             = $_POST['dept_id'];
 $floor_id            = $_POST['floor_number']; // maps to 'floor_id'
 $ward_id             = $_POST['ward_id'];
 $room_type_id        = $_POST['room_type_id'];
@@ -26,13 +25,12 @@ if ($SessionUserId == "1" && empty($_POST['organizations'])) {
 }
 
 if (
-    $dept_id != "" && $floor_id != "" && $ward_id != "" &&
+    $floor_id != "" && $ward_id != "" &&
     $room_type_id != "" && $room_no_id != "" && $number_of_beds > 0
 ) {
     if (!empty($room_bed_id)) {
         // Update
         $UpdateRoomBed = mysqli_query($conn, "UPDATE inp_rooms_beds SET 
-            dept_id='$dept_id',
             floor_id='$floor_id',
             ward_id='$ward_id',
             room_type_id='$room_type_id',
@@ -51,7 +49,6 @@ if (
         // Check duplicate
         $CheckDuplicate = mysqli_query($conn, "SELECT * FROM inp_rooms_beds WHERE 
             org_id = '$org_id' AND 
-            dept_id = '$dept_id' AND 
             floor_id = '$floor_id' AND 
             ward_id = '$ward_id' AND 
             room_no_id = '$room_no_id' AND 
@@ -64,11 +61,11 @@ if (
 
         // Insert
         $InsertRoomBed = mysqli_query($conn, "INSERT INTO inp_rooms_beds(
-            dept_id, floor_id, ward_id, room_type_id, room_no_id, 
+             floor_id, ward_id, room_type_id, room_no_id, 
             number_of_beds, gender_restriction, room_features, 
             created_by, modified_by, org_id, status1
         ) VALUES (
-            '$dept_id','$floor_id','$ward_id','$room_type_id','$room_no_id',
+            '$floor_id','$ward_id','$room_type_id','$room_no_id',
             '$number_of_beds','$gender_restriction','$room_features',
             '$SessionUserId','$SessionUserId','$org_id', '1')") or die(mysqli_error($conn));
 

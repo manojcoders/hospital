@@ -12,6 +12,7 @@ $SessionOrgId  = $_SESSION['org_id'];
     <thead class="text-center">
         <tr>
             <th>S.No</th>
+            <th>Action</th>
             <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
                 <th>Organization Name</th>
             <?php } ?>
@@ -19,7 +20,6 @@ $SessionOrgId  = $_SESSION['org_id'];
             <th>Type</th>
             <th>Duration (per day)</th>
             <th>Cost</th>
-            <th>Action</th>
         </tr>
     </thead>
     <tbody class="text-center">
@@ -47,13 +47,6 @@ $SessionOrgId  = $_SESSION['org_id'];
         ?>
             <tr>
                 <td><?= $i++ ?></td>
-                <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
-                    <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
-                <?php } ?>
-                <td><?= $row->procedure_name ?></td>
-                <td><?= $row->procedure_type_name ?></td>
-                <td><?= $row->procedure_duration ?></td>
-                <td><?= $row->procedure_cost ?></td>
                 <td>
                     <a href="#" class="has-icon me-3"
                    onclick='editProcedure(
@@ -72,6 +65,13 @@ $SessionOrgId  = $_SESSION['org_id'];
                        <i class="fa fa-trash fa-lg"></i>
                     </a>
                 </td>
+                <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
+                    <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
+                <?php } ?>
+                <td><?= $row->procedure_name ?></td>
+                <td><?= $row->procedure_type_name ?></td>
+                <td><?= $row->procedure_duration ?></td>
+                <td><?= $row->procedure_cost ?></td>
             </tr>
         <?php } ?>
     </tbody>
