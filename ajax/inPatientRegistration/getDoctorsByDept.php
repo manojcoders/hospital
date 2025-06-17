@@ -8,7 +8,7 @@ $deptId = $_POST['deptId'];
 
 
 
-$getDoctors = mysqli_query($conn, "SELECT * FROM doctors WHERE departments='$deptId'") or die(mysqli_error($conn));
+$getDoctors = mysqli_query($conn, "SELECT * FROM doctors WHERE doctor_type = 'In' AND departments='$deptId'") or die(mysqli_error($conn));
 
 $doctors = [];
 while ($doctor = mysqli_fetch_object($getDoctors)) {

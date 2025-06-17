@@ -17,6 +17,7 @@ $SessionOrgId = $_SESSION["org_id"];
                     <?php if ($SessionUserId == "1") { ?>
                     <th> Organization </th>
                     <?php } ?>
+                    <th> Action </th>
                     <th> Appointment ID </th>
                     <th> Registration ID </th>
                     <th> Patient Name </th> 
@@ -25,7 +26,8 @@ $SessionOrgId = $_SESSION["org_id"];
                     <th> Mobile </th>
                     <th> Date </th>
                     <th> Doctor </th>
-                    <th> Action </th>
+                    <th> Aadhar Number </th>
+                    
                 </tr>
             </thead>
             <tbody>
@@ -38,7 +40,8 @@ $SessionOrgId = $_SESSION["org_id"];
 
                 $getInPatientData = mysqli_query(
                     $conn,
-                    "SELECT * FROM inp_patient_registration, doctors WHERE doctors.doc_id = inp_patient_registration.doctor_in_charge AND inp_patient_registration.status1='1'"
+                    "SELECT * FROM inp_patient_registration, doctors WHERE doctors.doc_id = inp_patient_registration.doctor_in_charge AND inp_patient_registration.status1='1'
+                    ORDER BY inp_patient_registration.created_at DESC"
                 ) or die(mysqli_error($conn));
 
                 $i = 1;
@@ -49,6 +52,7 @@ $SessionOrgId = $_SESSION["org_id"];
                 ) { ?>
                 <tr>
                     <td> <?= $i++ ?> </td>
+
                     <?php if ($SessionUserId == "1") { ?>
                     <td> <?= getUserNameByOrgId(
                         $conn,
@@ -56,14 +60,6 @@ $SessionOrgId = $_SESSION["org_id"];
                     ) ?> </td>
                     <?php } ?>
 
-                    <td> <?= $patientData->appointment_id ?> </td>
-                    <td> <?= $patientData->patient_id ?> </td>
-                    <td> <?= $patientData->full_name ?> </td>
-                    <td> <?= $patientData->gender ?> </td>
-                    <td> <?= $patientData->age ?> </td>
-                    <td> <?= $patientData->mobile_number ?> </td>
-                    <td> <?= $patientData->admission_date ?> </td>
-                    <td> <?= $patientData->doctor_name ?> </td>
                     <td class="text-center">
                         <a class="has-icon me-3" style="cursor:pointer;"
                             onclick='editPatientData(`<?= $patientData->patient_registration_id ?>`, `<?= $patientData->org_id ?>`, `<?= $patientData->patient_id ?>`, `<?= $patientData->appointment_id ?>`, `<?= $patientData->full_name ?>`,`<?= $patientData->mobile_number ?>`, `<?= $patientData->age ?>`, `<?= $patientData->gender ?>`, `<?= $patientData->aadhar_number ?>`, `<?= $patientData->occupation ?>`, `<?= $patientData->marital_status ?>`, `<?= $patientData->nationality ?>`, `<?= $patientData->email ?>`, `<?= $patientData->blood_group ?>`, `<?= $patientData->address ?>`, `<?= $patientData->allergies ?>`, `<?= $patientData->medical_history ?>`, `<?= $patientData->registered_on ?>`,  `<?= $patientData->referred_by ?>`, `<?= $patientData->emergency_contact ?>`, `<?= $patientData->emergency_contact_name ?>`, `<?= $patientData->emergency_contact_relation ?>`, `<?= $patientData->consent_status ?>`, `<?= $patientData->insurance_scheme_type ?>`, `<?= $patientData->admission_date ?>`, `<?= $patientData->package_id ?>`, `<?= $patientData->department ?>`, `<?= $patientData->doctor_in_charge ?>`, `<?= $patientData->reason_for_admission ?>`)'>
@@ -74,6 +70,17 @@ $SessionOrgId = $_SESSION["org_id"];
                             <i class="fa fa-trash fa-lg"></i>
                         </a>
                     </td>
+
+                    <td> <?= $patientData->appointment_id ?> </td>
+                    <td> <?= $patientData->patient_id ?> </td>
+                    <td> <?= $patientData->full_name ?> </td>
+                    <td> <?= $patientData->gender ?> </td>
+                    <td> <?= $patientData->age ?> </td>
+                    <td> <?= $patientData->mobile_number ?> </td>
+                    <td> <?= $patientData->admission_date ?> </td>
+                    <td> <?= $patientData->doctor_name ?> </td>
+                    <td> <?= $patientData->aadhar_number ?> </td>
+                    
                 </tr>
                 <?php }
                 ?>

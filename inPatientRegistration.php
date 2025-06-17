@@ -166,7 +166,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 <label for="Organization" class="Organization"> Organization <span
                                         class="text-danger">*</span></label>
                                 <select class="form-control form-select" name="organizations" id="organizations"
-                                    onchange="getPatientUnicode();getNewAppointmentId();getDepartments();getInsuranceSchemes()">
+                                    onchange="getPackages();getPatientUnicode();getNewAppointmentId();getDepartments();getInsuranceSchemes()">
                                     <option value="">Select Organization</option>
                                     <?php
                                         $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -257,7 +257,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 </div>
                             </div>
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label for="aadharNumber">Aadhar Number</label>
+                                <label for="aadharNumber">Aadhar Number <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-credit-card-2-front-fill"></i></span>
                                     <input type="text" class="form-control" id="aadharNumber" name="aadharNumber" maxlength="12" oninput="validateAadhar(this)" />
@@ -461,7 +461,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                     <span class="input-group-text"><i class="bi bi-building"></i></span>
                                     <!-- <input type="text" class="form-control" id="department" name="department" /> -->
                                     <select name="department" id="department" class="form-select"
-                                        onchange="getDoctors(); getPackages()">
+                                        onchange="getDoctors()">
                                         <option value="">Select Department</option>
                                     </select>
                                 </div>
@@ -546,6 +546,7 @@ $(document).ready(function() {
     getInsuranceSchemes();
     getDepartments();
     getTableData();
+    getPackages();
 });
 
 function getTableData() {
@@ -775,29 +776,30 @@ function setDoctorCharge() {
 
 function getPackages() {
     var orgId = $("#organizations").val();
-    var department = $("#department").val();
-    $.ajax({
-        url: 'ajax/inPatientRegistration/getPackagesByDepartment.php',
-        method: 'POST',
-        data: {
-            orgId: orgId,
-            department: department,
-        },
-        dataType: 'json',
-        success: function(response) {
-            console.log(response);
-            $('#packageId').html('<option value="">Select Package</option>');
-                        
-            $.each(response, function(index, packageData) {
-                $('#packageId').append(
-                    $('<option>', {
-                        value: packageData.packageId,
-                        text: packageData.packageName
-                    })
-                );
-            });
-        }
-    })
+    if (orgId) {
+       $.ajax({
+            url: 'ajax/inPatientRegistration/getPackagesByDepartment.php',
+            method: 'POST',
+            data: {
+                orgId: orgId,
+            },
+            dataType: 'json',
+            success: function(response) {
+                console.log(response);
+                $('#packageId').html('<option value="">Select Package</option>');
+                            
+                $.each(response, function(index, packageData) {
+                    $('#packageId').append(
+                        $('<option>', {
+                            value: packageData.packageId,
+                            text: packageData.packageName
+                        })
+                    );
+                });
+            }
+        });
+    }
+    
 }
 
 function validateMobileNumber(input) {
@@ -845,7 +847,7 @@ function saveData() {
     var fullName = $("#fullName").val();
     var mobileNumber = $("#mobileNumber").val();
     var age = $("#age").val();
-    var gender = $("input[name='gender']:checked").val();
+    var gender = $("input[name='gender']:checked").val()?.trim() || "";
     var aadharNumber = $("#aadharNumber").val();
     var occupation = $("#occupation").val();
     var maritalStatus = $("#maritalStatus").val();
@@ -889,8 +891,13 @@ function saveData() {
         return;
     }
 
-    if(gender == undefined) {
+    if(gender == '') {
         swal('', 'Please select gender.', 'warning');
+        return;
+    }
+
+    if(aadharNumber == "") {
+        swal('', 'Please enter aadhar number.', 'warning');
         return;
     }
 
@@ -980,9 +987,9 @@ function saveData() {
         formData.append('insuranceDoc', insuranceDoc);
     }
 
-    formData.forEach(function(value, key) {
-        console.log(key + ": " + value);
-    });
+    // formData.forEach(function(value, key) {
+    //     console.log(key + ": " + value);
+    // });
 
     $.ajax({
         url: 'ajax/inPatientRegistration/saveInPatientData.php',
@@ -993,13 +1000,30 @@ function saveData() {
         dataType: 'json',
         success: function(response) {
             // console.log(response.message);
-            $('#Myform')[0].reset();
-            getTableData();
-            Swal.fire({
-                title: 'Success',
-                text: response.message,
-                icon: 'success'
-            });
+
+            if (response.status === 'success') {
+                $('#Myform')[0].reset();
+                getTableData();
+
+                Swal.fire({
+                    title: 'Success',
+                    text: response.message,
+                    icon: 'success'
+                });
+            } else if (response.status === 'error') {
+                Swal.fire({
+                    title: 'Error',
+                    text: response.message,
+                    icon: 'error'
+                });
+            } else {
+                Swal.fire({
+                    title: 'Error',
+                    text: 'An unexpected error occurred.',
+                    icon: 'error'
+                });
+            }
+           
         },
         error: function(error) {
             console.log(error);
@@ -1011,6 +1035,8 @@ function editPatientData(
     id, orgId, patId, appointId, name, mobile, age, gender, aadhar, occupation, maritalStatus, nationality, email, blood, address, allergies, medHistory, regOn, refBy, emerCon, emerConName, emerConRelation, consent, scheme, admission, packageId, department, doctorInCharge, reason
 ) {
     // Set static form fields
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
     $("#patientRegId").val(id);
     $("#patientId").val(patId);
     $("#applicationId").val(appointId);
@@ -1035,21 +1061,22 @@ function editPatientData(
     $("#consentStatus").val(consent);
     $("#insuranceSchemeType").val(scheme);
     $("#admissionDate").val(admission);
-    $("#packageId").val(packageId);
     $("#reason").val(reason);
     $("#organizations").val(orgId);
+    getPackages();
     
     if (orgId) {
         getDepartments();
         setTimeout(function () {
             // $("#department").val(department);
             $("#department").val(department).trigger("change");
+            $("#packageId").val(packageId);
             
 
             getDoctors();
             setTimeout(function () {
                 $("#doctorInCharge").val(doctorInCharge);
-                $("#packageId").val(packageId);
+                
 
             }, 500);
         }, 500);
@@ -1084,13 +1111,20 @@ function deletePatientData(id) {
                 },
                 dataType: 'json',
                 success: function(response) {
-                    // console.log(response);
-                    getTableData();
-                    Swal.fire({
-                        title: 'Deleted',
-                        text: response.message,
-                        icon: 'success'
-                    });
+                    if (response.status === 'success') {
+                        getTableData();
+                        Swal.fire({
+                            title: 'Deleted',
+                            text: response.message,
+                            icon: 'success'
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'Error',
+                            text: response.message,
+                            icon: 'error'
+                        });
+                    }
                 },
                 error: function(error) {
                     console.log(error);

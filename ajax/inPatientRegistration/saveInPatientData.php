@@ -42,6 +42,37 @@ $reason = $_POST['reason'];
 
 $fileNameToSave = null;
 
+$aadharCheckQuery = mysqli_query($conn, "
+    SELECT patient_registration_id 
+    FROM inp_patient_registration 
+    WHERE aadhar_number = '$aadharNumber' AND org_id = '$orgId' AND patient_id != '$patId' AND status1 = '1'
+") or die(mysqli_error($conn));
+
+if (mysqli_num_rows($aadharCheckQuery) > 0) {
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'Aadhar number already exists for another patient.'
+    ]);
+    exit;
+}
+
+$alreadyAdmittedQuery = mysqli_query($conn, "
+    SELECT patient_registration_id 
+    FROM inp_patient_registration 
+    WHERE aadhar_number = '$aadharNumber' 
+      AND org_id = '$orgId' 
+      AND admission_status = 'Admitted' 
+      AND status1 = '1'
+") or die(mysqli_error($conn));
+
+if (mysqli_num_rows($alreadyAdmittedQuery) > 0) {
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'This patient is already admitted.'
+    ]);
+    exit;
+}
+
 if (isset($_FILES['insuranceDoc']) && $_FILES['insuranceDoc']['error'] == 0) {
     $fileTmpPath = $_FILES['insuranceDoc']['tmp_name'];
     $fileName = $_FILES['insuranceDoc']['name'];
@@ -72,9 +103,9 @@ if ($patientRegId == "") {
     $insuranceDocValue = $fileNameToSave ? "'$fileNameToSave'" : "NULL";
 
     $insertQry = mysqli_query($conn, "INSERT INTO inp_patient_registration(
-        patient_id, appointment_id, appoint_id_val, org_id, full_name, age, gender, mobile_number, aadhar_number, occupation, marital_status, nationality, email, blood_group, address, allergies, medical_history, referred_by, emergency_contact_name, emergency_contact_relation, emergency_contact, consent_status, Insurance_scheme_type, admission_date, registered_on, department, doctor_in_charge, reason_for_admission, insurance_document_url
+        patient_id, appointment_id, appoint_id_val, org_id, full_name, age, gender, mobile_number, aadhar_number, occupation, marital_status, nationality, email, blood_group, address, allergies, medical_history, referred_by, emergency_contact_name, emergency_contact_relation, emergency_contact, consent_status, Insurance_scheme_type, admission_date, registered_on, department, doctor_in_charge, reason_for_admission, insurance_document_url, package_id
     ) VALUES (
-        '$patId', '$applicationId', '$appointVal', '$orgId', '$fullName', '$age', '$gender', '$mobileNumber', '$aadharNumber', '$occupation', '$maritalStatus', '$nationality', '$email', '$bloodGroup', '$address', '$allergies', '$medicalHistory', '$referredBy', '$emergencyContactName', '$emergencyContactRelation', '$emergencyContact', '$consentStatus', '$insuranceSchemeType', '$admissionDate', '$registeredOn', '$department', '$doctorInCharge', '$reason', $insuranceDocValue
+        '$patId', '$applicationId', '$appointVal', '$orgId', '$fullName', '$age', '$gender', '$mobileNumber', '$aadharNumber', '$occupation', '$maritalStatus', '$nationality', '$email', '$bloodGroup', '$address', '$allergies', '$medicalHistory', '$referredBy', '$emergencyContactName', '$emergencyContactRelation', '$emergencyContact', '$consentStatus', '$insuranceSchemeType', '$admissionDate', '$registeredOn', '$department', '$doctorInCharge', '$reason', $insuranceDocValue, '$packageId'
     )");
 
     if ($insertQry) {
@@ -97,6 +128,20 @@ if ($patientRegId == "") {
         echo json_encode(['status' => 'error', 'message' => 'Error while saving data to the database.']);
     }
 } else {
+    $checkRecordQuery = mysqli_query($conn, "
+        SELECT patient_registration_id 
+        FROM inp_patient_registration 
+        WHERE patient_registration_id = '$patientRegId' AND status1 = '1'
+    ") or die("Pre-check Error: " . mysqli_error($conn));
+
+    if (mysqli_num_rows($checkRecordQuery) == 0) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'No record found to perform the action.'
+        ]);
+        exit;
+    }
+
     $updateFields = "
         patient_id = '$patId',
         appointment_id = '$applicationId',
