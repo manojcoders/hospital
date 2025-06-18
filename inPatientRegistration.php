@@ -12,7 +12,7 @@ $SessionOrgId = $_SESSION['org_id'];
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
 .select2 {
-    width: 100% !important;
+    width: 80% !important;
 }
 
 .btn-group,
@@ -301,7 +301,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 </div>
                             </div>
                             <!-- Blood Group -->
-                            <div class="form-group col-lg-2 col-sm-12">
+                            <div class="form-group col-lg-3 col-sm-12">
                                 <label for="bloodGroup">Blood Group</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fa-solid fa-droplet"></i></span>
@@ -319,7 +319,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 </div>
                             </div>
                             <!-- Address -->
-                            <div class="form-group col-lg-6 col-sm-12">
+                            <div class="form-group col-lg-5 col-sm-12">
                                 <label for="address">Address</label>
                                 <div class="input-group">
                                     <!-- <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span> -->
@@ -429,7 +429,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fa-solid fa-file-medical"></i></span>
                                     <!-- <input type="text" class="form-control" id="insuranceSchemeType" name="insuranceSchemeType" /> -->
-                                     <select name="insuranceSchemeType" id="insuranceSchemeType" class="form-control">
+                                     <select name="insuranceSchemeType" id="insuranceSchemeType" class="form-select">
                                         <option value="">Select Insurance Scheme type</option>                                        
                                      </select>
                                 </div>
@@ -547,6 +547,13 @@ $(document).ready(function() {
     getDepartments();
     getTableData();
     getPackages();
+
+    $('#bloodGroup').select2();
+    $('#packageId').select2();
+    $('#consentStatus').select2();
+    $('#insuranceSchemeType').select2();
+    $('#department').select2();
+    $('#doctorInCharge').select2();
 });
 
 function getTableData() {
@@ -1005,6 +1012,13 @@ function saveData() {
                 $('#Myform')[0].reset();
                 getTableData();
 
+                $('#bloodGroup').val('').trigger("change.select2");
+                $('#packageId').val('').trigger("change.select2");
+                $('#consentStatus').val('').trigger("change.select2");
+                $('#insuranceSchemeType').val('').trigger("change.select2");
+                $('#department').val('').trigger("change.select2");
+                $('#doctorInCharge').val('').trigger("change.select2");
+
                 Swal.fire({
                     title: 'Success',
                     text: response.message,
@@ -1049,7 +1063,7 @@ function editPatientData(
     $("#maritalStatus").val(maritalStatus);
     $("#nationality").val(nationality);
     $("#email").val(email);
-    $("#bloodGroup").val(blood);
+    $("#bloodGroup").val(blood).trigger("change.select2");
     $("#address").val(address);
     $("#allergies").val(allergies);
     $("#medicalHistory").val(medHistory);
@@ -1058,8 +1072,8 @@ function editPatientData(
     $("#emergencyContact").val(emerCon);
     $("#emergencyContactName").val(emerConName);
     $("#emergencyContactRelation").val(emerConRelation);
-    $("#consentStatus").val(consent);
-    $("#insuranceSchemeType").val(scheme);
+    $("#consentStatus").val(consent).trigger("change.select2");
+    $("#insuranceSchemeType").val(scheme).trigger("change.select2");
     $("#admissionDate").val(admission);
     $("#reason").val(reason);
     $("#organizations").val(orgId);
@@ -1070,12 +1084,12 @@ function editPatientData(
         setTimeout(function () {
             // $("#department").val(department);
             $("#department").val(department).trigger("change");
-            $("#packageId").val(packageId);
+            $("#packageId").val(packageId).trigger("change.select2");
             
 
             getDoctors();
             setTimeout(function () {
-                $("#doctorInCharge").val(doctorInCharge);
+                $("#doctorInCharge").val(doctorInCharge).trigger("change.select2");
                 
 
             }, 500);
