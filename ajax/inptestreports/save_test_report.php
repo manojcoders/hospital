@@ -97,7 +97,8 @@ try {
             lab_technician = '{$final['lab_technician']}',
             file_url = '$file_url_str',
             remarks = '{$final['remarks']}',
-            status1 = '$status'
+            status1 = '$status',
+            updated_by = '$SessionUserId'
             WHERE org_id='$org_id' AND application_id='$application_id' AND patient_id='$patient_id'";
         if (mysqli_query($conn, $updateQuery)) {
             $response = ['status' => 'success', 'message' => 'Test report updated with appended values'];
@@ -107,12 +108,12 @@ try {
     } else {
         $insertQuery = "INSERT INTO inp_testreports (
             org_id, patient_id, application_id, test_name, test_date, result, 
-            normal_range, unit, lab_technician, file_url, remarks, status1
+            normal_range, unit, lab_technician, file_url, remarks, status1, created_by
         ) VALUES (
             '$org_id', '$patient_id', '$application_id',
             '{$final['test_name']}', '{$final['test_date']}', '{$final['result']}',
             '{$final['normal_range']}', '{$final['unit']}', '{$final['lab_technician']}',
-            '$file_url_str', '{$final['remarks']}', '$status'
+            '$file_url_str', '{$final['remarks']}', '$status', '$SessionUserId'
         )";
         if (mysqli_query($conn, $insertQuery)) {
             $response = ['status' => 'success', 'message' => 'Test report saved successfully'];

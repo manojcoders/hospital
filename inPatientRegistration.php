@@ -557,10 +557,13 @@ $(document).ready(function() {
 });
 
 function getTableData() {
-    $("#tableData").load('ajax/inPatientregistration/getAppointmentList.php', function(response, status, xhr) {
-        if (status == "error") {
-            console.log("Error: " + xhr.status + ": " + xhr.statusText);
-        } else {
+
+    $.ajax({
+        url: 'ajax/inPatientregistration/getAppointmentList.php',
+        method: 'GET',  
+        success: function(response) {
+            // console.log(response);
+            $('#tableData').html(response);
             if ($.fn.dataTable.isDataTable('#tableExport1')) {
                 $('#tableExport1').DataTable().destroy();
             }
@@ -599,6 +602,10 @@ function getTableData() {
                     },
                 ]
             });
+        },
+        error : function(xhr, status, error) {
+            console.error("Error fetching appointment list:", error);
+            $('#tableData').html('<p class="text-danger">Failed to load appointment data.</p>');
         }
     });
 }
@@ -1011,6 +1018,8 @@ function saveData() {
             if (response.status === 'success') {
                 $('#Myform')[0].reset();
                 getTableData();
+                getPatientUnicode();
+                getNewAppointmentId();
 
                 $('#bloodGroup').val('').trigger("change.select2");
                 $('#packageId').val('').trigger("change.select2");
@@ -1046,7 +1055,7 @@ function saveData() {
 }
 
 function editPatientData(
-    id, orgId, patId, appointId, name, mobile, age, gender, aadhar, occupation, maritalStatus, nationality, email, blood, address, allergies, medHistory, regOn, refBy, emerCon, emerConName, emerConRelation, consent, scheme, admission, packageId, department, doctorInCharge, reason
+    id, orgId, patId, appointId, name, mobile, age, gender, aadhar, occupation, maritalStatus, nationality, email1, blood, address, allergies, medHistory, regOn, refBy, emerCon, emerConName, emerConRelation, consent, scheme, admission, packageId, department, doctorInCharge, reason
 ) {
     // Set static form fields
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1062,7 +1071,7 @@ function editPatientData(
     $("#occupation").val(occupation);
     $("#maritalStatus").val(maritalStatus);
     $("#nationality").val(nationality);
-    $("#email").val(email);
+    $("#email").val(email1);
     $("#bloodGroup").val(blood).trigger("change.select2");
     $("#address").val(address);
     $("#allergies").val(allergies);

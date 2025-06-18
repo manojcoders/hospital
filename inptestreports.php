@@ -49,7 +49,7 @@ if (!empty($patient_id)) {
                         <polyline points="9 22 9 12 15 12 15 22"></polyline>
                     </svg>
                 </a>
-                <li class="breadcrumb-item active">IN-Patient Menu</li>
+                <li class="breadcrumb-item active">IP Doctor Portal</li>
             <li class="breadcrumb-item active">IP Test Reports</li>
         </ul>
 
@@ -66,7 +66,7 @@ if (!empty($patient_id)) {
                             <div class="row mb-lg-5 mb-sm-3">
                                 <div class="form-group col-lg-4 col-sm-12">
                                     <label for="Organization" class="Organization">Organization <span class="text-danger">*</span></label>
-                                    <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="fetchpatientdetails()" <?= !empty($orgId) ? 'disabled' : '' ?>>
+                                    <select class="form-control form-select organizations" name="organizations" id="organizations" onchange="fetchpatientdetails();loadRoles();" <?= !empty($orgId) ? 'disabled' : '' ?>>
                                         <option value="">Select Organization</option>
                                         <?php
                                         $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -169,21 +169,12 @@ if (!empty($patient_id)) {
                         <div class="form-group col-md-3 col-sm-12">
                             <label for="unit" class="d-flex justify-content-between align-items-center">
                                 <span>
-                                <i class="fa-solid fa-flask-vial"></i> Department Name
+                                <i class="fa-solid fa-flask-vial"></i>  Roles
                                 </span>
                             </label>
-                            <select  class="form-control form-select" name="Lab_unit" id="Laab_unit" onchange="loadLabTechniciansByDept(this.value)">
-                            <option value="">Select Departments</option>
-                                <?php
-                                if ($SessionUserId == "1" && $SessionRoleId == "1") {
-                                    $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC");
-                                } else {
-                                    $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' AND org_id='$SessionOrgId' ORDER BY dept_id DESC");
-                                }
-                                while ($resMenus = mysqli_fetch_object($getMenus)) {
-                                ?>
-                                    <option value="<?= $resMenus->dept_id ?>"><?= $resMenus->departmentName ?></option>
-                                <?php } ?>
+                            <select  class="form-control form-select" name="role_id" id="role_id" onchange="loadLabTechniciansByDept(this.value)">
+                            <option value="">Select Role</option>
+                               
                             </select>
                             
                         </div>
@@ -195,6 +186,7 @@ if (!empty($patient_id)) {
                                 </span>
                             </label>
                             <select class="form-control" name="lab_technician" id="lab_technician">
+                                <option value="">Select Lab Technician</option>
                                 </select>
                         </div>
 
@@ -258,15 +250,40 @@ $(document).ready(function(){
 
     // Initialize Select2
     $('#patient_id').select2();
-    // $('#appointment_id').select2();
-
-    // Fetch patient details
-    // fetchpatientdetails();
+    $('#role_id').select2();
+    $('#lab_technician').select2();
+    loadRoles();
 });
+    function loadRoles() {
+        var orgId = $('#organizations').val();
+        if (!orgId) {
+            $('#role_id').html('<option value="">Select Role</option>');
+            return;
+        }
+
+        $.ajax({
+            url: 'ajax/inp_StaffandShift_details/getRoles.php',
+            method: 'GET',
+            data: {
+                org_id: orgId
+            },
+            dataType: 'json',
+            success: function(data) {
+                $('#role_id').html('<option value="">Select Role</option>');
+                data.forEach(function(role) {
+                    $('#role_id').append(
+                        `<option value="${role.roles_id}">${role.roles_name}</option>`);
+                });
+            },
+            error: function() {
+                console.error("Failed to load roles");
+            }
+        });
+    }
  
     // Handle Upload button click
    function savedata() {
-        console.log("Upload button clicked at", new Date().toISOString());
+        // console.log("Upload button clicked at", new Date().toISOString());
 
         // Client-side validation
         var files = $('#file_upload')[0].files;
@@ -293,7 +310,7 @@ $(document).ready(function(){
         formData.append('test_date', $('#test_date').val());
         formData.append('result', $('#result').val());
         formData.append('normal_range', $('#normal_range').val());
-        formData.append('Lab_unit', $('#Laab_unit').val());
+        formData.append('Lab_unit', $('#role_id').val());
         formData.append('lab_technician', $('#lab_technician').val());
         formData.append('remarks', $('#remarks').val());
 

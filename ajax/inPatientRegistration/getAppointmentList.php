@@ -40,9 +40,13 @@ $SessionOrgId = $_SESSION["org_id"];
 
                 $getInPatientData = mysqli_query(
                     $conn,
-                    "SELECT * FROM inp_patient_registration, doctors WHERE doctors.doc_id = inp_patient_registration.doctor_in_charge AND inp_patient_registration.status1='1'
+                    "SELECT inp_patient_registration.*, doctors.doctor_name 
+                    FROM inp_patient_registration 
+                    INNER JOIN doctors ON doctors.doc_id = inp_patient_registration.doctor_in_charge 
+                    WHERE inp_patient_registration.status1 = '1' 
                     ORDER BY inp_patient_registration.created_at DESC"
                 ) or die(mysqli_error($conn));
+
 
                 $i = 1;
                 while (
