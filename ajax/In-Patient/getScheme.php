@@ -4,6 +4,19 @@ require_once("../../config/functions.php");
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
+
+// $orgId = $_POST['organizations'];
+// if ($orgId == "") {
+//     $orgId = $SessionOrgId;
+// }
+
+if(empty($SessionOrgId)) {
+    $orgId = "";
+} else {
+    $orgId = $SessionOrgId;
+    $qry = "AND inp_schemes.org_id = '$orgId'";
+
+}
 ?>
 <table class="table" id="tableExport1" style="width:100%;">
     <thead class="text-center">
@@ -32,13 +45,13 @@ $SessionOrgId = $_SESSION['org_id'];
     <tbody  class="text-center">
 <?php
 
-$addorgid= " AND org_id='$SessionOrgId'";
+// $addorgid= " AND org_id='$SessionOrgId'";
 
-if($SessionUserId == "1"){
-$addorgid="";
-}
-
-    $getAdminDepartment = mysqli_query($conn, "SELECT * FROM inp_schemes WHERE status1='1' $addorgid ORDER BY id DESC") or die(mysqli_error($conn));
+// if($SessionUserId == "1"){
+// $addorgid="";
+// }
+    // $getAdminDepartment = mysqli_query($conn, "SELECT * FROM inp_schemes WHERE status1='1' $addorgid ORDER BY id DESC") or die(mysqli_error($conn));
+    $getAdminDepartment = mysqli_query($conn, "SELECT * FROM inp_schemes, inp_scheme_type, inp_scheme_management WHERE inp_schemes.scheme_name = inp_scheme_management.scheme_management_id AND inp_schemes.scheme_type = inp_scheme_type.scheme_type_id AND inp_schemes.status1='1' $qry ORDER BY inp_schemes.id DESC ") or die(mysqli_error($conn));
 
 $i = 1;
 while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
@@ -54,7 +67,7 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
         ?>
         <td class="text-center">
             <a class="has-icon me-3" style="cursor:pointer;"
-            onclick='editSchemes(`<?=$resAdminDepartment->id?>`, `<?=$resAdminDepartment->application_id?>`, `<?=$resAdminDepartment->patient_id?>`, `<?=$resAdminDepartment->scheme_name?>`, `<?=$resAdminDepartment->scheme_type ?>`, `<?=$resAdminDepartment->policy_number ?>`, `<?=$resAdminDepartment->valid_from ?>`, `<?=$resAdminDepartment->valid_to ?>`, `<?=$resAdminDepartment->scheme_status ?>`, `<?=$resAdminDepartment->approved_status ?>`, `<?=$resAdminDepartment->org_id ?>`)'>
+            onclick='editSchemes(`<?=$resAdminDepartment->id?>`, `<?=$resAdminDepartment->application_id?>`, `<?=$resAdminDepartment->patient_id?>`, `<?=$resAdminDepartment->scheme_management_id?>`, `<?=$resAdminDepartment->scheme_type ?>`, `<?=$resAdminDepartment->policy_number ?>`, `<?=$resAdminDepartment->valid_from ?>`, `<?=$resAdminDepartment->valid_to ?>`, `<?=$resAdminDepartment->scheme_status ?>`, `<?=$resAdminDepartment->approved_status ?>`, `<?=$resAdminDepartment->remarks ?>`, `<?=$resAdminDepartment->org_id ?>`)'>
                 <i class="fa fa-edit fa-lg"></i> 
             </a>
             <a class="has-icon text-danger" style="cursor:pointer;"
@@ -65,7 +78,7 @@ while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){
         <td> <?=$resAdminDepartment->application_id?> </td>
         <td> <?=$resAdminDepartment->patient_id?> </td>
         <td> <?=$resAdminDepartment->scheme_name?> </td>
-        <td> <?=$resAdminDepartment->scheme_type?> </td>
+        <td> <?=$resAdminDepartment->scheme_type_name?> </td>
         <td> <?=$resAdminDepartment->policy_number?> </td>
         <td> <?=$resAdminDepartment->valid_from?> </td>
         <td> <?=$resAdminDepartment->valid_to?> </td>

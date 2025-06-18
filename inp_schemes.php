@@ -21,6 +21,8 @@ require_once("ajax/header.php");
                     </svg>
                 </a>
             </li> 
+            <li class="breadcrumb-item">IP Doctor Portal</li>
+            <li class="breadcrumb-item">IP Schemes</li>
             <!-- <li class="breadcrumb-item">Billing</li>
             <li class="breadcrumb-item">Add & Modify Appointment</li> -->
         </ul>
@@ -80,14 +82,7 @@ require_once("ajax/header.php");
                                         <div class="form-group col-lg-3 col-sm-12">
                                         <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
                                         <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
-                                            <option value="">Select Patient ID</option>
-                                            <?php
-                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
-                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-
-                                            ?>
-                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                            <?php } ?>
+                                            <option value="">Select Patient ID</option>                                            
                                         </select>
                                     </div>
 
@@ -113,7 +108,7 @@ require_once("ajax/header.php");
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="scheme_name">
-                                                <i class="fas fa-tag text-primary"></i> Scheme Name <span class="text-danger">*</span>
+                                                Scheme Name <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -121,14 +116,14 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-tag"></i> 
                                                     </span>
                                                 </div>
-                                                <select class="form-control form-select" id="scheme_name" name="scheme_name" required onchange="fetchschemetypes(this.value);">
-                                                    </select>
+                                                <select class="form-control form-select" id="scheme_name" name="scheme_name" onchange="fetchschemetypes(this.value);">
+                                                </select>
                                             </div>
                                         </div>
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="scheme_type">
-                                                <i class="fas fa-network-wired text-primary"></i> Scheme Type <span class="text-danger">*</span>
+                                                Scheme Type <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -136,7 +131,7 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-sitemap"></i> 
                                                     </span>
                                                 </div>
-                                                <select class="form-control" id="scheme_type" name="scheme_type" required disabled>
+                                                <select class="form-control" id="scheme_type" name="scheme_type" readOnly>
                                                     <option value="">-- Select Type --</option>
                                             </select>
                                             </div>
@@ -144,7 +139,7 @@ require_once("ajax/header.php");
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="policy_no">
-                                                <i class="fas fa-file-contract text-primary"></i> Policy Number <span class="text-danger">*</span>
+                                                Policy Number <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -152,7 +147,7 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-file-contract"></i>
                                                     </span>
                                                 </div>
-                                                <input type="text" class="form-control" id="policy_no" name="policy_no" placeholder="Enter Policy Number" required>
+                                                <input type="text" class="form-control" id="policy_no" name="policy_no" placeholder="Enter Policy Number" >
                                             </div>
                                         </div>
 
@@ -162,7 +157,7 @@ require_once("ajax/header.php");
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="valid_from">
-                                                <i class="fas fa-calendar-alt text-primary"></i> Valid From <span class="text-danger">*</span>
+                                                Valid From <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -170,13 +165,13 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-calendar-alt"></i>
                                                     </span>
                                                 </div>
-                                                <input type="date" class="form-control" id="valid_from" name="valid_from" required>
+                                                <input type="date" class="form-control" id="valid_from" name="valid_from" >
                                             </div>
                                         </div>
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="valid_to">
-                                                <i class="fas fa-calendar-day text-primary"></i> Valid To <span class="text-danger">*</span>
+                                                Valid To <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -184,13 +179,13 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-calendar-day"></i>
                                                     </span>
                                                 </div>
-                                                <input type="date" class="form-control" id="valid_to" name="valid_to" required>
+                                                <input type="date" class="form-control" id="valid_to" name="valid_to" >
                                             </div>
                                         </div>
 
                                         <div class="form-group col-lg-4 col-sm-12">
                                             <label for="scheme_status">
-                                                <i class="fas fa-layer-group text-primary"></i> Scheme Status <span class="text-danger">*</span>
+                                                Scheme Status <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
@@ -198,7 +193,7 @@ require_once("ajax/header.php");
                                                         <i class="fas fa-toggle-on"></i> 
                                                     </span>
                                                 </div>
-                                                <select class="form-control" id="scheme_status" name="scheme_status" required>
+                                                <select class="form-control" id="scheme_status" name="scheme_status" >
                                                     <option value="">-- Select Status --</option>
                                                     <option value="Active">Active</option>
                                                     <option value="Inactive">Inactive</option>
@@ -252,7 +247,7 @@ require_once("ajax/header.php");
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
-                                <h4>In-Patient Scehemes List</h4>
+                                <h4>In-Patient Schemes List</h4>
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive" id="showMenusData">
@@ -286,19 +281,23 @@ require_once("ajax/header.php");
     });
 
     function fetchschemenames(){
-        var orgId = $("#organizations").val();
+        var orgId = $("#organizations").val();        
 
         $.ajax({
             url: "ajax/In-Patient/getschemenames.php",
-            method: "GET",
-            dataType: "json",
-            data: { org_id: orgId },
-            success: function (data) {
+            method: "POST",
+            // dataType: "json",
+            data: {
+                orgId: orgId,
+            },
+            success: function (response) {
+                console.log(response);
+
                 const schemenameSelect = $("#scheme_name");
 
                 schemenameSelect.empty().append('<option value="">Select Scheme Name</option>');
 
-                data.forEach(function (item) {
+                response.forEach(function (item) {
                     schemenameSelect.append(
                         `<option value="${item.scheme_management_id}" >
                             ${item.scheme_name}
@@ -336,7 +335,7 @@ require_once("ajax/header.php");
                     </option>`
                 );
             } else {
-                schemetypeSelect.append('<option value="">No Scheme Type Found</option>');
+                schemetypeSelect.append('<option value="">-- Select Type --</option>');
             }
         },
         error: function (xhr, status, error) {
@@ -354,7 +353,9 @@ require_once("ajax/header.php");
                 var org_id = '<?=$SessionOrgId ?>';
                 if(data) {
                     $("#tableExport_wrapper").html(data);
-                    document.getElementById("schemeForm").reset();
+                    // document.getElementById("schemeForm").reset();
+                    // fetchschemenames();
+                    // document.getElementById('scheme_type').value = '';
 
                     $('#remarkDiv').hide();  
                     $('#remarks').val('');
@@ -425,7 +426,8 @@ require_once("ajax/header.php");
         if (!approved_status) { swal('', 'Please select Approved Status!', 'warning'); return; }
 
         $.ajax({
-            url: 'ajax/In-Patient/inp_insert_scheme.php',
+            // url: 'ajax/In-Patient/inp_insert_scheme.php',
+            url: 'ajax/In-Patient/inpInsertAndUpdateSchemes.php',
             type: 'POST',
             data: {
                 id: id,
@@ -441,20 +443,25 @@ require_once("ajax/header.php");
                 approved_status: approved_status, 
                 remarks: remarks
             },
-            success: function(data) {
-                if (data == 1 || data == 2) {
-                    const message = data == 1 ? "Record Added Successfully" : "Record Updated Successfully";
-                    swal('', `"${scheme_name}" ${message}`, 'success');
-                    $("#id").val('');
-                    GetScheme();
+            dataType: 'json',
+            success: function(response) {
+                // console.log(response);
+                if (response.msg.toLowerCase().includes('duplicate')) {
+            swal('', response.msg, 'warning');
+        } else if (response.msg.toLowerCase().includes('successfully')) {
+            swal('', response.msg, 'success');
+            clearForm();
+            GetScheme();
 
-                    $('#remarkDiv').hide();
-                    $('#remarks').val('');
-                } else if (data == 3) {
-                    swal('', `"${scheme_name}" Already Exists !`, 'warning');
-                } else {
-                    swal('', 'All fields Required !', 'warning');
-                }
+            // Reset form or update UI as needed
+            // Example:
+            // $("#id").val('');
+            // $('#remarkDiv').hide();
+            // $('#remarks').val('');
+        } else {
+            // For any other message or error
+            swal('', response.msg, 'info');
+        }
             },
             error: function(err)  {
                 console.log(err);
@@ -462,13 +469,20 @@ require_once("ajax/header.php");
         });
     });
 
-    function editSchemes(id, application_id, patient_id, scheme_name, scheme_type, policy_no, valid_from, valid_to, scheme_status, approved_status) {
+    function editSchemes(id, application_id, patient_id, scheme_name, scheme_type, policy_no, valid_from, valid_to, scheme_status, approved_status, remarks, orgId) {
         window.scrollTo(0, 0);
         
+        $("#organizations").val(orgId).trigger('change');
         $("#id").val(id);
         $("#application_id").val(application_id);
-        $("#patient_id").val(patient_id);
-        $("#scheme_name").val(scheme_name);
+        setTimeout(function() {
+            $("#patient_id").val(patient_id).trigger('change');
+        }, 500);
+        // fetchschemenames();
+        setTimeout(function() {
+            $("#scheme_name").val(scheme_name).trigger('change');
+        }, 600);
+
         $("#scheme_type").val(scheme_type);
         $("#policy_no").val(policy_no);
         $("#valid_from").val(valid_from);
@@ -478,6 +492,7 @@ require_once("ajax/header.php");
 
         if (approved_status === 'Rejected') {
             $('#remarkDiv').show();
+            $("#remarks").val(remarks);
         } else {
             $('#remarkDiv').hide();
             $('#remarks').val('');
@@ -499,7 +514,7 @@ require_once("ajax/header.php");
                     data: { 'id': id },
                     success: function(data) {
                         if(data == 1) {
-                            swal('', scheme_name + ' Record Deleted Successfully', 'success');
+                            swal('', ' Record Deleted Successfully', 'success');
                             GetScheme();
                         } else {
                             swal('', 'Error occurred. Please try again', 'error');
@@ -511,7 +526,7 @@ require_once("ajax/header.php");
                 });
 
                 $('#deleteID').val(id);
-                swal('', scheme_name + ' Record Deleted Successfully', 'success').then((result) => {
+                swal('', ' Record Deleted Successfully', 'success').then((result) => {
                     $('#deleteFormId').submit();
                 });
             }
@@ -644,6 +659,26 @@ function loadPatientIdFromApplication() {
                 $('#remarks').val(''); 
             }
         });
+    }
+
+    function clearForm() {
+        // document.getElementById("schemeForm").reset();
+        var orgId = $("#organizations").val();
+        if(orgId != "") {
+            $("#organizations").val('').trigger('change');
+        }
+        $('#remarkDiv').hide();
+        $('#remarks').val('');
+        $("#id").val('');
+        $("#application_id").val('');
+        $("#patient_id").val('');
+        $("#scheme_name").val('').trigger('change');
+        $("#scheme_type").val('');
+        $("#policy_no").val('');
+        $("#valid_from").val('');
+        $("#valid_to").val('');
+        $("#scheme_status").val('');
+        $("#approved_status").val('');
     }
     
 </script>
