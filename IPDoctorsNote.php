@@ -14,9 +14,11 @@ $SessionOrgId = $_SESSION['org_id'];
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
     .select2 {
-        width:100%!important;
+        width: 100% !important;
     }
-    .btn-group, .btn-group-vertical {
+
+    .btn-group,
+    .btn-group-vertical {
         position: relative;
         display: -webkit-inline-box;
         display: -ms-inline-flexbox;
@@ -24,10 +26,13 @@ $SessionOrgId = $_SESSION['org_id'];
         vertical-align: middle;
         margin-top: 20px;
     }
-    .tanNumber, .gstNumber{
+
+    .tanNumber,
+    .gstNumber {
         text-transform: uppercase;
     }
-    .amount{
+
+    .amount {
         text-transform: uppercase;
     }
 
@@ -62,6 +67,7 @@ $SessionOrgId = $_SESSION['org_id'];
         padding-left: 15px !important;
         padding-right: 15px !important;
     }
+
     .nav-pills .nav-link {
         margin-left: 27px;
         background: 0;
@@ -71,19 +77,21 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
     input {
-    position: relative;
+        position: relative;
     }
+
     input[type="date"]::-webkit-calendar-picker-indicator {
         background-position: right;
         background-size: auto;
         cursor: pointer;
-        position: absolute;patientIdDatalist
+        position: absolute;
         bottom: 0;
         left: 0;
         right: 5px;
         top: 12px;
         width: auto;
-    }*
+    }
+
     /* .table>:not(:last-child)>:last-child>* {
         border-bottom-color: currentColor;
     }
@@ -92,30 +100,28 @@ $SessionOrgId = $_SESSION['org_id'];
     } */
 
     .input-wrapper {
-    display: flex;
-    align-items: center;
+        display: flex;
+        align-items: center;
     }
 
     .divider {
         margin: 0 5px;
-        
+
     }
 
 
 
-.swal2-actions {
-    display: flex;
-    justify-content: space-between; 
-    gap: 0px; 
-}
+    .swal2-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 0px;
+    }
 
-.swal2-confirm,
-.swal2-cancel {
-    margin-left: 7px; 
-    /* margin-right: 10px;  */
-}
-
-
+    .swal2-confirm,
+    .swal2-cancel {
+        margin-left: 7px;
+        /* margin-right: 10px;  */
+    }
 </style>
 
 
@@ -123,79 +129,79 @@ $SessionOrgId = $_SESSION['org_id'];
     <section class="section">
         <ul class="breadcrumb breadcrumb-style ">
             <li class="breadcrumb-item">
-              <h4 class="page-title m-b-0">Doctor's</h4>
+                <h4 class="page-title m-b-0">Doctor's Note</h4>
             </li>
-            <!-- <li class="breadcrumb-item">
+            <li class="breadcrumb-item">
                 <a href="dashboard.php">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                         <polyline points="9 22 9 12 15 12 15 22"></polyline>
                     </svg>
                 </a>
-            </li> -->
-            <li class="breadcrumb-item">Doctor's Note</li>
-            <!-- <li class="breadcrumb-item">Add & Modify Appointment</li> -->
+            </li>
+            <li class="breadcrumb-item">IP Doctor Portal</li>
+            <li class="breadcrumb-item">Add & Modify Doctor's Note</li>
         </ul>
 
-         <div class="col-12 col-md-12 col-lg-12">
+        <div class="col-12 col-md-12 col-lg-12">
             <div class="card">
                 <div class="card-header">
-                    <h4>Patient Note</h4>
+                    <h4>Doctor's Note</h4>
                     <!-- <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Investigations</button> -->
                 </div>
-                
-                <form method="POST" id="regisformid" action="" enctype="multipart/form-data" >
-                    <input type="hidden" name="doctor_note_id" id="doctor_note_id" value="" >
+
+                <form method="POST" id="regisformid" action="" enctype="multipart/form-data">
+                    <input type="hidden" name="doctor_note_id" id="doctor_note_id" value="">
                     <div class="card-body">
                         <div class="row">
-                            <?php 
+                            <?php
 
-                            if($SessionUserId == "1" && $SessionRoleId=="1"){
+                            if ($SessionUserId == "1" && $SessionRoleId == "1") {
                             ?>
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByIds();GetOrgByDoctor(); fetchPatientNameMobile()">
-                                    <option value="">Select Organization</option>
-                                    <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
-                                    ?>
-                                        <option value="<?= $ResOrganization->org_id?>"><?= $ResOrganization->organization_name?></option>
-                                    <?php
-                                    }
-                                    ?>
-                                </select>
-                            </div>
+                                <div class="form-group col-lg-3 col-sm-12">
+                                    <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                                    <select class="form-control form-select" name="organizations" id="organizations" onchange="GetOrgByIds();GetOrgByDoctor(); fetchPatientNameMobile()">
+                                        <option value="">Select Organization</option>
+                                        <?php
+                                        $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                        while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
+                                        ?>
+                                            <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                        <?php
+                                        }
+                                        ?>
+                                    </select>
+                                </div>
                             <?php
                             } else {
                             ?>
-                            <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
-                            <?php 
+                                <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
+                            <?php
                             }
                             $org = isset($_GET['organizations']) ? $_GET['organizations'] : $SessionOrgId;
 
                             $query = mysqli_query($conn, "SELECT * FROM inp_patient_registration WHERE org_id='$org' ORDER BY appointment_id DESC");
                             ?>
-                             <div class="form-group col-lg-3 col-sm-12">
-                                    <label for="patientId">Patient ID <span class="text-danger">*</span></label>
-                                    <div class="input-group">
-                                        <select class="form-control form-select" name="patientId" id="patientId" style="width: 100%;" onchange="loadApplicationIds()">
-                                            <option value="">Select Patient ID</option>
-                                                <?php
-                                                $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
-                                                while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-                                                ?>
-                                                    <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                                <?php } ?>
-                                                </select>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="patientId">Patient ID <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <select class="form-control form-select" name="patientId" id="patientId" style="width: 100%;" onchange="loadApplicationIds()">
+                                        <option value="">Select Patient ID</option>
+                                        <?php
+                                        $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                        while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+                                        ?>
+                                            <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                        <?php } ?>
+                                    </select>
 
-                                        <!-- <select class="form-control form-select" name="patientId" id="patientId" onchange="fetchPatientNameMobile()">
+                                    <!-- <select class="form-control form-select" name="patientId" id="patientId" onchange="fetchPatientNameMobile()">
                                             <option value="">Select Patient Id</option>
                                         <input type="text" list="patientIdDatalist" id="patientId" name="patientId" class="form-control" required>
                                         <datalist id="patientIdDatalist"></datalist>
                                         </select> -->
-                                    </div>
-                                    
+                                </div>
+
                             </div>
                             <!-- <div class="form-group col-lg-3 col-sm-12">
                                 <label for="patientId"> Patient ID <span class="text-danger">*</span> </label>
@@ -205,10 +211,10 @@ $SessionOrgId = $_SESSION['org_id'];
                             <div class="form-group col-lg-4 col-sm-12">
                                 <label for="applicationId"> Application Number <span class="text-danger">*</span> </label>
                                 <div class="input-group">
-                                   <input type="text" id="applicationId" name="applicationId" class="form-control" >
-                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
-                                      </button>
-                                     <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                    <input type="text" id="applicationId" name="applicationId" class="form-control">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
                                     <!-- <select class="form-control form-select" name="applicationId" id="applicationId">
                                         <option value="">Select Application Id</option>
                                         <option value="normal">normal</option>
@@ -236,18 +242,17 @@ $SessionOrgId = $_SESSION['org_id'];
                             </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="doctor_type" class="doctor_type">Doctor Type </label>
+                                <label for="doctor_type" class="doctor_type">Doctor Type <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <div class="input-group-text">
+                                        <span class="input-group-text">
                                             <i class="bi bi-cash"></i>
-                                        </div>
+                                        </span>
                                     </div>
-                                    <select class="form-control form-select" name="doctor_type" id="doctor_type" onchange="loadDoctorsByTypeAndSetSelected('');">
-                                        <option value="" >Select Visit Type</option>
+                                    <select class="form-control" name="doctor_type" id="doctor_type" onchange="loadDoctorsByTypeAndSetSelected('');">
+                                        <option value="">Select Visit Type</option>
                                         <option value="General Doctor">General Doctor</option>
                                         <option value="Visit Doctor">Visit Doctor</option>
-                                        
                                     </select>
                                 </div>
                             </div>
@@ -256,20 +261,19 @@ $SessionOrgId = $_SESSION['org_id'];
                                 <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <div class="input-group-text">
-                                        <i class="fa fa-stethoscope"></i>
-                                        </div>
+                                        <span class="input-group-text">
+                                            <i class="fa fa-stethoscope"></i>
+                                        </span>
                                     </div>
                                     <select class="form-control form-select" name="doctor_name" id="doctor_name">
                                         <option value="">Select Doctor Name</option>
-                                        <option value="venky"></option>
-                                        
+                                        <!-- <option value="venky">Venky</option> -->
                                     </select>
                                 </div>
                             </div>
 
-                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="patient_status" >Patient Status </label>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="patient_status">Patient Status <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">
@@ -296,7 +300,7 @@ $SessionOrgId = $_SESSION['org_id'];
                         <div class="card-footer text-center">
                             <button class="btn btn-primary" name="regisdata" id="regisdata" value="">Submit</button>
                         </div>
-                    
+
                     </div>
 
                 </form>
@@ -324,87 +328,92 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <?php require_once("ajax/footer.php") ?>
 <script>
-$(document).ready(function() {
-
-     GetAppointment();
-    //  fetchPatientNameMobile();
-});
+    $(document).ready(function() {
+        $('#patientId').select2();
+        GetAppointment();
+        //  fetchPatientNameMobile();
+    });
 
 
     $("#regisformid").on("submit", function(e) {
-    e.preventDefault();
+        e.preventDefault();
 
-    let formData = new FormData(this);
+        let formData = new FormData(this);
 
-    // Debug print all form data entries
-    for (var pair of formData.entries()) {
-        console.log(pair[0] + ": " + pair[1]);
-    }
+        // Debug print all form data entries
+        for (var pair of formData.entries()) {
+            console.log(pair[0] + ": " + pair[1]);
+        }
 
-    $.ajax({
-        url: "ajax/inpatient/DoctorsNote/insertdoctorsnote.php",
-        type: "POST",
-        data: formData,
-        dataType: "json",
-        processData: false,
-        contentType: false,
-        success: function(response) {
-            if (response.status === "success") {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Success!',
-                    text: response.message,
-                    confirmButtonText: 'OK'
-                }).then(() => {
-                    $('#regisformid')[0].reset();
-                    GetAppointment();
-                });
-            } else {
+        $.ajax({
+            url: "ajax/inpatient/DoctorsNote/insertdoctorsnote.php",
+            type: "POST",
+            data: formData,
+            dataType: "json",
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.status === "success") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: response.message,
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        $('#regisformid')[0].reset();
+                         $('.form-select').val('').trigger('change');
+                        GetAppointment();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error!',
+                        text: response.message,
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Error!',
-                    text: response.message,
-                    confirmButtonText: 'OK'
+                    title: 'AJAX Error!',
+                    text: 'Something went wrong while submitting the form.',
+                    footer: error
                 });
             }
-        },
-        error: function(xhr, status, error) {
-            Swal.fire({
-                icon: 'error',
-                title: 'AJAX Error!',
-                text: 'Something went wrong while submitting the form.',
-                footer: error
-            });
-        }
+        });
     });
-});
 
-function editbutton(doctor_note_id, patient_id, application_id, date_of_note, doctor_type, doctor_name, patient_status, clinical_note) {
-    
-    date_of_note = date_of_note?.toString().trim().split(" ")[0] || "";
+    function editbutton(doctor_note_id, patient_id, application_id, date_of_note, doctor_type, doctor_name, patient_status, clinical_note) {
 
-    $("#doctor_note_id").val(doctor_note_id);
-    $("#patientId").val(patient_id);
-    $("#applicationId").val(application_id);
-    $("#date_of_note").val(date_of_note);
-    $("#doctor_type").val(doctor_type);
-    loadDoctorsByTypeAndSetSelected(doctor_name);
-    $("#patient_status").val(patient_status);
-    $("#clinical_note").val(clinical_note);
-    $("#regisdata").text("Update");
-}
- function fetchPatientNameMobile() {
-        var orgId = $("#organizations").val();    
-        var patientID = $("#patientId").val();    
+        date_of_note = date_of_note?.toString().trim().split(" ")[0] || "";
+
+        $("#doctor_note_id").val(doctor_note_id);
+        $("#patientId").val(patient_id).trigger('change');
+        $("#applicationId").val(application_id);
+        $("#date_of_note").val(date_of_note);
+        $("#doctor_type").val(doctor_type);
+        loadDoctorsByTypeAndSetSelected(doctor_name);
+        $("#patient_status").val(patient_status);
+        $("#clinical_note").val(clinical_note);
+        $("#regisdata").text("Update");
+    }
+
+    function fetchPatientNameMobile() {
+        var orgId = $("#organizations").val();
+        var patientID = $("#patientId").val();
         $.ajax({
             url: "ajax/inpatient/DoctorsNote/InPatientdata.php",
             method: "GET",
             dataType: "json",
-            data: { org_id: orgId, patient_id: patientID },
-            success: function (data) {
+            data: {
+                org_id: orgId,
+                patient_id: patientID
+            },
+            success: function(data) {
                 patientList = data;
-                // console.log(patientList);
-                
+                 console.log(patientList);
+
                 const nameList = $("#patientId");
                 const applicationIdSelect = $("#applicationId");
                 const patient_status = $("#patient_status");
@@ -412,14 +421,14 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
                 // nameList.empty();
                 // applicationIdSelect.empty();
 
-                data.forEach(function (patient) {
+                data.forEach(function(patient) {
                     const nameMobile = `${patient.patient_id}`;
                     const appointmentIdValue = `${patient.appointment_id}`;
                     const patientID = `${patient.admission_status}`;
 
                     nameList.append(`<option value="${nameMobile}">${nameMobile}</option>`);
-                      $('#applicationId').val(appointmentIdValue);
-                      $('#patient_status').val(patientID);
+                    $('#applicationId').val(appointmentIdValue);
+                    $('#patient_status').val(patientID);
                     // applicationIdSelect.append(`<option value="${appointmentIdValue}">${appointmentIdValue}</option>`);
                     // patient_status.append(`<option value="${patientID}">${patientID}</option>`);
                 });
@@ -427,6 +436,7 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
             }
         });
     }
+
     function loadApplicationIds() {
         const patientId = $('#patientId').val();
         // const appSelect = $('#applicationID');
@@ -436,11 +446,14 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
             $.ajax({
                 url: 'ajax/inpvitalsinfo/get_application_ids.php',
                 type: 'GET',
-                data: { patient_id: patientId },
+                data: {
+                    patient_id: patientId
+                },
                 dataType: 'json',
                 success: function(data) {
                     $('#applicationId').val(data.appointment_id);
                     $('#applicationId').prop('readonly', true);
+                    $('#patient_status').val(data.admission_status || 'N/A');
                     // fetchpatientprocedures();
                 },
                 error: function(xhr, status, error) {
@@ -472,7 +485,7 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
     //         });
     //     }
     // }
-    var org_id = '<?=$SessionOrgId ?>';
+    var org_id = '<?= $SessionOrgId ?>';
 
     function checkApplicationId() {
         const appId = $('#applicationId').val().trim();
@@ -483,8 +496,10 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
         $.ajax({
             url: 'ajax/inpvitalsinfo/get_patient_id.php',
             type: 'GET',
-            data: { appointment_id: appId },
-            success: function (response) {
+            data: {
+                appointment_id: appId
+            },
+            success: function(response) {
                 if (response.status === 'success') {
                     $('#patientId').val(response.patient_id).trigger('change');
                     $('#applicationId').prop('readonly', true);
@@ -494,78 +509,79 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
                     alert("No matching patient found for this Application ID.");
                 }
             },
-            error: function () {
+            error: function() {
                 alert("Error while fetching patient data.");
             }
         });
     }
+
     function enableAppIdEdit() {
         $('#applicationId').prop('readonly', false).focus();
     }
 
 
     function GetAppointment() {
-            $.ajax({
-                url: 'ajax/inpatient/DoctorsNote/getDoctorsNoteData.php',
-                type: 'GET',
-                success: function(data) {
-                    
-                    var org_id = '<?=$SessionOrgId ?>';
-                    if(data) {
-                        $("#showMenusData").html(data);
-                        // document.getElementById("FormId").reset();
-                        var buttons_array= [0, 1, 2, 3, 4, 5, 6,7, 8, 9];
-                        if(org_id == "0"){
-                                buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-                            }
-                        
-                        $("#tableExport1").dataTable({
-                            retrieve: true,
-                            dom: 'lBrftip',
-                            buttons: [
-                            {
+        $.ajax({
+            url: 'ajax/inpatient/DoctorsNote/getDoctorsNoteData.php',
+            type: 'GET',
+            success: function(data) {
+
+                var org_id = '<?= $SessionOrgId ?>';
+                if (data) {
+                    $("#showMenusData").html(data);
+                    // document.getElementById("FormId").reset();
+                    var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+                    if (org_id == "0") {
+                        buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+                    }
+
+                    $("#tableExport1").dataTable({
+                        retrieve: true,
+                        dom: 'lBrftip',
+                        buttons: [{
                                 extend: 'copy',
                                 exportOptions: {
-                                columns: buttons_array,
+                                    columns: buttons_array,
                                 },
                             },
                             {
                                 extend: 'excel',
                                 exportOptions: {
-                                columns: buttons_array,
+                                    columns: buttons_array,
                                 },
                             },
                             {
                                 extend: 'csv',
                                 exportOptions: {
-                                columns: buttons_array,
+                                    columns: buttons_array,
                                 },
                             },
                             {
                                 extend: 'pdf',
                                 exportOptions: {
-                                columns: buttons_array,
+                                    columns: buttons_array,
                                 },
                             },
                             {
                                 extend: 'print',
                                 exportOptions: {
-                                columns: buttons_array,
+                                    columns: buttons_array,
                                 },
                             },
-                             ],
-                        });
-                    }
-                },
-                error: function(err)  {
-                    console.log(err);
+                        ],
+                    });
                 }
-            });
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
     }
+
     function loadDoctorsByTypeAndSetSelected(selectedDoctorId) {
         var patientId = $('#patientId').val();
         var selectedType = $('#doctor_type').val();
-         if (!patientId || !selectedType) {
+        if (!patientId || !selectedType) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Missing Information',
@@ -576,40 +592,41 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
             return; // Stop further execution
         }
 
-    if (selectedType !== "") {
-        $.ajax({
-            url: 'ajax/inpatient/DoctorsNote/fetch_doctors_by_type.php',
-            type: 'POST',
-            data: { doctor_type: selectedType,
-                patientId: patientId
-             },
-            dataType: 'json',
-            success: function (response) {
-                console.log(response);
-                $('#doctor_name').empty().append('<option value="">Select Doctor Name</option>');
+        if (selectedType !== "") {
+            $.ajax({
+                url: 'ajax/inpatient/DoctorsNote/fetch_doctors_by_type.php',
+                type: 'POST',
+                data: {
+                    doctor_type: selectedType,
+                    patientId: patientId
+                },
+                dataType: 'json',
+                success: function(response) {
+                    console.log(response);
+                    $('#doctor_name').empty().append('<option value="">Select Doctor Name</option>');
 
-                if (response.length > 0) {
-                    response.forEach(function (doctor) {
-                        $('#doctor_name').append('<option value="' + doctor.id + '">' + doctor.name + '</option>');
-                        
-                    });
-                    $('#doctor_name').val(response[0].id);
-                    if (selectedDoctorId) {
-                        $('#doctor_name').val(selectedDoctorId);
+                    if (response.length > 0) {
+                        response.forEach(function(doctor) {
+                            $('#doctor_name').append('<option value="' + doctor.id + '">' + doctor.name + '</option>');
+
+                        });
+                        $('#doctor_name').val(response[0].id);
+                        if (selectedDoctorId) {
+                            $('#doctor_name').val(selectedDoctorId);
+                        }
+
+                    } else {
+                        $('#doctor_name').append('<option value="">No doctors found</option>');
                     }
-
-                } else {
-                    $('#doctor_name').append('<option value="">No doctors found</option>');
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error fetching doctors:", error);
                 }
-            },
-            error: function (xhr, status, error) {
-                console.error("Error fetching doctors:", error);
-            }
-        });
-    } else {
-        $('#doctor_name').empty().append('<option value="">Select Doctor Name</option>');
+            });
+        } else {
+            $('#doctor_name').empty().append('<option value="">Select Doctor Name</option>');
+        }
     }
-};
 
 
     function deleteNote(doctor_note_id) {
@@ -621,33 +638,32 @@ function editbutton(doctor_note_id, patient_id, application_id, date_of_note, do
             dangerMode: true,
         }).then((willDelete) => {
             if (willDelete) {
-            $.ajax({
-                url: "ajax/inpatient/DoctorsNote/delete_doctor_note.php",
-                type: "POST",
-                data: { doctor_note_id: doctor_note_id },
-                success: function(response) {
-                    if (response.status === "success") {
-                         swal('', doctor_note_id + ' Record Deleted Successfully', 'success')
-                            .then(() => {
-                                location.reload(); 
-                            });
-                       
-                    } else {
-                        swal('','Error occured. Please try again', 'error')
+                $.ajax({
+                    url: "ajax/inpatient/DoctorsNote/delete_doctor_note.php",
+                    type: "POST",
+                    data: {
+                        doctor_note_id: doctor_note_id
+                    },
+                    success: function(response) {
+                        if (response.status === "success") {
+                            swal('', doctor_note_id + ' Record Deleted Successfully', 'success')
+                                .then(() => {
+                                    location.reload();
+                                });
+
+                        } else {
+                            swal('', 'Error occured. Please try again', 'error')
+                        }
+                    },
+                    error: function() {
+                        alert("Server error while trying to delete the note.");
                     }
-                },
-                error: function() {
-                    alert("Server error while trying to delete the note.");
-                }
-                //   $('#deleteID').val(doctor_note_id);
-                // swal('', patient_name + ' Deleted Successfully', 'success').then((result) => {
-                //     $('#deleteFormId').submit();
-                // });
-            });
-        }
+                    //   $('#deleteID').val(doctor_note_id);
+                    // swal('', patient_name + ' Deleted Successfully', 'success').then((result) => {
+                    //     $('#deleteFormId').submit();
+                    // });
+                });
+            }
         });
     }
-
-  
-
 </script>

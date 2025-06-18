@@ -10,9 +10,8 @@ $patientId   = $_POST['patientId'] ?? '';
 $response    = [];
 
 if (!empty($doctor_type) && !empty($patientId)) {
-
     if ($doctor_type === 'General Doctor') {
-        // From doctor allocation table
+        // doctor_name in inp_doctor_allocation holds doc_id
         $stmt = $conn->prepare("
             SELECT d.doctor_name, d.doc_id
             FROM inp_doctor_allocation a
@@ -20,7 +19,7 @@ if (!empty($doctor_type) && !empty($patientId)) {
             WHERE a.patient_id = ? AND d.status = '1' AND d.org_id = ?
         ");
     } else {
-        // From doctor visit logs
+        // doctor_name in visit_logs holds doc_id
         $stmt = $conn->prepare("
             SELECT d.doctor_name, d.doc_id
             FROM inp_doctor_visit_logs v
@@ -43,5 +42,5 @@ if (!empty($doctor_type) && !empty($patientId)) {
     $stmt->close();
 }
 
+header('Content-Type: application/json');
 echo json_encode($response);
-?>

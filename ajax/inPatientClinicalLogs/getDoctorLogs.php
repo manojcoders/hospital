@@ -30,9 +30,9 @@ $SessionOrgId = $_SESSION['org_id'];
         doc.doctor_name,
         doc.doc_id,
         ira.bed_id,
-        ib.floor_number,
-        ib.room_number,
-        ib.bed_number,
+        ib.floor_id,
+        ib.room_no_id,
+        ib.bed_no_id,
         iw.ward_name
       FROM inp_doctor_visit_logs dl
       LEFT JOIN organization o ON dl.org_id = o.org_id
@@ -54,7 +54,7 @@ $SessionOrgId = $_SESSION['org_id'];
     $i = 1;
     while ($row = mysqli_fetch_object($getLogs)) {
       $application_id = $row->appointment_id ?? '';
-      $bed_label = "Floor - {$row->floor_number}/{$row->ward_name}/{$row->room_number}/{$row->bed_number}";
+      $bed_label = "Floor - {$row->floor_id}/{$row->ward_name}/{$row->room_no_id}/{$row->bed_no_id}";
     ?>
       <tr>
         <td><?= $i++; ?></td>

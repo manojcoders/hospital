@@ -13,7 +13,6 @@ $SessionOrgId = $_SESSION['org_id'];
                 <th>Organization</th>
             <?php } ?>
             <th>Action</th>
-            <th>Treatment ID</th>
             <th>Patient ID</th>
             <th>Application ID</th>
             <th>Date Of Note</th>
@@ -57,7 +56,6 @@ while ($res = mysqli_fetch_object($getNotes)) {
                                                                 )"><i class="fa fa-edit fa-lg"></i></a>
             <a href="#" class="text-danger has-icon" style="cursor:pointer;" onclick="deleteNote('<?= $res->doctor_note_id ?>')"><i class="fa fa-trash fa-lg"></i></a>
         </td>
-        <td><?= $res->doctor_note_id ?></td>
         <td><?= $res->patient_id ?></td>
         <td><?= $res->application_id ?></td>
         <td><?= $res->date_of_note ?></td>

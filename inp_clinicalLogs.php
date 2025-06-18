@@ -344,7 +344,10 @@ require_once("ajax/header.php");
                                         </div> -->
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doc_bed_id">Bed Number <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="doc_bed_id" name="bed_id" readonly>
+                                            <!-- <input type="text" class="form-control" id="doc_bed_id" name="bed_id" readonly> -->
+                                             <select name="doc_bed_id" id="doc_bed_id" class="form-control" readOnly>
+                                                <option value=""></option>
+                                            </select>
                                         </div>
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="dept_id">Department <span class="text-danger">*</span></label>
@@ -875,7 +878,14 @@ require_once("ajax/header.php");
                 if (result.length > 0) {
                     $('#doc_application_id').val(result[0].appId);
                     $('#doc_application_id').prop('readonly', true);
-                    $('#doc_bed_id').val(result[0].bedLabel);
+                    // $('#doc_bed_id').val(result[0].bedLabel);
+                     $('#doc_bed_id').append(
+                        $('<option>', {
+                            value: result[0].bedId,
+                            text: result[0].bedLabel,
+                            selected: true
+                        }),
+                    )
                    
                 } else {
                     $('#doc_application_id').val('');
@@ -929,10 +939,14 @@ require_once("ajax/header.php");
                 if (data.status == 1) {
                     swal('', 'Doctor Log Added Successfully', 'success');
                     $('#doctorForm')[0].reset();
+                    $('#doc_bed_id').empty().append('<option value="">Select Bed</option>');
+                   
                     GetDoctorLogs();
                 } else if (data.status == 2) {
                     swal('', 'Doctor Log Updated Successfully', 'success');
                     $('#doctorForm')[0].reset();
+                    $('#doc_bed_id').empty().append('<option value="">Select Bed</option>');
+                    
                     GetDoctorLogs();
                 } else if (data.status === "DUPLICATE") {
                     swal('', 'Duplicate entry found. Please edit existing record.', 'warning');

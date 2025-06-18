@@ -10,7 +10,7 @@ $datetime      = date('Y-m-d H:i:s');
 
 $patient_id     = $_POST['doc_patient_id'] ?? '';
 $application_id = $_POST['application_id'] ?? '';
-$bed_id         = $_POST['bed_id'] ?? '';
+$bed_id         = $_POST['doc_bed_id'] ?? '';
 $dept_id        =$_POST['dept_id']??'';
 $doctor_name    = $_POST['doctor_name'] ?? '';
 $visit_date     = $_POST['visit_datetime'] ?? '';

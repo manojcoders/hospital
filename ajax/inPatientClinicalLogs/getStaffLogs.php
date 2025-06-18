@@ -29,7 +29,7 @@ $SessionOrgId = $_SESSION['org_id'];
     <?php
     $query = "
       SELECT sl.*, o.organization_name, r.roles_name AS staff_role_name, sd.fullname AS staff_fullname,
-             b.floor_number, w.ward_name, b.room_number, b.bed_number
+             b.floor_id, w.ward_name, b.room_no_id, b.bed_no_id
       FROM inp_staff_logs sl
       LEFT JOIN organization o ON sl.org_id = o.org_id
       LEFT JOIN inp_roles r ON sl.staff_role = r.roles_id
@@ -48,7 +48,7 @@ $SessionOrgId = $_SESSION['org_id'];
     $getLogs = mysqli_query($conn, $query) or die(mysqli_error($conn));
     $i = 1;
     while ($row = mysqli_fetch_object($getLogs)) {
-      $bed_label = "Floor - {$row->floor_number}/{$row->ward_name}/{$row->room_number}/{$row->bed_number}";
+      $bed_label = "Floor - {$row->floor_id}/{$row->ward_name}/{$row->room_no_id}/{$row->bed_no_id}";
     ?>
       <tr>
         <td><?= $i++; ?></td>

@@ -68,8 +68,8 @@ $patientList = [];
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item active">IN-Patient Menu</li>
-            <li class="breadcrumb-item active">IP Discharge</li>
+            <li class="breadcrumb-item active">IP Doctor Portal</li>
+            <li class="breadcrumb-item active">Patient Discharge</li>
         </ul>
 
         <div class="card">
@@ -118,7 +118,7 @@ $patientList = [];
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label for="PatientID" class="form-label">Patient ID <span class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
+                                            <select class="form-control form-select select2" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
                                                 <option value="">Select Patient ID</option>
                                                 <!-- <?php
                                                 $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
@@ -181,7 +181,7 @@ $patientList = [];
                                                 <i class="fas fa-calendar-days me-2"></i>Discharge Date & Time
                                             </label>
                                             <input type="datetime-local" class="form-control" name="discharge_date" id="discharge_date" 
-                                                onchange="validateFollowUpDate()">
+                                                onchange="validateFollowUpDate()"required>
                                         </div>
 
                                         <div class="col-md-3 col-sm-6">
@@ -203,7 +203,7 @@ $patientList = [];
                                             <label for="scheme_bill_status" class="form-label">
                                                 <i class="fas fa-check-circle me-2"></i>Scheme Approval Status
                                             </label>
-                                            <select class="form-select" name="scheme_bill_status" id="scheme_bill_status">
+                                            <select class="form-select" name="scheme_bill_status" id="scheme_bill_status" required>
                                                 <option value="">Select Status</option>
                                                 <option value="yes">Yes</option>
                                                 <option value="no">No</option>
@@ -222,12 +222,13 @@ $patientList = [];
                                 <div class="card-body">
                                     <h5 class="card-title">Medical Information</h5>
                                     <div class="form-group col-lg-12 col-sm-12">
-                                        <label for="department_name">Departments <span class="text-danger">*</span></label>
+                                      <!-- <i class="material-icons">local_hospital</i>   -->
+                                       <label for="department_name" > 
+                                               
+                                            Departments <span class="text-danger">*</span></label>
                                         <div class="input-group">
-                                            <span class="input-group-text">
-                                                <i class="material-icons">local_hospital</i>
-                                            </span>
-                                            <select class="form-control form-select" name="department_name" id="department_name" onchange="GetDateByDoctorName()">
+                                           
+                                            <select class="form-control form-select select2" name="department_name" id="department_name" onchange="GetDateByDoctorName()">
                                                 <option value=""> Select Departments</option>
                                                 <?php
                                                 if($SessionUserId == "1" && $SessionRoleId == "1"){
@@ -246,7 +247,7 @@ $patientList = [];
                                     <div class="form-group col-lg-12 col-sm-12">
                                         <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
                                         <div class="input-group">
-                                            <select class="form-control form-select" name="doctor_name" id="doctor_name">
+                                            <select class="form-control form-select select2 " name="doctor_name" id="doctor_name">
                                             </select>
                                         </div>
                                     </div>
@@ -351,7 +352,6 @@ $patientList = [];
 });
   
 
-//    fetchPatientdId(); 
 // Set current date as default for discharge date
 function setDefaultDischargeDate() {
     $('#discharge_date').val(new Date().toISOString().split('T')[0]);
@@ -499,15 +499,17 @@ function setupFormSubmission() {
         var insurance_team_approval = $('#insurance_team_approval').val();
         var scheme_processed_date = $('#scheme_processed_date').val();
         var scheme_bill_status = $('#scheme_bill_status').val();
+        var discharge_date = $('#discharge_date').val(); 
 
         // Validate required fields
-        if (!organization_id || !application_id || !patient_id || !discharged_by) {
-            Swal.fire('', 'Please fill out all mandatory fields (Organization, Application ID, Patient ID, Approved By).', 'warning');
+        if (!organization_id || !application_id || !patient_id || !discharged_by || !discharge_date) {
+            Swal.fire('', 'Please fill out all mandatory fields (Application ID, Patient ID, Discharge Date, Approved By).', 'warning');
             console.log("Validation failed: Missing fields", {
                 organization_id,
                 application_id,
                 patient_id,
-                discharged_by
+                discharged_by,
+                discharge_date
             });
             return;
         }
@@ -558,7 +560,7 @@ function setupFormSubmission() {
 
         // Submit via AJAX
         $.ajax({
-            url: 'ajax/inpdischarge/ip_discharge_submit.php', // Verify this path
+            url: 'ajax/inpdischarge/ip_discharge_submit.php',
             type: 'POST',
             data: formData,
             contentType: false,
@@ -574,7 +576,7 @@ function setupFormSubmission() {
                         showConfirmButton: true
                     }).then(() => {
                         window.location.reload();
-                         // Reload page or redirect as needed
+                    
                     });
                 } else {
                     Swal.fire({
@@ -582,6 +584,8 @@ function setupFormSubmission() {
                         title: 'Error',
                         text: response.message,
                         showConfirmButton: true
+                    }).then(() => {
+                        window.location.reload();
                     });
                 }
             },
@@ -605,11 +609,12 @@ function setupFormSubmission() {
 
 
 function editDischargeData(
-    discharge_id, application_id, patient_id, discharge_date, follow_up_date,scheme_processed_date,scheme_bill_status,department_id,
+    discharge_id, application_id, patient_id, discharge_date, follow_up_date, scheme_processed_date, scheme_bill_status, department_id,
     discharged_by, treatment_summary, refered_hospital, scheme_approval, doctor_approval, org_id, follow_up_instructions, remarks
-    ) {
+) {
     // console.log("editDischargeData called");
     window.scrollTo(0, 0);
+    $("#submit_btn").text("Update");
 
     // Normalize approvals to "true" or "false"
     var normalizedDoctorApproval = (doctor_approval && doctor_approval.toLowerCase() === 'approved') ? 'true' : 'false';
@@ -620,32 +625,33 @@ function editDischargeData(
             normalizedSchemeBillStatus = 'yes';
         } else if (scheme_bill_status.toLowerCase() === 'no' || scheme_bill_status.toLowerCase() === 'false') {
             normalizedSchemeBillStatus = 'no';
-        }}
+        }
+    }
+
     // Fill form fields
     $("#id").val(discharge_id);
     $("#organizations").val(org_id);
     var superAdmin = "<?= $SessionRoleId ?>"
+    
     if (superAdmin == '1') {
-        
         setTimeout(() => {
             $("#application_id").val(application_id);
             $("#patient_id").append(`<option value="${patient_id}" selected>${patient_id}</option>`);
-        }, 250);  
+        }, 250);
     } else {
         $("#application_id").val(application_id);
         $("#patient_id").append(`<option value="${patient_id}" selected>${patient_id}</option>`);
     }
-      
+
     $("#discharge_date").val(discharge_date);
     $("#follow_up_date").val(follow_up_date);
     $("#scheme_processed_date").val(scheme_processed_date);
-     $("#scheme_bill_status").val(normalizedSchemeBillStatus);
-      $("#department_name").val(department_id).trigger("change");
-                
-                setTimeout(() => {
-                    $("#doctor_name").val(discharged_by);
-                }, 500);
-    // $("#doctor_name").val(discharged_by);
+    $("#scheme_bill_status").val(normalizedSchemeBillStatus);
+    $("#department_name").val(department_id).trigger("change");
+
+    // Call the function to populate doctors and then set the selected value
+    GetDateByDoctorName(discharged_by);
+
     $("#treatment_summary").val(treatment_summary);
     $("#refered_hospital_name").val(refered_hospital);
     $("#insurance_team_approval").val(normalizedSchemeApproval);
@@ -885,10 +891,20 @@ function checkApplicationId() {
     });
 }
 
-    function GetDateByDoctorName(selectedDoctorId = null) {
-        // alert();
+   function GetDateByDoctorName(selectedDoctorId = null) {
     const department_id = $('#department_name').val();
     const org_id = $('#organizations').val();
+    
+    // Validate required fields
+    if (!department_id) {
+        console.warn('Department ID is required');
+        return;
+    }
+    
+    if (!org_id) {
+        console.warn('Organization ID is required');
+        return;
+    }
     
     $.ajax({
         url: 'ajax/inpatient/inp_doctorallocation/getdoctorname.php',
@@ -903,16 +919,26 @@ function checkApplicationId() {
             const $doctorSelect = $('#doctor_name');
             let optionHTML = '<option value="">Select In Doctor</option>';
             
-            data.forEach(val => {
-                //  const doctorName = `${val.doctor_name} - ${val.doctor_type}`;
-                optionHTML += `<option value="${val.doc_id}">${val.doctor_name}</option>`;
-            });
+            // Check if data exists and is array
+            if (data && Array.isArray(data) && data.length > 0) {
+                data.forEach(val => {
+                    optionHTML += `<option value="${val.doc_id}">${val.doctor_name}</option>`;
+                });
+            } else {
+                optionHTML += '<option value="">No doctors available</option>';
+            }
             
             $doctorSelect.html(optionHTML);
             
+            // Set selected doctor if provided
             if (selectedDoctorId) {
                 $doctorSelect.val(selectedDoctorId);
             }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error fetching doctors:', error);
+            const $doctorSelect = $('#doctor_name');
+            $doctorSelect.html('<option value="">Error loading doctors</option>');
         }
     });
 }

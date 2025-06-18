@@ -5,14 +5,19 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
 if ($SessionUserId == "1") {
-    $query = "SELECT * FROM inp_prescription_list 
-              WHERE status1 = '1' 
-              ORDER BY prescription_id DESC";
+    $query = "SELECT l.*, p.prescribed_on 
+              FROM inp_prescription_list l
+              LEFT JOIN inp_prescription p ON l.prescription_id = p.prescription_id
+              WHERE l.status1 = '1' 
+              ORDER BY l.prescription_id DESC";
 } else {
-    $query = "SELECT * FROM inp_prescription_list 
-              WHERE status1 = '1' AND org_id = '$SessionOrgId' 
-              ORDER BY prescription_id DESC";
+    $query = "SELECT l.*, p.prescribed_on 
+              FROM inp_prescription_list l
+              LEFT JOIN inp_prescription p ON l.prescription_id = p.prescription_id
+              WHERE l.status1 = '1' AND l.org_id = '$SessionOrgId' 
+              ORDER BY l.prescription_id DESC";
 }
+
 
 $result = mysqli_query($conn, $query);
 ?>
@@ -21,6 +26,7 @@ $result = mysqli_query($conn, $query);
     <thead class="text-center">
         <tr>
             <th>S.No</th>
+            <th>Actions</th>
             <th>Medicine Name</th>
             <th>Medicine Price</th>
             <th>Dosage</th>
@@ -31,26 +37,14 @@ $result = mysqli_query($conn, $query);
             <th>Route</th>
             <th>Medicine Status</th>
             <th>Instructions</th>
-            <th>Actions</th>
+            <th>Prescription Date</th>
         </tr>
     </thead>
     <tbody class="text-center">
         <?php $i = 1; while ($row = mysqli_fetch_assoc($result)) { ?>
         <tr>
             <td><?= $i++ ?></td>
-
-            <td><?= htmlspecialchars($row['medicine_name']) ?></td>
-            <td><?= htmlspecialchars($row['price']) ?></td>
-            <td><?= htmlspecialchars($row['dosage']) ?></td>
-            <td><?= htmlspecialchars($row['unit']) ?></td>
-            <td><?= htmlspecialchars($row['intake_period']) ?></td>
-            <td><?= htmlspecialchars($row['time']) ?></td>
-            <td><?= htmlspecialchars($row['duration_days']) ?></td>
-            <td><?= htmlspecialchars($row['route']) ?></td>
-            <td><?= htmlspecialchars($row['medicine_status']) ?></td>
-            <td><?= htmlspecialchars($row['instructions']) ?></td>
             <td>
-
             <a class="has-icon" style="cursor:pointer;margin-right: 20px;" 
                 onclick="editMedicine(
                     '<?= $row['prescription_id'] ?>',
@@ -67,6 +61,7 @@ $result = mysqli_query($conn, $query);
                     '<?= htmlspecialchars($row['route'], ENT_QUOTES) ?>',
                     '<?= htmlspecialchars($row['medicine_status'], ENT_QUOTES) ?>',
                     '<?= htmlspecialchars($row['instructions'], ENT_QUOTES) ?>',
+                    '<?= htmlspecialchars($row['prescribed_on'], ENT_QUOTES) ?>',
                     '<?= htmlspecialchars($row['org_id'], ENT_QUOTES) ?>'
 
                 )">
@@ -77,8 +72,20 @@ $result = mysqli_query($conn, $query);
                  onclick="deleteMedicine('<?= $row['id'] ?>')">
                <i class="fa fa-trash fa-lg"></i>
             </a>
-              
+    
             </td>
+            <td><?= htmlspecialchars($row['medicine_name']) ?></td>
+            <td><?= htmlspecialchars($row['price']) ?></td>
+            <td><?= htmlspecialchars($row['dosage']) ?></td>
+            <td><?= htmlspecialchars($row['unit']) ?></td>
+            <td><?= htmlspecialchars($row['intake_period']) ?></td>
+            <td><?= htmlspecialchars($row['time']) ?></td>
+            <td><?= htmlspecialchars($row['duration_days']) ?></td>
+            <td><?= htmlspecialchars($row['route']) ?></td>
+            <td><?= htmlspecialchars($row['medicine_status']) ?></td>
+            <td><?= htmlspecialchars($row['instructions']) ?></td>
+            <td><?= htmlspecialchars($row['prescribed_on']) ?></td>
+            
         </tr>
         <?php } ?>
     </tbody>

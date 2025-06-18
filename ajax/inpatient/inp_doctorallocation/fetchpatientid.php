@@ -8,7 +8,7 @@ $orgId = isset($_GET['org_id']) && !empty($_GET['org_id']) ? $_GET['org_id'] : $
 
 $patients = [];
 
-$query = mysqli_query($conn, "SELECT * FROM inp_patient_registration WHERE appointment_id IS NOT NULL AND org_id='$orgId' AND status1='1'");
+$query = mysqli_query($conn, "SELECT * FROM inp_patient_registration WHERE appointment_id IS NOT NULL AND org_id='$orgId' AND status1 = '1'");
 
 while ($row = mysqli_fetch_assoc($query)) {
     $patients[] = [

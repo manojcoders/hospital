@@ -5,7 +5,7 @@ $patient_id = $_GET['patient_id'] ?? '';
 $response = [];
 
 if (!empty($patient_id)) {
-    $query = "SELECT appointment_id FROM inp_patient_registration WHERE patient_id = ? AND status1='1'";
+    $query = "SELECT appointment_id,admission_status FROM inp_patient_registration WHERE patient_id = ? AND status1='1'";
     $stmt = $conn->prepare($query);
     $stmt->bind_param("s", $patient_id);
     $stmt->execute();

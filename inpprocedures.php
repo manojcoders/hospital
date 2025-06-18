@@ -98,7 +98,7 @@ if (!empty($orgId)) {
                             ?>
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="PatientID">Patient ID <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="PatientID" id="PatientID" style="width: 100%;" onchange="loadApplicationIds()">
+                                <select class="form-control form-select select2" name="PatientID" id="PatientID" style="width: 100%;" onchange="loadApplicationIds()">
                                     <option value="">Select Patient ID</option>
                                     <?php
                                     $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
@@ -123,15 +123,13 @@ if (!empty($orgId)) {
                         <div class="row">
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="procedure_name">
-                                    <i class="fa-solid fa-stethoscope icon-color"></i> Procedure Name
+                                    <i class="fa-solid fa-stethoscope icon-color"></i> Procedure Name <span class="text-danger">*</span>
                                 </label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <div class="input-group-text">
-                                            <i class="fa-solid fa-stethoscope icon-color"></i>
-                                        </div>
+                                     
                                     </div>
-                                    <select class="form-control form-select" name="procedure_name" id="procedure_name" onchange="gettypeandduration()">
+                                  <select class="form-control select2" name="procedure_name" id="procedure_name" onchange="gettypeandduration()">
                                         <option value="">Select Procedure Name</option>
                                     </select>
                                 </div>
@@ -139,7 +137,7 @@ if (!empty($orgId)) {
 
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="procedure_type">
-                                    Procedure Type
+                                    Procedure Type <span class="text-danger">*</span>
                                 </label>
                                 <div class="input-wrapper">
                                     <div class="input-group-prepend">
@@ -151,10 +149,8 @@ if (!empty($orgId)) {
                                 </div>
                             </div>
                             <input type="hidden" name="procedures_id" id="procedures_id" value="">
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for="duration">
-                                    Duration
-                                </label>
+                           <div class="form-group col-lg-3 col-sm-12">
+                                <label for="duration">Duration <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">
@@ -162,19 +158,19 @@ if (!empty($orgId)) {
                                         </div>
                                     </div>
                                     <input type="text" class="form-control" name="duration" id="duration" value="" readonly>
-                                    <span class="input-group-text">Hours</span>
+                                    <div class="input-group-append">
+                                        <div class="input-group-text">Hours</div>
+                                    </div>
                                 </div>
                             </div>
+
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="prescribed_by">
-                                    Prescribed By
+                                   <i class="bi-person-fill"></i>  Prescribed By <span class="text-danger">*</span>
                                 </label>
                                 <div class="input-group">
-                                    <span class="input-group-text">
-                                        <i class="fa-solid fa-user-doctor icon-color"></i>
-                                    </span>
-                                    <select class="form-control form-select" name="prescribed_by" id="prescribed_by">
-                                        <option value="">Select Doctor Name</option>
+                                    <select class="form-control form-select select2" name="prescribed_by" id="prescribed_by">
+                                       <option value="">Select Doctor Name</option>
                                         
                                     </select>
                                 </div>
@@ -216,13 +212,10 @@ if (!empty($orgId)) {
 
 <script>
     $("document").ready(function() {
-        $('#PatientID').select2({
-            placeholder: "Select Patient ID",
-            allowClear: true
-        });
         getProcedureAndDoctorNames();
         fetchpatientprocedures();
     });
+    
     var org_id = '<?=$SessionOrgId ?>';
 
     function checkApplicationId() {
@@ -241,6 +234,7 @@ if (!empty($orgId)) {
                     $('#applicationID').prop('readonly', true);
                     $('#editAppIdBtn').show();
                     $('#PatientID').prop('disabled', false);
+                    // DO NOT auto-filter here - just populate the field
                 } else {
                     alert("No matching patient found for this Application ID.");
                 }
@@ -281,8 +275,6 @@ if (!empty($orgId)) {
         });
     }
 
-
-
     function gettypeandduration() {
         $.ajax({
             url: 'ajax/inpproceduresinfo/getprocedurenames.php',
@@ -302,79 +294,88 @@ if (!empty($orgId)) {
         });
     }
 
-
-
-
-    function fetchpatientprocedures() {
+    // Modified to always load all procedures unless explicitly filtering
+    function fetchpatientprocedures(applyFilter = false) {
         var orgId = $("#organizations").val();
         var patientId = $("#PatientID").val();
         var applicationId = $("#applicationID").val();
 
-        if (orgId && patientId && applicationId) {
-            $.ajax({
-                url: "ajax/inpproceduresinfo/getprocedures.php",
-                method: "GET",
-                data: {
-                    orgId: orgId,
-                    PatientID: patientId,
-                    applicationID: applicationId
-                },
-                success: function (response) {
-                    console.log(response);
-                    $("#tableExport_wrapper").html(response); 
-                    var buttons_array =  [0, 1, 2, 3]; 
-                    if(org_id == "0"){
-                                buttons_array = [0, 1, 2, 3, 4];
-                        }
-                    $("#tableExport1").dataTable({
-                        retrieve: true,
-                        dom: 'lBrftip',
-                        buttons: [
-                                    {
-                                        extend: 'copy',
-                                        exportOptions: {
-                                        columns: buttons_array
-                                        },
-                                    },
-                                    {
-                                        extend: 'excel',
-                                        exportOptions: {
-                                        columns: buttons_array
-                                        },
-                                    },
-                                    {
-                                        extend: 'csv',
-                                        exportOptions: {
-                                        columns: buttons_array
-                                        },
-                                    },
-                                    {
-                                        extend: 'pdf',
-                                        exportOptions: {
-                                        columns: buttons_array
-                                        },
-                                    },
-                                    {
-                                        extend: 'print',
-                                        exportOptions: {
-                                        columns: buttons_array
-                                        },
-                                    },
-                                    ],
-                    });
-                },
-                error: function (error) {
-                    console.log(error);
-                    $("#showVitalsData").html("<p class='text-danger'>Error loading vitals data.</p>");
-                }
-            });
+        var requestData = {
+            orgId: orgId || '',
+        };
+
+        // Only add filter parameters if explicitly requested
+        if (applyFilter && patientId && applicationId) {
+            requestData.PatientID = patientId;
+            requestData.applicationID = applicationId;
+            requestData.applyFilter = 'true';
         }
+
+        $.ajax({
+            url: "ajax/inpproceduresinfo/getprocedures.php",
+            method: "GET",
+            data: requestData,
+            success: function (response) {
+                console.log(response);
+                $("#tableExport_wrapper").html(response); 
+                
+                var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; 
+                if(org_id == "0"){
+                    buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+                }
+                
+                // Destroy existing DataTable if it exists
+                if ($.fn.DataTable.isDataTable('#tableExport1')) {
+                    $('#tableExport1').DataTable().destroy();
+                }
+                
+                $("#tableExport1").dataTable({
+                    retrieve: true,
+                    dom: 'lBrftip',
+                    buttons: [
+                        {
+                            extend: 'copy',
+                            exportOptions: {
+                                columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'excel',
+                            exportOptions: {
+                                columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'csv',
+                            exportOptions: {
+                                columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'pdf',
+                            exportOptions: {
+                                columns: buttons_array
+                            },
+                        },
+                        {
+                            extend: 'print',
+                            exportOptions: {
+                                columns: buttons_array
+                            },
+                        },
+                    ],
+                });
+            },
+            error: function (error) {
+                console.log(error);
+                $("#showVitalsData").html("<p class='text-danger'>Error loading procedures data.</p>");
+            }
+        });
     }
-    
-function loadApplicationIds() {
+
+    // Modified to NOT auto-filter
+    function loadApplicationIds() {
         const patientId = $('#PatientID').val();
-        // const appSelect = $('#applicationID');
-        // appSelect.html('<option value="">Select Application ID</option>');
 
         if (patientId !== "") {
             $.ajax({
@@ -385,15 +386,17 @@ function loadApplicationIds() {
                 success: function(data) {
                     $('#applicationID').val(data.appointment_id);
                     $('#applicationID').prop('readonly', true);
-                    fetchpatientprocedures();
+                    // DO NOT auto-filter - just populate the application ID
                 },
                 error: function(xhr, status, error) {
                     console.error('Error:', error);
                 }
             });
+        } else {
+            // Clear application ID if no patient selected
+            $('#applicationID').val('');
         }
     }
-
 
     function loadPatientIdFromApplication() {
         const appointmentId = $('#applicationID').val();
@@ -407,7 +410,7 @@ function loadApplicationIds() {
                 success: function(data) {
                     if (data.patient_id) {
                         $('#PatientID').val(data.patient_id);
-                        fetchpatientprocedures();
+                        // DO NOT auto-filter
                     }
                 },
                 error: function(xhr, status, error) {
@@ -417,80 +420,175 @@ function loadApplicationIds() {
         }
     }
 
-    $("#submit_btn").click(function (event) {
-        event.preventDefault();
-        var organizations = $("#organizations").val();
-        var patientId = $("#PatientID").val();
-        var applicationId = $("#applicationID").val();
-        var procedurename = $("#procedure_name").val();
-        var prescribedby = $("#prescribed_by").val();
-        var remarks = $("#remarks").val();
-        var proceduresId=$("#procedures_id").val();
-        $.ajax({
-            url: 'ajax/inpproceduresinfo/insertupdateprocedures.php',
-            type: 'POST',
-            data: {
-                procedures_id: proceduresId,
-                organizations: organizations,
-                PatientID: patientId,
-                applicationID: applicationId,
-                procedure_name: procedurename,
-                prescribed_by: prescribedby,
-                remarks: remarks
-            },
-            success: function (data) {
-                // console.log(data);
-                if (data == "1") {
-                    swal('', 'Procedures Added Successfully', 'success');
-                } else if (data == "2") {
-                    swal('', 'Procedures Updated Successfully', 'success');
-                } else {
-                    swal('', 'Error occurred. Please try again.', 'error');
-                }
-                $('#FormId')[0].reset();
-                $("#procedures_id").val('');
-            },
-            error: function (err) {
-                console.error(err);
-                swal('', 'Server error. Please try again.', 'error');
-            }
-        });
-    });
-
-    // edit ajax start
-
-    function editProcedures(id, org, patientId, appId, procedurename, proceduretype, duration, prescribedby, remarks) {
-        $("#procedures_id").val(id);
-        $("#organizations").val(org);
-        $("#PatientID").val(patientId);
-        $("#applicationID").val(appId);
-        $("#procedure_name").val(procedurename);
-        $("#duration").val(duration);
-        $("#prescribed_by").val(prescribedby);
-        $("#remarks").val(remarks);
-
-        // Fetch procedure_type_name from procedure_type_id
-        $.ajax({
-            url: 'ajax/inpproceduresinfo/get_procedure_type_name.php',
-            type: 'POST',
-            data: {
-                procedure_type_id: proceduretype,
-                org_id: org
-            },
-            dataType: 'json',
-            success: function(response) {
-                if (response && response.procedure_type_name) {
-                    $('#procedure_type').val(response.procedure_type_name);
-                } else {
-                    $('#procedure_type').val('');
-                }
-            }
-        });
+    // Add explicit filter function
+    function applyTableFilter() {
+        const patientId = $('#PatientID').val();
+        const applicationId = $('#applicationID').val();
+        
+        if (!patientId || !applicationId) {
+            alert('Please select both Patient ID and Application ID to filter');
+            return;
+        }
+        
+        fetchpatientprocedures(true); // true = apply filter
     }
 
+    // Add function to clear filter and show all
+    function clearTableFilter() {
+        fetchpatientprocedures(false); // false = show all
+    }
 
-    // delete ajax start
+ // Updated submit function with better debugging
+$("#submit_btn").click(function (event) {
+    event.preventDefault();
 
+    // Get field values
+    var organizations = $("#organizations").val();
+    var patientId = $("#PatientID").val();
+    var applicationId = $("#applicationID").val();
+    var procedurename = $("#procedure_name").val();
+    var proceduretype = $("#procedure_type").val(); // Add this in your HTML if not already
+    var duration = $("#duration").val();
+    var prescribedby = $("#prescribed_by").val();
+    var remarks = $("#remarks").val();
+    var proceduresId = $("#procedures_id").val();
+
+    // Check for empty required fields
+    if (!patientId || !applicationId || !procedurename || !proceduretype || !duration || !prescribedby) {
+        swal('', 'Please fill all required fields.', 'warning');
+        return;
+    }
+
+    // Debug log
+    console.log("Submitting data:", {
+        procedures_id: proceduresId,
+        organizations: organizations,
+        PatientID: patientId,
+        applicationID: applicationId,
+        procedure_name: procedurename,
+        procedure_type: proceduretype,
+        duration: duration,
+        prescribed_by: prescribedby,
+        remarks: remarks
+    });
+
+    // AJAX call
+    $.ajax({
+        url: 'ajax/inpproceduresinfo/insertupdateprocedures.php',
+        type: 'POST',
+        data: {
+            procedures_id: proceduresId,
+            organizations: organizations,
+            PatientID: patientId,
+            applicationID: applicationId,
+            procedure_name: procedurename,
+            procedure_type: proceduretype,
+            duration: duration,
+            prescribed_by: prescribedby,
+            remarks: remarks
+        },
+        success: function (data) {
+            console.log("Server response:", data);
+            data = data.toString().trim();
+
+            if (data == "1") {
+                swal('', 'Procedures Added Successfully', 'success').then(() => {
+                    location.reload();
+                });
+            } else if (data == "2") {
+                swal('', 'Procedures Updated Successfully', 'success').then(() => {
+                    location.reload();
+                });
+            } else {
+                swal('', 'Error occurred. Please try again. Server response: ' + data, 'error');
+            }
+        },
+        error: function (err) {
+            console.error(err);
+            swal('', 'Server error. Please try again.', 'error');
+        }
+    });
+});
+
+
+// FIXED Edit function - Proper procedure selection and form population
+function editProcedures(id, org, patientId, appId, procedurename, proceduretype, duration, prescribedby, remarks) {
+    window.scrollTo(0, 0);
+
+    // Clear form first
+    $('#FormId')[0].reset();
+    
+    // Set all form values
+    $("#procedures_id").val(id);
+    $("#organizations").val(org);
+    
+    // For Select2 dropdown, use trigger('change') to properly set the value
+    $("#PatientID").val(patientId).trigger('change');
+    
+    $("#applicationID").val(appId);
+    $("#duration").val(duration);
+    $("#prescribed_by").val(prescribedby);
+    $("#remarks").val(remarks);
+
+    // IMPORTANT: First load procedures for the organization, then select the procedure
+    if (org) {
+        // If it's not the super admin, set org value
+        if ($("#organizations").length) {
+            $("#organizations").val(org).trigger('change');
+        }
+        
+        // Load procedures and doctors for this organization
+        $.ajax({
+            url: 'ajax/inpproceduresinfo/getprocedurenames.php',
+            method: 'POST',
+            dataType: 'json',
+            data: { org_id: org },
+            success: function (response) {
+                // Populate procedure dropdown
+                let procedureOptions = '<option value="">Select Procedure Name</option>';
+                response.procedures.forEach(function (item) {
+                    procedureOptions += `<option value="${item.procedure_id}">${item.procedure_name}</option>`;
+                });
+                $('#procedure_name').html(procedureOptions);
+                
+                // Populate doctor dropdown
+                let doctorOptions = '<option value="">Select Doctor Name</option>';
+                response.doctors.forEach(function (item) {
+                    doctorOptions += `<option value="${item.doc_id}">${item.doctor_name}</option>`;
+                });
+                $('#prescribed_by').html(doctorOptions);
+                
+                // NOW set the selected procedure and trigger change to load type and duration
+                $("#procedure_name").val(procedurename).trigger('change');
+                $("#prescribed_by").val(prescribedby);
+            },
+            error: function () {
+                alert('Failed to fetch procedures and doctors.');
+            }
+        });
+    } else {
+        // If no org, just set the procedure directly
+        $("#procedure_name").val(procedurename).trigger('change');
+        $("#prescribed_by").val(prescribedby);
+    }
+
+    $.ajax({
+        url: 'ajax/inpproceduresinfo/get_procedure_type_name.php',
+        type: 'POST',
+        data: {
+            procedure_type_id: proceduretype,
+            org_id: org
+        },
+        dataType: 'json',
+        success: function(response) {
+            if (response && response.procedure_type_name) {
+                $('#procedure_type').val(response.procedure_type_name);
+            } else {
+                $('#procedure_type').val('');
+            }
+        }
+    });
+}
     function deleteProcedures(procedures_id) {    
         swal({
             title: "Are you sure?",
@@ -508,19 +606,21 @@ function loadApplicationIds() {
                     },
                     success: function(data) {
                         if(data == 1) {
-                            swal("Procedure", "Deleted Successfully");
-                            Getroles();
+                            swal("Success", "Procedure Deleted Successfully", "success").then(() => {
+                                location.reload();
+                            });
                         } else {
-                            swal("error", "Error occured. please try again");
+                            swal("Error", "Error occurred. Please try again", "error").then(() => {
+                                location.reload();
+                            });
                         }
                     },
-                    error: function(err)  {
-                        console.log(err);
+                    error: function(err) {
+                        console.error(err);
+                        swal("Error", "Server error. Please try again", "error").then(() => {
+                            location.reload();
+                        });
                     }
-                });
-                $('#deleterolesid').val(role_id);
-                swal('',' Deleted Successfully', 'success').then((result) => {
-                    $('#deleterolesformid').submit();
                 });
             }
         });

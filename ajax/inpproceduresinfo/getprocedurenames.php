@@ -49,7 +49,7 @@ if (!empty($orgId)) {
         $procedureList[] = $row;
     }
 
-    $doctorQuery = mysqli_query($conn, "SELECT doc_id, doctor_name FROM doctors WHERE org_id='$orgId' AND status='1'") or die(mysqli_error($conn));
+    $doctorQuery = mysqli_query($conn, "SELECT doc_id, doctor_name FROM doctors WHERE doctor_type ='In' AND org_id='$orgId' AND status='1'") or die(mysqli_error($conn));
     while ($row = mysqli_fetch_assoc($doctorQuery)) {
         $doctorList[] = $row;
     }

@@ -8,6 +8,7 @@ $SessionOrgId  = $_SESSION['org_id']    ?? '';
 $selectedOrg = isset($_GET['OrgId']) ? intval($_GET['OrgId']) : '';
 if ($SessionRoleId !== '1') {
     $selectedOrg = $SessionOrgId;
+    $orgToQuery  = intval($selectedOrg);
 }
 ?>
 
@@ -92,7 +93,7 @@ if ($SessionRoleId !== '1') {
               <div class="form-group col-lg-3 col-sm-12">
                 <label for="organization_select">Organization <span class="text-danger">*</span></label>
                 <select
-                  class="form-control form-select"
+                  class="form-control form-select select2"
                   name="organization_select"
                   id="organization_select"
                   required
@@ -127,9 +128,10 @@ if ($SessionRoleId !== '1') {
              <div class="row">
               <div class="form-group col-lg-3 col-sm-12">
                 <label for="patient_select">Patient ID <span class="text-danger">*</span></label>
-                <select class="form-control form-select" name="patient_select" id="patient_select" style="width: 100%;" >
+                <select class="form-control form-select select2" name="patient_select" id="patient_select" style="width: 100%;" >
                     <option value="">Select Patient ID</option>
                     <?php
+
                     $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
                     while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
 
@@ -140,7 +142,7 @@ if ($SessionRoleId !== '1') {
             </div>
 
             <div class="form-group col-lg-4 col-sm-12">
-                <label for="application_id">Application Number <span class="text-danger">*</span></label>
+                <label for="application_id">Application ID <span class="text-danger">*</span></label>
                 <div class="input-group">
                     <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
                     <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i>
@@ -228,7 +230,7 @@ if ($SessionRoleId !== '1') {
               <label for="prescribed_by">Prescribed By <span class="text-danger">*</span></label>
               <select
                 id="prescribed_by"
-                class="form-control"
+                class="form-control form-select select2"
                 name="prescribed_by"
                 required
               >
@@ -255,7 +257,7 @@ if ($SessionRoleId !== '1') {
               <label for="performed_by">Performed By <span class="text-danger">*</span></label>
               <select
                 id="performed_by"
-                class="form-control"
+                class="form-control form-select select2"
                 name="performed_by"
                 required
               >
@@ -633,7 +635,6 @@ $(function() {
       $.post(endpoint, payload, function(resp) {
         resp = resp + '';
         // console.log(resp);
-        alert();
         switch (resp.trim()) {
           case '1':
             Swal.fire({
@@ -776,7 +777,7 @@ $('#organization_select').on('change', function() {
       list.forEach(item => {
         $('#patient_select').append(
           `<option value="${item.patient_id}" data-app-id="${item.application_id}">
-             ${item.patient_id} — ${item.full_name}
+             ${item.patient_id}
            </option>`
         );
       });
@@ -796,8 +797,8 @@ $('#organization_select').on('change', function() {
     .fail(function() {
       console.error('Failed to load doctors.');
     });
+    
 
-  // Load staff if applicable
   if ($staff.length) {
     $.getJSON('ajax/Inp_Clinical_Supervision/getStaffByOrg.php', { org_id: orgId })
       .done(function(staffList) {
@@ -1040,6 +1041,11 @@ $('#organization_select').on('change', function() {
   // 5. Reset date fields visibility to default (optional)
   $('#prescribed_date_div').show().find('input').prop('required', true);
   $('#start_datetime_div, #end_datetime_div').hide().find('input').prop('required', false);
+
+  //Explicitly reset select fields
+  $('#patient_select').val('').trigger('change');
+  $('#prescribed_by').val('').trigger('change');
+  $('#performed_by').val('').trigger('change');
 }
 
 });

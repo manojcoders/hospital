@@ -12,6 +12,7 @@ $org_id = isset($_GET['org_id']) ? mysqli_real_escape_string($conn, $_GET['org_i
     <thead class="text-center">
         <tr>
             <th>S.No</th>
+            <th>Action</th>
             <th>Application Id</th>
             <th>Patient Id</th>
             <th>Discharge Date</th>
@@ -20,7 +21,6 @@ $org_id = isset($_GET['org_id']) ? mysqli_real_escape_string($conn, $_GET['org_i
             <th>Scheme Approval Status</th>
             <th>Scheme Approval Date</th>
             <th>Remarks</th>
-            <th>Action</th>
         </tr>
     </thead>
     <tbody class="text-center">
@@ -40,16 +40,6 @@ $org_id = isset($_GET['org_id']) ? mysqli_real_escape_string($conn, $_GET['org_i
     ?>
         <tr>
             <td><?= $i++; ?></td>
-            <td><?= htmlspecialchars($resDischargeData->application_id) ?></td>
-            <td><?= htmlspecialchars($resDischargeData->patient_id) ?></td>
-            <td><?= htmlspecialchars($resDischargeData->discharge_date) ?></td>
-            <td><?= htmlspecialchars($resDischargeData->follow_up_date) ?></td>
-            <td><?= htmlspecialchars($resDischargeData->doctor_name) ?></td>
-            <td><?= htmlspecialchars($resDischargeData->scheme_bill_status) ?></td>
-            <td><?= htmlspecialchars($resDischargeData->scheme_processed_date) ?></td>
-
-
-            <td><?= htmlspecialchars($resDischargeData->remarks) ?></td>
             <td class="text-center">
                 <a class="has-icon me-3" style="cursor:pointer;"
                  onclick="editDischargeData(
@@ -77,6 +67,14 @@ $org_id = isset($_GET['org_id']) ? mysqli_real_escape_string($conn, $_GET['org_i
                     <i class="fa fa-trash fa-lg"></i> 
                 </a>
             </td>
+            <td><?= htmlspecialchars($resDischargeData->application_id) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->patient_id) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->discharge_date) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->follow_up_date) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->doctor_name) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->scheme_bill_status) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->scheme_processed_date) ?></td>
+            <td><?= htmlspecialchars($resDischargeData->remarks) ?></td>
         </tr>
     <?php endwhile; ?>
     </tbody>                            

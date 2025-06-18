@@ -98,8 +98,9 @@ while($resAppointmentData = mysqli_fetch_object($getAppointmentData)){
         <td><?= $all_doctor_names ?></td>
 
         <td><?= isset($resAppointmentData->assign_date) ? explode(' ', $resAppointmentData->assign_date)[0] : '' ?></td>
-        <td> <?=$resAppointmentData->start_date?> </td>
-        <td> <?=$resAppointmentData->end_date?> </td>
+       <td> <?= ($resAppointmentData->start_date == '0000-00-00' || empty($resAppointmentData->start_date)) ? '' : $resAppointmentData->start_date ?> </td>
+<td> <?= ($resAppointmentData->end_date == '0000-00-00' || empty($resAppointmentData->end_date)) ? '' : $resAppointmentData->end_date ?> </td>
+
         <td> <?=$resAppointmentData->remarks?> </td>
     </tr>
 

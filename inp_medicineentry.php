@@ -23,8 +23,20 @@ $SessionOrgId = $_SESSION['org_id'];
     <section class="section">
         <ul class="breadcrumb breadcrumb-style">
             <li class="breadcrumb-item">
-                <h4 class="page-title m-b-0">Medicine/Drug Entry</h4>
+                <h4 class="page-title m-b-0">Medicine/Entry</h4>
             </li>
+              <li class="breadcrumb-item">
+                <a href="dashboard.php">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-home">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+            </li>
+            <li class="breadcrumb-item">Medicine</li>
+            <li class="breadcrumb-item">Add & Modify Appointment</li>
         </ul>
 
         <div class="col-12">
@@ -60,12 +72,20 @@ $SessionOrgId = $_SESSION['org_id'];
                                         </div>
                                     <?php } else { ?>
                                         <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
-                                    <?php } ?>
-
-                                    <div class="form-group col-lg-3 col-sm-12">
-                                        <label for=""> Patient ID <span class="text-danger">*</span> </label>
-                                        <select class="form-control form-select" name="appoint_unicode" id="appoint_unicode">
+                                    <?php
+                                     } 
+                                    ?>
+                                     <div class="form-group col-lg-3 col-sm-12">
+                                        <label for="appoint_unicode">Patient ID <span class="text-danger">*</span></label>
+                                        <select class="form-control form-select" name="appoint_unicode" id="appoint_unicode" style="width: 100%;" onchange="loadApplicationIds()">
                                             <option value="">Select Patient ID</option>
+                                            <?php
+                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+
+                                            ?>
+                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                            <?php } ?>
                                         </select>
                                     </div>
 
@@ -270,6 +290,8 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <script>
     $(document).ready(function() {
+        $('#appoint_unicode').select2();
+        loadApplicationIds();
         getDosages();
         getInTakePeriod('');
         getMedichines('');
@@ -782,7 +804,7 @@ $(document).off('click', '#saveData').on('click', '#saveData', function (e) {
     });
 });
 
-function editMedicine(prescriptionId, id, patientId, applicationId, name, price, dosage, unit, period, time, duration, route, medicinestatus, instructions, org_id) {
+function editMedicine(prescriptionId, id, patientId, applicationId, name, price, dosage, unit, period, time, duration, route, medicinestatus, instructions, prescriptionDate, org_id) {
     window.scrollTo(0, 0);
     medicineArray = [];
     $('#medicineTable').remove();
@@ -790,18 +812,29 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
 
     $('#prescription_id').val(prescriptionId);
     $('#id').val(id);
-    $('#patient_id').val(patientId);
+    if (prescriptionDate) {
+        const formattedDate = new Date(prescriptionDate).toISOString().split('T')[0];
+        $('#reviewCalculatedDate').val(formattedDate);
+    }
 
     if ($('#organizations').length) {
         $('#organizations').val(org_id);
         fetchPatientdId();
+
+        setTimeout(() => {
+            $('#patient_id').val(patientId).trigger('change.select2');
+        }, 700);
+    } else {
+        $('#patient_id').val(patientId).trigger('change.select2');
     }
 
+    // Delay setting application ID
     setTimeout(function () {
-        $('#appoint_unicode').val(patientId).trigger('change');
+        $('#appoint_unicode').val(patientId).trigger('change.select2');
         $('#appointID').val(applicationId);
-    }, 300); 
+    }, 300);
 
+    // Split duration
     let duration_value = '';
     let duration_unit = 'Days';
     let parts = (duration || '').trim().split(/\s+/);
@@ -810,6 +843,7 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
         duration_unit = parts.slice(1).join(' ');
     }
 
+    // Populate medicine fields
     $('#drugName').val(name);
     $('#price').val(price);
     $('#unit').val(unit);
@@ -819,6 +853,7 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
     $('#duration').val(duration_unit);
     $('#testnotes').val(instructions);
 
+    // Handle dosage, period, and time
     getDosages('', dosage);
     handleDosageChange(dosage, function () {
         getInTakePeriod('', period);
@@ -827,8 +862,10 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
         });
     });
 
+    // Update save button
     $('#saveData').text('Update');
 }
+
 
 function deleteMedicine(prescription_id) {
     Swal.fire({
@@ -946,16 +983,39 @@ function getpriscription() {
                     );
                 });
 
-                patientIdSelect.off('change').on('change', function () {
-                    const selectedOption = $(this).find("option:selected");
-                    const appId = selectedOption.data("appid") || '';
-                    applicationIdInput.val(appId);
-                });
+                // patientIdSelect.off('change').on('change', function () {
+                //     const selectedOption = $(this).find("option:selected");
+                //     const appId = selectedOption.data("appid") || '';
+                //     applicationIdInput.val(appId);
+                // });
             },
             error: function (xhr, status, error) {
                 console.error("Error fetching patient data: ", error);
             }
         });
+    }
+     function loadApplicationIds() {
+        const patientId = $('#appoint_unicode').val();
+
+        if (patientId !== "") {
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                type: 'GET',
+                data: {
+                    patient_id: patientId
+                },
+                dataType: 'json',
+                success: function(data) {
+                    var appointid=data.appointment_id;
+                    $('#appointID').val(data.appointment_id);
+                    $('#appointID').prop('readonly', true);
+                    fetchschemedetails(patientId,appointid);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        }
     }
 
     function enableAppIdEdit() {

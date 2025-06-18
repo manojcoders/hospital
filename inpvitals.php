@@ -21,7 +21,7 @@ if (!empty($orgId)) {
 
 <style>
     .select2 {
-        width:100%!important;
+        width:80%!important;
     }
     .btn-group, .btn-group-vertical {
         position: relative;
@@ -314,28 +314,29 @@ if (!empty($orgId)) {
                                         </div>
                                     </div>
                                     <div class="form-group col-lg-3 col-sm-12">
-                                        <label for="recorde_by">Recorded By</label>
+                                        <label for="recorded_by">Recorded By</label>
                                         <div class="input-group">
                                             <span class="input-group-text">
-                                                <i class="bi bi-person-lines-fill icon-color"></i> <!-- Icon for user/recorder -->
+                                                <i class="fa-solid fa-street-view icon-color"></i>
                                             </span>
-                                            <select class="form-control" name="recorded_by" id="recorded_by" >
-                                               <option value="">Select Staff Name</option>
+                                            <select class="form-control form-select select2" name="recorded_by" id="recorded_by" style="width: 100%;">
+                                                <option value="">Select Staff Name</option>
                                                 <?php
                                                 $GetStaffId = mysqli_query($conn, "SELECT staff_id, fullname FROM inp_staff_details WHERE status='1' ORDER BY staff_id ASC") or die(mysqli_error($conn));
                                                 while ($ResStaffId = mysqli_fetch_object($GetStaffId)) {
                                                 ?>
-                                                    <option value="<?= $ResStaffId->staff_id ?>"><?= $ResStaffId->fullname ?></option>
+                                                    <option value="<?= $ResStaffId->fullname ?>"><?= $ResStaffId->fullname ?></option>
                                                 <?php } ?>
-                                            </select> 
+                                            </select>
                                         </div>
                                     </div>
+
 
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for="recorded_on">Recorded On</label>
                                         <div class="input-group">
                                             <span class="input-group-text">
-                                                <i class="bi bi-calendar-event-fill icon-color"></i> <!-- Icon for date/time -->
+                                                <i class="bi bi-calendar-event-fill icon-color"></i>    
                                             </span>
                                             <input type="datetime-local" class="form-control" name="recorded_on" id="recorded_on" value="">
                                         </div>
@@ -351,10 +352,8 @@ if (!empty($orgId)) {
                 </form>                
             </div>
         </div>
-        
+     </div>
       
-
-        <!-- Data Table -->
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
@@ -367,10 +366,11 @@ if (!empty($orgId)) {
                 </div>
             </div>
         </div>
-        <!-- Data Modal -->
+
     </section>
 
 </div>
+                                            
 
 
                 </div>
@@ -380,7 +380,6 @@ if (!empty($orgId)) {
         </div>
         </div>
     </div>
-    <!-- Add & Modify Modal -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
@@ -395,6 +394,7 @@ if (!empty($orgId)) {
         });
         fetchvitals();
     });
+
     var org_id = '<?=$SessionOrgId ?>';
 
     function checkApplicationId() {
@@ -427,13 +427,12 @@ if (!empty($orgId)) {
         $('#applicationID').prop('readonly', false).focus();
     }
 
-
     function fetchvitals() {
         var orgId = $("#organizations").val();
         var patientId = $("#PatientID").val();
         var applicationId = $("#applicationID").val();
 
-        if (orgId && patientId && applicationId) {
+        
             $.ajax({
                 url: "ajax/inpvitalsinfo/getvitals.php",
                 method: "GET",
@@ -492,7 +491,7 @@ if (!empty($orgId)) {
                 }
             });
         }
-    }
+    
 
     document.getElementById("weight").addEventListener("input", calculateBMI);
     document.getElementById("height").addEventListener("input", calculateBMI);
@@ -509,24 +508,6 @@ if (!empty($orgId)) {
 
     function loadApplicationIds() {
         const patientId = $('#PatientID').val();
-        // const appSelect = $('#applicationID');
-        // appSelect.html('<option value="">Select Application ID</option>');
-        $('#bpSit_systolic').val('');
-        $('#bpSit_diastolic').val('');
-        $('#bpStand_systolic').val('');
-        $('#bpStand_diastolic').val('');
-        $('#weight').val('');
-        $('#height').val('');
-        $('#bmi').val('');
-        $('#grbs').val('');
-        $('#heart_rate').val('');
-        $('#temperature').val('');
-        $('#respiration_rate').val('');
-        $('#spO2').val('');
-        $('#overview').val('');
-        $('#recorded_by').val('');
-        $('#recorded_on').val('');
-        $('#vitals_id').val('');
 
         if (patientId !== "") {
             $.ajax({
@@ -545,7 +526,6 @@ if (!empty($orgId)) {
             });
         }
     }
-
 
     function loadPatientIdFromApplication() {
         const appointmentId = $('#applicationID').val();
@@ -570,88 +550,84 @@ if (!empty($orgId)) {
     }
 
     $("#submit_btn").click(function (event) {
-    event.preventDefault();
+        event.preventDefault();
 
-    // Capture values from form fields
-    var organizations = $("#organizations").val();
-    var patientId = $("#PatientID").val();
-    var applicationId = $("#applicationID").val();
+        var organizations = $("#organizations").val();
+        var patientId = $("#PatientID").val();
+        var applicationId = $("#applicationID").val();
 
-    var bpSitSystolic = $("#bpSit_systolic").val();
-    var bpSitDiastolic = $("#bpSit_diastolic").val();
+        var bpSitSystolic = $("#bpSit_systolic").val();
+        var bpSitDiastolic = $("#bpSit_diastolic").val();
 
-    var bpStandSystolic = $("#bpStand_systolic").val();
-    var bpStandDiastolic = $("#bpStand_diastolic").val();
+        var bpStandSystolic = $("#bpStand_systolic").val();
+        var bpStandDiastolic = $("#bpStand_diastolic").val();
 
-    var weight = $("#weight").val();
-    var height = $("#height").val();
-    var bmi = $("#bmi").val();
+        var weight = $("#weight").val();
+        var height = $("#height").val();
+        var bmi = $("#bmi").val();
 
-    var grbs = $("#grbs").val();
-    var heartRate = $("#heart_rate").val();
-    var temperature = $("#temperature").val();
-    var respirationRate = $("#respiration_rate").val();
-    var spo2 = $("#spO2").val();
-    var overview = $("#overview").val();
-    var recordedby = $("#recorded_by").val();
-    var recordedon = $("#recorded_on").val();
+        var grbs = $("#grbs").val();
+        var heartRate = $("#heart_rate").val();
+        var temperature = $("#temperature").val();
+        var respirationRate = $("#respiration_rate").val();
+        var spo2 = $("#spO2").val();
+        var overview = $("#overview").val();
+        var recordedby = $("#recorded_by").val();
+        var recordedon = $("#recorded_on").val();
 
-    var vitalsId = $("#vitals_id").val();
-    $.ajax({
-        url: 'ajax/inpvitalsinfo/insertvitals.php',
-        type: 'POST',
-        data: {
-            vitals_id: vitalsId, // Pass ID to PHP
-            organizations: organizations,
-            PatientID: patientId,
-            applicationID: applicationId,
-            bpSit_systolic: bpSitSystolic,
-            bpSit_diastolic: bpSitDiastolic,
-            bpStand_systolic: bpStandSystolic,
-            bpStand_diastolic: bpStandDiastolic,
-            weight: weight,
-            height: height,
-            bmi: bmi,
-            grbs: grbs,
-            heart_rate: heartRate,
-            temperature: temperature,
-            respiration_rate: respirationRate,
-            spO2: spo2,
-            overview: overview,
-            recordedby:recordedby,
-            recordedon:recordedon
-        },
-        success: function (data) {
-            // console.log(data);
-            if (data == "1") {
-                swal('', 'Vitals Added Successfully', 'success');
-            } else if (data == "2") {
-                swal('', 'Vitals Updated Successfully', 'success');
-            } else {
-                swal('', 'Error occurred. Please try again.', 'error');
-            }
+        var vitalsId = $("#vitals_id").val();
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/insertvitals.php',
+            type: 'POST',
+            data: {
+                vitals_id: vitalsId,
+                organizations: organizations,
+                PatientID: patientId,
+                applicationID: applicationId,
+                bpSit_systolic: bpSitSystolic,
+                bpSit_diastolic: bpSitDiastolic,
+                bpStand_systolic: bpStandSystolic,
+                bpStand_diastolic: bpStandDiastolic,
+                weight: weight,
+                height: height,
+                bmi: bmi,
+                grbs: grbs,
+                heart_rate: heartRate,
+                temperature: temperature,
+                respiration_rate: respirationRate,
+                spO2: spo2,
+                overview: overview,
+                recordedby:recordedby,
+                recordedon:recordedon
+            },
+            success: function (data) {
+                if (data == "1") {
+                    swal('', 'Vitals Inserted Successfully', 'success').then(() => {
+                        $('#FormId')[0].reset();
+                        $("#vitals_id").val('');
+                        location.reload();
+                    });
+                } else if (data == "2") {
+                    swal('', 'Vitals Updated Successfully', 'success').then(() => {
+                        $('#FormId')[0].reset();
+                        $("#vitals_id").val('');
+                        location.reload();
+                    });
+                } else {
+                    swal('', 'Error occurred. Please try again.', 'error');
+                }
+            },
 
-            // Optional: Reset form and clear vitals_id
-            $('#FormId')[0].reset();
-            $("#vitals_id").val('');
-            location.reload();
-        },
-        error: function (err) {
-            console.error(err);
-            swal('', 'Server error. Please try again.', 'error');
-        }
+        });
     });
-});
 
+function editVitals(id, org, patientId, appId, sitSys, sitDia, standSys, standDia, weight, height, bmi, grbs, heartRate, temperature, respRate, spo2, overview, recordedby, recordedon) {
 
-    // insert ajax end
-  
-    // edit ajax start
+     window.scrollTo(0, 0);
 
-function editVitals(id, org, patientId, appId, sitSys, sitDia, standSys, standDia, weight, height, bmi, grbs, heartRate, temperature, respRate, spo2, overview, recordedby,recordedon) {
     $("#vitals_id").val(id);
     $("#organizations").val(org);
-    $("#PatientID").val(patientId);
+    $("#PatientID").val(patientId).trigger('change');
     $("#applicationID").val(appId);
     $("#bpSit_systolic").val(sitSys);
     $("#bpSit_diastolic").val(sitDia);
@@ -666,14 +642,10 @@ function editVitals(id, org, patientId, appId, sitSys, sitDia, standSys, standDi
     $("#respiration_rate").val(respRate);
     $("#spO2").val(spo2);
     $("#overview").val(overview);
-    $("#recorded_by").val(recordedby);
+    $("#recorded_by").val(recordedby).trigger('change');
     $("#recorded_on").val(recordedon);
-
 }
 
-// edit ajax end
-
-    // delete ajax start
 
 function deletevitals(vitals_id) {    
         swal({
@@ -692,11 +664,10 @@ function deletevitals(vitals_id) {
                     },
                     success: function(data) {
                         if(data == 1) {
-                            // swal(' Deleted Successfully', 'success');
-                            swal("Vitals", "Deleted Successfully");
+                            swal("Vitals", "Deleted Successfully")
+                            .then(() => location.reload());
                             Getroles();
                         } else {
-                            // swal('','Error occured. Please try again', 'error');
                             swal("error", "Error occured. please try again");
                         }
                     },
@@ -713,6 +684,5 @@ function deletevitals(vitals_id) {
             }
         });
     }
-    
 
 </script>

@@ -210,7 +210,7 @@ input:checked + .toggle-slider:before {
 
                         <div class="form-group col-lg-3 col-sm-12">
                             <label for="patientId"> Patient ID <span class="text-danger">*</span> </label>
-                            <select class="form-control form-select patientId" name="patientId" id="patientId" placeholder="Select Patient Id" onchange="fetchPatientDetails()">
+                            <select class="form-control form-select select2 patientId" name="patientId" id="patientId" placeholder="Select Patient Id" onchange="fetchPatientDetails()">
                                 <option value="">Select Patient Id</option>
                             </select>
                         </div>
@@ -489,6 +489,7 @@ $(document).ready(function() {
     if (orgId && orgId !== "0") {
         fetchPatientRegistrationDetails();
     }
+
     getPatientUniqueID();
     GetBillingData();
     updateBillingSummary();

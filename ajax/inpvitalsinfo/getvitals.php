@@ -9,22 +9,35 @@ $PatientID = $_GET['PatientID'];
 $applicationID = $_GET['applicationID'];
 $orgId = $_GET['orgId'];
 
-if ($SessionUserId == "1" && $SessionRoleId == "1") {
-    $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
-} else {
-    if($orgId){
-    $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE org_id='$orgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
-    }else{
-        $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE org_id='$SessionOrgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
-    }
-}
+if ($SessionUserId == "1") {
+   $addorgid="";
+} 
+   
+ $getvitals = mysqli_query($conn, "
+    SELECT v.*, p.full_name 
+    FROM inp_vitals v 
+    LEFT JOIN inp_patient_registration p ON v.patient_id = p.patient_id 
+    WHERE v.status1 = '1' $addorgid 
+    ORDER BY v.vitals_id DESC
+") or die(mysqli_error($conn));
+
+// else {
+//     if($orgId){
+//     $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE org_id='$orgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
+//     }else{
+//         $getvitals = mysqli_query($conn, "SELECT * FROM inp_vitals WHERE org_id='$SessionOrgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY vitals_id DESC") or die(mysqli_error($conn));
+//     }
+// }
 
 ?>
+
 <table class="table" id="tableExport1">
     <thead class="text-center">
         <tr>
             <th>S.No</th>
             <th>Action</th>
+            <th>Patient Id</th>
+            <th>Patient Name</th>
             <th>BP Sit (Systolic/Diastolic)</th>
             <th>BP Stand (Systolic/Diastolic)</th>
             <th>Weight (Kg)</th>
@@ -49,7 +62,7 @@ if ($SessionUserId == "1" && $SessionRoleId == "1") {
                 <td><?= $i++; ?></td>
                 
                 <td class="text-center">
-                    <a class="has-icon me-3" style="cursor:pointer;" onclick='editVitals(
+                    <a class="has-icon me-1" style="cursor:pointer;" onclick='editVitals(
                         "<?= $resvitals->vitals_id ?>",
                         "<?= $resvitals->org_id ?>",
                         "<?= $resvitals->patient_id ?>",
@@ -76,6 +89,8 @@ if ($SessionUserId == "1" && $SessionRoleId == "1") {
                         <i class="fa fa-trash fa-lg"></i>
                     </a>
                 </td>
+                <td> <?= $resvitals->patient_id; ?></td>
+                <td> <?= $resvitals->full_name; ?></td>
                 <td><?= $resvitals->bpSit_systolic . '/' . $resvitals->bpSit_diastolic; ?></td>
                 <td><?= $resvitals->bpStand_systolic . '/' . $resvitals->bpStand_diastolic; ?></td>
                 <td><?= $resvitals->weight; ?></td>

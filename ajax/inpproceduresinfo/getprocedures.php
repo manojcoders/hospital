@@ -5,14 +5,42 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
-$PatientID = $_GET['PatientID'];
-$applicationID = $_GET['applicationID'];
-$orgId = $_GET['orgId'];
+$PatientID = $_GET['PatientID'] ?? '';
+$applicationID = $_GET['applicationID'] ?? '';
+$orgId = $_GET['orgId'] ?? '';
+$applyFilter = $_GET['applyFilter'] ?? ''; // New parameter to control filtering
 
-if ($SessionUserId == "1" && $SessionRoleId == "1") {
-    $getprocedures = mysqli_query($conn, "SELECT * FROM inp_patient_procedures WHERE patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY patient_procedure_id DESC") or die(mysqli_error($conn));
+// Only filter when explicitly requested (applyFilter=true) AND both PatientID and applicationID are provided
+if ($applyFilter === 'true' && !empty($PatientID) && !empty($applicationID)) {
+    // Filtered query (when explicit filter is applied)
+    if ($SessionUserId == "1" && $SessionRoleId == "1") {
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+                                            FROM inp_patient_procedures pp 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            WHERE pp.patient_id='$PatientID' AND pp.application_id='$applicationID' AND pp.status1='1' 
+                                            ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
+    } else {
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+                                            FROM inp_patient_procedures pp 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            WHERE pp.org_id='$orgId' AND pp.patient_id='$PatientID' AND pp.application_id='$applicationID' AND pp.status1='1' 
+                                            ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
+    }
 } else {
-    $getprocedures = mysqli_query($conn, "SELECT * FROM inp_patient_procedures WHERE org_id='$orgId' AND patient_id='$PatientID' AND application_id='$applicationID' AND status1='1' ORDER BY patient_procedure_id DESC") or die(mysqli_error($conn));
+    // Default: Load ALL procedures (no filtering based on input field selections)
+    if ($SessionUserId == "1" && $SessionRoleId == "1") {
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+                                            FROM inp_patient_procedures pp 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            WHERE pp.status1='1' 
+                                            ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
+    } else {
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+                                            FROM inp_patient_procedures pp 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            WHERE pp.org_id='$SessionOrgId' AND pp.status1='1' 
+                                            ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
+    }
 }
 ?>
 
@@ -21,12 +49,15 @@ if ($SessionUserId == "1" && $SessionRoleId == "1") {
         <tr>
             <th>S.No</th>
             <th>Action</th>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Application ID</th>
             <th>Procedure Name</th>
             <th>Procedure Type</th>
             <th>Duration</th>
             <th>Prescribed By</th>
-            <th>Performed From</th>
-            <th>Performed To</th>
+            <!-- <th>Performed From</th>
+            <th>Performed To</th> -->
             <th>Remarks</th>
         </tr>
     </thead>
@@ -79,12 +110,15 @@ if ($SessionUserId == "1" && $SessionRoleId == "1") {
                         <i class="fa fa-trash fa-lg"></i>
                     </a>
                 </td>
+                <td><?= htmlspecialchars($resprocedures->patient_id); ?></td>
+                <td><?= htmlspecialchars($resprocedures->full_name ?? 'N/A'); ?></td>
+                <td><?= htmlspecialchars($resprocedures->application_id); ?></td>
                 <td><?= htmlspecialchars($procedurename); ?></td>
                 <td><?= htmlspecialchars($procedureTypeName); ?></td>
-                <td><?= htmlspecialchars($procedureduration); ?></td>
+                <td><?= htmlspecialchars($procedureduration); ?> Hours</td>
                 <td><?= htmlspecialchars($doctorName); ?></td>
-                <td><?= htmlspecialchars($resprocedures->performed_from); ?></td>
-                <td><?= htmlspecialchars($resprocedures->performed_to); ?></td>
+                <!-- <td><?= htmlspecialchars($resprocedures->performed_from); ?></td> -->
+                <!-- <td><?= htmlspecialchars($resprocedures->performed_to); ?></td> -->
                 <td><?= htmlspecialchars($resprocedures->remarks); ?></td>
             </tr>
         <?php } ?>

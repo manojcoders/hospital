@@ -21,5 +21,5 @@ while ($row = mysqli_fetch_assoc($query)) {
     ];
 }
 
-echo json_encode($patients);
+echo json_encode($query);
 ?>

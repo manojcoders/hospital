@@ -21,6 +21,7 @@ try {
 
     $sessionUserId = isset($_SESSION['security_id']) ? $_SESSION['security_id'] : '';
     $sessionOrgId = isset($_SESSION['org_id']) ? $_SESSION['org_id'] : '';
+    $created_by = $updated_by = $sessionUserId;
 
     // Delete section
     if (isset($_POST['action']) && $_POST['action'] == 'delete' && isset($_POST['discharge_id'])) {
@@ -63,7 +64,7 @@ try {
         $follow_up_date = isset($_POST['follow_up_date']) ? mysqli_real_escape_string($conn, $_POST['follow_up_date']) : '';
         $scheme_processed_date = isset($_POST['scheme_processed_date']) ? mysqli_real_escape_string($conn, $_POST['scheme_processed_date']) : '';
         $scheme_bill_status = isset($_POST['scheme_bill_status']) && $_POST['scheme_bill_status'] == 'yes' ? 'Yes' : 'No';
-        $department_id=mysqli_real_escape_string($conn, $_POST['department_name']);
+        $department_id = mysqli_real_escape_string($conn, $_POST['department_name']);
         $discharged_by = mysqli_real_escape_string($conn, $_POST['doctor_name']);
         $refered_hospital = isset($_POST['refered_hospital_name']) ? mysqli_real_escape_string($conn, $_POST['refered_hospital_name']) : '';
         $scheme_approval = isset($_POST['insurance_team_approval']) && $_POST['insurance_team_approval'] == 'true' ? 'Approved' : 'Pending';
@@ -81,6 +82,19 @@ try {
         $discharge_date = !empty($discharge_date) ? date('Y-m-d H:i:s', strtotime($discharge_date)) : null;
         $follow_up_date = !empty($follow_up_date) ? date('Y-m-d', strtotime($follow_up_date)) : null;
         $scheme_processed_date = !empty($scheme_processed_date) ? date('Y-m-d', strtotime($scheme_processed_date)) : null;
+
+        // Prevent duplicate discharge
+        if (!$discharge_id) {
+            $check_query = "SELECT discharge_id FROM inp_discharge 
+                            WHERE patient_id = '$patient_id' 
+                            AND application_id = '$application_id' 
+                            AND status1 = '1' 
+                            LIMIT 1";
+            $check_result = mysqli_query($conn, $check_query);
+            if ($check_result && mysqli_num_rows($check_result) > 0) {
+                throw new Exception("This patient is already discharged. Cannot submit again.");
+            }
+        }
 
         if ($discharge_id) {
             // Update existing record
@@ -102,15 +116,17 @@ try {
                 doctor_approval = '$doctor_approval',
                 follow_up_instructions = " . (!empty($follow_up_instructions) ? "'$follow_up_instructions'" : 'NULL') . ",
                 remarks = " . (!empty($remarks) ? "'$remarks'" : 'NULL') . ",
-                status1 = '$status'
+                status1 = '$status',
+                updated_by = '$updated_by'
                 WHERE discharge_id = '$discharge_id'";
         } else {
-            // Insert new record - CORRECTED VERSION
+            // Insert new record
             $query = "INSERT INTO inp_discharge (
                 org_id, patient_id, application_id, discharge_date, final_diagnosis, 
                 treatment_summary, medications_on_discharge, follow_up_date,
                 scheme_processed_date, scheme_bill_status, department_id, discharged_by, 
-                refered_hospital, scheme_approval, doctor_approval, follow_up_instructions, remarks, status1
+                refered_hospital, scheme_approval, doctor_approval, follow_up_instructions, remarks, status1,
+                created_by, updated_by
             ) VALUES (
                 '$org_id', '$patient_id', '$application_id', 
                 " . ($discharge_date ? "'$discharge_date'" : 'NULL') . ", 
@@ -126,7 +142,8 @@ try {
                 '$scheme_approval', '$doctor_approval', 
                 " . (!empty($follow_up_instructions) ? "'$follow_up_instructions'" : 'NULL') . ", 
                 " . (!empty($remarks) ? "'$remarks'" : 'NULL') . ", 
-                '$status'
+                '$status',
+                '$created_by', '$updated_by'
             )";
         }
 

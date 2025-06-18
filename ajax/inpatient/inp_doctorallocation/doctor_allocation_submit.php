@@ -42,13 +42,13 @@ try {
         'department_name'      => intval($_POST['department_name'] ?? 0),
         'doctor_name'          => intval($_POST['doctor_name'] ?? 0),
         'reviewCalculatedDate' => $_POST['reviewCalculatedDate'] ?? '',
-        'start_date'           => $_POST['start_date'] ?? '',
-        'end_date'             => $_POST['end_date'] ?? '',
+        'start_date'           =>  !empty($_POST['start_date']) ? $_POST['start_date'] : null,
+        'end_date'             =>  !empty($_POST['end_date']) ? $_POST['end_date'] : null,
         'testnotes'            => $_POST['testnotes'] ?? '',
         'organizations'        => intval($orgId)
     ];
 
-    $required = ['appoint_unicode', 'appointID', 'department_name', 'doctor_name', 'start_date', 'end_date'];
+    $required = ['appoint_unicode', 'appointID', 'department_name', 'doctor_name'];
     foreach ($required as $field) {
         if (empty($input[$field])) {
             throw new Exception("Missing required field: $field");
