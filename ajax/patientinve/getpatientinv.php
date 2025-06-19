@@ -25,9 +25,12 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
             <?php if($SessionUserId=="1"){ ?>
             <th>Organization</th>
             <?php } ?>
+            <th>Patient ID</th>
+            <th>Application Number</th>
             <th>Allocated Room</th>
             <th>Start Date</th>
             <th>End Date</th>
+            <th>Note</th>
         </tr>
     </thead>
     <tbody class="text-center">
@@ -61,9 +64,12 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                 <?php if($SessionUserId=="1"){ ?>
                 <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
                 <?php } ?>
+                <td><?=htmlspecialchars($row->patient_id)?></td>
+                <td><?=htmlspecialchars($row->application_id)?></td>
                 <td id="bed-detail-<?= $row->bed_id ?>" data-bed-id="<?= $row->bed_id ?>"></td>
                 <td><?=htmlspecialchars($row->allocation_start)?></td>
                 <td><?=htmlspecialchars($row->allocation_end)?></td>
+                <td><?=htmlspecialchars($row->note)?></td>
             </tr>
         <?php } ?>
     </tbody>

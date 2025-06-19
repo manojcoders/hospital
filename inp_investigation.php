@@ -618,7 +618,9 @@ $(document).ready(function() {
         dataType: 'json',
         success: function(response) {
             if (response.status === 'success') {
-                Swal.fire('Success', response.message, 'success').then(() => location.reload());
+                Swal.fire('Success', response.message, 'success').then(() => {
+            resetInvestigationForm();
+        });
             } else {
                 Swal.fire('Error', response.message, 'error');
             }
@@ -910,15 +912,16 @@ $(document).ready(function() {
     $('#department_name').val(department_name).trigger("change");
     $('#test_name').val(test_name).trigger("change");
     $('#charge').val(charge);
-    loadDoctorsByDepartment(prescribed_by);
+   
     $('#remarks').val(remarks);
     $('#inv_id').val(inv_id);
     $('#inv_id_val').val(inv_id_val);
 
-    // Optional: scroll to form
-    $('html, body').animate({
-        scrollTop: $("#investagiationFrom").offset().top
-    }, 300);
+    // loadPrescribedBy(orgId); 
+    loadDoctorsByDepartment(prescribed_by);
+    setTimeout(() => {
+        $('#prescribed_by').val(prescribed_by).trigger('change');
+    }, 500); 
 }
     function resetInvestigationForm() {
         $('#investagiationFrom')[0].reset();

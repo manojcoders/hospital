@@ -116,7 +116,7 @@ if (!empty($room_allocation_id)) {
         exit;
     }
     $sql = "INSERT INTO inp_room_allocation 
-        (patient_id, application_id, floor_number, room_type, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, created_at,)
+        (patient_id, application_id, floor_number, room_type, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, created_at)
         VALUES
         ('$patient_id', '$application_id', '$floor_number','$room_type', '$room_number', '$bed_number', '$bed_type', '$bed_id', '$is_upgraded', '$amount', '$extra_charge', '$allocation_start', " . 
         ($estimated_end_date ? "'$estimated_end_date'" : "NULL") . ", 
