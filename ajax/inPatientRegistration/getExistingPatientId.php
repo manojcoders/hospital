@@ -14,7 +14,7 @@ if (empty($orgId)) {
     exit;
 }
 
-$getPatient = mysqli_query($conn, "SELECT patient_id, gender, age, email, address, aadhar_number, blood_group, marital_status, occupation, nationality FROM inp_patient_registration WHERE full_name = '$name' AND mobile_number = '$mobile'");
+$getPatient = mysqli_query($conn, "SELECT patient_id, gender, age, email, address, aadhar_number, blood_group, marital_status, occupation, nationality FROM inp_patient_registration WHERE LOWER(REPLACE(full_name, ' ', '')) = LOWER(REPLACE('$name', ' ', '')) AND mobile_number = '$mobile'");
 if (!$getPatient) {
     echo json_encode(['status' => 'error', 'message' => 'DB error: ' . mysqli_error(), 'patientId' => '']);
     exit;
