@@ -207,7 +207,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 <label for="fullName">Full Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
-                                    <input type="text" class="form-control" id="fullName" name="fullName" value="" onchange="existingPatientID()" required />
+                                    <input type="text" class="form-control" id="fullName" name="fullName" value="" required />
                                 </div>
                             </div>
                             <!-- Mobile Number -->
@@ -216,7 +216,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
                                     <input type="text" class="form-control" id="mobileNumber" name="mobileNumber"
-                                        required maxlength="10" oninput="validateMobileNumber(this)" onblur="checkLength()" onchange="existingPatientID()" />
+                                        required maxlength="10" oninput="validateMobileNumber(this)" onblur="checkLength()" />
                                 </div>
                             </div>
 
@@ -504,9 +504,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
                 <!-- <div class="card-body" id="showMenusData">
                     <div class="col-12 col-md-12 table-responsive">
-                          <!-- show Table data  -->
+                           show Table data  -->
             </div>
-        </div> -->
+        </div>
 </div>
 </div> <!-- .col-12 col-md-12 col-lg-12 -->
 </section>
@@ -519,27 +519,24 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 
 <script>
-    function updateRegisteredOn() {
-        const now = new Date();
-        const offset = now.getTimezoneOffset();
-        const localDate = new Date(now.getTime() - offset * 60000);
-        const formatted = localDate.toISOString().slice(0, 16);
+function updateRegisteredOn() {
+    const now = new Date();
+    const offset = now.getTimezoneOffset();
+    const localDate = new Date(now.getTime() - offset * 60000);
+    const formatted = localDate.toISOString().slice(0, 16);
 
-        const input = document.getElementById('registeredOn');
-        $("#admissionDate").val(formatted);
-        if (input) {
-            input.value = formatted;
-        }
+    const input = document.getElementById('registeredOn');
+    $("#admissionDate").val(formatted);
+    if (input) {
+        input.value = formatted;
     }
+}
 
-    window.addEventListener('DOMContentLoaded', () => {
-        updateRegisteredOn(); // Initial call
-        setInterval(updateRegisteredOn, 30000); // Update every 30 seconds
-    });
-</script>
+window.addEventListener('DOMContentLoaded', () => {
+    updateRegisteredOn(); // Initial call
+    setInterval(updateRegisteredOn, 30000); // Update every 30 seconds
+});
 
-
-<script>
 $(document).ready(function() {
     getPatientUnicode();
     getNewAppointmentId();
@@ -554,6 +551,10 @@ $(document).ready(function() {
     $('#insuranceSchemeType').select2();
     $('#department').select2();
     $('#doctorInCharge').select2();
+
+    $('#fullName, #mobileNumber').on('input', function () {
+        existingPatientID();
+    });
 });
 
 function getTableData() {
@@ -631,44 +632,51 @@ function getPatientUnicode() {
 }
 
 function existingPatientID() {
-    var name = $("#fullName").val();
-    var mobile = $("#mobileNumber").val();
-    var orgId = $("#organizations").val();
-
-    $.ajax({
-        url: 'ajax/inPatientRegistration/getExistingPatientId.php',
-        method: 'POST',
-        data: {
-            orgId: orgId,
-            name: name,
-            mobile: mobile,
-        },
-        dataType:'json',
-        success: function(response ){
-            console.log(response);
-            // console.log(response.patientId);
-            if(response.patientId != '') {
-                $("#patientId").val(response.patientId);
-                $("#age").val(response.age);
-                $("input[name='gender'][value='" + response.gender + "']").prop('checked', true);
-                $("#aadharNumber").val(response.aadhar);
-                $("#occupation").val(response.occupation);
-                $("#maritalStatus").val(response.maritalStatus);
-                $("#nationality").val(response.nationality);
-                $("#email").val(response.email);
-                $("#bloodGroup").val(response.bloodGroup);
-                $("#address").val(response.address);
-                $("#allergies").val(response.allergies);
-                $("#medicalHistory").val(response.medicalHistory);
-                $("#emergencyContactName").val(response.emergencyContactName);
-                $("#emergencyContactRelation").val(response.emergencyContactRelation);
-                $("#emergencyContact    ").val(response.emergencyContact    );
-
-            } else {
-                getPatientUnicode()
+    var name = $("#fullName").val().trim();
+    var mobile = $("#mobileNumber").val().trim();
+    var orgId = $("#organizations").val().trim();
+    var patientRegId = $("#patientRegId").val().trim();
+    if (!patientRegId){
+        $.ajax({
+            url: 'ajax/inPatientRegistration/getExistingPatientId.php',
+            method: 'POST',
+            data: {
+                orgId: orgId,
+                name: name,
+                mobile: mobile,
+            },
+            dataType:'json',
+            success: function(response){
+                console.log(response);
+                if (response.patientId != '') {
+                    $("#patientId").val(response.patientId);
+                    $("#age").val(response.age);
+                    $("input[name='gender'][value='" + response.gender + "']").prop('checked', true);
+                    $("#aadharNumber").val(response.aadhar);
+                    $("#occupation").val(response.occupation);
+                    $("#maritalStatus").val(response.maritalStatus);
+                    $("#nationality").val(response.nationality);
+                    $("#email").val(response.email);
+                    $("#bloodGroup").val(response.bloodGroup).trigger('change.select2');
+                    $("#address").val(response.address);
+                } else {
+                    if (!patientRegId) {
+                        getPatientUnicode();
+                    }
+                    $("#age").val('');
+                    $("input[name='gender']").prop('checked', false);
+                    $("#aadharNumber").val('');
+                    $("#occupation").val('');
+                    $("#maritalStatus").val('');
+                    $("#nationality").val('');
+                    $("#email").val('');
+                    $("#bloodGroup").val('').trigger('change.select2');
+                    $("#address").val('');
+                }
             }
-        }
-    })
+        })
+    }
+    
 }
 
 
@@ -681,7 +689,7 @@ function getNewAppointmentId() {
             orgId: orgId,
         },
         success: function(response) {
-            console.log(response);
+            // console.log(response);
 
             var data = JSON.parse(response);
             $("#applicationId").val(data.appointmentId);
@@ -706,7 +714,7 @@ function getInsuranceSchemes() {
             orgId: orgId,
         },
         success: function(response) {
-            console.log(response);
+            // console.log(response);
             
             $('#insuranceSchemeType').html('<option value="">Select Insurance Scheme</option>');
 
@@ -799,7 +807,7 @@ function getPackages() {
             },
             dataType: 'json',
             success: function(response) {
-                console.log(response);
+                // console.log(response);
                 $('#packageId').html('<option value="">Select Package</option>');
                             
                 $.each(response, function(index, packageData) {

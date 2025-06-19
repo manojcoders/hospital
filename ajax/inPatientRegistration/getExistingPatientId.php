@@ -14,18 +14,35 @@ if (empty($orgId)) {
     exit;
 }
 
-$getPatient = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE full_name = '$name' AND mobile_number = '$mobile'");
+$getPatient = mysqli_query($conn, "SELECT patient_id, gender, age, email, address, aadhar_number, blood_group, marital_status, occupation, nationality FROM inp_patient_registration WHERE full_name = '$name' AND mobile_number = '$mobile'");
 if (!$getPatient) {
     echo json_encode(['status' => 'error', 'message' => 'DB error: ' . mysqli_error(), 'patientId' => '']);
     exit;
 }
+
 
 if (mysqli_num_rows($getPatient) > 0) {
     $row = mysqli_fetch_assoc($getPatient);
     echo json_encode([
         'status' => 'success',
         'message' => 'Patient found in registration',
-        'patientId' => $row['patient_id']
+        'patientId' => $row['patient_id'],
+        'gender' => $row['gender'],
+        'age' => $row['age'],
+        'email' => $row['email'],
+        'address' => $row['address'],
+        'aadhar' => $row['aadhar_number'],
+        'bloodGroup' => $row['blood_group'],
+        'maritalStatus' => $row['marital_status'],
+        'occupation' => $row['occupation'],
+        'nationality' => $row['nationality']
+    ]);
+    exit;
+} else {
+    echo json_encode([
+        'status' => 'not_found',
+        'message' => 'No patient found',
+        'patientId' => ''
     ]);
     exit;
 }
