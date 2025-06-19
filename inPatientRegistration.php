@@ -923,6 +923,15 @@ function saveData() {
         return;
     }
 
+    if (email && email.trim() !== "") {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            swal('', 'Please enter a valid email address.', 'warning');
+             $("#email").focus(); 
+            return;
+        }
+    }
+
     if(emergencyContactName == "") {
         swal('', 'Please enter emergency contact name.', 'warning');
         return;
