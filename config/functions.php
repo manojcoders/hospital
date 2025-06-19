@@ -337,4 +337,56 @@ function generateNextDocID($conn, $SessionOrgId, $SessionUserId, $currentDate)
 
 }
 
+
+//  // Function to generate a new patient ID based on the maximum existing patient ID and appointment unicode
+
+function generateNewPatientId($conn, $orgId) {
+    $getMaxPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE org_id = '$orgId' ORDER BY patient_id DESC LIMIT 1;");
+    $getMaxAppointUnicode = mysqli_query($conn, "SELECT appoint_unicode FROM appointment_online WHERE org_id = '$orgId' ORDER BY appoint_unicode DESC LIMIT 1;");
+
+    if (!$getMaxPatientId || !$getMaxAppointUnicode) {
+        return false; // or throw exception based on your preference
+    }
+
+    $maxPatientId = mysqli_fetch_assoc($getMaxPatientId)['patient_id'] ?? '';
+    $maxAppointUnicode = mysqli_fetch_assoc($getMaxAppointUnicode)['appoint_unicode'] ?? '';
+
+    if (!empty($maxPatientId) && !empty($maxAppointUnicode)) {
+        $maxPatUnicode = ($maxPatientId > $maxAppointUnicode) ? $maxPatientId : $maxAppointUnicode;
+    } elseif (!empty($maxPatientId)) {
+        $maxPatUnicode = $maxPatientId;
+    } elseif (!empty($maxAppointUnicode)) {
+        $maxPatUnicode = $maxAppointUnicode;
+    } else {
+        $maxPatUnicode = '0';
+    }
+
+    $nextCountVal = ($maxPatUnicode === '0') ? 1 : ((int)preg_replace('/\D/', '', $maxPatUnicode) + 1);
+    return "PAT" . str_pad($nextCountVal, 4, '0', STR_PAD_LEFT);
+}
+
+function generateNewAppointmentId($conn, $orgId) {
+    $query = mysqli_query($conn, "SELECT appoint_id_val FROM inp_patient_registration WHERE org_id = '$orgId' ORDER BY created_at DESC LIMIT 1;");
+    
+    if (!$query) {
+        return false; // or throw exception
+    }
+
+    $row = mysqli_fetch_assoc($query);
+    $maxVal = $row['appoint_id_val'] ?? '';
+
+    $nextCountVal = empty($maxVal) ? 1 : ((int)preg_replace('/\D/', '', $maxVal) + 1);
+
+    $currentDate = date('ymd'); // e.g., 250618
+    $prefix = "I" . $currentDate; // I250618
+    $appointmentId = $prefix . str_pad($nextCountVal, 4, '0', STR_PAD_LEFT); // I2506180001
+
+    return [
+        'appointmentId' => $appointmentId,
+        'appointVal' => $nextCountVal
+    ];
+}
+
+
+
 ?>
