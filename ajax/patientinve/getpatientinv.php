@@ -48,6 +48,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                         '<?= htmlspecialchars($row->bed_type) ?>',
                         '<?= $row->bed_id ?>',
                         '<?= $row->is_upgraded ?>',
+                        '<?= $row->amount ?>',
                         '<?= $row->extra_charge ?>',
                         '<?= $row->allocation_start ?>',
                         '<?= $row->allocation_end ?>',

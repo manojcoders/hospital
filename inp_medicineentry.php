@@ -828,13 +828,11 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
         $('#patient_id').val(patientId).trigger('change.select2');
     }
 
-    // Delay setting application ID
     setTimeout(function () {
         $('#appoint_unicode').val(patientId).trigger('change.select2');
         $('#appointID').val(applicationId);
     }, 300);
 
-    // Split duration
     let duration_value = '';
     let duration_unit = 'Days';
     let parts = (duration || '').trim().split(/\s+/);
@@ -843,7 +841,6 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
         duration_unit = parts.slice(1).join(' ');
     }
 
-    // Populate medicine fields
     $('#drugName').val(name);
     $('#price').val(price);
     $('#unit').val(unit);
@@ -853,18 +850,22 @@ function editMedicine(prescriptionId, id, patientId, applicationId, name, price,
     $('#duration').val(duration_unit);
     $('#testnotes').val(instructions);
 
-    // Handle dosage, period, and time
     getDosages('', dosage);
     handleDosageChange(dosage, function () {
         getInTakePeriod('', period);
         getTimeForDose(dosage, '', function () {
-            $('#time').val(time);
+            setTimeout(() => {
+                
+                $('#time').val(time);
+            }, 500);
+            
         });
     });
+    
 
-    // Update save button
     $('#saveData').text('Update');
 }
+
 
 
 function deleteMedicine(prescription_id) {

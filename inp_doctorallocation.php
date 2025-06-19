@@ -145,8 +145,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
                                         <div class="input-group">
 
-                                            <select class=" form-select" name="doctor_name" id="doctor_name"
-                                                onchange="GetDoctorCharge();" onclick="checkDoctorTime();">
+                                            <select class=" form-select" name="doctor_name" id="doctor_name">
                                                 <option value=""> Select Doctor</option>
                                             </select>
                                         </div>
@@ -249,8 +248,7 @@ $SessionOrgId = $_SESSION['org_id'];
                         <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
                         <div class="input-group">
 
-                            <select class="form-control" name="doctor_name" id="out_doctor_name"
-                                onchange="GetDoctorCharge();" onclick="checkDoctorTime();">
+                            <select class="form-control" name="doctor_name" id="out_doctor_name">
                             </select>
                         </div>
                     </div>

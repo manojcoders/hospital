@@ -609,30 +609,47 @@ function GetBillingData() {
             var org_id = '<?=$SessionOrgId ?>';
             if (data) {
                 $("#showBillingData").html(data);
-
-                // Destroy existing DataTable if it exists
-                if ($.fn.DataTable.isDataTable('#tableExport1')) {
-                    $('#tableExport1').DataTable().destroy();
+  document.getElementById("regisformid").reset();
+                var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+                if(org_id == "0") {
+                    buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
                 }
+             
 
-                var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
-                if (org_id == "0") {
-                    buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
-                }
-
-                $("#tableExport1").DataTable({
-                    destroy: true,
+                $("#tableExport1").dataTable({
+                    retrieve: true,
                     dom: 'lBrftip',
                     buttons: [
-                        { extend: 'copy', exportOptions: { columns: buttons_array } },
-                        { extend: 'excel', exportOptions: { columns: buttons_array } },
-                        { extend: 'csv', exportOptions: { columns: buttons_array } },
-                        { extend: 'pdf', exportOptions: { columns: buttons_array } },
-                        { extend: 'print', exportOptions: { columns: buttons_array } },
-                    ],
-                    order: [[0, 'desc']],
-                    columnDefs: [
-                        { targets: [2], orderable: false }, // Action column
+                        {
+                            extend: 'copy',
+                            exportOptions: {
+                                columns: buttons_array
+                            }
+                        },
+                        {
+                            extend: 'excel',
+                            exportOptions: {
+                                columns: buttons_array
+                            }
+                        },
+                        {
+                            extend: 'csv',
+                            exportOptions: {
+                                columns: buttons_array
+                            }
+                        },
+                        {
+                            extend: 'pdf',
+                            exportOptions: {
+                                columns: buttons_array
+                            }
+                        },
+                        {
+                            extend: 'print',
+                            exportOptions: {
+                                columns: buttons_array
+                            }
+                        }
                     ]
                 });
             }

@@ -36,7 +36,11 @@ if ($patient_id !== '' && $appoint_id !== '' && $org_id !== '') {
         ) or die(mysqli_error($conn));
 
         if ($scheme = mysqli_fetch_assoc($query2)) {
-            $response = $scheme;
+            // Combine both scheme_id and scheme_name
+            $response = [
+                'scheme_id' => $scheme_id,
+                'scheme_name' => $scheme['scheme_name']
+            ];
         }
     }
 }

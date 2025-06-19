@@ -110,12 +110,19 @@ $SessionOrgId = $_SESSION['org_id'];
 
             $getdepartment = mysqli_query($conn, "SELECT * FROM department WHERE status='1' AND org_id='$org_id' AND dept_id='$respatientData->department' ") or die(mysqli_error($conn));
             $resdepartment = mysqli_fetch_object($getdepartment);
-
             $getbed = mysqli_query($conn, "SELECT * FROM inp_beds WHERE status='1' AND bed_id='$resroomallocation->bed_id' AND org_id='$org_id'") or die(mysqli_error($conn));
             $resbed = mysqli_fetch_object($getbed);
+            $getbed1 = mysqli_query($conn,"SELECT * FROM inp_bed_no WHERE status='1' AND bed_no_id='$resbed->bed_no_id' AND org_id='$org_id'") or die (mysqli_error($conn));
+            $resbed1 = mysqli_fetch_object($getbed1);
 
-             $getward = mysqli_query($conn, "SELECT * FROM inp_wards WHERE status='1' AND ward_id='$resbed->ward_id' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $getward = mysqli_query($conn, "SELECT * FROM inp_wards WHERE status='1' AND ward_id='$resbed->ward_id' AND org_id='$org_id'") or die(mysqli_error($conn));
             $resward = mysqli_fetch_object($getward);
+            
+            $getroom= mysqli_query($conn, "SELECT * FROM inp_room_no WHERE status='1' AND room_no_id='$resbed->room_no_id' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $resroom = mysqli_fetch_object($getroom);
+
+            $getfloor = mysqli_query($conn,"SELECT * FROM inp_floor WHERE status='1' AND floor_id='$resbed->floor_id' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $resfloor = mysqli_fetch_object($getfloor);
 
             // $getcategory = mysqli_query($conn, "SELECT * FROM inp_category WHERE status1='1' AND category_id='$respatientData->patient_category' AND org_id='$org_id'") or die(mysqli_error($conn));
             // $rescategory = mysqli_fetch_object($getcategory);
@@ -157,7 +164,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 <div class="mt-3"><strong><?= strtoupper($respatientData->gender) ?> | <?= $respatientData->age ?> YRS</strong></div>
                 <div><strong>APP ID :</strong> <?= $respatientData->appointment_id ?></div>
                 <div><strong>PAT ID :</strong> <?= $respatientData->patient_id ?></div>
-                <div class="mt-2"><i class="bi bi-geo-alt-fill me-1"></i><strong><?= 'F-'.strtoupper($resbed->floor_number).'/'.strtoupper($resward->ward_name).'/ R-'.strtoupper($resbed->room_number).'/ B-'.strtoupper($resbed->bed_number) ?></strong>
+                <div class="mt-2"><i class="bi bi-geo-alt-fill me-1"></i><strong><?= ''.strtoupper($resfloor->floor_name).'/'.strtoupper($resward->ward_name).'/'.strtoupper($resroom->room_no_name).'/'.strtoupper($resbed1->bed_no_name) ?></strong>
             </div>
 
             </div>

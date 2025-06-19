@@ -9,9 +9,17 @@ $CurrentDate = date('Y-m-d');
 
 // Sample query condition — adjust table/columns as per your DB schema
 if($SessionUserId == "1" && $SessionRoleId == "1"){
-    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_investigations WHERE  status1='1'  ORDER BY investigation_id  DESC") or die(mysqli_error($conn));
+    $getRoomAllocations = mysqli_query($conn, "SELECT i.*, d.departmentName
+FROM inp_investigations i
+JOIN department d ON i.department_name = d.dept_id
+WHERE i.status1 = '1'
+ORDER BY i.investigation_id DESC;") or die(mysqli_error($conn));
 } else {
-    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_investigations WHERE  status1='1' AND org_id='$SessionOrgId' ORDER BY investigation_id  DESC") or die(mysqli_error($conn));
+    $getRoomAllocations = mysqli_query($conn, "SELECT i.*, d.departmentName
+FROM inp_investigations i
+JOIN department d ON i.department_name = d.dept_id
+WHERE i.status1 = '1'
+ORDER BY i.investigation_id DESC") or die(mysqli_error($conn));
 }
 
  
@@ -36,31 +44,56 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
         $i = 1;
         while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
             <tr>
-                <td><?=$i++;?></td>
+    <td><?= $i++; ?></td>
 
-                <?php if($SessionUserId=="1"){ ?>
-                <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
-                <?php } ?>
+    <?php if ($SessionUserId == "1") { ?>
+    <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
+    <?php } ?>
 
-                <td><?=$row->department_name ?></td>
-                <td><?=$row->test_name ?></td>
-                <td><?=$row->charge?></td>
-                <td><?=$row->remarks?></td>
-                <td>
-                    <a href="#" onclick="editPatientAllocation(
-                       `<?=$row->investigation_id?>`,
-                        `<?=$row->patient_id?>`,
-                        `<?=$row->application_id?>`,
-                        `<?=$row->department_name?>`,
-                        `<?=$row->test_name?>`,
-                        `<?=$row->charge?>`,
-                        `<?=$row->prescribed_by?>`, // 🔄 switch
-                        `<?=$row->remarks?>`, 
-                    )"><i class="fa fa-edit fa-lg"></i></a>
-                    &nbsp;&nbsp;
-                    <a href="#" class="text-danger" onclick="deleteRoomAllocation('<?=$row->investigation_id ?>', '<?= $row->patient_id ?>','<?= $row->org_id ?>')"><i class="fa fa-trash fa-lg"></i></a>
-                </td>
-            </tr>
+    <td><?= $row->departmentName ?></td>
+
+    <?php
+    $testNames = [];
+    $testIds = explode(',', $row->test_name);
+    foreach ($testIds as $testId) {
+        $testId = mysqli_real_escape_string($conn, trim($testId));
+        $testQuery = mysqli_query($conn, "SELECT test_name FROM tests WHERE test_id = '$testId' AND org_id = '{$row->org_id}' AND status = '1'");
+        if ($testQuery && mysqli_num_rows($testQuery)) {
+            $testData = mysqli_fetch_assoc($testQuery);
+            $testNames[] = $testData['test_name'];
+        } else {
+            $testNames[] = "Unknown(ID:$testId)";
+        }
+    }
+    $testNameDisplay = implode(', ', $testNames);
+    ?>
+    <td><?= $testNameDisplay ?></td>
+
+    <td><?= $row->charge ?></td>
+    <td><?= $row->remarks ?></td>
+    <td>
+        <a href="#" onclick="editPatientInvestigation(
+            `<?= $row->investigation_id ?>`,
+            `<?= $row->patient_id ?>`,
+            `<?= $row->application_id ?>`,
+            `<?= $row->department_name ?>`,
+            `<?= $row->test_name ?>`,
+            `<?= $row->charge ?>`,
+            `<?= $row->prescribed_by ?>`,
+            `<?= $row->remarks ?>`,
+            `<?= $row->inv_id ?>`,
+            `<?= $row->inv_id_val ?>`
+        )"><i class="fa fa-edit fa-lg"></i></a>
+
+        &nbsp;&nbsp;
+
+        <a href="#" class="text-danger" onclick="deleteRoomAllocation(
+            '<?= $row->investigation_id ?>',
+            '<?= $row->patient_id ?>',
+            '<?= $row->org_id ?>'
+        )"><i class="fa fa-trash fa-lg"></i></a>
+    </td>
+</tr>
         <?php } ?>
     </tbody>
 </table>

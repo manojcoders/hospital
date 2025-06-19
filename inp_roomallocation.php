@@ -112,7 +112,8 @@ $SessionOrgId = $_SESSION['org_id'];
                                     </div>
                                     <div class="form-group col-lg-4 col-sm-12">
                                         <label for="">Under Scheme</label>
-                                        <input type="text" class="form-control" name="underscheme" id="underscheme" readonly>
+                                        <input type="hidden" class="form-control" name="underscheme" id="underscheme" value="" >
+                                        <input type="text" class="form-control" name="underschemeview" id="underschemeview" value="" readonly>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -386,8 +387,9 @@ function fetchInitialDropdownData() {
             data: { patient_id: patientId,appoint_id:appointid, org_id:orgId},
             success: function(response) {
                console.log(response);
-                $('#underscheme').val(response.scheme_name);
-                fetchschemebasedroomtype(response.scheme_name);
+                $('#underscheme').val(response.scheme_id);
+                $('#underschemeview').val(response.scheme_name);
+                fetchschemebasedroomtype(response.scheme_id);
 
             },
             error: function() {
@@ -419,7 +421,7 @@ function fetchInitialDropdownData() {
             }
         });
     }
-    function fetchpatientallocatedroom() {
+    function fetchpatientallocatedroom(extracharge) {
         document.getElementById("prbedinfo").style.display = "block";
         var schemename= $('#underscheme').val();
         if(schemename){
@@ -428,7 +430,11 @@ function fetchInitialDropdownData() {
         var appointmentId = $('#application_id').val();
         var patientId = $('#patient_id').val();
         var orgId = $("#organizations").val();
-       
+       if(extracharge){
+        $('#previousbed_charge').val(extracharge);
+        bedprice=extracharge;
+        fetchfloornumbers();
+       }else{
         if (appointmentId && patientId && orgId) {
             //  alert(appointmentId);
             $.ajax({
@@ -447,6 +453,7 @@ function fetchInitialDropdownData() {
                         fetchBedTypeName(data.bed_id, function(bedTypeName) {
                             if (bedTypeName) {
                                 const beddetails = `${bedTypeName.floor_name}/${bedTypeName.ward_name}/${bedTypeName.room_type_name}/${bedTypeName.room_no_name}/${bedTypeName.bed_type_name}/${bedTypeName.bed_no_name}`;
+                                console.log(beddetails);
                                 $('#previousbed').val(beddetails);
                                     $('#previousbed_charge').val(`${bedTypeName.bed_price}`);
                                     bedprice=`${bedTypeName.bed_price}`;
@@ -464,6 +471,7 @@ function fetchInitialDropdownData() {
                 }
             });
         }
+    }
     }
 
 
@@ -760,10 +768,10 @@ function fetchInitialDropdownData() {
             if (data && data.length > 0) {
                 data.forEach(function(item) {
                     bedNumberSelect.append(
-                        `<option value="${item.bed_number}" 
+                        `<option value="${item.bed_no_id}" 
                           data-bedid="${item.bed_id}" 
                           data-price="${item.bed_price}">
-                          ${item.bed_number} (${item.status || 'Available'})
+                          ${item.bed_number}
                          </option>`
                     );
                 });
@@ -808,7 +816,11 @@ $('#submitBtn').on('click', function(e) {
     let roomName = $("#room_name").val();
     let bedType = $("#bed_type").val();
     let bedNumber = $("#bed_number").val();
+   let previouscharge = '';
 
+    if ($('#previousbed_charge').is(':visible')) {
+        previouscharge = $('#previousbed_charge').val();
+    }
     if (!orgId || !patientId || !applicationId || !startDate || !floorNum || !wardName || !roomType || !roomName || !bedType || !bedNumber) {
         Swal.fire('Error', 'Please fill in all required fields.', 'error');
         return;
@@ -819,7 +831,7 @@ $('#submitBtn').on('click', function(e) {
     $.ajax({
         url: 'ajax/patientinve/insertpatient.php',
         method: 'POST',
-        data: formData,
+        data: formData,previous_charge:previouscharge,
         processData: false,
         contentType: false,
         success: function(data) {
@@ -927,15 +939,11 @@ $('#submitBtn').on('click', function(e) {
     function editRoomAllocation(
             room_allocation_id, patient_id, application_id,
             floor_number,room_type, room_number, bed_number, bed_type, bed_id,
-            is_upgrade, extra_charge, 
+            is_upgrade,amount, extra_charge, 
             allocation_start, allocation_end, ward_name, note
         ) {
             console.log(ward_name);
             let orgId = $("#organizations").val();
-
-            updatebedstatus(bed_id, orgId, function () {
-                // This code runs ONLY after updatebedstatus finishes
-
                 $("#room_allocation_id").val(room_allocation_id);
                 $("#patient_id").val(patient_id).trigger("change");
                 $("#application_id").val(application_id);
@@ -943,36 +951,44 @@ $('#submitBtn').on('click', function(e) {
                 $("#start_date").val(allocation_start);
                 $("#end_date").val(allocation_end);
                 $("#note").val(note);
-                 setTimeout(function () {
-                    $("#floor_num").val(floor_number).trigger("change");
-                }, 1000);
-                setTimeout(function () {
-                    $("#ward_name").val(ward_name).trigger("change");
-                }, 2000);
-                setTimeout(function () {
-                    $("#room_type").val(room_type).trigger("change");
-                }, 3000);
+               if (is_upgrade == "1") {
+                    fetchpatientallocatedroom(amount, function () {
+                        executeRemaining();
+                    });
+                } else {
+                    executeRemaining();
+                }
 
-                setTimeout(function () {
-                    $("#room_name").val(room_number).trigger("change");
-                }, 4000);
 
-                setTimeout(function () {
-                    $("#bed_type").val(bed_type).trigger("change");
-                }, 5000);
+                function executeRemaining() {
+                    setTimeout(function () {
+                        $("#floor_num").val(floor_number).trigger("change");
+                    }, 500);
 
-                setTimeout(function () {
-                    $("#bed_number").val(bed_number).trigger("change");
-                }, 6000);
+                    setTimeout(function () {
+                        $("#ward_name").val(ward_name).trigger("change");
+                    }, 1000);
 
-                $("#bed_id").val(bed_id);
-                $("#extra_charge").val(extra_charge);
-                $("#final_room").val(final_room);
-                
-                $("#previousroom").val(previousroom);
-            });
+                    setTimeout(function () {
+                        $("#room_type").val(room_type).trigger("change");
+                    }, 1500);
+
+                    setTimeout(function () {
+                        $("#room_name").val(room_number).trigger("change");
+                    }, 2000);
+
+                    setTimeout(function () {
+                        $("#bed_type").val(bed_type).trigger("change");
+                    }, 2500);
+
+                    setTimeout(function () {
+                        $("#bed_number").val(bed_number).trigger("change");
+                    }, 3000);
+
+                    $("#bed_id").val(bed_id);
+                    $("#extra_charge").val(extra_charge);
+                }
         }
-
 
 
     function GetRoomAllocation() {

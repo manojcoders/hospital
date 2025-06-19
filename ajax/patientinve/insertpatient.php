@@ -4,6 +4,7 @@ require_once("../../config/functions.php");
 $orgId = isset($_POST['organizations']) && !empty($_POST['organizations']) ? $_POST['organizations'] : $SessionOrgId;
 $created_by = $SessionUserId;
 $modified_by = $SessionUserId;
+$is_upgraded = 0;
 
 $room_allocation_id = $_POST['room_allocation_id'] ?? '';
 $patient_id         = $_POST['patient_id'] ?? '';
@@ -18,6 +19,7 @@ $allocation_start   = $_POST['start_date'] ?? '';
 $allocation_end     = $_POST['end_date'] ?? '';
 $ward_name          = $_POST['ward_name'] ?? '';
 $note               = $_POST['note'] ?? '';
+$prevcharge         = $_POST['previous_charge'];
 
 $extra_charge  = isset($_POST['extra_charge']) && trim($_POST['extra_charge']) !== '' ? trim($_POST['extra_charge']) : 0;
 $final_charge  = isset($_POST['amount']) && trim($_POST['amount']) !== '' ? trim($_POST['amount']) : 0;
@@ -25,22 +27,7 @@ $amount        = $final_charge;
 $estimated_end_date = null;
 
 // Check for duplicate allocation
-$check_duplicate_query = "SELECT * FROM inp_room_allocation 
-    WHERE allocation_start = '$allocation_start'
-      AND allocation_end = '$allocation_end'
-      AND patient_id = '$patient_id'
-      AND application_id = '$application_id'
-      AND room_number = '$room_number'
-      AND bed_id = '$bed_id'
-      AND org_id = '$orgId'
-      AND modified_by = '$modified_by'";
-
-$check_result = mysqli_query($conn, $check_duplicate_query);
-if (mysqli_num_rows($check_result) > 0) {
-    echo 'duplicate'; 
-    mysqli_close($conn);
-    exit;
-}
+$is_upgraded = (!empty($prevcharge)) ? 1 : 0;
 
 
 if (empty($room_allocation_id)) {
@@ -112,12 +99,28 @@ if (!empty($room_allocation_id)) {
     }
 } else {
     // INSERT
+    $check_duplicate_query = "SELECT * FROM inp_room_allocation 
+    WHERE allocation_start = '$allocation_start'
+      AND allocation_end = '$allocation_end'
+      AND patient_id = '$patient_id'
+      AND application_id = '$application_id'
+      AND room_number = '$room_number'
+      AND bed_id = '$bed_id'
+      AND org_id = '$orgId'
+      AND modified_by = '$modified_by'";
+
+    $check_result = mysqli_query($conn, $check_duplicate_query);
+    if (mysqli_num_rows($check_result) > 0) {
+        echo 'duplicate'; 
+        mysqli_close($conn);
+        exit;
+    }
     $sql = "INSERT INTO inp_room_allocation 
-            (patient_id, application_id, floor_number, room_type, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, modified_by, created_at, updated_at)
-            VALUES
-            ('$patient_id', '$application_id', '$floor_number','$room_type', '$room_number', '$bed_number', '$bed_type', '$bed_id', 0, '$amount', '$extra_charge', '$allocation_start', " . 
-            ($estimated_end_date ? "'$estimated_end_date'" : "NULL") . ", 
-            '$allocation_end', '1', '$ward_name', '$note', '1', '$orgId', '$created_by', '$modified_by', NOW(), NOW())";
+        (patient_id, application_id, floor_number, room_type, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, created_at,)
+        VALUES
+        ('$patient_id', '$application_id', '$floor_number','$room_type', '$room_number', '$bed_number', '$bed_type', '$bed_id', '$is_upgraded', '$amount', '$extra_charge', '$allocation_start', " . 
+        ($estimated_end_date ? "'$estimated_end_date'" : "NULL") . ", 
+        '$allocation_end', '1', '$ward_name', '$note', '1', '$orgId', '$created_by', NOW())";
 
     if (mysqli_query($conn, $sql)) {
         $bedsQuery = "UPDATE inp_beds 

@@ -298,6 +298,7 @@ if ($action === '1') {
         if (isset($bedNoIds[$id])) {
             $response[] = [
                 'bed_id' => $bedNoIds[$id]['bed_id'],
+                'bed_no_id' => $row['bed_no_id'],
                 'bed_number' => $row['bed_no_name'],
                 'bed_price' => $bedNoIds[$id]['bed_price']
             ];
@@ -313,14 +314,16 @@ if ($action === '1') {
         respond(['error' => 'Missing appointment ID, patient ID, or org ID']);
     }
 
-    $query = mysqli_query($conn, "
-        SELECT * 
-        FROM inp_room_allocation 
-        WHERE application_id = '$appointmentId' 
-        AND patient_id = '$patientId' 
-        AND org_id = '$orgId' 
-        AND status1 = '1'
-    ") or die(mysqli_error($conn));
+   $query = mysqli_query($conn, "
+    SELECT * 
+    FROM inp_room_allocation 
+    WHERE application_id = '$appointmentId' 
+      AND patient_id = '$patientId' 
+      AND org_id = '$orgId' 
+      AND status1 = '1' 
+    ORDER BY room_allocation_id DESC 
+    LIMIT 1
+") or die(mysqli_error($conn));
 
     $roomData = mysqli_fetch_assoc($query);
 
