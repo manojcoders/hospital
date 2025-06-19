@@ -345,27 +345,31 @@ require_once("ajax/header.php");
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doc_bed_id">Bed Number <span class="text-danger">*</span></label>
                                             <!-- <input type="text" class="form-control" id="doc_bed_id" name="bed_id" readonly> -->
-                                             <select name="doc_bed_id" id="doc_bed_id" class="form-control" readOnly>
+                                            <select name="doc_bed_id" id="doc_bed_id" class="form-control" readOnly>
                                                 <option value=""></option>
                                             </select>
                                         </div>
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="dept_id">Department <span class="text-danger">*</span></label>
-                                            <select class="form-control" id="dept_id" name="dept_id" required>
-                                                <option value="">Select Department</option>
-                                                <!-- Populated via AJAX -->
-                                            </select>
+                                            <div class="input-group">
+                                                <select class="form-control form-select" id="dept_id" name="dept_id" style="width: 100%;" required>
+                                                    <option value="">Select Department</option>
+                                                    <!-- Populated via AJAX -->
+                                                </select>
+                                            </div>
                                         </div>
 
                                         <!-- Doctor Name Dropdown -->
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
-                                            <select class="form-control" id="doctor_name" name="doctor_name" required>
-                                                <option value="">Select Doctor</option>
-                                                <!-- Populated via AJAX -->
-                                            </select>
+                                            <div class="input-group">
+                                                <select class="form-control form-select" id="doctor_name" name="doctor_name" style="width: 100%;" required>
+                                                    <option value="">Select Doctor</option>
+                                                    <!-- Populated via AJAX -->
+                                                </select>
+                                            </div>
                                         </div>
-                                         <input type="hidden" name="fee" id="fee" value="">
+                                        <input type="hidden" name="fee" id="fee" value="">
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="doc_visit_datetime">Visit Date &amp; Time <span class="text-danger">*</span></label>
                                             <input type="datetime-local" class="form-control" id="doc_visit_datetime" name="visit_datetime" required>
@@ -424,17 +428,18 @@ require_once("ajax/header.php");
 </script>
 <script>
     $(document).ready(function() {
+        $('.form-select').select2();
         // getPatientIds();
         getStaffRole();
         GetStaffLogs();
         getDoctorPatientIds();
         GetDoctorLogs();
-         loadDepartments();
+        loadDepartments();
 
         $('#dept_id').change(function() {
-            
+
             var deptId = $(this).val();
-            
+
             if (deptId) {
                 loadDoctorsByDepartment(deptId);
             } else {
@@ -442,7 +447,7 @@ require_once("ajax/header.php");
             }
         });
     })
-    
+
 
     function getPatientIds() {
         var orgId = $("#staff_organizations").val();
@@ -654,6 +659,7 @@ require_once("ajax/header.php");
         var staff_role = $("#staff_role").val().trim();
         var staff_name = $("#staff_name").val().trim();
         var visit_datetime = $("#staff_visit_datetime").val().trim();
+        var notes = $("#staff_notes").val().trim();
 
         if (!org_id) {
             swal('', 'Please select Organization!', 'warning');
@@ -692,12 +698,15 @@ require_once("ajax/header.php");
             success: function(data) {
                 if (data.status == 1) {
                     swal('', 'Staff Log Added Successfully', 'success');
+                    $('.form-select').val('').trigger('change');
                     $('#staffForm')[0].reset();
                     $('#bedNumber').html('<option value=""></option>');
                     GetStaffLogs();
                 } else if (data.status == 2) {
                     swal('', 'Staff Log Updated Successfully', 'success').then(() => {
+                        $('.form-select').val('').trigger('change');
                         $('#staffForm')[0].reset();
+
                         $('#bedNumber').html('<option value=""></option>');
                         GetStaffLogs();
                     });
@@ -729,7 +738,7 @@ require_once("ajax/header.php");
             success: function(data) {
                 if (data) {
                     $("#showStaffLogData").html(data);
-                    
+
 
                     var buttons_array = [0, 1, 2, 3, 4, 5, 6];
                     if (org_id !== "0") {
@@ -786,17 +795,17 @@ require_once("ajax/header.php");
         });
 
         $('#staffForm')[0].reset();
-        $('#staff_id').val(id); 
+        $('#staff_id').val(id);
 
         $('#staff_organizations').val(org_id).trigger('change');
         setTimeout(() => {
             $('#patientId').val(patient_id).trigger('change');
-            $('#applicationId').val(app_id); 
-            $('#bedNumber').html(`<option selected>${bed_label}</option>`); 
-            $('#staff_shift').val(shift);
+            $('#applicationId').val(app_id);
+            $('#bedNumber').html(`<option selected>${bed_label}</option>`);
+            $('#staff_shift').val(shift).trigger('change');
             $('#staff_role').val(role).trigger('change');
             setTimeout(() => {
-                $('#staff_name').val(staff_id);
+                $('#staff_name').val(staff_id).trigger('change');
             }, 300);
             $('#staff_visit_datetime').val(visit_time);
             $('#staff_notes').val(notes);
@@ -838,7 +847,7 @@ require_once("ajax/header.php");
 
 
     function getDoctorPatientIds() {
-        var orgId = $("#doctor_organizations").val(); 
+        var orgId = $("#doctor_organizations").val();
         $.ajax({
             url: 'ajax/inPatientClinicalLogs/getdocIds.php',
             method: 'POST',
@@ -879,18 +888,18 @@ require_once("ajax/header.php");
                     $('#doc_application_id').val(result[0].appId);
                     $('#doc_application_id').prop('readonly', true);
                     // $('#doc_bed_id').val(result[0].bedLabel);
-                     $('#doc_bed_id').append(
+                    $('#doc_bed_id').append(
                         $('<option>', {
                             value: result[0].bedId,
                             text: result[0].bedLabel,
                             selected: true
                         }),
                     )
-                   
+
                 } else {
                     $('#doc_application_id').val('');
                     $('#doc_bed_id').val('');
-                   
+
                 }
             },
             error: function(err) {
@@ -938,15 +947,17 @@ require_once("ajax/header.php");
                 console.log(data);
                 if (data.status == 1) {
                     swal('', 'Doctor Log Added Successfully', 'success');
+                    $('.form-select').val('').trigger('change');
                     $('#doctorForm')[0].reset();
                     $('#doc_bed_id').empty().append('<option value="">Select Bed</option>');
-                   
+
                     GetDoctorLogs();
                 } else if (data.status == 2) {
                     swal('', 'Doctor Log Updated Successfully', 'success');
+                    $('.form-select').val('').trigger('change');
                     $('#doctorForm')[0].reset();
                     $('#doc_bed_id').empty().append('<option value="">Select Bed</option>');
-                    
+
                     GetDoctorLogs();
                 } else if (data.status === "DUPLICATE") {
                     swal('', 'Duplicate entry found. Please edit existing record.', 'warning');
@@ -1018,36 +1029,39 @@ require_once("ajax/header.php");
         });
     }
 
-function editDoctorLog(id, org_id, patient_id, app_id, bed_id, dept_id, doc_id, visit_date, notes) {
-   
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    function editDoctorLog(id, org_id, patient_id, app_id, bed_id, dept_id, doc_id, visit_date, notes) {
 
-    
-    $('#doctorForm')[0].reset();
-    $('#doctor_log_id').val(id);
-
-   
-    $('#doctor_organizations').val(org_id).trigger('change');
-
-    setTimeout(() => {
-        $('#doc_patient_id').val(patient_id).trigger('change');
-        $('#doc_application_id').val(app_id);
-        $('#doc_bed_id').val(bed_id);
-    }, 300);
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
 
 
-    
-    setTimeout(() => {
-        $('#dept_id').val(dept_id).trigger('change');
+        $('#doctorForm')[0].reset();
+        $('#doctor_log_id').val(id);
 
-        
+
+        $('#doctor_organizations').val(org_id).trigger('change');
+
         setTimeout(() => {
-            $('#doctor_name').val(doc_id).trigger('change');
-            $('#doc_visit_datetime').val(visit_date);
-            $('#doc_notes').val(notes);
-        }, 500); 
-    }, 800);
-}
+            $('#doc_patient_id').val(patient_id).trigger('change');
+            $('#doc_application_id').val(app_id);
+            $('#doc_bed_id').val(bed_id);
+        }, 300);
+
+
+
+        setTimeout(() => {
+            $('#dept_id').val(dept_id).trigger('change');
+
+
+            setTimeout(() => {
+                $('#doctor_name').val(doc_id).trigger('change');
+                $('#doc_visit_datetime').val(visit_date);
+                $('#doc_notes').val(notes);
+            }, 500);
+        }, 800);
+    }
 
 
 
@@ -1084,30 +1098,30 @@ function editDoctorLog(id, org_id, patient_id, app_id, bed_id, dept_id, doc_id, 
         });
     }
 
-   
 
- function loadDepartments() {
-    $.ajax({
-        url: 'ajax/inPatientClinicalLogs/get_dept.php',
-        type: 'POST',
-        success: function(response) {
-            $('#dept_id').html(response);
 
-           
-            const deptId = $('#dept_id').val(); 
-            if (deptId) {
-                loadDoctorsByDepartment(deptId); 
+    function loadDepartments() {
+        $.ajax({
+            url: 'ajax/inPatientClinicalLogs/get_dept.php',
+            type: 'POST',
+            success: function(response) {
+                $('#dept_id').html(response);
+
+
+                const deptId = $('#dept_id').val();
+                if (deptId) {
+                    loadDoctorsByDepartment(deptId);
+                }
+            },
+            error: function() {
+                $('#dept_id').html('<option value="">Select Department</option>');
             }
-        },
-        error: function() {
-            $('#dept_id').html('<option value="">Select Department</option>');
-        }
-    });
-}
+        });
+    }
 
 
     function loadDoctorsByDepartment(deptId) {
-   
+
         $.ajax({
             url: 'ajax/inPatientClinicalLogs/getDoctorName.php',
             method: 'POST',
@@ -1123,11 +1137,10 @@ function editDoctorLog(id, org_id, patient_id, app_id, bed_id, dept_id, doc_id, 
         });
 
     }
-    $(document).on('change', '#doctor_name', function () {
-    const selectedOption = $(this).find('option:selected');
-    const doctorFee = selectedOption.data('fee') || '';
-console.log("Selected Doctor Fee: ", doctorFee);
-    $('#fee').val(doctorFee);
-});
-
+    $(document).on('change', '#doctor_name', function() {
+        const selectedOption = $(this).find('option:selected');
+        const doctorFee = selectedOption.data('fee') || '';
+        console.log("Selected Doctor Fee: ", doctorFee);
+        $('#fee').val(doctorFee);
+    });
 </script>

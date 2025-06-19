@@ -92,7 +92,7 @@ if ($recordId > 0 && $origMode === $mode) {
           UPDATE inp_investigations
           SET
             performed_by         = '{$performedByEsc}',
-            performaed_on        = NOW(),
+             performaed_on      = '{$performedOn}',
             investigation_status = '{$statusEsc}',
             remarks              = '{$remarksEsc}',
             modified_by          = '{$SessionUserId}',
@@ -111,7 +111,7 @@ if ($recordId > 0 && $origMode === $mode) {
             performed_from = '{$performedFrom}',
             performed_to   = '{$performedTo}',
             observations   = '{$remarks}',
-            /* treatment_status = '{$status}', */  -- disabled
+             treatment_status = '{$status}', 
             modified_by    = '{$SessionUserId}',
             updated_at     = NOW()
           WHERE patient_procedure_id = '{$recordId}'
@@ -120,6 +120,16 @@ if ($recordId > 0 && $origMode === $mode) {
         exit;
     }
 }
+if (mysqli_query($conn, $updSql)) {
+    if (mysqli_affected_rows($conn) > 0) {
+        echo '1'; // update successful
+    } else {
+        echo 'Updated query ran, but no rows changed (values may be same)';
+    }
+} else {
+    echo 'Update failed: ' . mysqli_error($conn);
+}
+exit;
 
 echo '3';
 exit;

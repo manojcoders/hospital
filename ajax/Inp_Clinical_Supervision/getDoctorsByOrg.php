@@ -25,7 +25,7 @@ try {
              doctor_name AS name
       FROM doctors
       WHERE org_id = ?
-        AND status = '1'
+        AND status = '1' AND doctor_type='in'
       ORDER BY doctor_name ASC
     ";
     $stmt = $conn->prepare($sql);

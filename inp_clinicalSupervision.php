@@ -72,8 +72,8 @@ if ($SessionRoleId !== '1') {
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Clinical</li>
-            <li class="breadcrumb-item">Supervision</li>
+            <li class="breadcrumb-item">Doctor Portal</li>
+            <li class="breadcrumb-item">Clinical Supervision</li>
     </ul>
 
     <!-- Form Card -->
@@ -240,7 +240,7 @@ if ($SessionRoleId !== '1') {
                   SELECT doc_id, doctor_name
                   FROM doctors
                   WHERE status = '1'
-                    AND org_id = '{$orgToQuery}'
+                    AND org_id = '{$orgToQuery}' AND doctor_type='in'
                   ORDER BY doctor_name ASC
                 ";
                 $docRes = mysqli_query($conn, $docSql) or die(mysqli_error($conn));
@@ -418,6 +418,31 @@ $(function() {
       $('#prescribed_date_div').show().find('input').prop('required', true);
       $('#start_datetime_div, #end_datetime_div').hide().find('input').prop('required', false);
     }
+if (choicesProcedure) {
+  choicesProcedure.destroy();
+}
+
+// Toggle 'multiple' attribute
+const isMulti = (treatment === 'medicines');
+$('#procedure_details')
+  .prop('multiple', isMulti)  // ensure proper jQuery usage
+  .val('')                    // clear previous selection
+  .trigger('change');         // trigger UI update for select
+
+// Rebuild Choices with correct config
+choicesProcedure = new Choices('#procedure_details', {
+  searchEnabled: true,
+  removeItemButton: true,
+  shouldSort: false,
+  maxItemCount: isMulti ? -1 : 1
+});
+
+// Force form revalidation (optional)
+const selectEl = document.getElementById('procedure_details');
+if (selectEl) {
+  selectEl.setCustomValidity(''); // clear any stale validity state
+  selectEl.reportValidity();      // force the browser to re-check
+}
 
     if (
       treatment === 'medicines' ||
@@ -777,7 +802,7 @@ $('#organization_select').on('change', function() {
       list.forEach(item => {
         $('#patient_select').append(
           `<option value="${item.patient_id}" data-app-id="${item.application_id}">
-             ${item.patient_id}
+             ${item.patient_id} 
            </option>`
         );
       });
@@ -912,7 +937,7 @@ $('#organization_select').on('change', function() {
         patients.forEach(item => {
           $pat.append(
             `<option value="${item.patient_id}" data-app-id="${item.application_id}">
-               ${item.patient_id} — ${item.full_name}
+               ${item.patient_id} 
              </option>`
           );
         });

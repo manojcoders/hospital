@@ -261,9 +261,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                 <label for="doctor_name">Doctor Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text">
-                                            <i class="fa fa-stethoscope"></i>
-                                        </span>
+                                        
                                     </div>
                                     <select class="form-control form-select" name="doctor_name" id="doctor_name">
                                         <option value="">Select Doctor Name</option>
@@ -329,7 +327,7 @@ $SessionOrgId = $_SESSION['org_id'];
 <?php require_once("ajax/footer.php") ?>
 <script>
     $(document).ready(function() {
-        $('#patientId').select2();
+        $('.form-select').select2();
         GetAppointment();
         //  fetchPatientNameMobile();
     });
@@ -361,7 +359,7 @@ $SessionOrgId = $_SESSION['org_id'];
                         confirmButtonText: 'OK'
                     }).then(() => {
                         $('#regisformid')[0].reset();
-                         $('.form-select').val('').trigger('change');
+                        $('.form-select').val('').trigger('change');
                         GetAppointment();
                     });
                 } else {
@@ -392,7 +390,7 @@ $SessionOrgId = $_SESSION['org_id'];
         $("#patientId").val(patient_id).trigger('change');
         $("#applicationId").val(application_id);
         $("#date_of_note").val(date_of_note);
-        $("#doctor_type").val(doctor_type);
+        $("#doctor_type").val(doctor_type).trigger('change');
         loadDoctorsByTypeAndSetSelected(doctor_name);
         $("#patient_status").val(patient_status);
         $("#clinical_note").val(clinical_note);
@@ -412,7 +410,7 @@ $SessionOrgId = $_SESSION['org_id'];
             },
             success: function(data) {
                 patientList = data;
-                 console.log(patientList);
+                // console.log(patientList);
 
                 const nameList = $("#patientId");
                 const applicationIdSelect = $("#applicationId");

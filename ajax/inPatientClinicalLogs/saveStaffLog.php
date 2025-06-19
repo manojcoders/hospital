@@ -15,6 +15,7 @@ $staff_role   = $_POST['staff_role'] ?? '';
 $staff_name   = $_POST['staff_name'] ?? '';
 $shift_id     = $_POST['shift'] ?? '';
 $visit_date   = $_POST['visit_datetime'] ?? '';
+$notes=$_POST['notes']??'';
 
 $org_id = isset($_POST['organizations']) && $_POST['organizations'] !== "" ? $_POST['organizations'] : $SessionOrgId;
 
@@ -39,6 +40,7 @@ if ($existingId != "") {
         staff_name = '$staff_name',
         shift_id = '$shift_id',
         visit_date = '$visit_date',
+        notes='$notes',
         modified_by = '$SessionUserId',
         updated_at = '$datetime',
         org_id = '$org_id'
@@ -51,9 +53,9 @@ if ($existingId != "") {
 } else {
     // Insert new record
     $insertQuery = "INSERT INTO inp_staff_logs (
-        patient_id, application_id, bed_id, staff_role, staff_name, shift_id, visit_date, org_id, created_by, modified_by, created_at, updated_at, status1
+        patient_id, application_id, bed_id, staff_role, staff_name, shift_id, visit_date,notes, org_id, created_by, modified_by, created_at, updated_at, status1
     ) VALUES (
-        '$patient_id', '$application_id', '$bed_id', '$staff_role', '$staff_name', '$shift_id', '$visit_date', '$org_id', '$SessionUserId', '$SessionUserId', '$datetime', '$datetime', 1
+        '$patient_id', '$application_id', '$bed_id', '$staff_role', '$staff_name', '$shift_id', '$visit_date','$notes', '$org_id', '$SessionUserId', '$SessionUserId', '$datetime', '$datetime', 1
     )";
 
     $result = mysqli_query($conn, $insertQuery) or die(mysqli_error($conn));

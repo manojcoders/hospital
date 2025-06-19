@@ -46,10 +46,27 @@ if ($treatment === 'medicines') {
         exit;
     }
 
-    while ($row = mysqli_fetch_assoc($res)) {
-        $mn = htmlspecialchars($row['medicine_name'], ENT_QUOTES, 'UTF-8');
-        echo "<option value=\"{$mn}\">{$mn}</option>\n";
+   $medicineNames = [];
+
+while ($row = mysqli_fetch_assoc($res)) {
+    $medParts = explode(',', $row['medicine_name']); // Split by comma
+    foreach ($medParts as $med) {
+        $cleanMed = trim($med);
+        if (!empty($cleanMed)) {
+            $medicineNames[] = $cleanMed;
+        }
     }
+}
+
+// Remove duplicates
+$uniqueMedicineNames = array_unique($medicineNames);
+sort($uniqueMedicineNames); // Optional: sort alphabetically
+
+foreach ($uniqueMedicineNames as $medName) {
+    $mn = htmlspecialchars($medName, ENT_QUOTES, 'UTF-8');
+    echo "<option value=\"{$mn}\">{$mn}</option>\n";
+}
+
     exit;
 
 } elseif ($treatment === 'investigations') {
@@ -72,10 +89,27 @@ if ($treatment === 'medicines') {
         exit;
     }
 
-    while ($row = mysqli_fetch_assoc($res)) {
-        $tn = htmlspecialchars($row['test_name'], ENT_QUOTES, 'UTF-8');
-        echo "<option value=\"{$tn}\">{$tn}</option>\n";
+   $testNames = [];
+
+while ($row = mysqli_fetch_assoc($res)) {
+    $testParts = explode(',', $row['test_name']); // Split by comma
+    foreach ($testParts as $test) {
+        $cleanTest = trim($test);
+        if (!empty($cleanTest)) {
+            $testNames[] = $cleanTest;
+        }
     }
+}
+
+// Remove duplicates
+$uniqueTestNames = array_unique($testNames);
+sort($uniqueTestNames); // Optional: sort alphabetically
+
+foreach ($uniqueTestNames as $testName) {
+    $tn = htmlspecialchars($testName, ENT_QUOTES, 'UTF-8');
+    echo "<option value=\"{$tn}\">{$tn}</option>\n";
+}
+
     exit;
 
 } elseif ($treatment === 'procedures') {
