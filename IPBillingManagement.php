@@ -489,7 +489,6 @@ $(document).ready(function() {
     if (orgId && orgId !== "0") {
         fetchPatientRegistrationDetails();
     }
-
     getPatientUniqueID();
     GetBillingData();
     updateBillingSummary();
@@ -762,23 +761,62 @@ function calculateDoctorCharges(data) {
 }
 
 function updateNetAmountTooltip(data) {
-    const roomCharges = parseFloat(data.original_room || 0);
-    const roomDiff = parseFloat(data.room_diff || 0);
-    const medicineCharges = parseFloat(data.original_medicine || 0);
-    const consultationCharges = parseFloat(data.original_prescription || 0);
-    const labCharges = parseFloat(data.original_lab || 0);
+    let isNoPackage = !data.package_id || data.final_price == 0;
     
-    const doctorCalc = calculateDoctorCharges(data);
-    const totalDoctorForDisplay = doctorCalc.actualTotal;
-    
-    let roomDisplay = `₹${roomCharges.toFixed(2)}`;
-    if (roomDiff > 0) roomDisplay += ` + ₹${roomDiff.toFixed(2)}`;
-    
-    $('#tooltip-room').text(roomDisplay);
-    $('#tooltip-medicine').text(`₹${medicineCharges.toFixed(2)}`);
-    $('#tooltip-consultation').text(`₹${consultationCharges.toFixed(2)}`);
-    $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
-    $('#tooltip-doctor').text(`₹${totalDoctorForDisplay.toFixed(2)}`);
+    if (isNoPackage) {
+        // For patients without packages, show differences (which are actual amounts since package = 0)
+        const roomCharges = parseFloat(data.room_diff || 0);
+        const medicineCharges = parseFloat(data.medicine_diff || 0);
+        const consultationCharges = parseFloat(data.prescription_diff || 0);
+        const labCharges = parseFloat(data.lab_diff || 0);
+        const doctorCharges = parseFloat(data.doctor_diff || 0);
+        
+        // Show room breakdown: Room Amount + Extra Charge
+        const roomAmount = parseFloat(data.total_room_amount || 0);
+        const extraCharge = parseFloat(data.total_extra_charge || 0);
+        let roomDisplay = '';
+        
+        if (roomAmount > 0 && extraCharge > 0) {
+            roomDisplay = `₹${roomAmount.toFixed(2)} + ₹${extraCharge.toFixed(2)}`;
+        } else if (extraCharge > 0) {
+            roomDisplay = `₹${extraCharge.toFixed(2)} (Extra)`;
+        } else {
+            roomDisplay = `₹${roomAmount.toFixed(2)}`;
+        }
+        
+        $('#tooltip-room').text(roomDisplay);
+        $('#tooltip-medicine').text(`₹${medicineCharges.toFixed(2)}`);
+        $('#tooltip-consultation').text(`₹${consultationCharges.toFixed(2)}`);
+        $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
+        $('#tooltip-doctor').text(`₹${doctorCharges.toFixed(2)}`);
+    } else {
+        // For patients with packages, show room breakdown + other charges
+        const medicineCharges = parseFloat(data.original_medicine || 0);
+        const consultationCharges = parseFloat(data.original_prescription || 0);
+        const labCharges = parseFloat(data.original_lab || 0);
+        
+        const doctorCalc = calculateDoctorCharges(data);
+        const totalDoctorForDisplay = doctorCalc.actualTotal;
+        
+        // Show room breakdown: Room Amount + Extra Charge
+        const roomAmount = parseFloat(data.total_room_amount || 0);
+        const extraCharge = parseFloat(data.total_extra_charge || 0);
+        let roomDisplay = '';
+        
+        if (roomAmount > 0 && extraCharge > 0) {
+            roomDisplay = `₹${roomAmount.toFixed(2)} + ₹${extraCharge.toFixed(2)}`;
+        } else if (extraCharge > 0) {
+            roomDisplay = `₹${extraCharge.toFixed(2)} (Extra)`;
+        } else {
+            roomDisplay = `₹${roomAmount.toFixed(2)}`;
+        }
+        
+        $('#tooltip-room').text(roomDisplay);
+        $('#tooltip-medicine').text(`₹${medicineCharges.toFixed(2)}`);
+        $('#tooltip-consultation').text(`₹${consultationCharges.toFixed(2)}`);
+        $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
+        $('#tooltip-doctor').text(`₹${totalDoctorForDisplay.toFixed(2)}`);
+    }
 }
 
 function fetchPatientDetails() {
@@ -806,54 +844,85 @@ function fetchPatientDetails() {
             if (data.length > 0) {
                 const item = data[0];
 
+                // Check if patient has a package
+                const hasPackage = item.package_id && item.final_price > 0;
+                
+                // Update the charges header text dynamically
+                updateChargesHeaderText(hasPackage);
+
                 $('#applicationId').val(item.appointment_id || '');
-                $('#package_name').val(item.package_name || '');
-                $('#total_amount').val(item.final_price || '');
+                $('#package_name').val(item.package_name || 'No Package Assigned');
+                $('#total_amount').val(item.final_price || 0);
                 $('#paid_amount').val(item.paid_amount || 0);
                 $('#bill_number').val(item.bill_number || '');
 
+                // Rest of your existing fetchPatientDetails code remains the same...
                 if (item.bill_number) {
                     $('#newPaymentBtnContainer').show();
                 } else {
                     getPatientUniqueID();
                 }
 
-                if (item.tax_amount != null)
+                if (item.tax_amount != null && item.tax_amount > 0)
                     $('#tax_amount').val(item.tax_amount).prop('readonly', true);
-                if (item.discount_amount != null)
+                if (item.discount_amount != null && item.discount_amount > 0)
                     $('#discount_amount').val(item.discount_amount).prop('readonly', true);
 
+                // Continue with the rest of your existing code...
                 const doctorCalc = calculateDoctorCharges(item);
                 
-                $('#room_allocation').text((parseFloat(item.room_diff || 0)).toFixed(2));
-                $('#medicines').text((parseFloat(item.medicine_diff || 0)).toFixed(2));
-                $('#consultation').text((parseFloat(item.prescription_diff || 0)).toFixed(2));
-                $('#lab').text((parseFloat(item.lab_diff || 0)).toFixed(2));
-                $('#doctor').text(doctorCalc.additionalCharges.toFixed(2));
+                let isNoPackage = !item.package_id || item.final_price == 0;
                 
-                const totalAdditionalCharges = (parseFloat(item.room_diff || 0) + 
-                                              parseFloat(item.medicine_diff || 0) + 
-                                              parseFloat(item.prescription_diff || 0) + 
-                                              parseFloat(item.lab_diff || 0) + 
-                                              doctorCalc.additionalCharges);
-                
-                $('#total_additional_charges').text(totalAdditionalCharges.toFixed(2));
-                $('#hidden_total_additional_charges').val(totalAdditionalCharges.toFixed(2));
-                $('#additional_charges').val(totalAdditionalCharges.toFixed(2));
+                if (isNoPackage) {
+                    $('#room_allocation').text((parseFloat(item.room_diff || 0)).toFixed(2));
+                    $('#medicines').text((parseFloat(item.medicine_diff || 0)).toFixed(2));
+                    $('#consultation').text((parseFloat(item.prescription_diff || 0)).toFixed(2));
+                    $('#lab').text((parseFloat(item.lab_diff || 0)).toFixed(2));
+                    $('#doctor').text((parseFloat(item.doctor_diff || 0)).toFixed(2));
+                    
+                    const totalAdditionalCharges = parseFloat(item.total_diff || 0);
+                    $('#total_additional_charges').text(totalAdditionalCharges.toFixed(2));
+                    $('#hidden_total_additional_charges').val(totalAdditionalCharges.toFixed(2));
+                    $('#additional_charges').val(totalAdditionalCharges.toFixed(2));
+                    
+                    item.doctor_diff = parseFloat(item.doctor_diff || 0);
+                    item.total_diff = totalAdditionalCharges;
+                } else {
+                    $('#room_allocation').text((parseFloat(item.room_diff || 0)).toFixed(2));
+                    $('#medicines').text((parseFloat(item.medicine_diff || 0)).toFixed(2));
+                    $('#consultation').text((parseFloat(item.prescription_diff || 0)).toFixed(2));
+                    $('#lab').text((parseFloat(item.lab_diff || 0)).toFixed(2));
+                    $('#doctor').text(doctorCalc.additionalCharges.toFixed(2));
+                    
+                    const totalAdditionalCharges = (parseFloat(item.room_diff || 0) + 
+                                                  parseFloat(item.medicine_diff || 0) + 
+                                                  parseFloat(item.prescription_diff || 0) + 
+                                                  parseFloat(item.lab_diff || 0) + 
+                                                  doctorCalc.additionalCharges);
+                    
+                    $('#total_additional_charges').text(totalAdditionalCharges.toFixed(2));
+                    $('#hidden_total_additional_charges').val(totalAdditionalCharges.toFixed(2));
+                    $('#additional_charges').val(totalAdditionalCharges.toFixed(2));
 
-                item.doctor_diff = doctorCalc.additionalCharges;
-                item.total_diff = totalAdditionalCharges;
+                    item.doctor_diff = doctorCalc.additionalCharges;
+                    item.total_diff = totalAdditionalCharges;
+                }
 
                 calculateNetAmount(item);
                 updateBillingSummary();
                 updateNetAmountTooltip(item);
             } else {
                 console.warn("No matching patient data found.");
-                $('#applicationId, #package_name, #final_price').val('');
+                $('#applicationId, #package_name, #total_amount').val('');
+                
+                // Reset to default "Additional Charges" when no patient is selected
+                updateChargesHeaderText(true);
             }
         },
         error: function (error) {
             console.error("Error fetching patient details:", error);
+            // Reset to default "Additional Charges" on error
+            updateChargesHeaderText(true);
         }
     });
 }
@@ -905,6 +974,7 @@ function calculateNetAmount(item) {
     var pendingAmount = netAmount - paidAmount;
     $('#pending_amount').val(pendingAmount.toFixed(2));
 }
+
 
 function updateBillingSummary() {
     let totalAmount = parseFloat($('#total_amount').val()) || 0;
@@ -1022,7 +1092,7 @@ $('#regisformid').on('submit', function(e) {
 
     numericFields.forEach(field => {
         const value = parseFloat($('#' + field.id).val());
-        if (isNaN(value) || value <= 0) {
+        if (isNaN(value) || value < 0) {
             isValid = false;
             errorMessage += `${field.name} must be a positive number.\n`;
             $('#' + field.id).addClass('is-invalid');
@@ -1091,7 +1161,9 @@ $('#regisformid').on('submit', function(e) {
                     timer: 2000,
                     timerProgressBar: true
                 }).then(() => {
+
                     resetForm();
+                    location.reload();
                     GetBillingData();
                 });
             } else {
@@ -1107,6 +1179,23 @@ $('#regisformid').on('submit', function(e) {
         }
     });
 });
-
+function updateChargesHeaderText(hasPackage) {
+    const headerText = hasPackage ? 'Additional Charges' : 'Charges';
+    
+    // Update the card header text
+    const cardHeaderH5 = document.querySelector('.card-header h5');
+    if (cardHeaderH5) {
+        cardHeaderH5.textContent = headerText;
+    }
+    
+    // Optional: Also update the tooltip text in the net amount field
+    const tooltipSpan = document.querySelector('.net-amount-tooltip .input-group-text');
+    if (tooltipSpan) {
+        const tooltipTitle = hasPackage ? 
+            'View detailed additional charges breakdown' : 
+            'View detailed charges breakdown';
+        tooltipSpan.setAttribute('title', tooltipTitle);
+    }
+}
 
 </script>

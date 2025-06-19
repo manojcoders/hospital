@@ -22,8 +22,15 @@ $getDischaregeData = mysqli_query($conn, "SELECT * FROM inp_discharge WHERE pati
 $resDischarge = mysqli_fetch_object($getDischaregeData);
 
 // Fetch ward info
-$getBedData = mysqli_query($conn, "SELECT ward_name FROM inp_room_allocation WHERE patient_id='$resData->patient_id' AND org_id='$resData->org_id'");
-$resbed = mysqli_fetch_object($getBedData);
+$getWardData = mysqli_query($conn, "
+    SELECT w.ward_name 
+    FROM inp_room_allocation r
+    JOIN inp_wards w ON r.ward_name = w.ward_id
+    WHERE r.patient_id = '$resData->patient_id' 
+      AND r.org_id = '$resData->org_id'
+") or die(mysqli_error($conn));
+
+$resWard = mysqli_fetch_object($getWardData);
 
 // Fetch procedure info
 $getmedData = mysqli_query($conn, "SELECT * FROM inp_patient_procedures WHERE patient_id='$resData->patient_id' AND org_id='$resData->org_id'");
@@ -182,7 +189,7 @@ $logoPath = $uploadDir . $logoFileName;
         </tr>
         <tr>
             <td><strong>Discharge Date:</strong> <?= $resDischarge->discharge_date ?? 'N/A' ?></td>
-            <td><strong>Ward Name:</strong> <?= $resbed->ward_name ?? 'N/A' ?></td>
+            <td><strong>Ward Name:</strong> <?= $resWard->ward_name ?? 'N/A' ?></td>
         </tr>
         <tr>
             <td colspan="2"><strong>Organization:</strong> <?= $orgName ?></td>
