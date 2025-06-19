@@ -18,7 +18,7 @@ $query = "
     LEFT JOIN organization o ON p.org_id = o.org_id
     LEFT JOIN inp_package_type pa ON p.package_type = pa.package_type_id
     WHERE status1 = '1' $addorgid
-    ORDER BY p.package_id DESC";
+   ORDER BY p.created_at DESC";
 
 $result = mysqli_query($conn, $query);
 

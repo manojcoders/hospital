@@ -71,8 +71,8 @@ require_once("ajax/header.php");
                     </svg>
                 </a>
             </li> 
-            <!-- <li class="breadcrumb-item">Billing</li>
-            <li class="breadcrumb-item">Add & Modify Appointment</li> -->
+            <li class="breadcrumb-item">Final Prescription</li>
+            <li class="breadcrumb-item">Add & Modify Appointment</li>
         </ul>
 
         <div class="col-12 col-md-12 col-lg-12">
@@ -80,7 +80,7 @@ require_once("ajax/header.php");
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                     <div class="card">
                         <div class="card-header">
-                            <h4> In-Patient Prescription Final </h4>
+                            <h4> Final Prescription </h4>
                         </div>
                         <form method="POST" id="schemeForm" action="" enctype="multipart/form-data" class="" >
                             <input type="hidden" name="id" id="id" value="" >
@@ -121,20 +121,25 @@ require_once("ajax/header.php");
 
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for=""> Patient ID <span class="text-danger">*</span> </label>
-                                        <select class="form-control form-select" name="patient_id" id="patient_id" onchange="GetPreviousPrescriptionData()" required>
+                                        <select class="form-control form-select" name="patient_id" id="patient_id" onchange="GetPreviousPrescriptionData(); loadApplicationIds();" required>
                                             <option value="">Select Patient ID</option>
+                                            <?php
+                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+                                            ?>
+                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                            <?php } ?>
                                         </select>
                                     </div>
 
-                                      <div class="form-group col-lg-4 col-sm-12">
-                                                <label for=""> Application Number <span class="text-danger">*</span> </label>
-                                                <div class="input-group">
-                                                <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
-                                                <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
-                                                </button>
-                                                <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
-                                                    
-                                            </div>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for=""> Application Number <span class="text-danger">*</span> </label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i></button>
+                                            <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                        </div>
+                                    </div>
 
                                 </div>
 
@@ -619,6 +624,14 @@ require_once("ajax/header.php");
 <script>
 
     $("document").ready(function() {
+
+        $('#patient_id').select2({
+            placeholder: "Select Patient ID",
+            allowClear: true,
+            width: '100%'
+        });
+        loadApplicationIds();
+        
         getprescription();
         fetchPatientdId();
         getMedichines('');
@@ -1914,6 +1927,7 @@ require_once("ajax/header.php");
             investigation: investigationItems,
         };
 
+
         $.ajax({
             url: 'ajax/In-Patient/insert_finalprescription.php',
             type: 'POST',
@@ -2018,6 +2032,7 @@ require_once("ajax/header.php");
                         $('#doc_name').val('');
                         $('#reviewInput').val('');
                         $('#reviewSelect').val('');
+                        $('#reviewCalculatedDate').val('');
                         $('remarks').val('');
                         $('#id').val('');
 
@@ -2041,6 +2056,7 @@ require_once("ajax/header.php");
                             $('#doc_name').val(prescription.doctor_name).change();
                         });
                         $('#remarks').val(prescription.remarks);
+                        $('#reviewCalculatedDate').val(prescription.reviewafterdate);
 
                         // Medicines
                         let medicineEditList = [];
@@ -2346,16 +2362,39 @@ function checkApplicationId() {
                     );
                 });
 
-                patientIdSelect.off('change').on('change', function () {
-                    const selectedOption = $(this).find("option:selected");
-                    const appId = selectedOption.data("appid") || '';
-                    applicationIdInput.val(appId);
-                });
+                // patientIdSelect.off('change').on('change', function () {
+                //     const selectedOption = $(this).find("option:selected");
+                //     const appId = selectedOption.data("appid") || '';
+                //     applicationIdInput.val(appId);
+                // });
             },
             error: function (xhr, status, error) {
                 console.error("Error fetching patient data: ", error);
             }
         });
+    }
+
+    function loadApplicationIds() {
+        const patientId = $('#patient_id').val();
+        // const appSelect = $('#applicationID');
+        // appSelect.html('<option value="">Select Application ID</option>');
+
+        if (patientId !== "") {
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                type: 'GET',
+                data: { patient_id: patientId },
+                dataType: 'json',
+                success: function(data) {
+                    $('#application_id').val(data.appointment_id);
+                    $('#application_id').prop('readonly', true);
+                    fetchpatientprocedures();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        }
     }
 
 </script>

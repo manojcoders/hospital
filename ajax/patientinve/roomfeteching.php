@@ -248,7 +248,6 @@ if ($action === '1') {
               AND room_no_id = '$room_id' AND ward_id = '$wardId'
               AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
               AND bed_price > '$bedPrice'
-              AND occupancy_status = '0'
         ") or die(mysqli_error($conn));
     } elseif ($roomtypeId) {
         $query = mysqli_query($conn, "
@@ -258,7 +257,6 @@ if ($action === '1') {
               AND room_no_id = '$room_id' AND ward_id = '$wardId'
               AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
               AND room_type_id = '$roomtypeId'
-              AND occupancy_status = '0'
         ") or die(mysqli_error($conn));
     } else {
         $query = mysqli_query($conn, "
@@ -267,7 +265,6 @@ if ($action === '1') {
             WHERE status = '1' AND org_id = '$orgId'
               AND room_no_id = '$room_id' AND ward_id = '$wardId'
               AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
-              AND occupancy_status = '0'
         ") or die(mysqli_error($conn));
     }
 

@@ -17,7 +17,7 @@ $msg = 0;
 
 $variables = [
     'id', 'organizations', 'patient_id',
-    'application_id', 'doctor_name', 'departments', 'prescriptiondate', 'remarks', 'reviewInput', 'reviewSelect'
+    'application_id', 'doctor_name', 'departments', 'prescriptiondate', 'remarks', 'reviewInput', 'reviewSelect', 'reviewCalculatedDate'
 ];
 
 foreach ($variables as $var) {
@@ -149,7 +149,8 @@ if (!empty($id)) {
         test_details = '$investigation_json',
         medicine_details = '$medicine_json',
         remarks = '$remarks',
-        reviewafter = '$reviewCalculatedDate',
+        reviewafter = '$reviewafter',
+        reviewafterdate = '$reviewCalculatedDate',
         status1 = '1',
         modified_by = '$SessionUserId',
         updated_at = NOW(),
@@ -164,11 +165,11 @@ if (!empty($id)) {
 
     $insert_query = "INSERT INTO inp_final_prescription (
         application_id, patient_id, doctor_name, departments, prescriptiondate,
-        test_details, medicine_details, remarks, reviewafter,
+        test_details, medicine_details, remarks, reviewafter, reviewafterdate,
         status1, created_at, created_by, org_id
     ) VALUES (
         '$application_id', '$patient_id', '$doc_id', '$department_id', NOW(),
-        '$investigation_json', '$medicine_json', '$remarks', '$reviewCalculatedDate',
+        '$investigation_json', '$medicine_json', '$remarks', '$reviewafter', '$reviewCalculatedDate',
         '1', '$created_at', '$SessionUserId', '$org_id'
     );";
 

@@ -10,7 +10,7 @@ if ($dept_id == '') {
 }
 
 $query = "SELECT doc_id, doctor_name FROM doctors 
-          WHERE departments = '$dept_id' AND org_id = '$SessionOrgId' AND status = '1'
+          WHERE departments = '$dept_id' AND org_id = '$SessionOrgId' AND status = '1' AND doctor_type = 'In'
           ORDER BY doctor_name ASC";
 
 $result = mysqli_query($conn, $query);

@@ -247,6 +247,8 @@ $SessionOrgId = $_SESSION['org_id'];
         $('#bed_type').select2();
         $('#bed_number').select2();
         GetRoomAllocation();
+        fetchInitialDropdownData();
+
 
         });
 
@@ -288,6 +290,19 @@ $SessionOrgId = $_SESSION['org_id'];
         $('#extra_charge, #amount').on('change keyup', function() {
             calculateFinalBedCharge();
         });
+
+        // New function to load all dropdowns initially
+function fetchInitialDropdownData() {
+    var orgId = $("#organizations").val();
+    if (!orgId) {
+        orgId = "<?php echo $SessionOrgId; ?>";
+    }
+
+    if (orgId) {
+        fetchfloornumbers();
+        // Other dropdowns will load when their parents are selected
+    }
+}
     
 
     function loadApplicationIds() {
@@ -486,36 +501,32 @@ $SessionOrgId = $_SESSION['org_id'];
     }
 
     function fetchfloornumbers() {
-        var orgId = $("#organizations").val();
-        console.log(bedprice);
-        
-        if (orgId) {
-            $.ajax({
-                url: "ajax/patientinve/roomfeteching.php",
-                method: "GET",
-                dataType: "json",
-                data: {
-                    org_id: orgId,
-                    action: '1',
-                    room_type_id:roomtypeid,
-                    bed_price:bedprice
-                },
-                success: function(data) {
-                    const floorSelect = $("#floor_num");
-                    floorSelect.empty().append('<option value="">Select Floor Number</option>');
-
-                    data.forEach(function(floor) {
-                        floorSelect.append(`<option value="${floor.floor_id}">${floor.floor_name}</option>`);
-                    });
-                },
-                error: function(xhr, status, error) {
-                    console.error("Error fetching floor numbers:", error);
-                }
-            });
-        } else {
-            $("#floor_num").empty().append('<option value="">Select Floor Number</option>');
-        }
+    var orgId = $("#organizations").val();
+    if (!orgId) {
+        orgId = "<?php echo $SessionOrgId; ?>";
     }
+
+    $.ajax({
+        url: "ajax/patientinve/roomfeteching.php",
+        method: "GET",
+        data: {
+            org_id: orgId,
+            action: '1',
+            room_type_id: roomtypeid || '',
+            bed_price: bedprice || ''
+        },
+        success: function(data) {
+            const floorSelect = $("#floor_num");
+            floorSelect.empty().append('<option value="">Select Floor Number</option>');
+            data.forEach(function(floor) {
+                floorSelect.append(`<option value="${floor.floor_id}">${floor.floor_name}</option>`);
+            });
+        },
+        error: function(xhr, status, error) {
+            console.error("Error fetching floor numbers:", error);
+        }
+    });
+}
 
     // Fetch ward names based on organization ID and floor number
     function fetchwardname() {
@@ -596,50 +607,55 @@ $SessionOrgId = $_SESSION['org_id'];
     }
 
     // Fetch room numbers based on organization ID and ward name
-    function fetchroomnumber() {
-        var orgId = $("#organizations").val();
-        var wardId = $("#ward_name").val();
-        var floorNum = $("#floor_num").val();
-        var roomtype = $("#room_type").val();
+   function fetchroomnumber() {
+    var orgId = $("#organizations").val();
+    var wardId = $("#ward_name").val();
+    var floorNum = $("#floor_num").val();
+    var roomtype = $("#room_type").val();
 
-        if (!wardId) {
-            Swal.fire('Error', 'Please select a ward name first.', 'error');
-            $("#room_name").empty().append('<option value="">Select Room Number</option>');
-            return;
-        }
+    console.log("Fetching room numbers with:", {
+        orgId: orgId,
+        wardId: wardId,
+        floorNum: floorNum,
+        roomtype: roomtype
+    });
 
-        if (wardId) {
-            $.ajax({
-                url: "ajax/patientinve/roomfeteching.php",
-                method: "GET",
-                dataType: "json",
-                data: {
-                    org_id: orgId,
-                    action: '3',
-                    ward_id: wardId,
-                    floor_id: floorNum,
-                    room_type_id:roomtype,
-                    room_type_id:roomtypeid,
-                    bed_price:bedprice
-
-                },
-                success: function(data) {
-                    const roomSelect = $("#room_name");
-                    roomSelect.empty().append('<option value="">Select Room Number</option>');
-
-                    data.forEach(function(room) {
-                        roomSelect.append(`<option value="${room.room_no_id}">${room.room_no_name}</option>`);
-                    });
-                },
-                error: function(xhr, status, error) {
-                    console.error("Error fetching room numbers:", error);
-                }
-            });
-        } else {
-            $("#room_name").empty().append('<option value="">Select Room Number</option>');
-        }
-
+    if (!wardId) {
+        console.error("Ward ID is missing");
+        $("#room_name").empty().append('<option value="">Select Room Number</option>');
+        return;
     }
+
+    $.ajax({
+        url: "ajax/patientinve/roomfeteching.php",
+        method: "GET",
+        dataType: "json",
+        data: {
+            org_id: orgId,
+            action: '3',
+            ward_id: wardId,
+            floor_id: floorNum,
+            room_type_id: roomtype
+        },
+        success: function(data) {
+            console.log("Received room data:", data);
+            const roomSelect = $("#room_name");
+            roomSelect.empty().append('<option value="">Select Room Number</option>');
+
+            if (data && data.length > 0) {
+                data.forEach(function(room) {
+                    roomSelect.append(`<option value="${room.room_no_id}">${room.room_no_name}</option>`);
+                });
+            } else {
+                console.warn("No rooms returned from server");
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error("AJAX Error:", status, error);
+            console.log("Full response:", xhr.responseText);
+        }
+    });
+}
     // Fetch bed types based on organization ID and room number
    function fetchbedtype() {
     var orgId = $("#organizations").val();
@@ -648,175 +664,192 @@ $SessionOrgId = $_SESSION['org_id'];
     var roomtype = $("#room_type").val();
     var roomNumber = $("#room_name").val();
 
+    console.log("Fetching bed types with params:", {
+        orgId: orgId,
+        wardId: wardId,
+        floorNum: floorNum,
+        roomtype: roomtype,
+        roomNumber: roomNumber
+    });
+
     if (!roomNumber) {
-        Swal.fire('Error', 'Please select a room number first.', 'error');
+        console.error("Room number is required");
         $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
         return;
     }
 
-    if (orgId && wardId && floorNum && roomtype && roomNumber) {
-        $.ajax({
-            url: "ajax/patientinve/roomfeteching.php",
-            method: "GET",
-            dataType: "json",
-            data: {
-                org_id: orgId,
-                action: '4',
-                ward_id: wardId,
-                floor_id: floorNum,
-                room_type_id: roomtype,
-                room_id: roomNumber,
-                room_type_id:roomtypeid,
-                bed_price:bedprice
-            },
-            success: function(data) {
-                const bedTypeSelect = $("#bed_type");
-                bedTypeSelect.empty().append('<option value="">Select Bed Type</option>');
+    $.ajax({
+        url: "ajax/patientinve/roomfeteching.php",
+        method: "GET",
+        dataType: "json",
+        data: {
+            org_id: orgId,
+            action: '4',
+            ward_id: wardId,
+            floor_id: floorNum,
+            room_type_id: roomtype,
+            room_id: roomNumber
+        },
+        success: function(data) {
+            console.log("Received bed types:", data);
+            const bedTypeSelect = $("#bed_type");
+            bedTypeSelect.empty().append('<option value="">Select Bed Type</option>');
 
-                if (Array.isArray(data)) {
-                    data.forEach(function(item) {
-                        bedTypeSelect.append(`<option value="${item.bed_type_id}">${item.bed_type_name}</option>`);
-                    });
-                } else {
-                    console.error("Unexpected response:", data);
-                    Swal.fire('Error', 'Failed to fetch bed types.', 'error');
-                }
-            },
-            error: function(xhr, status, error) {
-                console.error("Error fetching bed types:", error);
+            if (data && data.length > 0) {
+                data.forEach(function(item) {
+                    bedTypeSelect.append(`<option value="${item.bed_type_id}">${item.bed_type_name}</option>`);
+                });
+            } else {
+                console.warn("No bed types returned from server");
+                Swal.fire('Info', 'No bed types available for selected room', 'info');
             }
-        });
-    } else {
-        $("#bed_type").empty().append('<option value="">Select Bed Type</option>');
-    }
+        },
+        error: function(xhr, status, error) {
+            console.error("AJAX Error:", {
+                Status: status,
+                Error: error,
+                Response: xhr.responseText
+            });
+            Swal.fire('Error', 'Failed to fetch bed types. Check console for details.', 'error');
+        }
+    });
 }
 
 
     // Fetch bed numbers based on organization ID and bed type
     function fetchbednumbers(bed_type) {
-        var orgId = $("#organizations").val();
-        var wardId = $("#ward_name").val();
-        var floorNum = $("#floor_num").val();
-        var roomtype = $("#room_type").val();
-        var roomNumber = $("#room_name").val();
-        var bed_type = $("#bed_type").val();
+    var orgId = $("#organizations").val();
+    var wardId = $("#ward_name").val();
+    var floorNum = $("#floor_num").val();
+    var roomtype = $("#room_type").val();
+    var roomNumber = $("#room_name").val();
 
-        if (!bed_type) {
-            Swal.fire('Error', 'Please select a bed type first.', 'error');
-            $("#bed_number").empty().append('<option value="">Select Bed Number</option>');
-            return;
-        }
+    console.log("Fetching bed numbers with:", {
+        orgId: orgId,
+        wardId: wardId,
+        floorNum: floorNum,
+        roomtype: roomtype,
+        roomNumber: roomNumber,
+        bed_type: bed_type
+    });
 
-        if (orgId && bed_type) {
-            $.ajax({
-                url: "ajax/patientinve/roomfeteching.php",
-                method: "GET",
-                dataType: "json",
-                data: {
-                    org_id: orgId,
-                    action: '5',
-                    ward_id: wardId,
-                    floor_id: floorNum,
-                    room_type_id: roomtype,
-                    room_id: roomNumber,
-                    bed_type_id: bed_type,
-                    room_type_id:roomtypeid,
-                    bed_price:bedprice
-                },
-                success: function(data) {
-                    console.log(data);
-                    const bedNumberSelect = $("#bed_number");
-                    bedNumberSelect.empty().append('<option value="">Select Bed Number</option>');
-
-                    if (data.length > 0) {
-                        data.forEach(function(item) {
-                            bedNumberSelect.append(`<option value="${item.bed_number}" data-bedid="${item.bed_id}" data-price="${item.bed_price}">${item.bed_number}</option>`);
-                        });
-                    } else {
-                        bedNumberSelect.append('<option value="">No beds available</option>');
-                    }
-
-                    $("#bed_price").val('0');
-                },
-                error: function(xhr, status, error) {
-                    console.error("Error fetching bed numbers:", error);
-                    Swal.fire('Error', 'Failed to fetch bed numbers.', 'error');
-                }
-            });
-        } else {
-            $("#bed_number").empty().append('<option value="">Select Bed Number</option>');
-        }
+    if (!bed_type) {
+        console.error("Bed type is required");
+        $("#bed_number").empty().append('<option value="">Select Bed Number</option>');
+        return;
     }
+
+    $.ajax({
+        url: "ajax/patientinve/roomfeteching.php",
+        method: "GET",
+        dataType: "json",
+        data: {
+            org_id: orgId,
+            action: '5',
+            ward_id: wardId,
+            floor_id: floorNum,
+            room_type_id: roomtype,
+            room_id: roomNumber,
+            bed_type_id: bed_type
+        },
+        success: function(data) {
+            console.log("Received bed numbers:", data);
+            const bedNumberSelect = $("#bed_number");
+            bedNumberSelect.empty().append('<option value="">Select Bed Number</option>');
+
+            if (data && data.length > 0) {
+                data.forEach(function(item) {
+                    bedNumberSelect.append(
+                        `<option value="${item.bed_number}" 
+                          data-bedid="${item.bed_id}" 
+                          data-price="${item.bed_price}">
+                          ${item.bed_number} (${item.status || 'Available'})
+                         </option>`
+                    );
+                });
+            } else {
+                console.warn("No beds returned from server");
+                bedNumberSelect.append('<option value="">No available beds</option>');
+                // Show more detailed message if needed
+                if (data && data.message) {
+                    console.warn("Server message:", data.message);
+                }
+            }
+            $("#bed_price").val('0');
+        },
+        error: function(xhr, status, error) {
+            console.error("Error fetching bed numbers:", {
+                status: status,
+                error: error,
+                response: xhr.responseText
+            });
+            $("#bed_number").empty().append('<option value="">Error loading beds</option>');
+        }
+    });
+}
 
 
     //
 
-    // Submit Function
-    let roomAllocationForm = $('#roomAllocationForm');
+   // Submit Function
+let roomAllocationForm = $('#roomAllocationForm');
 
-    $('#submitBtn').on('click', function(e) {
-        e.preventDefault();
-        
-        let orgId = $("#organizations").val();
-        let patientId = $("#patient_id").val();
-        let applicationId = $("#application_id").val();
-        let startDate = $("#start_date").val();
-        let endDate = $("#end_date").val();
-        let floorNum = $("#floor_num").val();
-        let wardName = $("#ward_name").val();
-        let roomType = $("#room_type").val();
-        let roomName = $("#room_name").val();
-        let bedType = $("#bed_type").val();
-        let bedNumber = $("#bed_number").val();
+$('#submitBtn').on('click', function(e) {
+    e.preventDefault();
 
-        if (!orgId || !patientId || !applicationId || !startDate || !floorNum || !wardName || !roomType || !roomName || !bedType || !bedNumber) {
-            Swal.fire('Error', 'Please fill in all required fields.', 'error');
-            return;
-        }
+    let orgId = $("#organizations").val();
+    let patientId = $("#patient_id").val();
+    let applicationId = $("#application_id").val();
+    let startDate = $("#start_date").val();
+    let endDate = $("#end_date").val();
+    let floorNum = $("#floor_num").val();
+    let wardName = $("#ward_name").val();
+    let roomType = $("#room_type").val();
+    let roomName = $("#room_name").val();
+    let bedType = $("#bed_type").val();
+    let bedNumber = $("#bed_number").val();
 
-        let formData = new FormData(roomAllocationForm[0]);
+    if (!orgId || !patientId || !applicationId || !startDate || !floorNum || !wardName || !roomType || !roomName || !bedType || !bedNumber) {
+        Swal.fire('Error', 'Please fill in all required fields.', 'error');
+        return;
+    }
 
-        $.ajax({
-            url: 'ajax/patientinve/insertpatient.php',
-            method: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(data) {
-                console.log(data);
+    let formData = new FormData(roomAllocationForm[0]);
 
-                if (data == 1) {
-                    Swal.fire({
-                        title: '',
-                        text: 'Room allocation record inserted successfully!',
-                        icon: 'success',
-                        confirmButtonText: 'OK'
-                    }).then(function() {
-                        roomAllocationForm[0].reset();
-                        location.reload();
-                    });
-                } else if (data == 2) {
-                    Swal.fire({
-                        title: '',
-                        text: 'Room allocation record updated successfully!',
-                        icon: 'success',
-                        confirmButtonText: 'OK'
-                    }).then(function() {
-                        roomAllocationForm[0].reset();
-                        location.reload();
-                    });
-                } else if (data.startsWith('error')) {
-                    Swal.fire('', data, 'error');
-                } else {
-                    Swal.fire('', 'Something went wrong!', 'error');
-                }
-            },
-            error: function(xhr, status, error) {
-                console.log(error);
-                Swal.fire('Error', 'An error occurred during submission.', 'error');
+    $.ajax({
+        url: 'ajax/patientinve/insertpatient.php',
+        method: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(data) {
+            console.log(data);
+
+            if (data == 1) {
+                Swal.fire('Success', 'Room allocation record inserted successfully!', 'success').then(function() {
+                    roomAllocationForm[0].reset();
+                    location.reload();
+                });
+            } else if (data == 2) {
+                Swal.fire('Success', 'Room allocation record updated successfully!', 'success').then(function() {
+                    roomAllocationForm[0].reset();
+                    location.reload();
+                });
+            } else if (data.startsWith('error')) {
+                Swal.fire('Error', data.replace('error: ', ''), 'error');
+            } else if (data == 'duplicate') {
+                Swal.fire('Error', 'Duplicate allocation found for this patient.', 'error');
+            } else {
+                Swal.fire('Error', 'Something went wrong!', 'error');
             }
-        });
+        },
+        error: function(xhr, status, error) {
+            console.log(error);
+            Swal.fire('Error', 'An error occurred during submission.', 'error');
+        }
     });
+});
+
 
     // function updatebedstatus(bed_id,orgId) {
     //     alert();

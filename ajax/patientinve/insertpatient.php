@@ -9,7 +9,7 @@ $room_allocation_id = $_POST['room_allocation_id'] ?? '';
 $patient_id         = $_POST['patient_id'] ?? '';
 $application_id     = $_POST['application_id'] ?? '';
 $floor_number       = $_POST['floor_num'] ?? '';
-$room_type        = $_POST['room_type'] ?? '';
+$room_type          = $_POST['room_type'] ?? '';
 $room_number        = $_POST['room_name'] ?? '';
 $bed_number         = $_POST['bed_number'] ?? '';
 $bed_type           = $_POST['bed_type'] ?? '';
@@ -21,12 +21,10 @@ $note               = $_POST['note'] ?? '';
 
 $extra_charge  = isset($_POST['extra_charge']) && trim($_POST['extra_charge']) !== '' ? trim($_POST['extra_charge']) : 0;
 $final_charge  = isset($_POST['amount']) && trim($_POST['amount']) !== '' ? trim($_POST['amount']) : 0;
-// $total_charge  = isset($_POST['total_charge']) && trim($_POST['total_charge']) !== '' ? trim($_POST['total_charge']) : 0;
-// $charge        = isset($_POST['bed_price']) && trim($_POST['bed_price']) !== '' ? trim($_POST['bed_price']) : 0;
-$amount             = $final_charge; 
-
+$amount        = $final_charge; 
 $estimated_end_date = null;
 
+// Check for duplicate allocation
 $check_duplicate_query = "SELECT * FROM inp_room_allocation 
     WHERE allocation_start = '$allocation_start'
       AND allocation_end = '$allocation_end'
@@ -44,7 +42,35 @@ if (mysqli_num_rows($check_result) > 0) {
     exit;
 }
 
+
+if (empty($room_allocation_id)) {
+    $bed_check_query = "SELECT * FROM inp_room_allocation 
+    WHERE bed_id = '$bed_id' 
+    AND allocation_status = '1' 
+    AND org_id = '$orgId'";
+
+    $bed_check_result = mysqli_query($conn, $bed_check_query);
+    if (mysqli_num_rows($bed_check_result) > 0) {
+        echo 'error: Bed is already allocated. Please select another bed.';
+        mysqli_close($conn);
+        exit;
+    }
+}
+
 if (!empty($room_allocation_id)) {
+    
+    $existing_allocation_query = "SELECT * FROM inp_room_allocation 
+        WHERE room_allocation_id != '$room_allocation_id' 
+        AND bed_id = '$bed_id' 
+        AND allocation_status = '1'
+        AND org_id = '$orgId'";
+    $existing_allocation_result = mysqli_query($conn, $existing_allocation_query);
+    if (mysqli_num_rows($existing_allocation_result) > 0) {
+        echo 'error: This bed is already allocated to another patient.';
+        mysqli_close($conn);
+        exit;
+    }
+
     // UPDATE
     $sql = "UPDATE inp_room_allocation SET
             patient_id = '$patient_id',
@@ -79,13 +105,13 @@ if (!empty($room_allocation_id)) {
         if (mysqli_query($conn, $bedsQuery)) {
             echo 2;
         } else {
-            echo 'error (bed update): ' . mysqli_error($conn);
+            echo 'error: Bed update failed - ' . mysqli_error($conn);
         }
     } else {
-        echo 'error: ' . mysqli_error($conn);
+        echo 'error: Update failed - ' . mysqli_error($conn);
     }
 } else {
-   // INSERT into inp_room_allocation
+    // INSERT
     $sql = "INSERT INTO inp_room_allocation 
             (patient_id, application_id, floor_number, room_type, room_number, bed_number, bed_type, bed_id, is_upgraded, amount, extra_charge, allocation_start, estimated_end_date, allocation_end, allocation_status, ward_name, note, status1, org_id, created_by, modified_by, created_at, updated_at)
             VALUES
@@ -94,7 +120,6 @@ if (!empty($room_allocation_id)) {
             '$allocation_end', '1', '$ward_name', '$note', '1', '$orgId', '$created_by', '$modified_by', NOW(), NOW())";
 
     if (mysqli_query($conn, $sql)) {
-        // UPDATE inp_beds to mark bed as occupied
         $bedsQuery = "UPDATE inp_beds 
                     SET occupancy_status = '1' 
                     WHERE bed_id = '$bed_id' 
@@ -104,11 +129,10 @@ if (!empty($room_allocation_id)) {
         if (mysqli_query($conn, $bedsQuery)) {
             echo 1;
         } else {
-            echo 'error (bed update): ' . mysqli_error($conn);
+            echo 'error: Bed update failed - ' . mysqli_error($conn);
         }
     } else {
-        echo 'error (insert): ' . mysqli_error($conn);
+        echo 'error: Insert failed - ' . mysqli_error($conn);
     }
-
 }
 ?>

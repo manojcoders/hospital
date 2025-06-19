@@ -14,8 +14,10 @@ $org_id = $_POST['org_id'] ?? $SessionOrgId;
 $response = null;
 
 if ($patient_id !== '' && $appoint_id !== '' && $org_id !== '') {
+    // Step 1: Get scheme ID from inp_schemes (stored in scheme_name column)
     $sql = mysqli_query($conn, 
-        "SELECT scheme_name FROM inp_schemes  
+        "SELECT scheme_name AS scheme_id 
+         FROM inp_schemes  
          WHERE patient_id = '$patient_id' 
            AND application_id = '$appoint_id' 
            AND org_id = '$org_id' 
@@ -24,7 +26,18 @@ if ($patient_id !== '' && $appoint_id !== '' && $org_id !== '') {
     ) or die(mysqli_error($conn));
 
     if ($row = mysqli_fetch_assoc($sql)) {
-        $response = $row;
+        $scheme_id = $row['scheme_id'];
+
+        // Step 2: Get actual scheme name from inp_scheme_management
+        $query2 = mysqli_query($conn,
+            "SELECT scheme_name 
+             FROM inp_scheme_management 
+             WHERE scheme_management_id = '$scheme_id'"
+        ) or die(mysqli_error($conn));
+
+        if ($scheme = mysqli_fetch_assoc($query2)) {
+            $response = $scheme;
+        }
     }
 }
 
