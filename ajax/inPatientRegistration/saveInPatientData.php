@@ -56,23 +56,6 @@ if (mysqli_num_rows($aadharCheckQuery) > 0) {
     exit;
 }
 
-// Generate patient ID only if it doesn't already exist
-$patIdExists = mysqli_query($conn, "SELECT 1 FROM inp_patient_registration WHERE patient_id = '$patId' AND aadhar_number = '$aadharNumber' AND status1 = '1' AND org_id = '$orgId'") or die(mysqli_error($conn));
-
-if (mysqli_num_rows($patIdExists) === 0) {
-    $patId = generateNewPatientId($conn, $orgId);
-}
-
-// Generate appointment ID only if it already exists (collision case)
-$appIdExists = mysqli_query($conn, "SELECT 1 FROM inp_patient_registration WHERE appointment_id = '$applicationId' AND status1 = '1' AND org_id = '$orgId'") or die(mysqli_error($conn));
-
-if (mysqli_num_rows($appIdExists) > 0) {
-    $appData = generateNewAppointmentId($conn, $orgId);
-    $applicationId = $appData['appointmentId'];
-    $appointVal = $appData['appointVal'];
-}
-
-
 if (isset($_FILES['insuranceDoc']) && $_FILES['insuranceDoc']['error'] == 0) {
     $fileTmpPath = $_FILES['insuranceDoc']['tmp_name'];
     $fileName = $_FILES['insuranceDoc']['name'];
@@ -116,6 +99,23 @@ if ($patientRegId == "") {
             'message' => 'This patient is already admitted.'
         ]);
         exit;
+    }
+
+    
+    // Generate patient ID only if it doesn't already exist
+    $patIdExists = mysqli_query($conn, "SELECT 1 FROM inp_patient_registration WHERE patient_id = '$patId' AND aadhar_number = '$aadharNumber' AND status1 = '1' AND org_id = '$orgId'") or die(mysqli_error($conn));
+
+    if (mysqli_num_rows($patIdExists) === 0) {
+        $patId = generateNewPatientId($conn, $orgId);
+    }
+
+    // Generate appointment ID only if it already exists (collision case)
+    $appIdExists = mysqli_query($conn, "SELECT 1 FROM inp_patient_registration WHERE appointment_id = '$applicationId' AND status1 = '1' AND org_id = '$orgId'") or die(mysqli_error($conn));
+
+    if (mysqli_num_rows($appIdExists) > 0) {
+        $appData = generateNewAppointmentId($conn, $orgId);
+        $applicationId = $appData['appointmentId'];
+        $appointVal = $appData['appointVal'];
     }
 
     $insuranceDocValue = $fileNameToSave ? "'$fileNameToSave'" : "NULL";
