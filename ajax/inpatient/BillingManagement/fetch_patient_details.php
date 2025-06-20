@@ -80,15 +80,15 @@ if (!empty($org_id) && !empty($patient_id)) {
         ];
 
         // Charges from inp_charges
-        $chargesQuery = "
+              $chargesQuery = "
             SELECT 
                 LOWER(charge_type) AS charge_type,
-                SUM(net_amount) AS total_additional
+                SUM(total_amount) AS total_additional
             FROM inp_charges 
             WHERE patient_id = ? 
             AND application_id = ?
             AND org_id = ?
-            AND LOWER(charge_type) IN ('medicines', 'prescription', 'lab', 'doctor_charge', 'initail_doctor_charge', 'doctor_visit_charge')
+            AND LOWER(charge_type) IN ('medication', 'procedures', 'investigations', 'doctor charge', 'initail_doctor_charge', 'doctor_visit_charge')
             GROUP BY LOWER(charge_type)
         ";
 
@@ -101,19 +101,19 @@ if (!empty($org_id) && !empty($patient_id)) {
             $type = $chargeRow['charge_type'];
             $amount = (float)$chargeRow['total_additional'];
             switch ($type) {
-                case 'medicines':
+                case 'medication':  // Fixed: was 'medicines'
                     $item['actual_medicine'] = $amount;
                     $item['medicine_diff'] = max(0, $amount - $item['original_medicine']);
                     break;
-                case 'prescription':
+                case 'procedures':  // Fixed: was 'prescription'
                     $item['actual_prescription'] = $amount;
                     $item['prescription_diff'] = max(0, $amount - $item['original_prescription']);
                     break;
-                case 'lab':
+                case 'investigations':  // Fixed: was 'lab'
                     $item['actual_lab'] = $amount;
                     $item['lab_diff'] = max(0, $amount - $item['original_lab']);
                     break;
-                case 'doctor_charge':
+                case 'doctor charge':  // Fixed: was 'doctor_charge'
                     $item['actual_doctor'] = $amount;
                     break;
                 case 'initail_doctor_charge':

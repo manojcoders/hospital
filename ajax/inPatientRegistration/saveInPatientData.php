@@ -132,7 +132,7 @@ if ($patientRegId == "") {
             created_by, org_id, created_at
         ) VALUES (
             '$patId', '$applicationId', '$doctorCharge',
-            'Doctor Charge', '$doctorInCharge',
+            'initail_doctor_charge', '$doctorInCharge',
             '$SessionUserId', '$orgId', '$createdAt'
         )");
 
@@ -207,7 +207,7 @@ if ($patientRegId == "") {
             $chargeUpdate = mysqli_query($conn, "
                 UPDATE inp_charges SET 
                     total_amount = '$doctorCharge',
-                    charge_type = 'Doctor Charge',
+                    charge_type = 'initail_doctor_charge',
                     charge_name = '$doctorInCharge',
                     modified_by = '$SessionUserId',
                     created_at = '$createdAt'

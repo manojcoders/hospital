@@ -7,7 +7,7 @@ $SessionOrgId = $_SESSION['org_id'];
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $bill_id = $_POST['bill_id'] ?? '';
     $payment_date = $_POST['payment_date'] ?? '';
-    $paid_amount = $_POST['paid_amount'] ?? '';
+    $new_paid_amount = floatval($_POST['paid_amount'] ?? 0);
     $payment_mode = $_POST['payment_mode'] ?? '';
     $paid_by = $_POST['paid_by'] ?? '';
     $reference_number = $_POST['reference_number'] ?? '';
@@ -16,13 +16,44 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $created_by = $_SESSION['security_id'];
     $created_at = date('Y-m-d H:i:s');
 
-    $query = "INSERT INTO inp_payment (bill_id, payment_date, paid_amount, payment_mode, paid_by, reference_number, remarks, status1, org_id, created_by, created_at) 
-              VALUES ('$bill_id', '$payment_date', '$paid_amount', '$payment_mode', '$paid_by', '$reference_number', '$remarks', '1', '$org_id', '$created_by', '$created_at')";
-
-    if (mysqli_query($conn, $query)) {
-        $response = ['status' => 'success', 'message' => 'Payment recorded successfully.'];
+    // Get existing total paid amount from all active payments for this bill
+    $getExistingPaidQuery = "SELECT COALESCE(SUM(paid_amount), 0) as total_paid 
+                            FROM inp_payment 
+                            WHERE bill_id = '$bill_id' AND status1 = '1' AND org_id = '$org_id'";
+    
+    $existingPaidResult = mysqli_query($conn, $getExistingPaidQuery);
+    
+    if ($existingPaidResult) {
+        $existingPaidRow = mysqli_fetch_assoc($existingPaidResult);
+        $existing_total_paid = floatval($existingPaidRow['total_paid'] ?? 0);
+        
+        // Calculate new total paid amount
+        $updated_total_paid = $existing_total_paid + $new_paid_amount;
+        
+        // Insert the new payment record
+        $insertPaymentQuery = "INSERT INTO inp_payment (bill_id, payment_date, paid_amount, payment_mode, paid_by, reference_number, remarks, status1, org_id, created_by, created_at) 
+                              VALUES ('$bill_id', '$payment_date', '$new_paid_amount', '$payment_mode', '$paid_by', '$reference_number', '$remarks', '1', '$org_id', '$created_by', '$created_at')";
+        
+        if (mysqli_query($conn, $insertPaymentQuery)) {
+            // Update the billing record with new total paid amount
+            $updateBillingQuery = "UPDATE inp_billing SET paid_amount = '$updated_total_paid' WHERE bill_number = '$bill_id' AND org_id = '$org_id'";
+            
+            if (mysqli_query($conn, $updateBillingQuery)) {
+                $response = [
+                    'status' => 'success', 
+                    'message' => 'Payment recorded successfully.',
+                    'new_paid_amount' => $updated_total_paid,
+                    'payment_added' => $new_paid_amount,
+                    'existing_paid' => $existing_total_paid
+                ];
+            } else {
+                $response = ['status' => 'error', 'message' => 'Failed to update billing record: ' . mysqli_error($conn)];
+            }
+        } else {
+            $response = ['status' => 'error', 'message' => 'Failed to record payment: ' . mysqli_error($conn)];
+        }
     } else {
-        $response = ['status' => 'error', 'message' => 'DB Error: ' . mysqli_error($conn)];
+        $response = ['status' => 'error', 'message' => 'Failed to fetch existing payments: ' . mysqli_error($conn)];
     }
 }
 

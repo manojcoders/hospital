@@ -12,6 +12,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
+
 <style>
 .toggle-switch {
   position: relative;
@@ -471,6 +472,7 @@ input:checked + .toggle-slider:before {
         </div>
     </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
@@ -528,6 +530,7 @@ function getPatientUniqueID(){
 }
 
 // EDIT BILLING FUNCTION
+// EDIT BILLING FUNCTION - Fixed to populate existing bill number
 function editBilling(billing_id, patient_id, application_id, bill_category, total_amount, discount_amount, paid_amount, additional_charges, balance_amount, tax_amount, net_amount, payment_mode, billing_note, bill_number) {
     window.scrollTo(0, 0);
     
@@ -542,6 +545,8 @@ function editBilling(billing_id, patient_id, application_id, bill_category, tota
     $("#net_amount").val(net_amount);
     $("#amount_method").val(payment_mode);
     $("#billing_note").val(billing_note);
+    
+    // Fix: Use the existing bill number from the data table instead of generating new one
     $("#bill_number").val(bill_number);
     
     if (additional_charges) {
@@ -551,13 +556,12 @@ function editBilling(billing_id, patient_id, application_id, bill_category, tota
     
     $("#regisdata").text("Update Billing").removeClass("btn-primary").addClass("btn-warning");
     
-    // Show the new payment button
+    // Show the new payment button since we have an existing bill
     $('#newPaymentBtnContainer').show();
     
     updateBillingSummary();
-    console.log('Edit billing loaded for ID:', billing_id);
+    console.log('Edit billing loaded for ID:', billing_id, 'with bill number:', bill_number);
 }
-
 // DELETE BILLING FUNCTION
 function deleteBilling(billing_id) {
     Swal.fire({
@@ -601,7 +605,7 @@ function deleteBilling(billing_id) {
 }
 
 // GET BILLING DATA FUNCTION
-function GetBillingData() {
+function GetBillingData(preventFormReset = false) {
     $.ajax({
         url: 'ajax/inpatient/BillingManagement/getBillingData.php',
         type: 'GET',
@@ -609,12 +613,16 @@ function GetBillingData() {
             var org_id = '<?=$SessionOrgId ?>';
             if (data) {
                 $("#showBillingData").html(data);
-  document.getElementById("regisformid").reset();
+                
+                // Only reset form if not prevented
+                if (!preventFormReset) {
+                    document.getElementById("regisformid").reset();
+                }
+                
                 var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
                 if(org_id == "0") {
                     buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
                 }
-             
 
                 $("#tableExport1").dataTable({
                     retrieve: true,
@@ -712,13 +720,56 @@ $('#newPaymentForm').on('submit', function (e) {
         dataType: 'json',
         success: function (response) {
             if (response.status === 'success') {
-                Swal.fire('Success', response.message, 'success');
+                // Use the actual database values from the response
+                const updatedPaidAmount = parseFloat(response.new_paid_amount) || 0;
+                const paymentAdded = parseFloat(response.payment_added) || 0;
+                const existingPaid = parseFloat(response.existing_paid) || 0;
+                
+                // Update the paid amount in the form with database value
+                $('#paid_amount').val(updatedPaidAmount.toFixed(2));
+                
+                // Recalculate and update pending amount
+                const netAmount = parseFloat($('#net_amount').val()) || 0;
+                const newPendingAmount = Math.max(0, netAmount - updatedPaidAmount);
+                $('#pending_amount').val(newPendingAmount.toFixed(2));
+                
+                // Update billing summary table immediately
+                updateBillingSummaryWithNewPayment(updatedPaidAmount, newPendingAmount);
+                
+                // Show success message with detailed payment info
+                Swal.fire({
+                    title: 'Payment Success!',
+                    html: `
+                        <div style="text-align: left;">
+                            <p><strong>Payment Added:</strong> ₹${paymentAdded.toFixed(2)}</p>
+                            <p><strong>Previous Total:</strong> ₹${existingPaid.toFixed(2)}</p>
+                            <p><strong>New Total Paid:</strong> ₹${updatedPaidAmount.toFixed(2)}</p>
+                            <p><strong>Remaining Balance:</strong> ₹${newPendingAmount.toFixed(2)}</p>
+                        </div>
+                    `,
+                    icon: 'success',
+                    timer: 4000,
+                    timerProgressBar: true
+                });
+                
+                // Close modal and reset form
                 $('#newPaymentModal').modal('hide');
                 $('#newPaymentForm')[0].reset();
                 $('.is-invalid').removeClass('is-invalid');
-                GetBillingData();
-                getPatientUniqueID();
-                $('#tax_amount, #discount_amount').val('').prop('readonly', false);
+                
+                // Reset payment date to today for next payment
+                $('#payment_date').val(new Date().toISOString().split('T')[0]);
+                
+                console.log('Payment Details:', {
+                    paymentAdded: paymentAdded,
+                    existingPaid: existingPaid,
+                    newTotal: updatedPaidAmount,
+                    pending: newPendingAmount
+                });
+                
+                // Refresh the data table WITHOUT resetting the main form
+                GetBillingData(true); // Pass true to prevent form reset
+                
             } else {
                 Swal.fire('Error', response.message, 'error');
             }
@@ -732,6 +783,46 @@ $('#newPaymentForm').on('submit', function (e) {
         }
     });
 });
+
+// Function to update billing summary table with new payment
+function updateBillingSummaryWithNewPayment(updatedPaidAmount, newPendingAmount) {
+    let rows = $('label:contains("Billing Summary")').closest('.form-group').find('table tbody tr');
+    
+    // Update only paid amount and balance rows
+    rows.eq(4).find('td').text(`₹${updatedPaidAmount.toFixed(2)}`); // Paid Amount row
+    rows.eq(5).find('td').text(`₹${newPendingAmount.toFixed(2)}`);   // Balance row
+}
+
+// Function to update the specific row in data table without full reload
+function updateDataTableRow(updatedPaidAmount, newPendingAmount) {
+    const billingId = $('#billing_id').val();
+    const billNumber = $('#bill_number').val();
+    
+    // Find the row in the data table that matches current billing record
+    $('#tableExport1 tbody tr').each(function() {
+        const row = $(this);
+        const rowBillNumber = row.find('td').eq(2).text().trim(); // Assuming bill number is in 3rd column
+        
+        if (rowBillNumber === billNumber) {
+            // Update paid amount column (adjust column index as needed)
+            const paidAmountColIndex = 8; // Adjust this based on your table structure
+            const pendingAmountColIndex = 9; // Adjust this based on your table structure
+            
+            row.find('td').eq(paidAmountColIndex).text(`₹${updatedPaidAmount.toFixed(2)}`);
+            row.find('td').eq(pendingAmountColIndex).text(`₹${newPendingAmount.toFixed(2)}`);
+            
+            // Add a brief highlight effect to show the update
+            row.addClass('table-warning');
+            setTimeout(() => {
+                row.removeClass('table-warning');
+            }, 2000);
+            
+            console.log('Data table row updated for bill:', billNumber);
+            return false; // Break the loop
+        }
+    });
+}
+
 
 function NewPaymentModal() {
     const Bill_id = $('#bill_number').val();
@@ -839,7 +930,8 @@ function updateNetAmountTooltip(data) {
 function fetchPatientDetails() {
     var orgId = $("#organizations").val();
     var patientID = $("#patientId").val();
-    getPatientUniqueID();
+    
+    // Don't call getPatientUniqueID() here - we'll handle bill number logic after getting patient data
 
     $('#newPaymentBtnContainer').hide();
     $('#tax_amount, #discount_amount').val('').prop('readonly', false);
@@ -871,13 +963,16 @@ function fetchPatientDetails() {
                 $('#package_name').val(item.package_name || 'No Package Assigned');
                 $('#total_amount').val(item.final_price || 0);
                 $('#paid_amount').val(item.paid_amount || 0);
-                $('#bill_number').val(item.bill_number || '');
-
-                // Rest of your existing fetchPatientDetails code remains the same...
-                if (item.bill_number) {
+                
+                // Handle bill number logic properly
+                if (item.bill_number && item.bill_number.trim() !== '') {
+                    // Patient has existing bill number - use it
+                    $('#bill_number').val(item.bill_number);
                     $('#newPaymentBtnContainer').show();
                 } else {
+                    // Patient doesn't have bill number - generate new one
                     getPatientUniqueID();
+                    $('#newPaymentBtnContainer').hide();
                 }
 
                 if (item.tax_amount != null && item.tax_amount > 0)
@@ -932,12 +1027,19 @@ function fetchPatientDetails() {
                 console.warn("No matching patient data found.");
                 $('#applicationId, #package_name, #total_amount').val('');
                 
+                // Generate new bill number when no patient data found
+                getPatientUniqueID();
+                
                 // Reset to default "Additional Charges" when no patient is selected
                 updateChargesHeaderText(true);
             }
         },
         error: function (error) {
             console.error("Error fetching patient details:", error);
+            
+            // Generate new bill number on error
+            getPatientUniqueID();
+            
             // Reset to default "Additional Charges" on error
             updateChargesHeaderText(true);
         }
@@ -1106,6 +1208,12 @@ $('#regisformid').on('submit', function(e) {
         { id: 'total_amount', name: 'Total Amount' },
         { id: 'net_amount', name: 'Net Amount' }
     ];
+    const netAmount = parseFloat($('#net_amount').val());
+if (netAmount <= 0) {
+    isValid = false;
+    errorMessage += 'Net Amount must be greater than zero to generate a bill.\n';
+    $('#net_amount').addClass('is-invalid');
+}
 
     numericFields.forEach(field => {
         const value = parseFloat($('#' + field.id).val());
@@ -1169,16 +1277,15 @@ $('#regisformid').on('submit', function(e) {
         dataType: "json",
         success: function(response) {
             if (response.status == 'success') {
-                const actionText = isUpdate ? 'updated' : 'created';
+                // Use the exact message from PHP response
                 Swal.fire({
                     title: 'Success!',
-                    text: `Billing record ${actionText} successfully!`,
+                    text: response.message, // This will show the specific message from PHP
                     icon: 'success',
                     confirmButtonText: 'OK',
-                    timer: 2000,
+                    timer: 3000,
                     timerProgressBar: true
                 }).then(() => {
-
                     resetForm();
                     location.reload();
                     GetBillingData();
