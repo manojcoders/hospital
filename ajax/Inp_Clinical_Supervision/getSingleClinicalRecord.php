@@ -75,8 +75,9 @@ switch ($mode) {
             i.investigation_status  AS status,
             i.remarks               AS remarks,
             i.org_id                AS org_id,
-            i.test_name             AS single_item
+            ii.test_name            AS single_item
         FROM inp_investigations i
+        JOIN  tests ii ON ii.test_id= i.test_name
         WHERE
             i.investigation_id = '{$recordId}'
           AND i.status1         = '1'
@@ -98,7 +99,7 @@ switch ($mode) {
             'status'           => $row['status'],
             'remarks'          => $row['remarks'],
             'org_id'           => $row['org_id'],
-            'items'            => [$row['single_item']]
+            'items'            => $row['single_item']
         ];
         echo json_encode($output);
         exit;

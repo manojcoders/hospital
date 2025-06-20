@@ -72,12 +72,16 @@ foreach ($uniqueMedicineNames as $medName) {
 } elseif ($treatment === 'investigations') {
     // b) Query distinct test_name from inp_investigations
     $sql = "
-      SELECT DISTINCT test_name
-      FROM inp_investigations
-      WHERE application_id = '{$appId}'
-        AND org_id         = '{$orgId}'
-        AND status1        = '1'
-      ORDER BY test_name ASC
+      SELECT DISTINCT t.test_id,
+                      t.test_name
+      FROM inp_investigations ii
+      INNER JOIN tests t
+        ON ii.test_name = t.test_id
+      WHERE ii.application_id = '{$appId}'
+        AND ii.org_id         = '{$orgId}'
+        AND ii.status1        = '1'
+      ORDER BY t.test_name ASC
+
     ";
     $res = mysqli_query($conn, $sql);
     if (!$res) {
@@ -89,27 +93,31 @@ foreach ($uniqueMedicineNames as $medName) {
         exit;
     }
 
-   $testNames = [];
+//    $testNames = [];
 
-while ($row = mysqli_fetch_assoc($res)) {
-    $testParts = explode(',', $row['test_name']); // Split by comma
-    foreach ($testParts as $test) {
-        $cleanTest = trim($test);
-        if (!empty($cleanTest)) {
-            $testNames[] = $cleanTest;
-        }
+// while ($row = mysqli_fetch_assoc($res)) {
+//     $testParts = explode(',', $row['test_name']); // Split by comma
+//     foreach ($testParts as $test) {
+//         $cleanTest = trim($test);
+//         if (!empty($cleanTest)) {
+//             $testNames[] = $cleanTest;
+//         }
+//     }
+// }
+
+// // Remove duplicates
+// $uniqueTestNames = array_unique($testNames);
+// sort($uniqueTestNames); // Optional: sort alphabetically
+
+// foreach ($uniqueTestNames as $testName) {
+//     $tn = htmlspecialchars($testName, ENT_QUOTES, 'UTF-8');
+//     echo "<option value=\"{$tn}\">{$tn}</option>\n";
+// }
+ while ($row = mysqli_fetch_assoc($res)) {
+        $pid = intval($row['test_id']);
+        $pname = htmlspecialchars($row['test_name'], ENT_QUOTES, 'UTF-8');
+        echo "<option value=\"{$pid}\">{$pname}</option>\n";
     }
-}
-
-// Remove duplicates
-$uniqueTestNames = array_unique($testNames);
-sort($uniqueTestNames); // Optional: sort alphabetically
-
-foreach ($uniqueTestNames as $testName) {
-    $tn = htmlspecialchars($testName, ENT_QUOTES, 'UTF-8');
-    echo "<option value=\"{$tn}\">{$tn}</option>\n";
-}
-
     exit;
 
 } elseif ($treatment === 'procedures') {

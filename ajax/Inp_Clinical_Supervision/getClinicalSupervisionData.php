@@ -52,7 +52,7 @@ SELECT
     'Investigations'         AS treatment_type,
     i.investigation_id       AS item_id,
     pr.appointment_id        AS application_id,   
-    i.test_name              AS item_name,
+    ii.test_name              AS item_name,
     i.patient_id             AS patient_id,
     pr.full_name             AS patient_name,
     i.prescribed_by          AS prescribed_by_id,
@@ -75,6 +75,7 @@ LEFT JOIN inp_staff_details s2
   ON s2.staff_id = i.performed_by
 JOIN organization o
   ON o.org_id = i.org_id
+  JOIN tests ii ON ii.test_id= i.test_name
 WHERE
     i.status1 = '1'
     {$orgFilterInv}

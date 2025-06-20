@@ -28,19 +28,6 @@ $orgId         = intval($_POST['org_id'] ?? $SessionOrgId);
 $createdBy  = mysqli_real_escape_string($conn, $SessionUserId);
 $modifiedBy = $createdBy;
 
-// Debug log
-file_put_contents("procedure_debug.log", print_r([
-    'patientId' => $patientId,
-    'applicationId' => $applicationId,
-    'procedureIds' => $procedureIds,
-    'prescribedBy' => $prescribedBy,
-    'performedBy' => $performedBy,
-    'performedFrom' => $performedFrom,
-    'performedTo' => $performedTo,
-    'remarks' => $remarks,
-    'status' => $status,
-    'orgId' => $orgId,
-], true), FILE_APPEND);
 
 // Validate required fields
 if (
@@ -95,6 +82,39 @@ foreach ($procedureIds as $rawPid) {
 
         if (mysqli_query($conn, $updateSql)) {
             $insertedCount++;
+
+            // Insert charge
+            $lookupSql = "
+                SELECT procedure_cost, procedure_name
+                FROM inp_procedures
+                WHERE procedure_id = '{$pid}'
+                LIMIT 1
+            ";
+            $lookupRes = mysqli_query($conn, $lookupSql);
+            if ($lookupRes && $proc = mysqli_fetch_assoc($lookupRes)) {
+                 if ($status  === 'Completed') {
+                $cost = (float)$proc['procedure_cost'];
+                $name = mysqli_real_escape_string($conn, $proc['procedure_name']);
+
+                $chargeSql = "
+                    INSERT INTO inp_charges (
+                        patient_id, application_id, charge_type,
+                        charge_name, description,
+                        total_amount, tax_amount, discount_amount,
+                        additional_charges, net_amount,
+                        created_by, modified_by, status1, org_id,
+                        created_at, updated_at
+                    ) VALUES (
+                        '{$patientId}', '{$applicationId}', 'procedures',
+                        '{$pid}', '{$remarks}',
+                        '{$cost}', '0', '0', '0', '{$cost}',
+                        '{$createdBy}', '{$modifiedBy}', '1', '{$orgId}',
+                        NOW(), NOW()
+                    )
+                ";
+                mysqli_query($conn, $chargeSql);
+                 }
+            }
         }
 
     } else {

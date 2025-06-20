@@ -67,7 +67,7 @@ foreach ($selectedTests as $rawTest) {
         FROM inp_investigations
         WHERE patient_id     = '{$patientId}'
           AND application_id = '{$applicationId}'
-          AND test_name      = '{$testName}'
+          AND test_name     = '{$testName}'
           AND org_id         = '{$orgId}'
           AND status1        = '1'
          ORDER BY investigation_id DESC
@@ -93,8 +93,49 @@ foreach ($selectedTests as $rawTest) {
                 updated_at           = NOW()
             WHERE investigation_id   = '{$investigationId}'
         ";
-        mysqli_query($conn, $updateSql);
+        if( mysqli_query($conn, $updateSql)){
         $insertedCount++;
+         if ($investigationStatus === 'Completed') {
+        $chargeSql = "
+              INSERT INTO inp_charges (
+                patient_id,
+                application_id,
+                charge_type,
+                charge_name,
+                description,
+                total_amount,
+                tax_amount,
+                discount_amount,
+                additional_charges,
+                net_amount,
+                created_by,
+                status1,
+                org_id,
+                modified_by,
+                created_at,
+                updated_at
+              ) VALUES (
+                '{$patientId}',
+                '{$applicationId}',
+                'investigations',
+                '{$testName}',
+                '{$remarks}',
+                '{$charge}',
+                '{$taxAmount}',
+                '{$discountAmount}',
+                '{$additionalCharges}',
+                '{$netAmount}',
+                '{$SessionUserId}',
+                '1',
+                '{$orgId}',
+                '{$SessionUserId}',
+                '{$listCreatedAt}',
+                '{$listUpdatedAt}'
+              )
+            ";
+            mysqli_query($conn, $chargeSql);
+         }
+        }
 
     } else {
         // Insert new investigation
