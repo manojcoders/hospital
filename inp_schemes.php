@@ -79,10 +79,17 @@ require_once("ajax/header.php");
                                         }
                                         ?>
 
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                       <div class="form-group col-lg-3 col-sm-12">
                                         <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
                                         <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
-                                            <option value="">Select Patient ID</option>                                            
+                                            <option value="">Select Patient ID</option>
+                                            <?php
+                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+
+                                            ?>
+                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                            <?php } ?>
                                         </select>
                                     </div>
 
@@ -275,6 +282,7 @@ require_once("ajax/header.php");
 
     $("document").ready(function() {
         $('#remarkDiv').hide(); 
+        $('#patient_id').select2();
         GetScheme();
         fetchPatientdId();
         handleApprovalStatus();
@@ -539,44 +547,6 @@ require_once("ajax/header.php");
         // document.getElementById("valid_to").setAttribute("min", today);
     });
 
-    function fetchPatientdId() {
-        var orgId = $("#organizations").val();
-
-        $.ajax({
-            url: "ajax/In-Patient/bedfeteching.php",
-            method: "GET",
-            dataType: "json",
-            data: { org_id: orgId },
-            success: function (data) {
-                console.log(data);
-
-                const patientIdSelect = $("#patient_id");
-                const applicationIdInput = $("#application_id");
-
-                patientIdSelect.empty().append('<option value="">Select Patient ID</option>');
-                applicationIdInput.val('');
-
-                data.forEach(function (item) {
-                    patientIdSelect.append(
-                        `<option value="${item.patient_id}" data-appid="${item.appointment_id}">
-                            ${item.patient_id}
-                        </option>`
-                    );
-                });
-
-                patientIdSelect.off('change').on('change', function () {
-                    const selectedOption = $(this).find("option:selected");
-                    const appId = selectedOption.data("appid") || '';
-                    applicationIdInput.val(appId);
-                });
-                fetchschemenames(); 
-            },
-            error: function (xhr, status, error) {
-                console.error("Error fetching patient data: ", error);
-            }
-        });
-    }
-
 // { load application ids based on patient id}
 
 function loadApplicationIds() {
@@ -592,6 +562,7 @@ function loadApplicationIds() {
                 console.log("Application IDs:", data); // Debugging output
                 $('#application_id').val(data.appointment_id);
                 $('#application_id').prop('readonly', true);
+                 fetchschemenames(); 
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
@@ -682,4 +653,3 @@ function loadPatientIdFromApplication() {
     }
     
 </script>
-

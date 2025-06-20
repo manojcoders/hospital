@@ -11,11 +11,13 @@ $query = "
     SELECT r.full_name, r.mobile_number, r.admission_date, r.reason_for_admission, r.package_id, r.age, r.gender, r.blood_group,
            p.package_name, p.final_price, d.doctor_name
     FROM inp_patient_registration r
-    LEFT JOIN inp_package p ON r.package_id = p.package_id
+    LEFT JOIN inp_package p ON r.package_id = p.package_id AND p.status1 = '1'  
+    
     LEFT JOIN doctors d ON r.doctor_in_charge = d.doc_id
     WHERE r.patient_id = '$appoint_unicode' 
       AND r.appointment_id = '$appoint_register_id'
       AND r.org_id = '$org_id'
+      
     LIMIT 1
 ";
 
@@ -53,6 +55,7 @@ $vitalsQuery = "
   WHERE v.patient_id = '$appoint_unicode'
     AND v.application_id = '$appoint_register_id'
     AND v.org_id = '$org_id'
+    AND v.status1= '1'
   ORDER BY v.recorded_at ASC
 ";
 
@@ -109,6 +112,7 @@ $doctorAllocQuery = "
     WHERE a.patient_id = '$appoint_unicode'
       AND a.application_id = '$appoint_register_id'
       AND a.org_id = '$org_id'
+      AND a.status1= '1'
 ";
 
 $doctorAllocResult = mysqli_query($conn, $doctorAllocQuery);
@@ -136,6 +140,7 @@ $prescribedQuery = "
     WHERE p.patient_id = '$appoint_unicode' 
       AND p.application_id = '$appoint_register_id' 
       AND p.org_id = '$org_id'
+      AND p.status1= '1'
     ORDER BY p.prescribed_on ASC
 ";
 
@@ -183,6 +188,7 @@ $proceduresQuery = "
     WHERE ppr.patient_id = '$appoint_unicode'
       AND ppr.application_id = '$appoint_register_id'
       AND ppr.org_id = '$org_id'
+      AND ppr.status1 = '1'
 ";
 
 $proceduresResult = mysqli_query($conn, $proceduresQuery);
@@ -218,6 +224,7 @@ $schemesQuery = "
     WHERE s.patient_id = '$appoint_unicode'
       AND s.application_id = '$appoint_register_id'
       AND s.org_id = '$org_id'
+      AND s.status1 = '1'
     ORDER BY s.created_at ASC
 ";
 
@@ -252,6 +259,7 @@ $investigationQuery = "
     WHERE i.patient_id = '$appoint_unicode'
       AND i.application_id = '$appoint_register_id'
       AND i.org_id = '$org_id'
+      AND i.status1 = '1'
     ORDER BY i.performaed_on ASC
 ";
 
@@ -299,7 +307,9 @@ $billingQuery = "
     WHERE patient_id = '$appoint_unicode'
       AND application_id = '$appoint_register_id'
       AND org_id = '$org_id'
-    ORDER BY billing_date DESC
+      AND status1 = '1'
+    ORDER BY STR_TO_DATE(billing_date, '%Y-%m-%d') DESC
+
     LIMIT 1
 ";
 
@@ -325,6 +335,7 @@ $finalPrescriptionQuery = "
     WHERE fp.patient_id = '$appoint_unicode'
       AND fp.application_id = '$appoint_register_id'
       AND fp.org_id = '$org_id'
+      AND fp.status1 = '1'
     ORDER BY fp.prescriptiondate DESC
     LIMIT 1
 ";
@@ -385,6 +396,8 @@ $dischargeQuery = "
     WHERE patient_id = '$appoint_unicode'
       AND application_id = '$appoint_register_id'
       AND org_id = '$org_id'
+      AND status1 = '1'
+      ORDER BY discharge_date DESC
     LIMIT 1
 ";
 
@@ -424,6 +437,7 @@ LEFT JOIN inp_bed_no bn ON ra.bed_number = bn.bed_no_id
 WHERE ra.patient_id = '$appoint_unicode'
   AND ra.application_id = '$appoint_register_id'
   AND ra.org_id = '$org_id'
+  AND ra.status1 = '1'
 ORDER BY ra.allocation_start
 ";
 

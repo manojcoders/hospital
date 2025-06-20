@@ -91,7 +91,7 @@ while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
 
             &nbsp;&nbsp;
 
-            <a href="#" class="text-danger" onclick="deleteRoomAllocation(
+            <a href="#" class="text-danger" onclick="deleteInvestigation(
                 '<?= $row->investigation_id ?>',
                 '<?= $row->patient_id ?>',
                 '<?= $row->org_id ?>'

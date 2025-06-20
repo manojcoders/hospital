@@ -34,7 +34,6 @@ $SessionOrgId = $_SESSION['org_id'];
             <li class="breadcrumb-item">IP Doctor Portal</li>
             <li class="breadcrumb-item">Add & Modify Investigation</li>
         </ul>
-        <!-- {   body  } -->
         <div class="col-12 col-md-12 col-lg-12">
             <div class="tab-content" id="pills-tabContent">
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
@@ -42,7 +41,7 @@ $SessionOrgId = $_SESSION['org_id'];
                         <div class="card-header">
                             <h4>Patient Investigation </h4>
                         </div>
-                        <form method="POST" id="investagiationFrom" enctype="multipart/form-data" class="">
+                        <form method="POST" id="investigationForm" enctype="multipart/form-data" class="">
                             <input type="hidden" id="investigation_id" name="investigation_id">
                             <div class="card-body">
                                 <div class="row">
@@ -53,7 +52,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="Organization" class="Organization"> Organization <span
                                                     class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="organizations" id="organizations" onchange="fetchPatientdId(); gettests();loadDepartments();">
+                                            <select class="form-control form-select" name="organizations" id="organizations" onchange="gettests();">
                                                 <option value="">Select Organization</option>
                                                 <?php
                                                 $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -189,18 +188,13 @@ $SessionOrgId = $_SESSION['org_id'];
 <script>
     $(document).ready(function() {
         $('.form-select').val('').trigger('change');
-
-        //  fetchPatientdId();
-        GetRoomAllocation();
-        //  editPatientAllocation();
+        GetInvestigationData();
+        loadDepartments();
         loadDoctorsByDepartment();
         gettests();
 
-        loadDepartments();
-
     });
 
-    // Generate new investigation ID with date prefix
 function getInvestigationUnicode() {
     var orgId = $("#organizations").val();
     $.ajax({
@@ -229,7 +223,6 @@ function getInvestigationUnicode() {
     });
 }
 
-// Fallback local ID generation with date
 function generateLocalInvestigationId() {
     var now = new Date();
     var day = String(now.getDate()).padStart(2, '0');
@@ -243,7 +236,6 @@ function generateLocalInvestigationId() {
     console.warn("Using locally generated investigation ID");
 }
 
-// Check for existing investigation when patient/application changes
 function checkExistingInvestigation() {
     var patientId = $("#patient_id").val();
     var applicationId = $("#application_id").val();
@@ -275,7 +267,6 @@ function checkExistingInvestigation() {
     });
 }
 
-// Initialize on page load
 $(document).ready(function() {
     // Generate ID on page load
     getInvestigationUnicode();
@@ -294,15 +285,9 @@ $(document).ready(function() {
     let tableCreated = false;
     let editingIndex = null;
 
-
-
-
-
-
-
-    $(document).on('click', '.adding-medicine', function() {
-    let testId = $('#test_name').val().trim(); // Get the test ID
-    let testName = $('#test_name option:selected').text().trim(); // Get the test name from selected option
+ $(document).on('click', '.adding-medicine', function() {
+    let testId = $('#test_name').val().trim();
+    let testName = $('#test_name option:selected').text().trim(); 
     let charge = $('#charge').val().trim();
 
     if (!testId || !charge) {
@@ -321,7 +306,6 @@ $(document).ready(function() {
         return;
     }
 
-    // Check for duplicate test ID in medicineArray except current editingIndex
     let duplicateCheck = medicineArray.some((med, idx) => med.test_id === testId && idx !== editingIndex);
     if (duplicateCheck) {
         Swal.fire({
@@ -332,12 +316,11 @@ $(document).ready(function() {
     }
 
     const medData = {
-        test_id: testId,      // Store the test ID
-        test_name: testName,  // Store the test name
+        test_id: testId,      
+        test_name: testName,  
         charge: charge
     };
 
-    // Rest of the function remains the same...
     if (editingIndex !== null) {
         if (medicineArray[editingIndex] && medicineArray[editingIndex].investigation_id) {
             medData.investigation_id = medicineArray[editingIndex].investigation_id;
@@ -393,9 +376,6 @@ $(document).ready(function() {
 
     function loadApplicationIds() {
         const patientId = $('#patient_id').val();
-        // const appSelect = $('#applicationID');
-        // appSelect.html('<option value="">Select Application ID</option>');
-
         if (patientId !== "") {
             $.ajax({
                 url: 'ajax/inpvitalsinfo/get_application_ids.php',
@@ -407,7 +387,6 @@ $(document).ready(function() {
                 success: function(data) {
                     $('#application_id').val(data.appointment_id);
                     $('#application_id').prop('readonly', true);
-                    // fetchpatientprocedures();
                 },
                 error: function(xhr, status, error) {
                     console.error('Error:', error);
@@ -450,14 +429,12 @@ $(document).ready(function() {
     }
 
     function rebuildTable() {
-        // Remove table if no data
         if (medicineArray.length === 0) {
             $('#medicineTable').remove();
             tableCreated = false;
             return;
         }
 
-        // If not created, make full table with headers
         if (!tableCreated) {
             let table = $('<table id="medicineTable"></table>').css({
                 'width': '100%',
@@ -564,7 +541,7 @@ $(document).ready(function() {
     // {   sumit data insert }
 
 
-    $(document).on('submit', '#investagiationFrom', function(e) {
+    $(document).on('submit', '#investigationForm', function(e) {
     e.preventDefault();
 
     // Mandatory Fields Validation
@@ -619,7 +596,9 @@ $(document).ready(function() {
         success: function(response) {
             if (response.status === 'success') {
                 Swal.fire('Success', response.message, 'success').then(() => {
-            resetInvestigationForm();
+                $("#investigationForm")[0].reset();
+                GetInvestigationData();
+                resetInvestigationForm();
         });
             } else {
                 Swal.fire('Error', response.message, 'error');
@@ -630,47 +609,8 @@ $(document).ready(function() {
         }
     });
 });
-    // { feteching for application id and patient id}
-    function fetchPatientdId() {
-        var orgId = $("#organizations").val(); // Get organization ID
-
-        $.ajax({
-            url: "ajax/patientinve/bedfeteching.php",
-            method: "GET",
-            dataType: "json",
-            data: {
-                org_id: orgId
-            },
-            success: function(data) {
-                // console.log(data);
-                const patientIdSelect = $("#patient_id");
-                const applicationIdInput = $("#application_id");
-
-                patientIdSelect.empty().append('<option value="">Select Patient ID</option>');
-                applicationIdInput.val('');
-
-                data.forEach(function(item) {
-                    patientIdSelect.append(
-                        `<option value="${item.patient_id}" data-appid="${item.appointment_id}">
-                            ${item.patient_id}
-                        </option>`
-                    );
-                });
-
-                patientIdSelect.off('change').on('change', function() {
-                    const selectedOption = $(this).find("option:selected");
-                    const appId = selectedOption.data("appid") || '';
-                    applicationIdInput.val(appId);
-                });
-            },
-            error: function(xhr, status, error) {
-                console.error("Error fetching patient data: ", error);
-            }
-        });
-    }
-
-
-    function GetRoomAllocation() {
+    
+    function GetInvestigationData() {
         $.ajax({
             url: 'ajax/investigation/getdata.php',
             type: 'GET',
@@ -679,7 +619,7 @@ $(document).ready(function() {
                 var org_id = '<?= $SessionOrgId ?>';
                 if (data) {
                     $("#showMenusData").html(data);
-                    document.getElementById("investagiationFrom").reset();
+                    document.getElementById("investigationForm").reset();
                     var buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
                     if (org_id == "0") {
                         buttons_array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -727,8 +667,8 @@ $(document).ready(function() {
             }
         });
     }
-    // { delete functionality}
-    function deleteRoomAllocation(investigation_id, patient_id, org_id) {
+
+    function deleteInvestigation(investigation_id, patient_id, org_id) {
         if (!investigation_id) {
             Swal.fire('Error', 'Invalid Room ID.', 'error');
             return;
@@ -736,7 +676,7 @@ $(document).ready(function() {
 
         Swal.fire({
             title: 'Are you sure?',
-            text: `Do you want to delete room allocation: "${investigation_id}"?`,
+            text: `Do you want to delete this record"?`,
             icon: 'warning',
             showCancelButton: true,
             confirmButtonText: 'Yes, delete it!',
@@ -755,16 +695,10 @@ $(document).ready(function() {
                         // console.log("Server Response:", response);  
 
                         if (response === '1') {
-                            Swal.fire('Deleted!', 'Room allocation has been deleted.', 'success')
+                            Swal.fire('Deleted!', 'Record has been deleted.', 'success')
                                 .then(() => location.reload());
-                        } else if (response === 'NO_ROWS_AFFECTED') {
+                        } else if (response === 'NO_ROWS_AFFECTED'){
                             Swal.fire('Warning', 'No matching record found or already deleted.', 'warning');
-                        } else if (response.startsWith("SQL_ERROR")) {
-                            Swal.fire('Error', 'Database error: ' + response, 'error');
-                        } else if (response === 'DB_CONN_ERROR') {
-                            Swal.fire('Error', 'Database connection failed.', 'error');
-                        } else {
-                            Swal.fire('Error', 'Unexpected response: ' + response, 'error');
                         }
                     },
                     error: function(xhr, status, error) {
@@ -902,12 +836,12 @@ $(document).ready(function() {
     }
 </script>
 <script>
-    function editPatientInvestigation(
+ function editPatientInvestigation(
     investigation_id, patient_id, application_id, department_name,
     test_name, charge, prescribed_by, remarks, inv_id, inv_id_val
-) {
+    ) {
     $('#investigation_id').val(investigation_id);
-    $('#patient_id').val(patient_id).trigger("change"); // ✅ fix
+    $('#patient_id').val(patient_id).trigger("change");
     $('#application_id').val(application_id);
     $('#department_name').val(department_name).trigger("change");
     $('#test_name').val(test_name).trigger("change");
@@ -922,15 +856,18 @@ $(document).ready(function() {
     setTimeout(() => {
         $('#prescribed_by').val(prescribed_by).trigger('change');
     }, 500); 
+
+    $("#addButton").hide();
+    $("#investigationTableDiv").hide();
 }
     function resetInvestigationForm() {
-        $('#investagiationFrom')[0].reset();
-        $('#test_name, #prescribed_by').val('').trigger('change');
+        $('#investigationForm')[0].reset();
+        // $('#test_name, #prescribed_by').val('').trigger('change');
+        $('#organizations, #patient_id, #application_id, #department_name, #test_name, #prescribed_by')
+        .val('').trigger('change');
         medicineArray = [];
         rebuildTable();
         $('#addButton').show();
         $('#investigation_id').val('');
     }
-
-    
 </script>

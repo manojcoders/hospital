@@ -80,12 +80,18 @@ $SessionOrgId = $_SESSION['org_id'];
                                         <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
                                             <option value="">Select Patient ID</option>
                                             <?php
-                                            $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
-                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+                                                $GetPatientId = mysqli_query($conn, "
+                                                    SELECT DISTINCT patient_id 
+                                                    FROM inp_patient_registration 
+                                                    WHERE status1 = '1' 
+                                                    ORDER BY patient_id ASC
+                                                ") or die(mysqli_error($conn));
 
-                                            ?>
-                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                            <?php } ?>
+                                                while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
+                                                ?>
+                                                    <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
+                                                <?php } ?>
+
                                         </select>
                                     </div>
 
