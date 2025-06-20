@@ -209,12 +209,17 @@ echo "Today’s admissions: " . $row['count'];
 $today = date('Y-m-d'); // Optional if you want to filter for today
 
 // With today's date filter (optional)
-$sql = "SELECT COUNT(*) AS count FROM inp_patient_registration 
-        WHERE admission_type = 'Emergency' 
-        AND DATE(admission_date) = '$today'";
+$sql = "
+SELECT COUNT(*) AS count 
+FROM inp_room_allocation ira
+JOIN inp_patient_registration ipr ON ira.patient_id = ipr.patient_id
+WHERE ira.ward_name = '2'
+  AND DATE(ira.allocation_start) = DATE(ipr.admission_date)
+";
+
 
 // Without date filter, all-time emergency patients
-// $sql = "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE admission_type = 'Emergency'";
+// $sql = "SELECT COUNT(*) AS count FROM inp_room_allocation WHERE ward_name= '2'";
 
 $result = mysqli_query($conn, $sql) or die(mysqli_error($conn));
 $row = mysqli_fetch_assoc($result);
