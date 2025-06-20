@@ -36,6 +36,7 @@ $reviewCalculatedDate = $data['reviewCalculatedDate'] ?? '';
 $id =$data['id'] ?? [];
 $application_id = $data['application_id'] ?? '';
 $patient_id = $data['patient_id'] ?? '';
+$new_prescriptiondate = $data['prescriptiondate'] ?? '';
 
 foreach ($medicine as &$item) {
     $medicine_id = trim($item['medicine_id'] ?? '');
@@ -143,38 +144,68 @@ $reviewafter = $reviewInput . ' ' . $reviewSelect;
 
 if (!empty($id)) {
     $org_id = ($SessionUserId == "1") ? $organizations : $SessionOrgId;
-    $update_query = "UPDATE inp_final_prescription SET
-        doctor_name = '$doc_id',
-        departments = '$department_id',
-        test_details = '$investigation_json',
-        medicine_details = '$medicine_json',
-        remarks = '$remarks',
-        reviewafter = '$reviewafter',
-        reviewafterdate = '$reviewCalculatedDate',
-        status1 = '1',
-        modified_by = '$SessionUserId',
-        updated_at = NOW(),
-        org_id = '$org_id'
-        WHERE id = '$id';";
 
-    mysqli_query($conn, $update_query) or die(mysqli_error($conn));
-    $msg = 2;
+    error_log("Prescription Date from Form: $new_prescriptiondate");
+
+    $prescription_qry = mysqli_query($conn, "SELECT patient_id FROM inp_final_prescription WHERE id = '$id'") or die(mysqli_error($conn));
+    $prescription_data = mysqli_fetch_assoc($prescription_qry);
+    $patient_id = $prescription_data['patient_id'];
+
+    $discharge_qry = mysqli_query($conn, "SELECT discharge_date FROM inp_discharge WHERE patient_id = '$patient_id' AND discharge_date IS NOT NULL") or die(mysqli_error($conn));
+    $discharge_data = mysqli_fetch_assoc($discharge_qry);
+    $discharge_datetime = $discharge_data['discharge_date'] ?? null;
+
+    $discharge_date = $discharge_datetime ? date('Y-m-d', strtotime($discharge_datetime)) : null;
+    $currentDate = date('Y-m-d');
+
+    if (empty($discharge_date) || $currentDate < $discharge_date) {
+        $update_query = "UPDATE inp_final_prescription SET
+            doctor_name = '$doc_id',
+            departments = '$department_id',
+            test_details = '$investigation_json',
+            medicine_details = '$medicine_json',
+            remarks = '$remarks',
+            reviewafter = '$reviewafter',
+            reviewafterdate = '$reviewCalculatedDate',
+            prescriptiondate = '$new_prescriptiondate',
+            status1 = '1',
+            modified_by = '$SessionUserId',
+            updated_at = NOW(),
+            org_id = '$org_id'
+            WHERE id = '$id'";
+
+        if (!mysqli_query($conn, $update_query)) {
+            error_log("Update failed: " . mysqli_error($conn));
+        } else {
+            error_log("Prescription updated successfully.");
+            $msg = 2; 
+        }
+    } else {
+            error_log("Prescription date not updated — must be before discharge date.");
+            $msg = 3; 
+        }
+
 } else {
     $org_id = ($SessionUserId == "1") ? $organizations : $SessionOrgId;
     $created_at = date('Y-m-d H:i:s');
+    $new_prescriptiondate = isset($_POST['prescription_date']) ? $_POST['prescription_date'] : date('Y-m-d');
 
     $insert_query = "INSERT INTO inp_final_prescription (
         application_id, patient_id, doctor_name, departments, prescriptiondate,
         test_details, medicine_details, remarks, reviewafter, reviewafterdate,
         status1, created_at, created_by, org_id
     ) VALUES (
-        '$application_id', '$patient_id', '$doc_id', '$department_id', NOW(),
+        '$application_id', '$patient_id', '$doc_id', '$department_id', '$new_prescriptiondate',
         '$investigation_json', '$medicine_json', '$remarks', '$reviewafter', '$reviewCalculatedDate',
         '1', '$created_at', '$SessionUserId', '$org_id'
-    );";
+    )";
 
-    mysqli_query($conn, $insert_query) or die(mysqli_error($conn));
-    $msg = 1;
+    if (!mysqli_query($conn, $insert_query)) {
+        error_log("Insert failed: " . mysqli_error($conn));
+    } else {
+        error_log("Prescription inserted successfully.");
+        $msg = 1; 
+    }
 }
 
 echo $msg;

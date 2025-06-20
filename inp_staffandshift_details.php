@@ -703,6 +703,10 @@ require_once("ajax/header.php");
         if (!validateForm()) {
             return;
         }
+        if(contact && contact.length < 10) {
+        swal('', 'Mobile number should not be less than 10 digits.', 'warning');
+        return;
+    }
 
         var formData = new FormData();
         formData.append('orgId', $('#organizations').val());
@@ -854,6 +858,18 @@ require_once("ajax/header.php");
         });
     });
 
+    const contactInput = document.querySelector("#contact");
+
+// Only allow numbers and limit to 10 digits
+contactInput.addEventListener("input", function(e) {
+    // Remove any non-digit characters
+    this.value = this.value.replace(/\D/g, '');
+    
+    // Limit to 10 digits
+    if (this.value.length > 10) {
+        this.value = this.value.slice(0, 10);
+    }
+}); 
     function validateForm() {
         let isValid = true;
 
@@ -883,6 +899,15 @@ require_once("ajax/header.php");
             isValid = false;
         }
 
+        const contact = $('#contact').val();
+    if (!contact) {
+        $('#contact').addClass('is-invalid');
+        isValid = false;
+    } else if (!/^\d{10}$/.test(contact)) {
+        Swal.fire('Invalid Contact', 'Please enter exactly 10 digits', 'warning');
+        $('#contact').addClass('is-invalid');
+        isValid = false;
+    } 
         if (!isValid) {
             Swal.fire('Validation Error', 'Please fill all required fields correctly', 'warning');
         }

@@ -872,12 +872,14 @@ function updateNetAmountTooltip(data) {
     let isNoPackage = !data.package_id || data.final_price == 0;
     
     if (isNoPackage) {
-        // For patients without packages, show differences (which are actual amounts since package = 0)
+        // For patients without packages, show actual amounts instead of differences
         const roomCharges = parseFloat(data.room_diff || 0);
-        const medicineCharges = parseFloat(data.medicine_diff || 0);
-        const consultationCharges = parseFloat(data.prescription_diff || 0);
-        const labCharges = parseFloat(data.lab_diff || 0);
-        const doctorCharges = parseFloat(data.doctor_diff || 0);
+        const medicineCharges = parseFloat(data.actual_medicine || data.original_medicine || 0); // Use actual instead of diff
+        const consultationCharges = parseFloat(data.actual_prescription || data.original_prescription || 0); // Use actual instead of diff
+        const labCharges = parseFloat(data.actual_lab || data.original_lab || 0); // Use actual instead of diff
+        const doctorCharges = parseFloat(data.actual_doctor || data.original_doctor_charge || 0) + 
+                             parseFloat(data.actual_initail_doctor_charge || 0) + 
+                             parseFloat(data.actual_doctor_visit_charge || data.original_visit_doctor_charge || 0); // Use actual doctor totals
         
         // Show room breakdown: Room Amount + Extra Charge
         const roomAmount = parseFloat(data.total_room_amount || 0);
@@ -898,35 +900,44 @@ function updateNetAmountTooltip(data) {
         $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
         $('#tooltip-doctor').text(`₹${doctorCharges.toFixed(2)}`);
     } else {
-        // For patients with packages, show room breakdown + other charges
-        const medicineCharges = parseFloat(data.original_medicine || 0);
-        const consultationCharges = parseFloat(data.original_prescription || 0);
-        const labCharges = parseFloat(data.original_lab || 0);
+        // For patients with packages, show package amount + additional charges for each category
+        const medicinePackage = parseFloat(data.original_medicine || 0);
+        const medicineAdditional = parseFloat(data.medicine_diff || 0);
+        const medicineTotal = medicinePackage + medicineAdditional;
         
-        const doctorCalc = calculateDoctorCharges(data);
-        const totalDoctorForDisplay = doctorCalc.actualTotal;
+        const consultationPackage = parseFloat(data.original_prescription || 0);
+        const consultationAdditional = parseFloat(data.prescription_diff || 0);
+        const consultationTotal = consultationPackage + consultationAdditional;
         
-        // Show room breakdown: Room Amount + Extra Charge
-        const roomAmount = parseFloat(data.total_room_amount || 0);
-        const extraCharge = parseFloat(data.total_extra_charge || 0);
+        const labPackage = parseFloat(data.original_lab || 0);
+        const labAdditional = parseFloat(data.lab_diff || 0);
+        const labTotal = labPackage + labAdditional;
+        
+        const roomPackage = parseFloat(data.original_room || 0);
+        const roomAdditional = parseFloat(data.room_diff || 0);
+        const roomTotal = roomPackage + roomAdditional;
+        
+        const doctorPackage = parseFloat(data.original_doctor || 0);
+        const doctorAdditional = parseFloat(data.doctor_diff || 0);
+        const doctorTotal = doctorPackage + doctorAdditional;
+        
+        // Show room breakdown with package + additional if any
         let roomDisplay = '';
-        
-        if (roomAmount > 0 && extraCharge > 0) {
-            roomDisplay = `₹${roomAmount.toFixed(2)} + ₹${extraCharge.toFixed(2)}`;
-        } else if (extraCharge > 0) {
-            roomDisplay = `₹${extraCharge.toFixed(2)} (Extra)`;
+        if (roomPackage > 0 && roomAdditional > 0) {
+            roomDisplay = `₹${roomPackage.toFixed(2)} + ₹${roomAdditional.toFixed(2)}`;
+        } else if (roomAdditional > 0) {
+            roomDisplay = `₹${roomAdditional.toFixed(2)} (Extra)`;
         } else {
-            roomDisplay = `₹${roomAmount.toFixed(2)}`;
+            roomDisplay = `₹${roomPackage.toFixed(2)}`;
         }
         
         $('#tooltip-room').text(roomDisplay);
-        $('#tooltip-medicine').text(`₹${medicineCharges.toFixed(2)}`);
-        $('#tooltip-consultation').text(`₹${consultationCharges.toFixed(2)}`);
-        $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
-        $('#tooltip-doctor').text(`₹${totalDoctorForDisplay.toFixed(2)}`);
+        $('#tooltip-medicine').text(`₹${medicineTotal.toFixed(2)}`);
+        $('#tooltip-consultation').text(`₹${consultationTotal.toFixed(2)}`);
+        $('#tooltip-lab').text(`₹${labTotal.toFixed(2)}`);
+        $('#tooltip-doctor').text(`₹${doctorTotal.toFixed(2)}`);
     }
 }
-
 function fetchPatientDetails() {
     var orgId = $("#organizations").val();
     var patientID = $("#patientId").val();

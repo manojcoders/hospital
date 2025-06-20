@@ -64,19 +64,26 @@ try {
     $end = $input['end_date'];
     $allocation_id = $input['doctor_allocation_id'];
 
-    $checkQuery = "
-        SELECT COUNT(*) as conflict_count 
-        FROM inp_doctor_allocation 
-        WHERE doctor_name = '$doctor_name' 
-        AND ((DATE('$start') BETWEEN start_date AND end_date) 
-          OR (DATE('$end') BETWEEN start_date AND end_date) 
-          OR (start_date BETWEEN DATE('$start') AND DATE('$end')))
-        AND status1 = 1
-    ";
+   $checkQuery = "
+    SELECT COUNT(*) as conflict_count 
+    FROM inp_doctor_allocation 
+    WHERE doctor_name = '$doctor_name'
+      AND patient_id = '{$input['appoint_unicode']}'
+      AND application_id = '{$input['appointID']}'
+      AND status1 = '1'
+      AND (
+            (DATE('$start') BETWEEN start_date AND end_date) 
+         OR (DATE('$end') BETWEEN start_date AND end_date) 
+         OR (start_date BETWEEN DATE('$start') AND DATE('$end'))
+         OR (end_date BETWEEN DATE('$start') AND DATE('$end'))
+      )
+";
 
-    if ($allocation_id) {
-        $checkQuery .= " AND doctor_allocation_id != '$allocation_id'";
-    }
+
+   if ($allocation_id) {
+    $checkQuery .= " AND doctor_allocation_id != '$allocation_id'";
+}
+
 
     $conflictRes = mysqli_query($conn, $checkQuery);
     $conflictRow = mysqli_fetch_assoc($conflictRes);

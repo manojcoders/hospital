@@ -201,7 +201,7 @@ if ($patientRegId == "") {
     or die("Update Error: " . mysqli_error($conn));
     
     if ($updateQry) {
-        $checkExisting = mysqli_query($conn, "SELECT charge_id FROM inp_charges WHERE patient_id = '$patId' AND application_id = '$applicationId'");
+        $checkExisting = mysqli_query($conn, "SELECT charge_id FROM inp_charges WHERE patient_id = '$patId' AND application_id = '$applicationId' AND charge_type = 'initail_doctor_charge'");
         
         if (mysqli_num_rows($checkExisting) > 0) {
             $chargeUpdate = mysqli_query($conn, "
@@ -221,7 +221,7 @@ if ($patientRegId == "") {
                 created_by, org_id, created_at
             ) VALUES (
                 '$patId', '$applicationId', '$doctorCharge',
-                'Doctor Charge', '$doctorInCharge',
+                'initail_doctor_charge', '$doctorInCharge',
                 '$SessionUserId', '$orgId', '$createdAt'
             )");
         }

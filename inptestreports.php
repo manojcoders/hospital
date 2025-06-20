@@ -150,7 +150,7 @@ if (!empty($patient_id)) {
                                     }
                                     ?> -->
                                 <!-- </select> -->
-                                 <select class="form-control form-select tests" name="tests" id="tests">
+                                 <select class="form-control form-select tests" name="tests" id="tests" onchange="getnormalrange(this.value);">
                                     <option value="">Select Test</option>
                                 </select>
                             </div>
@@ -371,6 +371,29 @@ if (!empty($patient_id)) {
     });
 }
 
+function getnormalrange(test) {
+    alert(test);
+    $.ajax({
+        url: 'ajax/inptestreports/getnormalrange.php',
+        method: 'POST',
+        data: { test_id: test },
+        dataType: 'json',
+        success: function(response) {
+            console.log(response);                   
+            if (response.normal_range) {
+                $('#normal_range').val(response.normal_range).prop('disabled', true);  // Set and disable
+            } else {
+                console.error(response.error);
+            }
+        },
+        error: function(error) {
+            console.log(error);  
+            alert("Failed to fetch normal range.");              
+        }
+    });
+}
+
+
     function savedata() {
         // console.log("Upload button clicked at", new Date().toISOString());
 
@@ -461,6 +484,7 @@ if (!empty($patient_id)) {
     };
 
     function editTestReports(id, orgId, patientId, applicationId, testName, testDate, result, normalRange, invNum, role, technician, remarks) {
+        window.scrollTo(0, 0);
         $("#id").val(id);
         $("#organizations").val(orgId);
         $("#patient_id").val(patientId).trigger('change');

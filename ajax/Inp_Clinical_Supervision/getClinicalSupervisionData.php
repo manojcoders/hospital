@@ -139,7 +139,7 @@ if (isset($_GET['treatment']) && in_array($_GET['treatment'], ['medicines','inve
       ) AS combined
     ";
 }
-$finalSql .= " ORDER BY item_id DESC";
+$finalSql .= " ORDER BY patient_id DESC";
 
 $result = mysqli_query($conn, $finalSql);
 if (!$result) {
@@ -156,6 +156,7 @@ if (!$result) {
       <?php if ($SessionUserId === "1"): ?>
         <th>Organization Name</th>
       <?php endif; ?>
+      <th>Patient ID</th> 
       <th>Application ID</th>
       <th>Treatment Type</th>
       <th>Details</th>
@@ -185,6 +186,7 @@ if (!$result) {
           if ($SessionUserId === "1") {
           echo "<td>" . htmlspecialchars($row['organization_name'], ENT_QUOTES) . "</td>";
           }
+          echo "<td>" . htmlspecialchars($row['patient_id'], ENT_QUOTES) . "</td>";
           echo "<td>" . htmlspecialchars($row['application_id'], ENT_QUOTES) . "</td>";
 
           echo "<td>" . htmlspecialchars($row['treatment_type'], ENT_QUOTES) . "</td>";

@@ -13,6 +13,10 @@ require_once("ajax/header.php");
 
     <style>
 
+        .select2 {
+            width: 85% !important;
+        }
+
         .btn-group, .btn-group-vertical {
             position: relative;
             display: -webkit-inline-box;
@@ -45,10 +49,6 @@ require_once("ajax/header.php");
             
         }
 
-        .med, .invest{
-            display : none;
-        }
-
         .bpicon{
             position:relative;
             top:4px;
@@ -61,7 +61,7 @@ require_once("ajax/header.php");
     <section class="section">
         <ul class="breadcrumb breadcrumb-style ">
             <li class="breadcrumb-item">
-              <h4 class="page-title m-b-0">In-Patient Prescription</h4>
+              <h4 class="page-title m-b-0">IP Patient Prescription</h4>
             </li>
             <li class="breadcrumb-item">
                 <a href="dashboard.php">
@@ -71,8 +71,8 @@ require_once("ajax/header.php");
                     </svg>
                 </a>
             </li> 
-            <li class="breadcrumb-item">Final Prescription</li>
-            <li class="breadcrumb-item">Add & Modify Appointment</li>
+            <li class="breadcrumb-item">IP Doctor Portal</li>
+            <li class="breadcrumb-item">Add & Modify Final Prescription</li>
         </ul>
 
         <div class="col-12 col-md-12 col-lg-12">
@@ -144,40 +144,41 @@ require_once("ajax/header.php");
                                 </div>
 
                                 <div class="row">
-
+                                    
                                     <div class="form-group col-lg-4 col-sm-12">
                                         <label for="department_name">Departments <span class="text-danger">*</span></label>
-                                           <div class="input-group">
-                                                <span class="input-group-text">
+                                        <div class="input-group">
+                                            <span class="input-group-text">
                                                 <i class="material-icons">local_hospital</i>
-                                                </span>
-                                                <select class="form-control form-select" name="department_name" id="department_name" onchange="loadDoctorsByDepartment()">
-                                                    <option value="">Select Department</option>
-                                                    <?php
-                                                    if ($SessionUserId == "1" && $SessionRoleId == "1") {
-                                                        $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC") or die(mysqli_error($conn));
-                                                    } else {
-                                                        $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' AND org_id='$SessionOrgId' ORDER BY dept_id DESC") or die(mysqli_error($conn));
-                                                    }
-                                                    while ($resMenus = mysqli_fetch_object($getMenus)) {
-                                                        echo "<option value='{$resMenus->dept_id}'>{$resMenus->departmentName}</option>";
-                                                    }
-                                                    ?>
-                                                </select>
-                                            </div>
-                                    </div>  
+                                            </span>
+                                            <select class="form-control form-select" name="department_name" id="department_name" onchange="loadDoctorsByDepartment()" required>
+                                                <option value="">Select Department</option>
+                                                <?php
+                                                if ($SessionUserId == "1" && $SessionRoleId == "1") {
+                                                    $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' ORDER BY dept_id DESC") or die(mysqli_error($conn));
+                                                } else {
+                                                    $getMenus = mysqli_query($conn, "SELECT * FROM department WHERE status='1' AND org_id='$SessionOrgId' ORDER BY dept_id DESC") or die(mysqli_error($conn));
+                                                }
+                                                while ($resMenus = mysqli_fetch_object($getMenus)) {
+                                                    echo "<option value='{$resMenus->dept_id}'>{$resMenus->departmentName}</option>";
+                                                }
+                                                ?>
+                                            </select>
+                                        </div>
+                                    </div>
 
                                     <div class="form-group col-lg-4 col-sm-12">
-                                        <label for="doc_name">Doctor Name <span class="text-danger" id="name">*</span></label>
+                                        <label for="doc_name">Doctor Name <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text">
                                                 <i class="bi bi-person-fill"></i>
                                             </span>
-                                            <select class="form-control form-select" name="doc_name" id="doc_name">
+                                            <select class="form-control form-select" name="doc_name" id="doc_name" required>
                                                 <option value="">Select Doctor</option>
                                             </select>
                                         </div>
                                     </div>
+
 
                                     <div class="form-group col-lg-4 col-sm-12">
                                         <label for="prescription_date">
@@ -224,10 +225,10 @@ require_once("ajax/header.php");
                                                     <i class="bi bi-capsule"></i>
                                                 </div>
                                             </div>
-                                                <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)" >
-                                                <datalist id="drugNameDatalist">
-                                                    <option value="">
-                                                </datalist>
+                                            <input list="drugNameDatalist" class="form-control drugname" id="drugName" name="drugName" oninput="this.value = this.value.toUpperCase();" onchange="getmedicinetypeandunit(this)" >
+                                            <datalist id="drugNameDatalist">
+                                                <option value="">
+                                            </datalist>
                                         </div>
                                     </div>   
 
@@ -267,25 +268,25 @@ require_once("ajax/header.php");
                                         <div class="input-group">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text">
-                                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
+                                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" class="fw-bold">
                                                 </div>
                                             </div>
-                                            <select class="form-control form-select dosage" name="dosage" id="dosage" onchange="handleDosageChange(this.value)">
+                                            <select class="form-control form-select" name="dosage" id="dosage" onchange="handleDosageChange(this.value)">
                                                 <option value="">Select Dosage</option>
                                             </select>
                                         </div>
                                     </div>
 
-                                    <div class="form-group col-lg-4 col-sm-12 ">
-                                        <label for="when"> In-take-period <span class="text-danger med">*</span> </label>
+                                    <div class="form-group col-lg-4 col-sm-12">
+                                        <label for="when">In-take-period <span class="text-danger med">*</span></label>
                                         <div class="input-group">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text">
-                                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" classs = "fw-bold">
+                                                    <img src="assets/img/dosage.jpeg" alt="dosage Icon" width="17" height="17" class="fw-bold">
                                                 </div>
                                             </div>
                                             <select class="form-control form-select" name="when" id="when">
-                                                <option value=""> Select In-take-period </option>
+                                                <option value="">Select In-take-period</option>
                                             </select>
                                         </div>
                                     </div>
@@ -344,7 +345,7 @@ require_once("ajax/header.php");
                                         <label for="reviewInput">Review After</label>
                                         <div class="input-group">
                                             <input type="number" class="form-control" id="reviewInput" >
-                                            <select class="form-control" id="reviewSelect">
+                                            <select class="form-control select2-custom-width" id="reviewSelect">
                                                 <option value="Days">Days</option>
                                                 <option value="Weeks">Weeks</option>
                                                 <option value="Months">Months</option>
@@ -371,7 +372,7 @@ require_once("ajax/header.php");
                                         <div class="form-group col-lg-5 col-sm-12">
                                             <label for="investigation" class="d-flex justify-content-between align-items-center">
                                                 <span>
-                                                    Investigation<span class="text-danger invest">*</span>
+                                                    Investigation <span class="text-danger invest">*</span>
                                                     <div class="btn-group ml-5">
                                                         <i class="fa fa-history investgationhistory dropdown-toggle fa-lg" data-bs-toggle="dropdown" aria-expanded="false" style="cursor:pointer;margin-top:-14px;" title="Saved Templates"></i>
                                                         <ul class="dropdown-menu p-2" id="investigationtemplateDropdown" style="width: 300px; max-height: 300px; overflow-y: auto;"></ul>
@@ -385,7 +386,7 @@ require_once("ajax/header.php");
                                             </datalist>
                                         </div>
                                         <div class="form-group col-lg-3 col-sm-12">
-                                            <label for="test_price">Price<span class="text-danger invest">*</span></label>
+                                            <label for="test_price">Price <span class="text-danger invest">*</span></label>
                                                 <div class="input-group">
                                                     <div class="input-group-prepend">
                                                         <div class="input-group-text"><i class="bi bi-currency-rupee"></i></div>
@@ -625,11 +626,12 @@ require_once("ajax/header.php");
 
     $("document").ready(function() {
 
-        $('#patient_id').select2({
-            placeholder: "Select Patient ID",
-            allowClear: true,
-            width: '100%'
-        });
+        $('#patient_id').select2();
+        $('#department_name').select2();
+        $('#dosage').select2();
+        $('#doc_name').select2();
+        $('#when').select2();
+        $('#time').select2();
         loadApplicationIds();
         
         getprescription();
@@ -673,10 +675,10 @@ require_once("ajax/header.php");
             });
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-        const today = new Date().toISOString().split("T")[0];
-        document.getElementById("prescription_date").setAttribute("min", today);
-    });
+    // document.addEventListener("DOMContentLoaded", function () {
+    //     const today = new Date().toISOString().split("T")[0];
+    //     document.getElementById("prescription_date").setAttribute("min", today);
+    // });
 
      $('#reviewInput').on('input', function () {
         this.value = this.value.replace(/[^0-9]/g, '');
@@ -1763,6 +1765,7 @@ require_once("ajax/header.php");
         var department_name = $("#department_name").val();
         var prescriptiondate = $("#prescription_date").val();
         var remarks = $("#remarks").val();
+       
 
         if (!organizations) {
             Swal.fire({
@@ -1856,6 +1859,7 @@ require_once("ajax/header.php");
             const unit_id = unitObj ? unitObj.unit_id : null;
             const type_id = typeObj ? typeObj.type_id : null;
 
+         
             subitem.push({
                 medicine_id: medicine_id,
                 medicine_name: item.drugName || '',  
@@ -1878,6 +1882,8 @@ require_once("ajax/header.php");
             });
 
         });
+
+
 
         const investigationItems = [];
         let totalDoctorPrice = 0;
@@ -1911,6 +1917,16 @@ require_once("ajax/header.php");
             });
         });
 
+        if(subitem.length === 0){
+            Swal.fire('Warning', 'Please add at least one medicine before submitting.', 'warning');
+            return;
+        }
+
+        if(investigationItems.length === 0){
+            Swal.fire('Warning', 'Please add at least one test before submitting.', 'warning');
+            return;
+        }
+
         const postData = {
             id,
             organizations,
@@ -1926,7 +1942,6 @@ require_once("ajax/header.php");
             medicine: subitem,
             investigation: investigationItems,
         };
-
 
         $.ajax({
             url: 'ajax/In-Patient/insert_finalprescription.php',
@@ -1951,6 +1966,17 @@ require_once("ajax/header.php");
                     Swal.fire({
                         title: '',
                         text: 'Final Prescription updated Successfully',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(function () {
+                        $("#id").val('');
+                        getprescription();
+                        location.reload();
+                    });
+                } else if (data == 3) {
+                    Swal.fire({
+                        title: '',
+                        text: 'Patient Id is Discharged',
                         icon: 'success',
                         confirmButtonText: 'OK'
                     }).then(function () {

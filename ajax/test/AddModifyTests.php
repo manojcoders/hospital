@@ -9,6 +9,7 @@ $SessionOrgId    = $_SESSION['org_id'];
 
 $test_id         = $_POST['test_id'];
 $test_name       = $_POST['test_name'];
+$normal_range         = $_POST['normal_range'];
 $test_price      = $_POST['test_price'];
 $test_gst        = $_POST['test_gst'];
 $organizations   = $_POST['organizations'];
@@ -28,13 +29,13 @@ if($test_name != "" && $test_price != "" && $test_gst != "" ) {
         } else{
             if($SessionUserId == "1"){
                 if($organizations != ""){
-                    $UpdateTestData = mysqli_query($conn, "UPDATE tests SET test_name='$test_name',test_price='$test_price',test_gst='$test_gst',modified_by='$SessionUserId', org_id='$organizations' WHERE test_id='$test_id'") or die(mysqli_error($conn));
+                    $UpdateTestData = mysqli_query($conn, "UPDATE tests SET test_name='$test_name',test_price='$test_price',test_gst='$test_gst',normal_range='$normal_range',modified_by='$SessionUserId', org_id='$organizations' WHERE test_id='$test_id'") or die(mysqli_error($conn));
                     if($UpdateTestData) {
                         $msg = 2;
                     }
                 }
             } else{
-                $UpdateTestData = mysqli_query($conn, "UPDATE tests SET test_name='$test_name',test_price='$test_price',test_gst='$test_gst',modified_by='$SessionUserId' WHERE test_id='$test_id'") or die(mysqli_error($conn));
+                $UpdateTestData = mysqli_query($conn, "UPDATE tests SET test_name='$test_name',test_price='$test_price',test_gst='$test_gst',normal_range='$normal_range',modified_by='$SessionUserId' WHERE test_id='$test_id'") or die(mysqli_error($conn));
                 if($UpdateTestData) {
                     $msg = 2;
                 }
@@ -48,14 +49,14 @@ if($test_name != "" && $test_price != "" && $test_gst != "" ) {
         } else{
             if($SessionUserId == "1"){
                 if($organizations != ""){
-                    $InsertTestData = mysqli_query($conn, "INSERT INTO tests(test_name, test_price, test_gst, status, created_by, modified_by, create_date_time, org_id) VALUES ('$test_name','$test_price','$test_gst','1','$SessionUserId','$SessionUserId','$datetime','$organizations')") or die(mysqli_error($conn));
+                    $InsertTestData = mysqli_query($conn, "INSERT INTO tests(test_name, test_price, test_gst,normal_range, status, created_by, modified_by, create_date_time, org_id) VALUES ('$test_name','$test_price','$test_gst','$normal_range','1','$SessionUserId','$SessionUserId','$datetime','$organizations')") or die(mysqli_error($conn));
                     if($InsertTestData) {
                         $msg = 1;
                     }
                 }
             } else{
                 if($SessionOrgId != ""){
-                    $InsertTestData = mysqli_query($conn, "INSERT INTO tests(test_name, test_price, test_gst, status, created_by, modified_by, create_date_time, org_id) VALUES ('$test_name','$test_price','$test_gst','1','$SessionUserId','$SessionUserId','$datetime','$SessionOrgId')") or die(mysqli_error($conn));
+                    $InsertTestData = mysqli_query($conn, "INSERT INTO tests(test_name, test_price, test_gst,normal_range, status, created_by, modified_by, create_date_time, org_id) VALUES ('$test_name','$test_price','$test_gst','$normal_range','1','$SessionUserId','$SessionUserId','$datetime','$SessionOrgId')") or die(mysqli_error($conn));
                     if($InsertTestData) {
                         $msg = 1;
                     }
