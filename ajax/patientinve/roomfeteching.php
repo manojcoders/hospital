@@ -320,6 +320,7 @@ if ($action === '1') {
     WHERE application_id = '$appointmentId' 
       AND patient_id = '$patientId' 
       AND org_id = '$orgId' 
+      AND allocation_status = '2'
       AND status1 = '1' 
     ORDER BY room_allocation_id DESC 
     LIMIT 1

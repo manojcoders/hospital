@@ -21,7 +21,7 @@ $SessionOrgId = $_SESSION['org_id'];
     <section class="section">
         <ul class="breadcrumb breadcrumb-style ">
             <li class="breadcrumb-item">
-                <h4 class="page-title m-b-0">Room</h4>
+                <h4 class="page-title m-b-0">Room Allocation</h4>
             </li>
             <li class="breadcrumb-item">
                 <a href="dashboard.php">

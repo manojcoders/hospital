@@ -12,17 +12,20 @@ if ($patient_id && $org_id) {
         FROM inp_patient_registration 
         WHERE patient_id = '$patient_id' 
           AND org_id = '$org_id'
-        ORDER BY appointment_id DESC
+        ORDER BY 
+            (status1 = 1) DESC, 
+            appointment_id DESC
+        LIMIT 1
     ";
 
     $result = mysqli_query($conn, $query);
 
     if ($result && mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $response[] = $row['appointment_id'];
-        }
+        $row = mysqli_fetch_assoc($result);
+        $response[] = $row['appointment_id'];
     }
 }
+
 
 header('Content-Type: application/json');
 echo json_encode($response);

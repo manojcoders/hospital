@@ -99,6 +99,24 @@ if (!empty($room_allocation_id)) {
     }
 } else {
     // INSERT
+    $latest_allocation_query = "SELECT room_allocation_id FROM inp_room_allocation 
+                            WHERE patient_id = '$patient_id' 
+                            AND application_id = '$application_id'
+                              AND allocation_status = '1' 
+                              AND org_id = '$orgId'
+                            ORDER BY room_allocation_id DESC 
+                            LIMIT 1";
+
+        $latest_result = mysqli_query($conn, $latest_allocation_query);
+        if ($latest_result && mysqli_num_rows($latest_result) > 0) {
+            $latest_row = mysqli_fetch_assoc($latest_result);
+            $latest_allocation_id = $latest_row['room_allocation_id'];
+
+            $deactivate_query = "UPDATE inp_room_allocation 
+                                SET allocation_status = '2' 
+                                WHERE room_allocation_id = '$latest_allocation_id'";
+            mysqli_query($conn, $deactivate_query);
+        }
     $check_duplicate_query = "SELECT * FROM inp_room_allocation 
     WHERE allocation_start = '$allocation_start'
       AND allocation_end = '$allocation_end'
