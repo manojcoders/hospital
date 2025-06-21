@@ -3,7 +3,7 @@ require_once("../../config/functions.php");
 
 $orgId = isset($_GET['org_id']) && !empty($_GET['org_id']) ? $_GET['org_id'] : $SessionOrgId;
 $roomtypeId = $_GET['room_type_id'] ?? null;
-$bedPrice = $_GET['bed_price'] ?? null;
+$bedPrice = isset($_GET['bed_price']) ? (float)$_GET['bed_price'] : null;
 $action = $_GET['action'] ?? null;
 
 header('Content-Type: application/json');
@@ -319,8 +319,7 @@ if ($action === '1') {
     FROM inp_room_allocation 
     WHERE application_id = '$appointmentId' 
       AND patient_id = '$patientId' 
-      AND org_id = '$orgId' 
-      AND allocation_status = '2'
+      AND org_id = '$orgId'
       AND status1 = '1' 
     ORDER BY room_allocation_id DESC 
     LIMIT 1

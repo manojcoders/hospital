@@ -177,7 +177,12 @@ require_once("ajax/header.php");
                                                 <select class="form-control form-select" name="patientId" id="patientId" style="width: 100%;" onchange="getAppointmentId()">
                                                     <option value="">Select Patient ID</option>
                                                     <?php
-                                                    $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                                    $GetPatientId = mysqli_query($conn, "
+                                                    SELECT DISTINCT patient_id 
+                                                    FROM inp_patient_registration 
+                                                    WHERE status1 = '1' 
+                                                    ORDER BY patient_id ASC
+                                                ") or die(mysqli_error($conn));
                                                     while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
 
                                                     ?>
@@ -208,7 +213,7 @@ require_once("ajax/header.php");
                                             <select name="applicationId" id="applicationId" class="form-select">Select Application ID</select>
                                         </div> -->
                                         </div>
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="form-group col-lg-6 col-sm-12">
                                             <label for="staff_bed_number">Bed Number <span class="text-danger">*</span></label>
                                             <!-- <input type="text" class="form-control" id="staff_bed_id" name="bed_id" required> -->
                                             <select name="bedNumber" id="bedNumber" class="form-control" readOnly>
@@ -312,7 +317,12 @@ require_once("ajax/header.php");
                                                 <select class="form-control form-select" name="doc_patient_id" id="doc_patient_id" style="width: 100%;" onchange="getDoctorPatientDetails()">
                                                     <option value="">Select Patient ID</option>
                                                     <?php
-                                                    $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                                    $GetPatientId = mysqli_query($conn, "
+                                                    SELECT DISTINCT patient_id 
+                                                    FROM inp_patient_registration 
+                                                    WHERE status1 = '1' 
+                                                    ORDER BY patient_id ASC
+                                                ") or die(mysqli_error($conn));
                                                     while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
 
                                                     ?>
@@ -342,7 +352,7 @@ require_once("ajax/header.php");
                                             <label for="doc_application_id">Application ID <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="doc_application_id" name="application_id" readonly>
                                         </div> -->
-                                        <div class="form-group col-lg-3 col-sm-12">
+                                        <div class="form-group col-lg-6 col-sm-12">
                                             <label for="doc_bed_id">Bed Number <span class="text-danger">*</span></label>
                                             <!-- <input type="text" class="form-control" id="doc_bed_id" name="bed_id" readonly> -->
                                             <select name="doc_bed_id" id="doc_bed_id" class="form-control" readOnly>
@@ -625,8 +635,9 @@ require_once("ajax/header.php");
                 orgId: orgId,
             },
             success: function(response) {
-
+                console.log(response);
                 var applicationId = JSON.parse(response);
+                console.log(applicationId);
 
                 if (applicationId.length > 0 && applicationId[0].appId) {
                     $('#applicationId').val(applicationId[0].appId);

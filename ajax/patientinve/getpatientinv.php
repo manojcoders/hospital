@@ -68,7 +68,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                 <td><?=htmlspecialchars($row->application_id)?></td>
                 <td id="bed-detail-<?= $row->bed_id ?>" data-bed-id="<?= $row->bed_id ?>"></td>
                 <td><?=htmlspecialchars($row->allocation_start)?></td>
-                <td><?=htmlspecialchars($row->allocation_end)?></td>
+                <td><?= (!empty($row->allocation_end) && $row->allocation_end !== '0000-00-00 00:00:00') ? htmlspecialchars($row->allocation_end) : '' ?></td>
                 <td><?=htmlspecialchars($row->note)?></td>
             </tr>
         <?php } ?>

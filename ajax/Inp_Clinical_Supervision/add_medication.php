@@ -23,6 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // 2) Pull & sanitize inputs (same as before)
+$patientId     = isset($_POST['patient_id']) 
+                     ? mysqli_real_escape_string($conn, $_POST['patient_id']) 
+                     : '';
 $applicationId     = isset($_POST['application_id']) 
                      ? mysqli_real_escape_string($conn, $_POST['application_id']) 
                      : '';
@@ -103,6 +106,8 @@ foreach ($selectedMedicines as $rawName) {
     // 4b) Insert into inp_medication
     $insertSql = "
       INSERT INTO inp_medication (
+        patient_id,
+        application_id,
         prescription_list_id,
         prescribed_by,
         performed_by,
@@ -116,6 +121,8 @@ foreach ($selectedMedicines as $rawName) {
         updated_at,
         status1
       ) VALUES (
+       '{$patientId}',
+       '{$applicationId}',
         '{$prescriptionListId}',
         '{$prescribedBy}',
         '{$performedBy}',

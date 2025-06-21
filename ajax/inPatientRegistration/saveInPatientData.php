@@ -201,19 +201,30 @@ if ($patientRegId == "") {
     or die("Update Error: " . mysqli_error($conn));
     
     if ($updateQry) {
-        $checkExisting = mysqli_query($conn, "SELECT charge_id FROM inp_charges WHERE patient_id = '$patId' AND application_id = '$applicationId' AND charge_type = 'initail_doctor_charge'");
-        
-        if (mysqli_num_rows($checkExisting) > 0) {
-            $chargeUpdate = mysqli_query($conn, "
-                UPDATE inp_charges SET 
-                    total_amount = '$doctorCharge',
-                    charge_type = 'initail_doctor_charge',
-                    charge_name = '$doctorInCharge',
-                    modified_by = '$SessionUserId',
-                    created_at = '$createdAt'
-                WHERE patient_id = '$patId' AND application_id = '$applicationId'
-        ") or die("Charge Update Error: " . mysqli_error($conn));
+    $checkExisting = mysqli_query($conn, "
+        SELECT charge_id 
+        FROM inp_charges 
+        WHERE patient_id = '$patId' 
+          AND application_id = '$applicationId' 
+          AND charge_type = 'initail_doctor_charge'
+    ");
 
+    if (mysqli_num_rows($checkExisting) > 0) {
+        $row = mysqli_fetch_assoc($checkExisting);
+        $chargeId = $row['charge_id'];
+
+        $chargeUpdate = mysqli_query($conn, "
+            UPDATE inp_charges SET 
+                total_amount = '$doctorCharge',
+                charge_type = 'initail_doctor_charge',
+                charge_name = '$doctorInCharge',
+                modified_by = '$SessionUserId',
+                created_at = '$createdAt'
+            WHERE 
+                patient_id = '$patId' 
+                AND application_id = '$applicationId' 
+                AND charge_id = '$chargeId'
+        ") or die("Charge Update Error: " . mysqli_error($conn));
 
         } else {
             $chargeInsert = mysqli_query($conn, "INSERT INTO inp_charges (

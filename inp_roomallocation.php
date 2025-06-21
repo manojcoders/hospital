@@ -258,6 +258,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
         });
+         var bedprice='';
 
         $('#floor_num').on('change', function() {
             fetchwardname();
@@ -310,6 +311,7 @@ function fetchInitialDropdownData() {
         // Other dropdowns will load when their parents are selected
     }
 }
+
     
 
     function loadApplicationIds() {
@@ -391,11 +393,17 @@ function fetchInitialDropdownData() {
             dataType: 'json',
             data: { patient_id: patientId,appoint_id:appointid, org_id:orgId},
             success: function(response) {
-               //console.log(response);
-                $('#underscheme').val(response.scheme_id);
-                $('#underschemeview').val(response.scheme_name);
-                if(isupgrade!='1'){
-                fetchschemebasedroomtype(response.scheme_id);
+                if (response && response.scheme_id) {
+                    $('#underscheme').val(response.scheme_id);
+                    $('#underschemeview').val(response.scheme_name);
+
+                    if (isupgrade !== '1') {
+                        fetchschemebasedroomtype(response.scheme_id);
+                    }
+                } else {
+                    console.warn("Invalid or empty scheme response", response);
+                    $('#underscheme').val('');
+                    $('#underschemeview').val('');
                 }
             },
             error: function() {
@@ -428,68 +436,75 @@ function fetchInitialDropdownData() {
         });
     }
     function fetchpatientallocatedroom(extracharge, callback) {
-    document.getElementById("prbedinfo").style.display = "block";
-    var schemename = $('#underscheme').val();
-    if (schemename) {
-        
-        document.getElementById("extrachargediv").style.display = "block";
-    }
+        document.getElementById("prbedinfo").style.display = "block";
 
-    var appointmentId = $('#application_id').val();
-    var patientId = $('#patient_id').val();
-    var orgId = $("#organizations").val();
-
-    if (extracharge) {
-        $('#previousbed_charge').val(extracharge);
-        bedprice = extracharge;
-
-        // ✅ Call the callback directly since no AJAX is needed
-        if (typeof callback === "function") {
-            callback();
+        const schemename = $('#underscheme').val();
+        if (schemename) {
+            document.getElementById("extrachargediv").style.display = "block";
         }
 
-    } else {
-        if (appointmentId && patientId && orgId) {
-            $.ajax({
-                url: "ajax/patientinve/roomfeteching.php",
-                method: "GET",
-                dataType: "json",
-                data: {
-                    action: '6',
-                    appointment_id: appointmentId,
-                    patient_id: patientId,
-                    org_id: orgId
-                },
-                success: function(data) {
-                    //console.log(data);
-                    if (data) {
-                        fetchBedTypeName(data.bed_id, function(bedTypeName) {
-                            if (bedTypeName) {
-                                const beddetails = `${bedTypeName.floor_name}/${bedTypeName.ward_name}/${bedTypeName.room_type_name}/${bedTypeName.room_no_name}/${bedTypeName.bed_type_name}/${bedTypeName.bed_no_name}`;
-                                $('#previousbed').val(beddetails);
-                                $('#previousbed_charge').val(`${bedTypeName.bed_price}`);
-                                bedprice = `${bedTypeName.bed_price}`;
-                                fetchfloornumbers();
+        const appointmentId = $('#application_id').val();
+        const patientId = $('#patient_id').val();
+        const orgId = $("#organizations").val();
 
+        if (extracharge) {
+            $('#previousbed_charge').val(extracharge);
+            bedprice = extracharge;
+
+            // ✅ Call the callback directly
+            if (typeof callback === "function") {
+                callback();
+            }
+        } else {
+            if (appointmentId && patientId && orgId) {
+                $.ajax({
+                    url: "ajax/patientinve/roomfeteching.php",
+                    method: "GET",
+                    dataType: "json",
+                    data: {
+                        action: '6',
+                        appointment_id: appointmentId,
+                        patient_id: patientId,
+                        org_id: orgId
+                    },
+                    success: function(data) {
+                        console.log("Room Fetch Response:", data);
+
+                        if (data && data.bed_id) {
+                            fetchBedTypeName(data.bed_id, function(bedTypeName) {
+                                if (bedTypeName) {
+                                    const beddetails = `${bedTypeName.floor_name}/${bedTypeName.ward_name}/${bedTypeName.room_type_name}/${bedTypeName.room_no_name}/${bedTypeName.bed_type_name}/${bedTypeName.bed_no_name}`;
+                                    $('#previousbed').val(beddetails);
+                                    $('#previousbed_charge').val(bedTypeName.bed_price);
+                                    bedprice = bedTypeName.bed_price;
+                                    if (typeof callback === "function") {
+                                        callback();
+                                    }
+
+                                    fetchfloornumbers();
+                                }
+                            });
+                        } else {
+                            console.warn("No bed_id found in response");
                         }
-                    });
-                }
-            },
-                error: function(xhr, status, error) {
-                    console.error("Error fetching allocated room details:", error);
-                    
-                }
-            });
-        } 
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error fetching allocated room details:", error);
+                    }
+                });
+            } else {
+                console.warn("Missing appointment ID, patient ID, or org ID.");
+            }
+        }
     }
-}
+
 
 
 
 
 
     var roomtypeid='';
-    var bedprice='';
+   
 
 
     function fetchschemebasedroomtype(schemename) {
@@ -530,8 +545,8 @@ function fetchInitialDropdownData() {
         data: {
             org_id: orgId,
             action: '1',
-            room_type_id: roomtypeid || '',
-            bed_price: bedprice || ''
+            room_type_id: roomtypeid,
+            bed_price: bedprice
         },
         success: function(data) {
             const floorSelect = $("#floor_num");
@@ -653,7 +668,8 @@ function fetchInitialDropdownData() {
             action: '3',
             ward_id: wardId,
             floor_id: floorNum,
-            room_type_id: roomtype
+            room_type_id: roomtype,
+            bed_price:bedprice
         },
         success: function(data) {
             console.log("Received room data:", data);
@@ -706,7 +722,8 @@ function fetchInitialDropdownData() {
             ward_id: wardId,
             floor_id: floorNum,
             room_type_id: roomtype,
-            room_id: roomNumber
+            room_id: roomNumber,
+            bed_price:bedprice
         },
         success: function(data) {
             console.log("Received bed types:", data);
@@ -768,7 +785,8 @@ function fetchInitialDropdownData() {
             floor_id: floorNum,
             room_type_id: roomtype,
             room_id: roomNumber,
-            bed_type_id: bed_type
+            bed_type_id: bed_type,
+            bed_price:bedprice
         },
         success: function(data) {
             console.log("Received bed numbers:", data);

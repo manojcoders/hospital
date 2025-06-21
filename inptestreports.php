@@ -104,7 +104,12 @@ if (!empty($patient_id)) {
                                 onchange="loadApplicationIds(), getInvestigationNumber()" required>
                                 <option value="">Select Patient ID</option>
                                 <?php
-                                $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                 $GetPatientId = mysqli_query($conn, "
+                                                    SELECT DISTINCT patient_id 
+                                                    FROM inp_patient_registration 
+                                                    WHERE status1 = '1' 
+                                                    ORDER BY patient_id ASC
+                                                ") or die(mysqli_error($conn));
                                 while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
                                     ?>
                                     <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?>
@@ -372,7 +377,6 @@ if (!empty($patient_id)) {
 }
 
 function getnormalrange(test) {
-    alert(test);
     $.ajax({
         url: 'ajax/inptestreports/getnormalrange.php',
         method: 'POST',

@@ -269,12 +269,12 @@ input:checked + .toggle-slider:before {
                                                     <td id="tooltip-medicine">₹0.00</td>
                                                 </tr>
                                                 <tr>
-                                                    <th>Consultation:</th>
-                                                    <td id="tooltip-consultation">₹0.00</td>
+                                                    <th>Procedures Charge:</th>
+                                                    <td id="tooltip-procedures">₹0.00</td>
                                                 </tr>
                                                 <tr>
-                                                    <th>Lab Charges:</th>
-                                                    <td id="tooltip-lab">₹0.00</td>
+                                                    <th>Investigations Charges:</th>
+                                                    <td id="tooltip-investigation">₹0.00</td>
                                                 </tr>
                                                 <tr>
                                                     <th>Doctor Charges:</th>
@@ -896,8 +896,8 @@ function updateNetAmountTooltip(data) {
         
         $('#tooltip-room').text(roomDisplay);
         $('#tooltip-medicine').text(`₹${medicineCharges.toFixed(2)}`);
-        $('#tooltip-consultation').text(`₹${consultationCharges.toFixed(2)}`);
-        $('#tooltip-lab').text(`₹${labCharges.toFixed(2)}`);
+        $('#tooltip-procedures').text(`₹${consultationCharges.toFixed(2)}`);
+        $('#tooltip-investigation').text(`₹${labCharges.toFixed(2)}`);
         $('#tooltip-doctor').text(`₹${doctorCharges.toFixed(2)}`);
     } else {
         // For patients with packages, show package amount + additional charges for each category
@@ -933,8 +933,8 @@ function updateNetAmountTooltip(data) {
         
         $('#tooltip-room').text(roomDisplay);
         $('#tooltip-medicine').text(`₹${medicineTotal.toFixed(2)}`);
-        $('#tooltip-consultation').text(`₹${consultationTotal.toFixed(2)}`);
-        $('#tooltip-lab').text(`₹${labTotal.toFixed(2)}`);
+        $('#tooltip-procedures').text(`₹${consultationTotal.toFixed(2)}`);
+        $('#tooltip-investigation').text(`₹${labTotal.toFixed(2)}`);
         $('#tooltip-doctor').text(`₹${doctorTotal.toFixed(2)}`);
     }
 }
@@ -1139,8 +1139,8 @@ function fetchPatientRegistrationDetails() {
             data: { org_id: orgId },
             success: function (data) {
                 $('#patientId').empty().append('<option value="">Select Patient ID</option>');
-                $('#applicationId').empty().append('<option value="">Select Application ID</option>');
-                $('#package_name').empty().append('<option value="">Select Package Name</option>');
+                // $('#applicationId').empty().append('<option value="">Select Application ID</option>');
+                // $('#package_name').empty().append('<option value="">Select Package Name</option>');
 
                 data.forEach(item => {
                     const patientId = item.patient_id || '';
@@ -1151,13 +1151,13 @@ function fetchPatientRegistrationDetails() {
                         $('#patientId').append(`<option value="${patientId}">${patientId}</option>`);
                     }
 
-                    if (applicationId) {
-                        $('#applicationId').append(`<option value="${applicationId}">${applicationId}</option>`);
-                    }
+                    // if (applicationId) {
+                    //     $('#applicationId').append(`<option value="${applicationId}">${applicationId}</option>`);
+                    // }
 
-                    if (packageName) {
-                        $('#package_name').append(`<option value="${packageName}">${packageName}</option>`);
-                    }
+                    // if (packageName) {
+                    //     $('#package_name').append(`<option value="${packageName}">${packageName}</option>`);
+                    // }
                 });
             },
             error: function (error) {

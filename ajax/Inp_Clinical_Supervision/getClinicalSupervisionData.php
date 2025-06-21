@@ -12,13 +12,13 @@ $orgFilterProc = ($SessionRoleId !== '1') ? "AND p.org_id = '{$SessionOrgId}'" :
 
 // 1) MEDICINES
 $medSql = "
-SELECT
+SELECT DISTINCT
     'Medicines'              AS treatment_type,
     m.id                     AS item_id,
-    pl.application_id        AS application_id,   
+    m.application_id        AS application_id,   
     pl.medicine_name         AS item_name,
-    pr.patient_id            AS patient_id,
-    pr.full_name             AS patient_name,
+    m.patient_id            AS patient_id,
+    ''                       AS patient_name,
     m.prescribed_by          AS prescribed_by_id,
     d1.doctor_name           AS prescribed_by,
     m.performed_by           AS performed_by_id,
@@ -32,9 +32,7 @@ SELECT
     o.organization_name
 FROM inp_medication m
 JOIN inp_prescription_list pl
-  ON pl.prescription_id = m.prescription_list_id
-JOIN inp_patient_registration pr
-  ON pr.appointment_id = pl.application_id
+  ON pl.id = m.prescription_list_id
 JOIN doctors d1
   ON d1.doc_id = m.prescribed_by
 LEFT JOIN inp_staff_details s1
@@ -45,6 +43,7 @@ WHERE
     m.status1 = '1'
     {$orgFilterMed}
 ";
+
 
 // 2) INVESTIGATIONS
 $invSql = "
@@ -188,7 +187,6 @@ if (!$result) {
           }
           echo "<td>" . htmlspecialchars($row['patient_id'], ENT_QUOTES) . "</td>";
           echo "<td>" . htmlspecialchars($row['application_id'], ENT_QUOTES) . "</td>";
-
           echo "<td>" . htmlspecialchars($row['treatment_type'], ENT_QUOTES) . "</td>";
           echo "<td>" . htmlspecialchars($row['item_name'], ENT_QUOTES) . "</td>";
           echo "<td>" . htmlspecialchars($row['prescribed_by'], ENT_QUOTES) . "</td>";

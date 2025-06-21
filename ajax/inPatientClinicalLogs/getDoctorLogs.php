@@ -1,16 +1,16 @@
 <?php
 require_once("../../config/functions.php");
 
-$SessionUserId = $_SESSION['security_id'];
-$SessionRoleId = $_SESSION['role_id'];
-$SessionOrgId = $_SESSION['org_id'];
+$SessionUserId  = $_SESSION['security_id'];
+$SessionRoleId  = $_SESSION['role_id'];
+$SessionOrgId   = $_SESSION['org_id'];
 ?>
 
 <table class="table" id="doctorLogTable" style="width:100%;">
   <thead class="text-center">
     <tr>
       <th>S.No</th>
-       <th>Action</th>
+      <th>Action</th>
       <?php if ($SessionUserId == "1") { ?>
         <th>Organization</th>
       <?php } ?>
@@ -19,27 +19,40 @@ $SessionOrgId = $_SESSION['org_id'];
       <th>Bed Number</th>
       <th>Doctor Name</th>
       <th>Visit Date</th>
-     
     </tr>
   </thead>
   <tbody class="text-center">
     <?php
     $query = "
       SELECT dl.*, o.organization_name,
-        ipr.appointment_id, ipr.patient_id as ipr_patient_id, ipr.doctor_in_charge,
-        doc.doctor_name,
-        doc.doc_id,
+        ipr.appointment_id, ipr.patient_id AS ipr_patient_id, ipr.doctor_in_charge,
+        doc.doctor_name, doc.doc_id,
         ira.bed_id,
-        ib.floor_id,
-        ib.room_no_id,
-        ib.bed_no_id,
-        iw.ward_name
+        ib.floor_id, f.floor_name,
+        ib.room_no_id, r.room_no_name,
+        ib.bed_no_id, b.bed_no_name,
+        bt.bed_type_name,
+        iw.ward_name,
+        rt.room_type_name
       FROM inp_doctor_visit_logs dl
       LEFT JOIN organization o ON dl.org_id = o.org_id
       LEFT JOIN inp_patient_registration ipr ON dl.patient_id = ipr.patient_id
-      LEFT JOIN inp_room_allocation ira ON ipr.patient_id = ira.patient_id
+      
+      -- Latest room allocation per patient
+      LEFT JOIN (
+        SELECT patient_id, MAX(room_allocation_id) AS latest_alloc
+        FROM inp_room_allocation
+        GROUP BY patient_id
+      ) latest_alloc ON ipr.patient_id = latest_alloc.patient_id
+      LEFT JOIN inp_room_allocation ira ON ira.room_allocation_id = latest_alloc.latest_alloc
+      
       LEFT JOIN inp_beds ib ON ira.bed_id = ib.bed_id
       LEFT JOIN inp_wards iw ON ib.ward_id = iw.ward_id
+      LEFT JOIN inp_floor f ON ib.floor_id = f.floor_id AND f.org_id = dl.org_id AND f.status = '1'
+      LEFT JOIN inp_room_no r ON ib.room_no_id = r.room_no_id AND r.org_id = dl.org_id AND r.status = '1'
+      LEFT JOIN inp_bed_no b ON ib.bed_no_id = b.bed_no_id AND b.org_id = dl.org_id AND b.status = '1'
+      LEFT JOIN inp_bed_type bt ON ib.bed_type_id = bt.bed_type_id AND bt.org_id = dl.org_id AND bt.status = '1'
+      LEFT JOIN inp_room_types rt ON ib.room_type_id = rt.room_type_id AND rt.org_id = '$SessionOrgId' AND rt.status = '1'
       LEFT JOIN doctors doc ON dl.doctor_name = doc.doc_id
       WHERE dl.status1 = '1'
     ";
@@ -54,22 +67,21 @@ $SessionOrgId = $_SESSION['org_id'];
     $i = 1;
     while ($row = mysqli_fetch_object($getLogs)) {
       $application_id = $row->appointment_id ?? '';
-      $bed_label = "Floor - {$row->floor_id}/{$row->ward_name}/{$row->room_no_id}/{$row->bed_no_id}";
+      $bed_label = "{$row->floor_name} / {$row->ward_name} / {$row->room_type_name} /{$row->room_no_name} / {$row->bed_type_name} / {$row->bed_no_name}";
     ?>
       <tr>
         <td><?= $i++; ?></td>
-         <td>
+        <td>
           <a class="has-icon me-3" style="cursor:pointer;" onclick="editDoctorLog(
             '<?= $row->id ?>',
             '<?= $row->org_id ?>',
             '<?= htmlspecialchars($row->patient_id) ?>',
             '<?= htmlspecialchars($application_id) ?>',
             '<?= htmlspecialchars($bed_label) ?>',
-            '<?=$row->dept_id?>',
-            '<?=$row->doc_id?>',
+            '<?= $row->dept_id ?>',
+            '<?= $row->doc_id ?>',
             '<?= $row->visit_date ?>',
-            '<?=$row->notes?>',
-           
+            '<?= htmlspecialchars($row->notes) ?>'
           )"><i class="fa fa-edit fa-lg"></i></a>
 
           <a class="has-icon text-danger" style="cursor:pointer;" onclick="deleteDoctorLog('<?= $row->id ?>')">
@@ -77,14 +89,13 @@ $SessionOrgId = $_SESSION['org_id'];
           </a>
         </td>
         <?php if ($SessionUserId == "1") { ?>
-          <td><?= $row->organization_name ?></td>
+          <td><?= htmlspecialchars($row->organization_name) ?></td>
         <?php } ?>
         <td><?= htmlspecialchars($row->patient_id) ?></td>
         <td><?= htmlspecialchars($application_id) ?></td>
         <td><?= htmlspecialchars($bed_label) ?></td>
         <td><?= htmlspecialchars($row->doctor_name) ?></td>
         <td><?= htmlspecialchars($row->visit_date) ?></td>
-       
       </tr>
     <?php } ?>
   </tbody>

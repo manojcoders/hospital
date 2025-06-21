@@ -11,9 +11,10 @@ $org_id = $_GET['org_id'];
 if (!empty($org_id)) {
     // $org_id = mysqli_real_escape_string($conn, $_GET['org_id']);
 
-    $query = "SELECT patient_id, appointment_id, medical_history 
-              FROM inp_patient_registration 
-              WHERE org_id = '$org_id' AND status1 = '1'";
+    $query = "SELECT DISTINCT patient_id
+        FROM inp_patient_registration
+        WHERE org_id = '$org_id' AND status1 = '1';
+";
 
     $result = mysqli_query($conn, $query);
 
@@ -21,9 +22,7 @@ if (!empty($org_id)) {
 
     while ($row = mysqli_fetch_assoc($result)) {
         $response[] = [
-            'patient_id' => $row['patient_id'],
-            'application_id' => $row['appointment_id'],
-            'package_name' => $row['medical_history']
+            'patient_id' => $row['patient_id']
         ];
     }
 

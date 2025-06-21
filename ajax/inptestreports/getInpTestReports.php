@@ -47,7 +47,7 @@ $SessionOrgId = $_SESSION["org_id"];
                         $getTestReports
                     )
                 ) { ?>
-                    <tr>
+                    <tr class="text-center">
                         <td> <?= $i++ ?> </td>
 
                         <?php if ($SessionUserId == "1") { ?>
