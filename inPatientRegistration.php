@@ -552,7 +552,7 @@ $(document).ready(function() {
     $('#department').select2();
     $('#doctorInCharge').select2();
 
-    $('#fullName, #mobileNumber').on('input', function () {
+    $('#fullName, #mobileNumber').on('input change', function () {
         existingPatientID();
     });
 });
@@ -647,7 +647,7 @@ function existingPatientID() {
             },
             dataType:'json',
             success: function(response){
-                console.log(response);
+                // console.log(response);
                 if (response.patientId != '') {
                     $("#patientId").val(response.patientId);
                     $("#age").val(response.age);
@@ -1071,9 +1071,7 @@ function saveData() {
     });
 }
 
-function editPatientData(
-    id, orgId, patId, appointId, name, mobile, age, gender, aadhar, occupation, maritalStatus, nationality, email1, blood, address, allergies, medHistory, regOn, refBy, emerCon, emerConName, emerConRelation, consent, scheme, admission, packageId, department, doctorInCharge, reason
-) {
+function editPatientData(id, orgId, patId, appointId, name, mobile, age, gender, aadhar, occupation, maritalStatus, nationality, email1, blood, address, allergies, medHistory, regOn, refBy, emerCon, emerConName, emerConRelation, consent, scheme, admission, packageId, department, doctorInCharge, reason) {
     // Set static form fields
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
