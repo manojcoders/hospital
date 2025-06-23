@@ -40,14 +40,15 @@ $SessionOrgId  = $_SESSION['org_id'];
       LEFT JOIN organization o ON sl.org_id = o.org_id
       LEFT JOIN inp_roles r ON sl.staff_role = r.roles_id
       LEFT JOIN inp_staff_details sd ON sl.staff_name = sd.staff_id
-      LEFT JOIN inp_patient_registration ipr ON sl.patient_id = ipr.patient_id
+      LEFT JOIN inp_patient_registration ipr 
+        ON sl.patient_id = ipr.patient_id AND sl.application_id = ipr.appointment_id
 
-      -- Latest room allocation per patient
+
       LEFT JOIN (
-        SELECT patient_id, MAX(room_allocation_id) AS latest_alloc
+        SELECT patient_id, application_id, MAX(room_allocation_id) AS latest_alloc
         FROM inp_room_allocation
-        GROUP BY patient_id
-      ) latest_alloc ON ipr.patient_id = latest_alloc.patient_id
+        GROUP BY patient_id,application_id
+      ) latest_alloc ON ipr.patient_id = latest_alloc.patient_id AND ipr.appointment_id = latest_alloc.application_id
       LEFT JOIN inp_room_allocation ira ON ira.room_allocation_id = latest_alloc.latest_alloc
 
       LEFT JOIN inp_beds ib ON ira.bed_id = ib.bed_id
