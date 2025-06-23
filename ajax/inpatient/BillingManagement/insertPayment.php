@@ -36,7 +36,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         if (mysqli_query($conn, $insertPaymentQuery)) {
             // Update the billing record with new total paid amount
-            $updateBillingQuery = "UPDATE inp_billing SET paid_amount = '$updated_total_paid' WHERE bill_number = '$bill_id' AND org_id = '$org_id'";
+            $getExistingBillingQuery = "SELECT balance_amount FROM inp_billing WHERE bill_number = '$bill_id' AND org_id = '$org_id'";
+            $existingBillingResult = mysqli_query($conn, $getExistingBillingQuery);
+            
+            $new_balance_amount = 0; 
+            if ($existingBillingResult) {
+                $existingBillingRow = mysqli_fetch_assoc($existingBillingResult);
+                $existing_balance_amount = floatval($existingBillingRow['balance_amount'] ?? 0);
+                // Calculate new balance amount
+                $new_balance_amount = $existing_balance_amount - $new_paid_amount; 
+            }
+            $updateBillingQuery = "UPDATE inp_billing SET paid_amount = '$updated_total_paid', balance_amount = '$new_balance_amount' WHERE bill_number = '$bill_id' AND org_id = '$org_id'";
             
             if (mysqli_query($conn, $updateBillingQuery)) {
                 $response = [

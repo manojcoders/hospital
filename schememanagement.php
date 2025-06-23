@@ -218,10 +218,10 @@ $showOrgColumn = ($SessionRoleId == "1");
                            <thead class="text-center">
     <tr id="schemeRow">
         <th>S.No</th>
+          <th>Action</th>
         <?php if ($showOrgColumn) { ?>
             <th>Organization</th>
         <?php } ?>
-        <th>Action</th>
         <th>Scheme Name</th>
         <th>Scheme Type</th>
         <th>Department</th>
@@ -348,7 +348,8 @@ $(document).ready(function () {
                 }
                 $('#schemeTableBody').html(data);
                 $('#schemeTable').DataTable({
-                    dom: 'Bfrtip',
+                    // dom: 'Bfrtip',
+                    dom: '<"top"lB>frtip',
                     buttons: [
                         'copy',
                         'excel',
