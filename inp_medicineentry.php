@@ -84,7 +84,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                     SELECT DISTINCT patient_id 
                                                     FROM inp_patient_registration 
                                                     WHERE status1 = '1' 
-                                                    ORDER BY patient_id ASC
+                                                    ORDER BY patient_registration_id DESC
                                                 ") or die(mysqli_error($conn));
                                             while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
 
@@ -538,7 +538,7 @@ function saveOrUpdateMedicine() {
     let notes = $('#testnotes').val();
     let testNotes = notes.length > 10 ? notes.substring(0, 10) + "..." : notes;
 
-    if (!drugName || !unitText || !routeText || !dosageText || !whenText || !timeText || !duration_value || !duration) {
+    if (!drugName || !price || !unitText || !routeText || !dosageText || !whenText || !timeText || !duration_value || !duration) {
         Swal.fire({
             text: 'Please fill all fields before adding.',
             confirmButtonText: 'OK'
@@ -548,6 +548,7 @@ function saveOrUpdateMedicine() {
 
     const medData = {
         drugName, 
+        price,
         unitText, 
         routeText, 
         dosageId,
@@ -565,14 +566,14 @@ function saveOrUpdateMedicine() {
     };
 
     const medDisplay = {
-        drugName, unitText, routeText, dosageText, whenText, timeText,price,
+        drugName,price, unitText, routeText, dosageText, whenText, timeText,price,
         duration, duration_value,total_cost, testNotes, medicineStatus
     };
 
     if (!$('#prescription_id').val()) {
         medicineArray.push(medData);
         appendRowToTable(medDisplay, medicineArray.length - 1);
-        $('#drugName, #unit, #route, #dosage, #when, #time, #duration_value,#price,#total_cost, #testnotes').val('');
+        $('#drugName, #price, #unit, #route, #dosage, #when, #time, #duration_value,#price,#total_cost, #testnotes').val('');
     } else {
         medicineArray = [medData]; 
     }
@@ -586,6 +587,7 @@ function appendRowToTable(data, index) {
     let row = $('<tr></tr>');
     row.append($('<td class="sno"></td>').text(index + 1));
     row.append($('<td></td>').text(data.drugName));
+    row.append($('<td></td>').text(data.price));
     row.append($('<td></td>').text(data.unitText));
     row.append($('<td></td>').text(data.routeText));
     row.append($('<td></td>').text(data.dosageText));
@@ -627,6 +629,7 @@ function createMedicineTable() {
         $('<tr></tr>').append(
             $('<th>S.No</th>'),
             $('<th>Medicine</th>'),
+            $('<th>Price</th>'),
             $('<th>Unit</th>'),
             $('<th>Route</th>'),
             $('<th>Dosage</th>'),
@@ -695,6 +698,7 @@ $(document).on('click', '.edit-btn', function() {
     let medicine = medicineArray[index];
     
     $('#drugName').val(medicine.drugName);
+    $('#price').val(medicine.price);
     $('#unit').val(medicine.unitText);
     $('#route').val(medicine.routeText);
     $('#duration_value').val(medicine.duration_value);
