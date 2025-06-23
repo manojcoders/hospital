@@ -9,6 +9,7 @@ if (!empty($patient_id)) {
               FROM inp_patient_registration 
               WHERE patient_id = ? 
                 AND status1 = '1' 
+                AND admission_status = 'Admitted'
               ORDER BY patient_registration_id DESC 
               LIMIT 1";
 

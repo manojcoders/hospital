@@ -84,7 +84,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                                     SELECT DISTINCT patient_id 
                                                     FROM inp_patient_registration 
                                                     WHERE status1 = '1' 
-                                                    ORDER BY patient_id ASC
+                                                    ORDER BY patient_registration_id DESC
                                                 ") or die(mysqli_error($conn));
 
                                                 while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {

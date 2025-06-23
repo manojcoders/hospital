@@ -188,7 +188,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                     <select class="form-control form-select" name="patientId" id="patientId" style="width: 100%;" onchange="loadApplicationIds()">
                                         <option value="">Select Patient ID</option>
                                         <?php
-                                        $GetPatientId = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC") or die(mysqli_error($conn));
+                                        $GetPatientId = mysqli_query($conn, "SELECT DISTINCT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id DESC") or die(mysqli_error($conn));
                                         while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
                                         ?>
                                             <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
@@ -397,43 +397,43 @@ $SessionOrgId = $_SESSION['org_id'];
         $("#regisdata").text("Update");
     }
 
-    function fetchPatientNameMobile() {
-        var orgId = $("#organizations").val();
-        var patientID = $("#patientId").val();
-        $.ajax({
-            url: "ajax/inpatient/DoctorsNote/InPatientdata.php",
-            method: "GET",
-            dataType: "json",
-            data: {
-                org_id: orgId,
-                patient_id: patientID
-            },
-            success: function(data) {
-                patientList = data;
-                // console.log(patientList);
+    // function fetchPatientNameMobile() {
+    //     var orgId = $("#organizations").val();
+    //     var patientID = $("#patientId").val();
+    //     $.ajax({
+    //         url: "ajax/inpatient/DoctorsNote/InPatientdata.php",
+    //         method: "GET",
+    //         dataType: "json",
+    //         data: {
+    //             org_id: orgId,
+    //             patient_id: patientID
+    //         },
+    //         success: function(data) {
+    //             patientList = data;
+    //             // console.log(patientList);
 
-                const nameList = $("#patientId");
-                const applicationIdSelect = $("#applicationId");
-                const patient_status = $("#patient_status");
+    //             const nameList = $("#patientId");
+    //             const applicationIdSelect = $("#applicationId");
+    //             const patient_status = $("#patient_status");
 
-                // nameList.empty();
-                // applicationIdSelect.empty();
+    //             // nameList.empty();
+    //             // applicationIdSelect.empty();
 
-                data.forEach(function(patient) {
-                    const nameMobile = `${patient.patient_id}`;
-                    const appointmentIdValue = `${patient.appointment_id}`;
-                    const patientID = `${patient.admission_status}`;
+    //             data.forEach(function(patient) {
+    //                 const nameMobile = `${patient.patient_id}`;
+    //                 const appointmentIdValue = `${patient.appointment_id}`;
+    //                 const patientID = `${patient.admission_status}`;
 
-                    nameList.append(`<option value="${nameMobile}">${nameMobile}</option>`);
-                    $('#applicationId').val(appointmentIdValue);
-                    $('#patient_status').val(patientID);
-                    // applicationIdSelect.append(`<option value="${appointmentIdValue}">${appointmentIdValue}</option>`);
-                    // patient_status.append(`<option value="${patientID}">${patientID}</option>`);
-                });
+    //                 nameList.append(`<option value="${nameMobile}">${nameMobile}</option>`);
+    //                 $('#applicationId').val(appointmentIdValue);
+    //                 $('#patient_status').val(patientID);
+    //                 // applicationIdSelect.append(`<option value="${appointmentIdValue}">${appointmentIdValue}</option>`);
+    //                 // patient_status.append(`<option value="${patientID}">${patientID}</option>`);
+    //             });
 
-            }
-        });
-    }
+    //         }
+    //     });
+    // }
 
     function loadApplicationIds() {
         const patientId = $('#patientId').val();
