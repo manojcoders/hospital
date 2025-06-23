@@ -55,7 +55,7 @@ $SessionOrgId = $_SESSION['org_id'];
                                         <div class="form-group col-lg-3 col-sm-12">
                                             <label for="Organization" class="Organization"> Organization <span
                                                     class="text-danger">*</span></label>
-                                            <select class="form-control form-select" name="organizations" id="organizations">
+                                            <select class="form-control form-select" name="organizations" id="organizations"  onchange="getPatientIds()">
                                                 <option value="">Select Organization</option>
                                                 <?php
                                                 $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -79,19 +79,6 @@ $SessionOrgId = $_SESSION['org_id'];
                                         <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
                                         <select class="form-control form-select" name="patient_id" id="patient_id" style="width: 100%;" onchange="loadApplicationIds()">
                                             <option value="">Select Patient ID</option>
-                                            <?php
-                                                $GetPatientId = mysqli_query($conn, "
-                                                    SELECT DISTINCT patient_id 
-                                                    FROM inp_patient_registration 
-                                                    WHERE status1 = '1' 
-                                                    ORDER BY patient_registration_id DESC
-                                                ") or die(mysqli_error($conn));
-
-                                                while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-                                                ?>
-                                                    <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                                <?php } ?>
-
                                         </select>
                                     </div>
 
@@ -253,6 +240,7 @@ $SessionOrgId = $_SESSION['org_id'];
         $('#room_name').select2();
         $('#bed_type').select2();
         $('#bed_number').select2();
+        getPatientIds();
         GetRoomAllocation();
         fetchInitialDropdownData();
 
@@ -330,17 +318,41 @@ function fetchInitialDropdownData() {
     }
 }
 
-    
+    function getPatientIds() {
+    var orgId = $("#organizations").val();
+
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/fetchpatientids.php',
+        method: 'POST',
+        data: {
+            orgId: orgId
+        },
+        success: function(response) {
+            $('#patient_id').html('<option value="">Select Patient ID</option>');
+
+            if (response && Array.isArray(response)) {
+                response.forEach(function(id) {
+                    $('#patient_id').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+                });
+            } else {
+                $('#patient_id').append('<option value="">No patient IDs available</option>');
+            }
+        },
+        error: function(error) {
+            console.error('AJAX Error:', error);
+        }
+    });
+}
 
     function loadApplicationIds() {
         const patientId = $('#patient_id').val();
-
+        var orgId = $("#organizations").val();
         if (patientId !== "") {
             $.ajax({
                 url: 'ajax/inpvitalsinfo/get_application_ids.php',
                 type: 'GET',
                 data: {
-                    patient_id: patientId
+                    patient_id: patientId,org_id:orgId 
                 },
                 dataType: 'json',
                 success: function(data) {
