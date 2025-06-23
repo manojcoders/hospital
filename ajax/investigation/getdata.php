@@ -29,16 +29,18 @@ ORDER BY i.investigation_id DESC") or die(mysqli_error($conn));
 <thead class="text-center">
     <tr>
         <th>S.No</th>
+        <th>Action</th>
         <?php if($SessionUserId=="1"){ ?>
         <th>Organization</th>
         <?php } ?>
+        
         <th>Patient ID</th> <!-- New Column -->
         <th>Application ID</th> <!-- New Column -->
         <th>Department Name</th>
         <th>Test Name</th>
         <th>Charge</th>
         <th>Remarks</th>
-        <th>Action</th>
+        
     </tr>
 </thead>
 <tbody class="text-center">
@@ -47,7 +49,28 @@ $i = 1;
 while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
     <tr>
         <td><?= $i++; ?></td>
+        <td>
+            <a href="#" onclick="editPatientInvestigation(
+                `<?= $row->investigation_id ?>`,
+                `<?= $row->patient_id ?>`,
+                `<?= $row->application_id ?>`,
+                `<?= $row->department_name ?>`,
+                `<?= $row->test_name ?>`,
+                `<?= $row->charge ?>`,
+                `<?= $row->prescribed_by ?>`,
+                `<?= $row->remarks ?>`,
+                `<?= $row->inv_id ?>`,
+                `<?= $row->inv_id_val ?>`
+            )"><i class="fa fa-edit fa-lg"></i></a>
 
+            &nbsp;&nbsp;
+
+            <a href="#" class="text-danger" onclick="deleteInvestigation(
+                '<?= $row->investigation_id ?>',
+                '<?= $row->patient_id ?>',
+                '<?= $row->org_id ?>'
+            )"><i class="fa fa-trash fa-lg"></i></a>
+        </td>
         <?php if ($SessionUserId == "1") { ?>
         <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>
         <?php } ?>
@@ -75,28 +98,7 @@ while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
 
         <td><?= $row->charge ?></td>
         <td><?= $row->remarks ?></td>
-        <td>
-            <a href="#" onclick="editPatientInvestigation(
-                `<?= $row->investigation_id ?>`,
-                `<?= $row->patient_id ?>`,
-                `<?= $row->application_id ?>`,
-                `<?= $row->department_name ?>`,
-                `<?= $row->test_name ?>`,
-                `<?= $row->charge ?>`,
-                `<?= $row->prescribed_by ?>`,
-                `<?= $row->remarks ?>`,
-                `<?= $row->inv_id ?>`,
-                `<?= $row->inv_id_val ?>`
-            )"><i class="fa fa-edit fa-lg"></i></a>
-
-            &nbsp;&nbsp;
-
-            <a href="#" class="text-danger" onclick="deleteInvestigation(
-                '<?= $row->investigation_id ?>',
-                '<?= $row->patient_id ?>',
-                '<?= $row->org_id ?>'
-            )"><i class="fa fa-trash fa-lg"></i></a>
-        </td>
+        
     </tr>
 <?php } ?>
 </tbody>

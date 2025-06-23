@@ -9,6 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
     <thead class="text-center">
         <tr>
             <th>S.No</th>
+            <th>Action</th>
             <?php if ($SessionUserId == "1") { ?>
                 <th>Organization</th>
             <?php } ?>
@@ -19,7 +20,7 @@ $SessionOrgId = $_SESSION['org_id'];
             <th>Review After</th>
             <th>Remarks</th>
             <th>Prescription Date</th>
-            <th>Action</th>
+            
         </tr>
     </thead>
     <tbody class="text-center">
@@ -51,7 +52,12 @@ $SessionOrgId = $_SESSION['org_id'];
         ?>
             <tr>
                 <td><?= $i++; ?></td>
-
+                <td class="text-center">
+                    <a class="has-icon text-danger" style="cursor:pointer;"
+                       onclick="deleteP('<?= htmlspecialchars($res->id); ?>', '<?= htmlspecialchars($res->patient_id); ?>')">
+                        <i class="fa fa-trash fa-lg"></i>
+                    </a>
+                </td>
                 <?php if ($SessionUserId == "1") { ?>
                     <td><?= htmlspecialchars(getUserNameByOrgId($conn, $res->org_id)); ?></td>
                 <?php } ?>
@@ -63,12 +69,7 @@ $SessionOrgId = $_SESSION['org_id'];
                 <td><?= htmlspecialchars($res->reviewafter); ?></td>
                 <td><?= htmlspecialchars($res->remarks); ?></td>
                 <td><?= htmlspecialchars($res->prescriptiondate); ?></td>
-                <td class="text-center">
-                    <a class="has-icon text-danger" style="cursor:pointer;"
-                       onclick="deleteP('<?= htmlspecialchars($res->id); ?>', '<?= htmlspecialchars($res->patient_id); ?>')">
-                        <i class="fa fa-trash fa-lg"></i>
-                    </a>
-                </td>
+                
             </tr>
         <?php } ?>
     </tbody>

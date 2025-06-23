@@ -187,7 +187,7 @@ try {
                 $update_bed_query = "UPDATE inp_beds SET occupancy_status = '0' WHERE bed_id = '$bed_id'";
                 if (mysqli_query($conn, $update_bed_query)) {
                     // Also update the room allocation status to 0 (inactive)
-                    $update_allocation_query = "UPDATE inp_room_allocation SET status1 = '0' 
+                    $update_allocation_query = "UPDATE inp_room_allocation SET allocation_status = '2' 
                                               WHERE patient_id = '$patient_id' 
                                               AND application_id = '$application_id' 
                                               AND bed_id = '$bed_id'";

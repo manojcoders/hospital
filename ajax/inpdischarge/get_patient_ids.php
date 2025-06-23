@@ -8,13 +8,13 @@ $response = [];
 
 if (!empty($org_id)) {
     $query = "
-    SELECT pr.patient_id 
+    SELECT DISTINCT pr.patient_id 
     FROM inp_patient_registration pr
     LEFT JOIN inp_discharge d ON d.patient_id = pr.patient_id AND d.status1 = '1'
     WHERE pr.org_id = ?
       AND pr.status1 = '1'
       " . (empty($_GET['edit_mode']) ? "AND d.patient_id IS NULL" : "") . "
-    ORDER BY pr.patient_registration_id ASC
+    ORDER BY pr.patient_registration_id DESC
 ";
 
     if ($stmt = $conn->prepare($query)) {
