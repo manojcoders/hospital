@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 17, 2025 at 08:16 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Jun 23, 2025 at 08:32 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -730,7 +730,8 @@ CREATE TABLE `department` (
 --
 
 INSERT INTO `department` (`dept_id`, `departmentName`, `description`, `departmentStatus`, `type`, `create_date_time`, `created_by`, `modified_by`, `org_id`, `status`) VALUES
-(1, 'Cardiology', 'Interventional Cardiologist ', 'In', 'Outside Patient', '2023-11-10 20:32:55', 2, 2, 1, '1');
+(1, 'Cardiology', 'Interventional Cardiologist ', 'In', 'Outside Patient', '2023-11-10 20:32:55', 2, 2, 1, '1'),
+(6, 'Diabetics', 'diabetic related issues', 'In', '', '2025-06-16 11:03:30', 2, 2, 1, '1');
 
 -- --------------------------------------------------------
 
@@ -768,9 +769,11 @@ CREATE TABLE `doctors` (
 
 INSERT INTO `doctors` (`doc_id`, `doc_registration_number`, `doctor_name`, `doctor_type`, `gender`, `phone_number`, `email`, `doctor_specialization`, `departments`, `doctor_services`, `doctor_fee`, `doctor_charge`, `doctor_visit_charge`, `time_slot_duration`, `details`, `doc_img`, `org_id`, `status`, `created_by`, `modified_by`, `c_d_t`) VALUES
 (1, 'D202311110001', 'Ashwin Kumar Panda ', '', 'Male', '8897355655', 'ashwin.blossom@gmail.com', '14', '1', '12', 500, '', NULL, NULL, '', '', 1, '1', 2, 2, '2023-11-11 03:35:29'),
-(10, 'D202506040002', 'Durga Lakshmi', 'In', 'Female', '0703276027', 'durgalaxmi417@gmail.com', '18', '1', '12', 600, '2000', NULL, NULL, 'testing', 'doc_1749019552.jpg', 1, '1', 2, 2, '2025-06-04 06:45:52'),
+(10, 'D202506040002', 'Dr. Vinay Bhushan', 'In', 'Male', '0703276027', 'durgalaxmi417@gmail.com', '18', '1', '12', 600, '2000', '', 15, 'testing', 'doc_1750483975.jpg', 1, '1', 2, 2, '2025-06-04 06:45:52'),
 (11, 'D202506040003', 'Praveen', 'Out', 'Female', '7032760271', 'praveen417@gmail.com', '18', '1', '9', 0, '5000', NULL, NULL, 'hth', 'doc_1749019647.jpg', 1, '1', 2, 2, '2025-06-04 06:47:27'),
-(12, 'D202506040004', 'Akhil', 'Out', 'Male', '7032760666', 'akhil7@gmail.com', '18', '1', '12,11', 0, '6000', NULL, NULL, 'sgeg', 'doc_1749019858.jpg', 1, '1', 2, 2, '2025-06-04 06:50:58');
+(12, 'D202506040004', 'Akhil', 'Out', 'Male', '7032760666', 'akhil7@gmail.com', '18', '1', '12,11', 0, '6000', NULL, NULL, 'sgeg', 'doc_1749019858.jpg', 1, '1', 2, 2, '2025-06-04 06:50:58'),
+(13, 'D202506200005', 'Poorna', 'In', 'Male', '7032760272', 'doctor@gmail.com', '18', '6', '10,12', 300, '3000', '200', 20, 'dentist', 'doc_1750420154.jpg', 1, '1', 2, 2, '2025-06-20 11:49:14'),
+(14, 'D202506210006', 'Dr. Sunitha', 'In', 'Female', '8674635245', 'sunitha@gmail.com', '18', '6', '12,9', 400, '3000', '200', 30, 'test', 'doc_1750484057.jpg', 1, '1', 2, 2, '2025-06-21 05:34:17');
 
 -- --------------------------------------------------------
 
@@ -996,6 +999,21 @@ CREATE TABLE `inp_beds` (
   `status` enum('0','1') NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_beds`
+--
+
+INSERT INTO `inp_beds` (`bed_id`, `floor_id`, `ward_id`, `room_type_id`, `room_no_id`, `bed_no_id`, `bed_type_id`, `bed_price`, `occupancy_status`, `org_id`, `created_by`, `created_at`, `status`) VALUES
+(1, '1', '2', '2', '1', '1', '2', 600, '0', 1, 2, '2025-06-21 11:22:57', '1'),
+(2, '1', '2', '2', '1', '2', '2', 600, '0', 1, 2, '2025-06-21 11:22:57', '1'),
+(3, '1', '1', '4', '3', '3', '1', 200, '1', 1, 2, '2025-06-21 11:24:03', '1'),
+(4, '1', '1', '4', '3', '4', '1', 200, '0', 1, 2, '2025-06-21 11:24:03', '1'),
+(5, '1', '1', '4', '3', '5', '1', 200, '0', 1, 2, '2025-06-21 11:24:03', '1'),
+(6, '1', '1', '4', '3', '6', '2', 300, '1', 1, 2, '2025-06-21 11:24:03', '1'),
+(7, '2', '2', '2', '2', '7', '1', 500, '0', 1, 2, '2025-06-21 11:25:08', '1'),
+(8, '2', '2', '2', '2', '8', '2', 600, '0', 1, 2, '2025-06-21 11:25:08', '1'),
+(9, '3', '1', '1', '7', '9', '1', 450, '0', 1, 2, '2025-06-21 11:25:25', '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1018,11 +1036,15 @@ CREATE TABLE `inp_bed_no` (
 --
 
 INSERT INTO `inp_bed_no` (`bed_no_id`, `bed_no_name`, `org_id`, `created_at`, `created_by`, `modified_at`, `modified_by`, `status`) VALUES
-(1, 'PBN-1', 1, '2025-06-17 11:05:26', 1, NULL, NULL, 1),
-(2, 'PBN-2', 1, '2025-06-17 11:05:32', 1, NULL, NULL, 1),
-(3, 'PBN-3', 1, '2025-06-17 11:05:55', 1, NULL, NULL, 1),
-(4, 'SBN-1', 2, '2025-06-17 11:06:00', 1, NULL, NULL, 1),
-(5, 'PBN-4', 1, '2025-06-17 11:06:09', 1, NULL, NULL, 1);
+(1, 'BED-01', 1, '2025-06-21 10:05:12', 2, NULL, NULL, 1),
+(2, 'BED-02', 1, '2025-06-21 10:05:20', 2, NULL, NULL, 1),
+(3, 'BED-03', 1, '2025-06-21 10:05:27', 2, NULL, NULL, 1),
+(4, 'BED-04', 1, '2025-06-21 10:05:41', 2, NULL, NULL, 1),
+(5, 'BED-05', 1, '2025-06-21 10:05:52', 2, NULL, NULL, 1),
+(6, 'BED-06', 1, '2025-06-21 10:06:01', 2, NULL, NULL, 1),
+(7, 'BED-07', 1, '2025-06-21 10:06:09', 2, NULL, NULL, 1),
+(8, 'BED-08', 1, '2025-06-21 10:06:18', 2, NULL, NULL, 1),
+(9, 'BED-10', 1, '2025-06-21 10:06:29', 2, NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1046,10 +1068,8 @@ CREATE TABLE `inp_bed_type` (
 --
 
 INSERT INTO `inp_bed_type` (`bed_type_id`, `bed_type_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
-(1, 'PBT-1', 1, 1, '2025-06-17 11:06:29', NULL, '2025-06-17 11:06:29', '1'),
-(2, 'PBT-2', 1, 1, '2025-06-17 11:06:35', NULL, '2025-06-17 11:06:35', '1'),
-(3, 'SBT-1', 2, 1, '2025-06-17 11:06:44', NULL, '2025-06-17 11:06:44', '1'),
-(4, 'PBTR-3', 1, 1, '2025-06-17 11:06:50', NULL, '2025-06-17 11:06:50', '1');
+(1, 'Manual', 1, 2, '2025-06-10 10:24:52', NULL, '2025-06-10 10:24:52', '1'),
+(2, 'Electrical', 1, 2, '2025-06-10 10:25:00', NULL, '2025-06-10 10:25:00', '1');
 
 -- --------------------------------------------------------
 
@@ -1083,6 +1103,14 @@ CREATE TABLE `inp_billing` (
   `status1` enum('0','1') NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_billing`
+--
+
+INSERT INTO `inp_billing` (`billing_id`, `patient_id`, `application_id`, `bill_number`, `bill_category`, `billing_date`, `total_amount`, `additional_charges`, `tax_amount`, `discount_amount`, `net_amount`, `paid_amount`, `balance_amount`, `payment_status`, `payment_mode`, `org_id`, `generated_by`, `billing_note`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', 'B202506230010001', 'No Package Assigned', '2025-06-23 10:36:23', 0.00, '11310.00', 0.00, 0.00, 11310.00, 0.00, 11310.00, 'pending', 'cash', 1, 2, 'testing without package', 2, 2, '2025-06-23 09:35:38', '2025-06-23 10:36:23', '1'),
+(2, 'PAT0534', 'I2506210002', 'B202506230010002', 'Cardiac Surgery', '2025-06-23 10:04:35', 14490.00, '300.00', 0.00, 0.00, 14790.00, 0.00, 14790.00, 'pending', '', 1, 2, 'testing with package', 2, 2, '2025-06-23 09:36:00', '2025-06-23 10:04:35', '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1099,6 +1127,16 @@ CREATE TABLE `inp_category` (
   `modified_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `status1` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_category`
+--
+
+INSERT INTO `inp_category` (`category_id`, `category_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status1`) VALUES
+(1, 'consultation', 1, NULL, '2025-06-05 15:59:39', NULL, '2025-06-05 15:59:56', '1'),
+(2, 'General', 1, NULL, '2025-06-05 15:59:39', NULL, '2025-06-05 15:59:39', '1'),
+(3, 'emergency', 1, NULL, '2025-06-05 15:59:39', NULL, '2025-06-05 15:59:39', '1'),
+(4, 'Surgery', 1, NULL, '2025-06-05 15:59:39', NULL, '2025-06-05 15:59:39', '1');
 
 -- --------------------------------------------------------
 
@@ -1120,12 +1158,30 @@ CREATE TABLE `inp_charges` (
   `additional_charges` varchar(250) NOT NULL,
   `net_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
   `created_by` varchar(255) NOT NULL,
-  `status1` enum('0','1') NOT NULL DEFAULT '0',
+  `status1` enum('0','1') NOT NULL DEFAULT '1',
   `org_id` int(11) NOT NULL DEFAULT 0,
   `modified_by` int(11) NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_charges`
+--
+
+INSERT INTO `inp_charges` (`charge_id`, `patient_id`, `application_id`, `bill_id`, `charge_type`, `charge_name`, `description`, `total_amount`, `tax_amount`, `discount_amount`, `additional_charges`, `net_amount`, `created_by`, `status1`, `org_id`, `modified_by`, `created_at`, `updated_at`) VALUES
+(1, 'PAT0533', 'I2506210001', '', 'initail_doctor_charge', '14', '', 3000.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 2, '2025-06-21 11:33:23', '2025-06-21 11:33:23'),
+(2, 'PAT0534', 'I2506210002', '', 'initail_doctor_charge', '10', '', 2000.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 11:30:41', NULL),
+(3, 'PAT0533', 'I2506210001', '', 'Doctor Charge', '13', '', 3000.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 11:32:26', NULL),
+(4, 'PAT0533', 'I2506210001', '', 'Medication', '1', '', 120.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 12:56:17', NULL),
+(5, 'PAT0533', 'I2506210001', '', 'Medication', '2', '', 90.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 12:56:17', NULL),
+(6, 'PAT0533', 'I2506210001', '', 'investigations', '63', 'test', 300.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 2, '2025-06-21 12:57:09', '0000-00-00 00:00:00'),
+(7, 'PAT0533', 'I2506210001', '', 'investigations', '64', 'test', 700.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 2, '2025-06-21 12:57:09', '0000-00-00 00:00:00'),
+(8, 'PAT0533', 'I2506210001', '', 'procedures', '1', 'test', 1500.00, 0.00, 0.00, '0', 1500.00, '2', '1', 1, 2, '2025-06-21 13:01:27', '2025-06-21 13:01:27'),
+(9, 'PAT0534', 'I2506210002', '', 'Medication', '3', '', 240.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 15:48:35', NULL),
+(10, 'PAT0534', 'I2506210002', '', 'Medication', '4', '', 45.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 15:48:35', NULL),
+(11, 'PAT0533', 'I2506210001', '', 'doctor_visit_charge', '1', '', 2000.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-21 17:47:58', NULL),
+(12, 'PAT0533', 'I2506230001', '', 'initail_doctor_charge', '10', '', 2000.00, 0.00, 0.00, '', 0.00, '2', '1', 1, 0, '2025-06-23 11:29:01', NULL);
 
 -- --------------------------------------------------------
 
@@ -1159,6 +1215,13 @@ CREATE TABLE `inp_discharge` (
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_discharge`
+--
+
+INSERT INTO `inp_discharge` (`discharge_id`, `org_id`, `patient_id`, `application_id`, `discharge_date`, `final_diagnosis`, `treatment_summary`, `medications_on_discharge`, `follow_up_date`, `department_id`, `discharged_by`, `refered_hospital`, `scheme_approval`, `doctor_approval`, `scheme_bill_status`, `scheme_processed_date`, `follow_up_instructions`, `remarks`, `status1`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
+(1, 1, 'PAT0533', 'I2506210001', '2025-06-21 18:21:00', NULL, 'testing', NULL, '2025-06-30', 1, '10', NULL, 'Approved', 'Approved', 'Yes', '2025-06-19', 'testing', 'testing', '1', 2, 2, '2025-06-21 18:22:01', NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -1183,6 +1246,13 @@ CREATE TABLE `inp_doctor_allocation` (
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_doctor_allocation`
+--
+
+INSERT INTO `inp_doctor_allocation` (`doctor_allocation_id`, `patient_id`, `application_id`, `department_name`, `doctor_name`, `assign_date`, `start_date`, `end_date`, `remarks`, `org_id`, `status1`, `created_by`, `created_at`, `updated_by`, `updated_at`) VALUES
+(1, 'PAT0533', 'I2506210001', '6', '13', '2025-06-21 00:00:00', '2025-06-21', '2025-06-25', '', 1, '1', 2, '2025-06-21 11:32:26', 0, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -1206,6 +1276,13 @@ CREATE TABLE `inp_doctor_notes` (
   `status1` enum('0','1') NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_doctor_notes`
+--
+
+INSERT INTO `inp_doctor_notes` (`doctor_note_id`, `patient_id`, `application_id`, `date_of_note`, `doctor_type`, `doctor_name`, `patient_status`, `clinical_note`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', '2025-06-21', 'General Doctor', '13', 'Admitted', 'testing', 1, 2, 0, '2025-06-21 16:58:36', NULL, '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1217,6 +1294,7 @@ CREATE TABLE `inp_doctor_visit_logs` (
   `patient_id` varchar(100) DEFAULT NULL,
   `application_id` varchar(100) DEFAULT NULL,
   `bed_id` varchar(50) DEFAULT NULL,
+  `dept_id` int(11) NOT NULL,
   `doctor_name` varchar(100) DEFAULT NULL,
   `visit_date` datetime DEFAULT NULL,
   `notes` text DEFAULT NULL,
@@ -1227,6 +1305,13 @@ CREATE TABLE `inp_doctor_visit_logs` (
   `updated_at` datetime DEFAULT NULL,
   `status1` tinyint(4) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_doctor_visit_logs`
+--
+
+INSERT INTO `inp_doctor_visit_logs` (`id`, `patient_id`, `application_id`, `bed_id`, `dept_id`, `doctor_name`, `visit_date`, `notes`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', '1', 1, '10', '2025-06-21 17:47:00', '', 1, 2, NULL, '2025-06-21 17:47:58', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1246,6 +1331,15 @@ CREATE TABLE `inp_facilities` (
   `status` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_facilities`
+--
+
+INSERT INTO `inp_facilities` (`facility_id`, `facility_name`, `facility_cost`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
+(1, 'Central AC', 500.00, 1, 2, '2025-06-12 11:05:05', NULL, '2025-06-12 11:05:05', '1'),
+(2, 'Food', 300.00, 1, 2, '2025-06-12 11:05:50', NULL, '2025-06-12 11:05:50', '1'),
+(3, 'Oxygen', 1000.00, 1, 2, '2025-06-12 11:07:28', NULL, '2025-06-12 11:07:28', '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1261,15 +1355,23 @@ CREATE TABLE `inp_final_prescription` (
   `doctor_name` int(11) DEFAULT NULL,
   `departments` int(11) DEFAULT NULL,
   `prescriptiondate` date NOT NULL,
-  `reviewafter` date DEFAULT NULL,
+  `reviewafter` varchar(100) DEFAULT NULL,
   `remarks` text DEFAULT NULL,
   `org_id` int(11) DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,
   `modified_by` int(11) DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
-  `status1` tinyint(4) DEFAULT 1
+  `status1` tinyint(4) DEFAULT 1,
+  `reviewafterdate` varchar(30) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_final_prescription`
+--
+
+INSERT INTO `inp_final_prescription` (`id`, `patient_id`, `application_id`, `test_details`, `medicine_details`, `doctor_name`, `departments`, `prescriptiondate`, `reviewafter`, `remarks`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`, `reviewafterdate`) VALUES
+(1, 'PAT0533', 'I2506210001', '[{\"test_id\":\"92\",\"test_name\":\"HIV -1&2 WESTERN BLOT SERUM\",\"instruction\":\"\",\"doctor_price\":3500,\"standard_price\":3500,\"test_status\":\"1\",\"test_group_id\":\"\",\"test_group_name\":\"\",\"test_group_price\":\"\"}]', '[{\"medicine_id\":\"14\",\"medicine_name\":\"JBTOR - (TORSEMIDE)\",\"type_id\":\"1\",\"type_text\":\"Tab\",\"unit_id\":\"15\",\"unit_text\":\"2.6MG\",\"route_id\":\"4\",\"routes\":\"Inhalation\",\"dosage_id\":\"3\",\"when_id\":\"8\",\"time_id\":\"3\",\"duration_value\":\"5\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-0-9PM\",\"dosageText\":\"0-0-1\",\"whenText\":\"After Food\"},{\"medicine_id\":\"15\",\"medicine_name\":\"JBTOR PLUS LS - (TORSEMIDE + ALDACTONE)\",\"type_id\":\"1\",\"type_text\":\"Tab\",\"unit_id\":\"13\",\"unit_text\":\"25MG\",\"route_id\":\"2\",\"routes\":\"Intravenous (IV)\",\"dosage_id\":\"2\",\"when_id\":\"8\",\"time_id\":\"4\",\"duration_value\":\"5\",\"duration\":\"Days\",\"notes\":\"\",\"med_status\":\"1\",\"timeText\":\"0-2PM-0\",\"dosageText\":\"0-1-0\",\"whenText\":\"After Food\"}]', 10, 1, '2025-06-21', '5 Weeks', 'testing', 1, 2, NULL, '2025-06-21 17:01:17', NULL, 1, '2025-07-26');
 
 -- --------------------------------------------------------
 
@@ -1293,10 +1395,11 @@ CREATE TABLE `inp_floor` (
 --
 
 INSERT INTO `inp_floor` (`floor_id`, `floor_name`, `org_id`, `created_at`, `created_by`, `modified_at`, `modified_by`, `status`) VALUES
-(1, 'PFN-1', 1, '2025-06-17 10:37:40', 1, NULL, NULL, 1),
-(2, 'PFN-2', 1, '2025-06-17 10:37:50', 1, NULL, NULL, 1),
-(3, 'SFN-1', 2, '2025-06-17 11:03:02', 1, NULL, NULL, 1),
-(4, 'PFN-3', 1, '2025-06-17 11:03:24', 1, NULL, NULL, 1);
+(1, 'F.No-1', 1, '2025-06-21 09:56:42', 2, NULL, NULL, 1),
+(2, 'F.No-2', 1, '2025-06-21 09:56:53', 2, NULL, NULL, 1),
+(3, 'F.No-3', 1, '2025-06-21 09:57:03', 2, NULL, NULL, 1),
+(4, 'F.No-4', 1, '2025-06-21 09:57:13', 2, NULL, NULL, 1),
+(5, 'F.No-5', 1, '2025-06-21 09:57:23', 2, NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1308,12 +1411,14 @@ CREATE TABLE `inp_investigations` (
   `investigation_id` int(11) NOT NULL,
   `patient_id` varchar(255) NOT NULL,
   `application_id` varchar(255) NOT NULL,
+  `inv_id_val` int(11) NOT NULL,
+  `inv_id` varchar(40) NOT NULL,
   `department_name` varchar(255) NOT NULL,
   `test_name` varchar(255) NOT NULL,
   `charge` varchar(100) NOT NULL,
   `prescribed_by` varchar(255) NOT NULL,
-  `performed_by` varchar(250) NOT NULL,
-  `performaed_on` datetime NOT NULL,
+  `performed_by` varchar(250) DEFAULT NULL,
+  `performaed_on` datetime DEFAULT NULL,
   `investigation_status` enum('Pending','In Progress','Completed','Cancelled') NOT NULL,
   `remarks` text DEFAULT NULL,
   `status1` enum('0','1') NOT NULL DEFAULT '1',
@@ -1323,6 +1428,14 @@ CREATE TABLE `inp_investigations` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_investigations`
+--
+
+INSERT INTO `inp_investigations` (`investigation_id`, `patient_id`, `application_id`, `inv_id_val`, `inv_id`, `department_name`, `test_name`, `charge`, `prescribed_by`, `performed_by`, `performaed_on`, `investigation_status`, `remarks`, `status1`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`) VALUES
+(1, 'PAT0533', 'I2506210001', 1, 'INV2106250001', '1', '63', '300', '10', '2', '2025-06-21 12:59:00', 'Completed', 'test', '1', 1, 0, 2, '2025-06-21 12:57:09', '2025-06-21 13:00:18'),
+(2, 'PAT0533', 'I2506210001', 1, 'INV2106250001', '1', '64', '700', '10', '1', '2025-06-21 12:59:00', 'Completed', 'test', '1', 1, 0, 2, '2025-06-21 12:57:09', '2025-06-21 13:00:47');
 
 -- --------------------------------------------------------
 
@@ -1348,6 +1461,50 @@ CREATE TABLE `inp_medical_services` (
   `status1` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_medical_services`
+--
+
+INSERT INTO `inp_medical_services` (`medical_service_id`, `med_service_name`, `med_service_category`, `med_service_code`, `dept_id`, `charges`, `gst`, `final_charges`, `description`, `org_id`, `created_by`, `created_at`, `updated_by`, `updated_at`, `status1`) VALUES
+(1, 'Kidney', 'kidney', '1234567890', 1, 100.00, 10.00, 110.00, 'kidney issue', 1, 1, '2025-05-28 15:16:44', 2, '2025-05-30 11:46:48', ''),
+(2, 'fever', 'routine', '12345', 1, 100.00, 15.00, 115.00, 'daily checkup', 1, 2, '2025-05-28 15:18:52', 2, '2025-05-28 18:02:26', ''),
+(3, 'fever', 'routine', '123456', 1, 100.00, 15.00, 115.00, 'daily checkupp', 1, 2, '2025-05-28 16:35:55', 2, '2025-05-28 18:02:30', ''),
+(5, 'Fever', 'routine', '123456789', 1, 100.00, 15.00, 115.00, '0', 1, 2, '2025-05-28 17:04:51', 2, '2025-05-28 18:39:32', '0'),
+(8, 'Headache', 'Routine', '12345678910', 1, 290.00, 25.00, 362.50, '0', 1, 2, '2025-05-28 17:25:34', 2, '2025-05-29 10:19:13', '0'),
+(9, 'stomach', 'Routine checkup', '1111', 1, 100.00, 10.00, 110.00, '0', 1, 2, '2025-05-28 17:49:22', 2, '2025-05-29 10:53:44', '0'),
+(13, 'feverR', '123', '00', 1, 100000.00, 15.00, 115000.00, '0', 1, 2, '2025-05-28 18:01:51', 1, '2025-05-29 12:00:57', '0'),
+(14, 'Service', 'routine', '2222', 1, 100.00, 15.00, 115.00, '0', 1, 2, '2025-05-28 18:02:19', 1, '2025-05-29 16:29:36', '0'),
+(15, 'Serverrrr', 'routine', '890-', 1, 100.00, 10.00, 110.00, '0', 0, 2, '2025-05-28 18:03:43', 1, '2025-05-30 13:06:55', '0'),
+(16, '123456', '123456', '1234565678', 1, 1234567.00, 666.00, 9456783.22, '1234', 1, 2, '2025-05-28 18:40:34', 2, '2025-05-29 07:29:37', '0'),
+(17, 'Stomach', 'routine checkup', '34567', 1, 100.00, 10.00, 110.00, '0', 1, 2, '2025-05-28 18:58:46', 2, NULL, '0'),
+(18, 'Fever', 'daily', '4567', 1, 100.00, 10.00, 110.00, '0', 1, 2, '2025-05-29 07:30:57', 2, NULL, '0'),
+(19, 'Stomach ache', 'routine', '222', 1, 19.00, 1.00, 19.19, '12344', 1, 2, '2025-05-29 07:46:09', 2, NULL, '0'),
+(20, '666', '666', '666', 1, 66.00, 6.00, 69.96, '666', 1, 2, '2025-05-29 07:51:44', 2, NULL, '0'),
+(21, 'Grammer', 'fever', '1234', 1, 100.00, 10.00, 110.00, '111112', 1, 2, '2025-05-29 10:18:57', 2, NULL, '0'),
+(22, 'rrr', 'eee', 'rrr', 1, 10.00, 10.00, 11.00, '1111', 1, 2, '2025-05-29 11:04:38', 2, NULL, '0'),
+(23, 'gfh', 'mnm', 'm,nb', 6, 100.00, 10.00, 110.00, '11', 1, 1, '2025-05-29 11:21:04', 1, '2025-05-30 11:46:57', '0'),
+(24, 'ENT', ',mnbv', '.,mnbv', 1, 100.00, 10.00, 110.00, '0', 0, 1, '2025-05-29 11:24:17', 1, '2025-05-30 15:07:54', '0'),
+(25, '12345', '12345', '7777', 1, 199.00, 19.00, 236.81, '11211', 1, 1, '2025-05-29 12:04:10', 2, '2025-05-31 11:18:51', '1'),
+(26, 'qwertyu', 'ertyui', 'wertyuio', 6, 123.00, 0.00, 123.00, '0', 1, 1, '2025-05-29 12:07:01', 2, '2025-05-30 14:51:37', '0'),
+(27, 'hhh', '22', '123', 1, 77.00, 0.00, 77.00, '123', 0, 1, '2025-05-29 12:26:43', 1, '2025-05-30 14:57:43', '0'),
+(28, ' m ', ',', 'l,l', 6, 100.00, 0.00, 100.00, '0', 0, 1, '2025-05-29 16:12:18', 1, '2025-05-30 14:57:47', '0'),
+(29, '1234567', '12345', '12345678', 1, 10.00, 10.00, 11.00, '111', 0, 1, '2025-05-29 17:21:50', 1, '2025-05-30 14:57:51', '0'),
+(30, 'fever', '122', '122211000', 1, 100.00, 0.00, 100.00, '123', 0, 1, '2025-05-29 17:51:18', 1, '2025-05-30 14:57:59', '0'),
+(31, '143', '143', '143', 1, 10.00, 10.00, 11.00, '111', 0, 1, '2025-05-29 18:00:05', 1, '2025-05-30 14:58:03', '0'),
+(32, 'mango', '11', '12', 1, 100000.00, 15.00, 115000.00, ';lkjhg', 0, 1, '2025-05-30 10:43:26', 1, '2025-05-30 14:58:07', '0'),
+(33, 'uuu', 'uuu', 'uu', 6, 33.00, 5.00, 34.65, 'mnbvcx', 0, 1, '2025-05-30 10:49:23', 1, '2025-05-30 14:58:11', '0'),
+(34, 'hi', '100', 'hlp', 7, 10.00, 0.00, 10.00, 'hi', 0, 1, '2025-05-30 11:15:05', 1, '2025-05-30 14:58:15', '0'),
+(35, 'wyuwy', ',mnbv', '12133', 1, 100.00, 1.00, 101.00, 'dsiaji', 0, 2, '2025-05-30 14:52:26', 1, '2025-05-30 15:10:36', '0'),
+(36, 'routine  checkup', 'routine checkup', '0122', 1, 100.00, 14.00, 114.00, 'daily routine checkup', 0, 1, '2025-05-30 14:59:34', 1, '2025-05-30 15:04:42', '0'),
+(37, 'treerhj', 'qwertyui', '1234566666', 1, 123456.00, 123.00, 275306.88, '', 0, 1, '2025-05-30 15:02:35', 1, '2025-05-30 15:04:46', '0'),
+(38, ',mnbv', 'knk', '.,mnb', 1, 100.00, 1.00, 101.00, ',m,m', 0, 1, '2025-05-30 15:09:55', 1, '2025-05-30 15:10:43', '0'),
+(39, 'vu', '111', 'aa', 1, 12.00, 1.00, 12.12, ' SS', 1, 1, '2025-05-30 15:24:29', 1, NULL, '1'),
+(40, 'yyy', '123', '99', 6, 100.00, 10.00, 110.00, '12', 8, 1, '2025-05-30 15:25:10', 1, '2025-05-30 15:25:29', '1'),
+(41, 'ENT', 'fever', '092', 1, 10.00, 10.00, 11.00, 'qq', 1, 1, '2025-05-30 15:45:33', 2, '2025-05-31 11:21:17', '1'),
+(42, 'hiiii', '1789', '656', 1, 100.00, 2.00, 102.00, ' xhsbxh', 1, 2, '2025-05-31 11:22:07', 2, '2025-05-31 11:25:20', '1'),
+(43, 'health', 'health', '567', 7, 100.00, 0.00, 100.00, 'health', 8, 1, '2025-05-31 11:55:47', 1, NULL, '1'),
+(44, 'pandas', 'bp', '343', 1, 167.00, 4.00, 173.68, 'bp', 1, 1, '2025-05-31 11:59:59', 1, NULL, '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1356,6 +1513,8 @@ CREATE TABLE `inp_medical_services` (
 
 CREATE TABLE `inp_medication` (
   `id` int(11) NOT NULL,
+  `patient_id` varchar(100) DEFAULT NULL,
+  `Application_id` varchar(100) DEFAULT NULL,
   `prescription_list_id` int(11) DEFAULT NULL,
   `prescribed_by` int(11) NOT NULL,
   `performed_by` int(11) DEFAULT NULL,
@@ -1369,6 +1528,20 @@ CREATE TABLE `inp_medication` (
   `updated_at` datetime DEFAULT NULL,
   `status1` tinyint(4) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_medication`
+--
+
+INSERT INTO `inp_medication` (`id`, `patient_id`, `Application_id`, `prescription_list_id`, `prescribed_by`, `performed_by`, `performed_on`, `observations`, `medication_status`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', 1, 10, 2, '2025-06-21 07:27:00', 'testing', 'Completed', 1, 2, 2, '2025-06-21 12:56:17', '0000-00-00 00:00:00', 1),
+(2, 'PAT0533', 'I2506210001', 1, 10, 2, '2025-06-21 07:27:00', 'testing', 'Completed', 1, 2, 2, '2025-06-21 12:56:17', '0000-00-00 00:00:00', 1),
+(3, 'PAT0533', 'I2506210001', 1, 10, 2, '2025-06-22 07:51:00', '', 'Completed', 1, 2, 2, '2025-06-21 12:56:17', '0000-00-00 00:00:00', 1),
+(4, 'PAT0533', 'I2506210001', 1, 10, 2, '2025-06-22 07:51:00', '', 'Completed', 1, 2, 2, '2025-06-21 12:56:17', '0000-00-00 00:00:00', 1),
+(5, 'PAT0534', 'I2506210002', 2, 14, 2, '2025-06-22 10:18:00', '', 'Completed', 1, 2, 2, '2025-06-21 15:48:35', '0000-00-00 00:00:00', 1),
+(6, 'PAT0534', 'I2506210002', 2, 14, 2, '2025-06-22 10:18:00', '', 'Completed', 1, 2, 2, '2025-06-21 15:48:35', '0000-00-00 00:00:00', 1),
+(7, 'PAT0534', 'I2506210002', 2, 14, 2, '2025-06-20 11:16:00', '', 'Completed', 1, 2, 2, '2025-06-21 15:48:35', '0000-00-00 00:00:00', 1),
+(8, 'PAT0534', 'I2506210002', 2, 14, 2, '2025-06-20 11:16:00', '', 'Completed', 1, 2, 2, '2025-06-21 15:48:35', '0000-00-00 00:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -1410,6 +1583,13 @@ CREATE TABLE `inp_package` (
   `status1` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_package`
+--
+
+INSERT INTO `inp_package` (`package_id`, `org_id`, `package_name`, `department`, `package_type`, `description`, `doctors`, `doctor_total_charge`, `visiting_doctors`, `visit_doctors_total_charge`, `medicines`, `total_medicine_cost`, `procedures`, `total_procedure_cost`, `tests`, `total_tests_cost`, `treatment`, `ward_type`, `bed_type`, `facilities`, `total_facility_cost`, `stay_length`, `total_cost`, `price`, `gst`, `final_price`, `created_by`, `created_at`, `updated_by`, `updated_at`, `status1`) VALUES
+(1, 1, 'Cardiac Surgery', 1, 1, 'heart attack related', '[{\"id\":10,\"name\":\"Dr. Vinay Bhushan\",\"charge\":\"2000.00\"},{\"id\":13,\"name\":\"Poorna\",\"charge\":\"3000.00\"}]', 5000, '', 0, '[{\"id\":47,\"name\":\"\n    ABOTT (THYROXINE - 150MG)\n\",\"cost\":\"200.00\"},{\"id\":7,\"name\":\"\n    DILNIP (CILINDIPINE - 0)\n\",\"cost\":\"300.00\"}]', 500, '[{\"id\":1,\"name\":\"Wound dressing\",\"cost\":\"1500.00\"}]', 1500.00, '[{\"test_id\":63,\"test_name\":\"24 hrs Urine Protein\",\"test_price\":\"300.00\"},{\"test_id\":31,\"test_name\":\"2D ECHO\",\"test_price\":\"1500.00\"}]', 1800, 'Heart Surgery', 2, 2, '[{\"id\":1,\"name\":\"Central AC\",\"cost\":\"500.00\"},{\"id\":2,\"name\":\"Food\",\"cost\":\"300.00\"}]', 800, 7, 4200, 13800, 5, 14490, 0, '2025-06-21 11:28:37', 0, NULL, '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1432,11 +1612,7 @@ CREATE TABLE `inp_package_type` (
 --
 
 INSERT INTO `inp_package_type` (`package_type_id`, `package_type_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
-(1, 'PPT-1', 1, 1, '2025-06-17 11:07:04', NULL, '2025-06-17 11:07:04', '1'),
-(2, 'PPT-2', 1, 1, '2025-06-17 11:07:12', NULL, '2025-06-17 11:07:12', '1'),
-(3, 'PPT-3', 1, 1, '2025-06-17 11:07:17', NULL, '2025-06-17 11:07:17', '1'),
-(4, 'SPT-1', 2, 1, '2025-06-17 11:07:22', NULL, '2025-06-17 11:07:22', '1'),
-(5, 'SPT-2', 2, 1, '2025-06-17 11:07:34', NULL, '2025-06-17 11:07:34', '1');
+(1, 'Surgical', 1, 1, '2025-06-04 11:08:35', NULL, '2025-06-04 11:08:35', '1');
 
 -- --------------------------------------------------------
 
@@ -1463,6 +1639,13 @@ CREATE TABLE `inp_patient_procedures` (
   `updated_at` datetime DEFAULT current_timestamp(),
   `status1` tinyint(4) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_patient_procedures`
+--
+
+INSERT INTO `inp_patient_procedures` (`patient_procedure_id`, `patient_id`, `application_id`, `procedure_id`, `prescribed_by`, `performed_by`, `performed_from`, `performed_to`, `remarks`, `observations`, `treatment_status`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', 1, 10, 2, '2025-06-21 07:31:00', '2025-06-23 07:31:00', 'procedures', 'test', 'Completed', 1, 2, 2, '2025-06-21 12:57:42', '2025-06-21 13:01:27', 1);
 
 -- --------------------------------------------------------
 
@@ -1508,13 +1691,22 @@ CREATE TABLE `inp_patient_registration` (
   `doctor_in_charge` varchar(100) DEFAULT NULL,
   `reason_for_admission` text DEFAULT NULL,
   `admission_type` enum('Emergency','Planned') DEFAULT NULL,
-  `admission_status` enum('Admitted','Discharged','Cancelled') DEFAULT NULL,
+  `admission_status` enum('Admitted','Discharged','Cancelled') DEFAULT 'Admitted',
   `created_by` int(11) DEFAULT 0,
   `created_at` datetime DEFAULT current_timestamp(),
   `updated_by` int(11) DEFAULT 0,
   `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `status1` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_patient_registration`
+--
+
+INSERT INTO `inp_patient_registration` (`patient_registration_id`, `patient_id`, `org_id`, `appointment_id`, `appoint_id_val`, `package_id`, `full_name`, `age`, `gender`, `guardian_name`, `mobile_number`, `email`, `address`, `patient_category`, `blood_group`, `aadhar_number`, `marital_status`, `occupation`, `nationality`, `allergies`, `medical_history`, `referred_by`, `registration_mode`, `photo_url`, `emergency_contact_name`, `emergency_contact_relation`, `emergency_contact`, `consent_status`, `insurance_scheme_type`, `insurance_document_url`, `application_id`, `admission_date`, `registered_on`, `department`, `doctor_in_charge`, `reason_for_admission`, `admission_type`, `admission_status`, `created_by`, `created_at`, `updated_by`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 1, 'I2506210001', 3, 0, 'Durga Lakshmi', 34, 'Female', NULL, '7032760271', 'durgalaxmi417@gmail.com', 'D.No:16-10-59/2,\r\nMaddelapalem.', '', 'A+', '852798192149', 'Married', 'Software Engineer', 'Indian', 'Dust Allergy', 'Minor surgery on hand', 'Sarith', NULL, NULL, 'Ravi Kumar', 'Husband', '7731070977', 'Yes', '1', 'INSURANCE_PAT0533.pdf', NULL, '2025-06-21 11:08:00', '2025-06-21 11:08:00', '6', '14', 'Tooth removing', NULL, 'Discharged', 0, '2025-06-21 11:08:30', 0, '2025-06-23 11:27:56', '1'),
+(2, 'PAT0534', 1, 'I2506210002', 2, 1, 'Sanyasi Naidu', 75, 'Male', NULL, '6756756444', '', '', '', 'O+', '567890765432', 'Unmarried', 'Farmer', '', '', '', '', NULL, NULL, 'Ravi', 'Son', '8973456789', '', '', NULL, NULL, '2025-06-21 11:30:00', '2025-06-21 11:30:00', '1', '10', 'heart attack', NULL, 'Admitted', 0, '2025-06-21 11:30:41', 0, '2025-06-21 11:30:41', '1'),
+(3, 'PAT0533', 1, 'I2506230001', 1, 0, 'Durga Lakshmi', 34, 'Female', NULL, '7032760271', 'durgalaxmi417@gmail.com', 'D.No:16-10-59/2,\r\nMaddelapalem.', '', 'A+', '852798192149', 'Married', 'Software Engineer', 'Indian', '', '', '', NULL, NULL, 'ravi ', 'cousin', '9876546987', '', '', NULL, NULL, '2025-06-23 11:28:00', '2025-06-23 11:28:00', '1', '10', '', NULL, 'Admitted', 0, '2025-06-23 11:29:01', 0, '2025-06-23 11:29:01', '1');
 
 -- --------------------------------------------------------
 
@@ -1559,6 +1751,14 @@ CREATE TABLE `inp_prescription` (
   `status1` tinyint(4) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_prescription`
+--
+
+INSERT INTO `inp_prescription` (`prescription_id`, `patient_id`, `application_id`, `prescribed_by`, `prescribed_on`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', '13', '2025-06-21 00:00:00', 1, 2, NULL, '2025-06-21 12:56:17', NULL, 1),
+(2, 'PAT0534', 'I2506210002', '', '2025-06-22 00:00:00', 1, 2, NULL, '2025-06-21 15:48:35', NULL, 1);
+
 -- --------------------------------------------------------
 
 --
@@ -1577,7 +1777,7 @@ CREATE TABLE `inp_prescription_list` (
   `intake_period` varchar(100) DEFAULT NULL,
   `time` varchar(100) DEFAULT NULL,
   `duration_days` varchar(50) DEFAULT NULL,
-  `route` enum('Oral','IV','IM','Topical','Inhalation') DEFAULT NULL COMMENT 'Oral, IV, IM, Topical, Inhalation',
+  `route` enum('Oral','Intravenous','Topical','Inhalation') DEFAULT NULL COMMENT 'Oral,Intravenous,Topical,Inhalation',
   `medicine_status` enum('CONTINUE','STAT','STOP') DEFAULT NULL COMMENT 'CONTINUE, STAT, STOP',
   `instructions` text DEFAULT NULL,
   `org_id` int(11) DEFAULT NULL,
@@ -1587,6 +1787,16 @@ CREATE TABLE `inp_prescription_list` (
   `updated_at` datetime DEFAULT NULL,
   `status1` tinyint(4) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_prescription_list`
+--
+
+INSERT INTO `inp_prescription_list` (`id`, `prescription_id`, `patient_id`, `application_id`, `medicine_name`, `price`, `dosage`, `unit`, `intake_period`, `time`, `duration_days`, `route`, `medicine_status`, `instructions`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 1, 'PAT0533', 'I2506210001', 'EMBETA TM - (METAPROLOL + TELMISARTAN)', '20', '6', '10/50MG', '8', '10', '3 Days', 'Oral', 'CONTINUE', 'test', 1, 2, NULL, '2025-06-21 12:56:17', NULL, 1),
+(2, 1, 'PAT0533', 'I2506210001', 'GABACOX - M - (GABAPENTIN + METHYLCOBALAMIN)', '15', '4', '25MG', '8', '2', '3 Days', 'Topical', 'CONTINUE', 'test', 1, 2, NULL, '2025-06-21 12:56:17', NULL, 1),
+(3, 2, 'PAT0534', 'I2506210002', 'JBTOR - (TORSEMIDE)', '30', '5', '50MG', '8', '1', '4 Days', 'Inhalation', 'CONTINUE', '', 1, 2, NULL, '2025-06-21 15:48:35', NULL, 1),
+(4, 2, 'PAT0534', 'I2506210002', 'CLOPILET - A - (CLOPIDOGREL + ASPIRIN)', '15', '3', '90MG', '8', '3', '3 Days', 'Inhalation', 'CONTINUE', '', 1, 2, NULL, '2025-06-21 15:48:35', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1609,6 +1819,13 @@ CREATE TABLE `inp_procedures` (
   `status1` tinyint(4) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_procedures`
+--
+
+INSERT INTO `inp_procedures` (`procedure_id`, `procedure_name`, `procedure_type`, `procedure_duration`, `procedure_cost`, `procedure_description`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`) VALUES
+(1, 'Wound dressing', '1', '2', 1500.00, '', 1, 2, NULL, '2025-06-21 11:14:52', '2025-06-21 11:14:52', 1);
+
 -- --------------------------------------------------------
 
 --
@@ -1626,6 +1843,17 @@ CREATE TABLE `inp_procedure_type` (
   `status` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_procedure_type`
+--
+
+INSERT INTO `inp_procedure_type` (`procedure_type_id`, `procedure_type_name`, `org_id`, `created_at`, `created_by`, `modified_at`, `modified_by`, `status`) VALUES
+(1, 'Surgical', 1, '2025-06-02 11:26:25', 101, '2025-06-02 11:26:25', 101, 1),
+(2, 'Diagnostic', 1, '2025-06-02 11:26:25', 101, '2025-06-02 15:46:08', 101, 1),
+(3, 'Therapeutic', 1, '2025-06-02 11:26:25', 102, '2025-06-02 15:46:32', 102, 1),
+(4, 'Rehabilitative', 1, '2025-06-02 11:26:25', 102, '2025-06-02 15:46:37', 102, 1),
+(5, 'Preventive', 8, '2025-06-02 11:26:25', 103, '2025-06-02 15:41:58', 103, 1);
+
 -- --------------------------------------------------------
 
 --
@@ -1642,6 +1870,17 @@ CREATE TABLE `inp_roles` (
   `modified_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `status` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_roles`
+--
+
+INSERT INTO `inp_roles` (`roles_id`, `roles_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
+(1, 'Lab Technician', 1, 2, '2025-06-21 11:39:31', NULL, '2025-06-21 11:39:31', 1),
+(2, 'Nurse', 1, 2, '2025-06-21 11:39:37', NULL, '2025-06-21 11:39:37', 1),
+(3, 'Receptionist', 1, 2, '2025-06-21 11:39:52', NULL, '2025-06-21 11:39:52', 1),
+(4, 'Attender', 1, 2, '2025-06-21 11:39:59', NULL, '2025-06-21 11:39:59', 1),
+(5, 'Cleaner', 1, 2, '2025-06-21 11:40:17', NULL, '2025-06-21 11:40:17', 1);
 
 -- --------------------------------------------------------
 
@@ -1667,6 +1906,16 @@ CREATE TABLE `inp_rooms_beds` (
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_rooms_beds`
+--
+
+INSERT INTO `inp_rooms_beds` (`room_bed_id`, `dept_id`, `floor_id`, `ward_id`, `room_type_id`, `room_no_id`, `number_of_beds`, `gender_restriction`, `room_features`, `status1`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`) VALUES
+(1, '', '1', '2', '2', '1', 3, 'None', '', '1', 1, 2, 2, '2025-06-21 11:20:43', NULL),
+(2, '', '2', '2', '2', '2', 3, 'None', '', '1', 1, 2, 2, '2025-06-21 11:21:01', NULL),
+(3, '', '1', '1', '4', '3', 5, 'None', '', '1', 1, 2, 2, '2025-06-21 11:21:26', NULL),
+(4, '', '3', '1', '1', '7', 2, 'None', '', '1', 1, 2, 2, '2025-06-21 11:21:52', NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -1678,9 +1927,11 @@ CREATE TABLE `inp_room_allocation` (
   `patient_id` varchar(20) NOT NULL,
   `application_id` varchar(20) NOT NULL,
   `floor_number` varchar(30) DEFAULT NULL,
+  `ward_name` varchar(20) NOT NULL,
+  `room_type` varchar(30) DEFAULT NULL,
   `room_number` varchar(20) DEFAULT NULL,
-  `bed_number` varchar(20) DEFAULT NULL,
   `bed_type` varchar(30) DEFAULT NULL,
+  `bed_number` varchar(20) DEFAULT NULL,
   `bed_id` varchar(20) DEFAULT NULL,
   `is_upgraded` tinyint(1) NOT NULL DEFAULT 0,
   `charge` decimal(20,2) DEFAULT NULL,
@@ -1691,7 +1942,6 @@ CREATE TABLE `inp_room_allocation` (
   `estimated_end_date` datetime DEFAULT NULL,
   `allocation_end` datetime DEFAULT NULL,
   `allocation_status` enum('1','2') NOT NULL DEFAULT '1',
-  `ward_name` varchar(20) NOT NULL,
   `note` tinytext NOT NULL,
   `status1` enum('0','1') NOT NULL DEFAULT '1',
   `org_id` int(11) NOT NULL DEFAULT 0,
@@ -1700,6 +1950,16 @@ CREATE TABLE `inp_room_allocation` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_room_allocation`
+--
+
+INSERT INTO `inp_room_allocation` (`room_allocation_id`, `patient_id`, `application_id`, `floor_number`, `ward_name`, `room_type`, `room_number`, `bed_type`, `bed_number`, `bed_id`, `is_upgraded`, `charge`, `amount`, `extra_charge`, `final_charge`, `allocation_start`, `estimated_end_date`, `allocation_end`, `allocation_status`, `note`, `status1`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`) VALUES
+(1, 'PAT0533', 'I2506210001', '3', '1', '1', '7', '1', '9', '9', 0, NULL, 450.00, 0.00, NULL, '2025-06-21 11:48:00', NULL, '0000-00-00 00:00:00', '2', 'with scheme ', '0', 1, 2, 0, '2025-06-21 11:49:00', '2025-06-21 18:22:01'),
+(2, 'PAT0534', 'I2506210002', '1', '1', '4', '3', '1', '3', '3', 0, NULL, 200.00, 0.00, NULL, '2025-06-20 11:49:00', NULL, '0000-00-00 00:00:00', '2', 'without scheme', '1', 1, 2, 0, '2025-06-21 11:49:58', '2025-06-21 12:51:41'),
+(3, 'PAT0534', 'I2506210002', '1', '1', '4', '3', '2', '6', '6', 1, NULL, 300.00, 0.00, NULL, '2025-06-21 12:31:00', NULL, '2025-06-23 12:50:00', '1', 'without scheme upgrade', '1', 1, 2, 2, '2025-06-21 12:31:43', '2025-06-21 12:51:02'),
+(4, 'PAT0533', 'I2506210001', '1', '2', '2', '1', '2', '1', '1', 1, NULL, 450.00, 150.00, NULL, '2025-06-22 12:33:00', NULL, '0000-00-00 00:00:00', '1', 'with scheme upgrade', '0', 1, 2, 0, '2025-06-21 12:33:11', '2025-06-23 11:27:56');
 
 -- --------------------------------------------------------
 
@@ -1723,11 +1983,17 @@ CREATE TABLE `inp_room_no` (
 --
 
 INSERT INTO `inp_room_no` (`room_no_id`, `room_no_name`, `org_id`, `created_at`, `created_by`, `modified_at`, `modified_by`, `status`) VALUES
-(1, 'PRN-1', 1, '2025-06-17 11:04:06', 1, NULL, NULL, 1),
-(2, 'PN-2', 1, '2025-06-17 11:04:12', 1, NULL, NULL, 1),
-(3, 'PRN-3', 1, '2025-06-17 11:04:18', 1, NULL, NULL, 1),
-(4, 'SRN-1', 2, '2025-06-17 11:04:24', 1, NULL, NULL, 1),
-(5, 'SRN-2', 2, '2025-06-17 11:04:30', 1, NULL, NULL, 1);
+(1, 'ICU-1', 1, '2025-06-21 10:02:13', 2, NULL, NULL, 1),
+(2, 'ICU-2', 1, '2025-06-21 10:02:27', 2, NULL, NULL, 1),
+(3, 'R-01', 1, '2025-06-21 10:02:49', 2, NULL, NULL, 1),
+(4, 'R-02', 1, '2025-06-21 10:02:56', 2, NULL, NULL, 1),
+(5, 'R-03', 1, '2025-06-21 10:03:07', 2, NULL, NULL, 1),
+(6, 'R-04', 1, '2025-06-21 10:03:14', 2, NULL, NULL, 1),
+(7, 'R-05', 1, '2025-06-21 10:04:01', 2, NULL, NULL, 1),
+(8, 'R-06', 1, '2025-06-21 10:04:08', 2, NULL, NULL, 1),
+(9, 'R-07', 1, '2025-06-21 10:04:24', 2, NULL, NULL, 1),
+(10, 'R-08', 1, '2025-06-21 10:04:31', 2, NULL, NULL, 1),
+(11, 'R-09', 1, '2025-06-21 10:04:42', 2, NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1751,11 +2017,10 @@ CREATE TABLE `inp_room_types` (
 --
 
 INSERT INTO `inp_room_types` (`room_type_id`, `room_type_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
-(1, 'PRT-1', 1, 1, '2025-06-17 11:04:42', NULL, NULL, 1),
-(2, 'PRT-2', 1, 1, '2025-06-17 11:04:48', NULL, NULL, 1),
-(3, 'SRT-1', 2, 1, '2025-06-17 11:04:58', NULL, NULL, 1),
-(4, 'PRT-3', 1, 1, '2025-06-17 11:05:09', NULL, NULL, 1),
-(5, 'SRT-2', 2, 1, '2025-06-17 11:05:16', NULL, NULL, 1);
+(1, 'Semi-Private Room', 1, 1, '2025-06-11 17:02:11', 2, '2025-06-12 16:12:52', 1),
+(2, 'Private Room', 1, 1, '2025-06-11 17:02:11', 2, '2025-06-12 16:12:57', 1),
+(3, 'Deluxe Room', 1, 1, '2025-06-11 17:02:11', 2, '2025-06-12 16:13:01', 1),
+(4, 'Multi-Bed Room', 1, 1, '2025-06-11 17:02:11', 2, '2025-06-12 16:12:39', 1);
 
 -- --------------------------------------------------------
 
@@ -1784,6 +2049,13 @@ CREATE TABLE `inp_schemes` (
   `status1` enum('0','1') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_schemes`
+--
+
+INSERT INTO `inp_schemes` (`id`, `patient_id`, `application_id`, `scheme_name`, `scheme_id`, `scheme_type`, `policy_number`, `valid_from`, `valid_to`, `scheme_status`, `approved_status`, `remarks`, `org_id`, `created_by`, `created_at`, `updated_by`, `updated_at`, `status1`) VALUES
+(1, 'PAT0533', 'I2506210001', '1', '', '1', '45673821', '2025-04-06', '2025-09-25', 'Active', 'Approved', '', 1, 2, '2025-06-21 06:17:55', 0, NULL, '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1798,6 +2070,7 @@ CREATE TABLE `inp_scheme_management` (
   `department_id` int(11) DEFAULT NULL,
   `description` text DEFAULT NULL,
   `is_department_eligible` enum('Yes','No') DEFAULT NULL,
+  `room_type` varchar(100) DEFAULT NULL,
   `approved_amount` decimal(10,2) DEFAULT NULL,
   `issue_date` date DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -1806,6 +2079,13 @@ CREATE TABLE `inp_scheme_management` (
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp(),
   `status1` enum('0','1') NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_scheme_management`
+--
+
+INSERT INTO `inp_scheme_management` (`scheme_management_id`, `org_id`, `scheme_name`, `scheme_type`, `department_id`, `description`, `is_department_eligible`, `room_type`, `approved_amount`, `issue_date`, `created_at`, `created_by`, `updated_by`, `updated_at`, `status1`) VALUES
+(1, 1, 'Arogya Sree', '1', 1, 'testing', 'Yes', '1', 100000.00, '2025-06-13', '2025-06-13 11:13:49', 2, 0, '2025-06-15 08:41:43', '1');
 
 -- --------------------------------------------------------
 
@@ -1829,10 +2109,8 @@ CREATE TABLE `inp_scheme_type` (
 --
 
 INSERT INTO `inp_scheme_type` (`scheme_type_id`, `scheme_type_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
-(1, 'PST-1', 1, 1, '2025-06-17 11:07:45', NULL, '2025-06-17 11:07:45', '1'),
-(2, 'PST-2', 1, 1, '2025-06-17 11:07:51', NULL, '2025-06-17 11:07:51', '1'),
-(3, 'SST-1', 2, 1, '2025-06-17 11:07:59', NULL, '2025-06-17 11:07:59', '1'),
-(4, 'PST-3', 1, 1, '2025-06-17 11:08:13', NULL, '2025-06-17 11:08:13', '1');
+(1, 'Government', 1, 2, '2025-06-12 11:03:54', NULL, '2025-06-12 11:03:54', '1'),
+(2, 'Corporate', 1, 2, '2025-06-12 11:04:12', NULL, '2025-06-12 11:04:12', '1');
 
 -- --------------------------------------------------------
 
@@ -1882,6 +2160,14 @@ CREATE TABLE `inp_staff_details` (
   `status` enum('1','0') DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_staff_details`
+--
+
+INSERT INTO `inp_staff_details` (`staff_id`, `org_id`, `fullname`, `gender`, `contact`, `email`, `role`, `dept_id`, `qualification`, `joining_date`, `profile`, `note`, `created_at`, `created_by`, `modified_at`, `modified_by`, `status`) VALUES
+(1, 1, 'Ramesh', 'Male', '7095678678', 'ramesh@gmail.com', '1', 1, 'MLT', '2024-01-21', '1750486353_desktoppic.jpg', 'experienced', '2025-06-21 11:42:33', NULL, '2025-06-21 11:42:33', NULL, '1'),
+(2, 1, 'Eeshwari ', 'Female', '8897355655', 'eesu@gmail.com', '2', 1, 'Nursing', '2024-10-21', '1750486484_826711-inspirational-backgrounds-for-computer-3840x2160-samsung-galaxy.jpg', 'more polite', '2025-06-21 11:44:44', NULL, '2025-06-21 11:44:44', NULL, '1');
+
 -- --------------------------------------------------------
 
 --
@@ -1902,8 +2188,16 @@ CREATE TABLE `inp_staff_logs` (
   `modified_by` int(11) DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
-  `status1` tinyint(4) DEFAULT 1
+  `status1` tinyint(4) DEFAULT 1,
+  `notes` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_staff_logs`
+--
+
+INSERT INTO `inp_staff_logs` (`id`, `patient_id`, `application_id`, `bed_id`, `staff_role`, `staff_name`, `shift_id`, `visit_date`, `org_id`, `created_by`, `modified_by`, `created_at`, `updated_at`, `status1`, `notes`) VALUES
+(1, 'PAT0533', 'I2506210001', '1', '2', '2', 'Morning', '2025-06-21 17:57:00', 1, 2, 2, '2025-06-21 17:57:45', '2025-06-21 17:57:45', 1, '');
 
 -- --------------------------------------------------------
 
@@ -1916,6 +2210,7 @@ CREATE TABLE `inp_testreports` (
   `org_id` int(11) NOT NULL,
   `patient_id` varchar(255) DEFAULT NULL,
   `application_id` varchar(255) DEFAULT NULL,
+  `investigation_number` varchar(100) NOT NULL,
   `test_name` varchar(255) DEFAULT NULL,
   `test_date` varchar(250) DEFAULT NULL,
   `result` text DEFAULT NULL,
@@ -1930,6 +2225,13 @@ CREATE TABLE `inp_testreports` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inp_testreports`
+--
+
+INSERT INTO `inp_testreports` (`testreport_id`, `org_id`, `patient_id`, `application_id`, `investigation_number`, `test_name`, `test_date`, `result`, `normal_range`, `unit`, `lab_technician`, `file_url`, `remarks`, `status1`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
+(1, 1, 'PAT0533', 'I2506210001', '1', '63', '2025-06-21', '', '23-50', '2', '2', '/iptestreports/PAT0533.jpg', 'test', '1', 2, 0, '2025-06-21 16:54:59', NULL);
 
 -- --------------------------------------------------------
 
@@ -1965,6 +2267,15 @@ CREATE TABLE `inp_vitals` (
   `respiration_rate` varchar(30) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `inp_vitals`
+--
+
+INSERT INTO `inp_vitals` (`vitals_id`, `org_id`, `patient_id`, `application_id`, `temperature`, `spo2`, `weight`, `height`, `bmi`, `notes`, `recorded_by`, `recorded_at`, `created_by`, `created_at`, `updated_by`, `updated_at`, `status1`, `bpSit_systolic`, `bpSit_diastolic`, `bpStand_systolic`, `bpStand_diastolic`, `heart_rate`, `grbs`, `patient_overview`, `respiration_rate`) VALUES
+(1, 1, 'PAT0533', 'I2506210001', 98.00, 50, 60.00, 165.00, 22.04, NULL, '', '0000-00-00 00:00:00', 2, '2025-06-21 11:34:54', 2, '2025-06-21 11:34:54', '1', '120', '80', '110', '70', '82', '65', '', '76'),
+(2, 1, 'PAT0533', 'I2506210001', 98.00, 0, 60.00, 165.00, 22.04, NULL, 'Eeshwari ', '2025-06-22 11:46:00', 2, '2025-06-21 11:46:04', 2, '2025-06-21 11:46:30', '1', '120', '80', '', '', '82', '65', '', ''),
+(3, 1, 'PAT0534', 'I2506210002', 98.00, 90, 75.00, 165.00, 27.55, NULL, 'Eeshwari ', '2025-06-21 12:54:00', 2, '2025-06-21 12:54:42', 2, '2025-06-21 12:54:42', '1', '120', '80', '110', '70', '82', '67', '', '80');
+
 -- --------------------------------------------------------
 
 --
@@ -1987,9 +2298,10 @@ CREATE TABLE `inp_wards` (
 --
 
 INSERT INTO `inp_wards` (`ward_id`, `ward_name`, `org_id`, `created_by`, `created_at`, `modified_by`, `modified_at`, `status`) VALUES
-(1, 'PWN-1', 1, 1, '2025-06-17 11:03:37', NULL, '2025-06-17 11:03:37', '1'),
-(2, 'PWN-2', 1, 1, '2025-06-17 11:03:46', NULL, '2025-06-17 11:03:46', '1'),
-(3, 'SWN-1', 2, 1, '2025-06-17 11:03:57', NULL, '2025-06-17 11:03:57', '1');
+(1, 'General Ward', 1, 1, '2025-06-04 11:08:23', 2, '2025-06-21 10:00:16', '1'),
+(2, 'ICU Ward', 1, 2, '2025-06-12 10:51:39', 2, '2025-06-21 10:00:06', '1'),
+(3, 'Maternity Ward', 1, 2, '2025-06-21 09:58:59', NULL, '2025-06-21 09:58:59', '1'),
+(4, 'Pediatric Ward', 1, 2, '2025-06-21 09:59:09', NULL, '2025-06-21 09:59:09', '1');
 
 -- --------------------------------------------------------
 
@@ -2123,7 +2435,7 @@ CREATE TABLE `medicines` (
 --
 
 INSERT INTO `medicines` (`medicine_id`, `org_id`, `medicine_type`, `medicine_name`, `scientific_name`, `dosage`, `gst`, `price`, `notes`, `status`, `created_by`, `modifeid_by`, `c_d_t`) VALUES
-(1, 1, '1', 'APIGAT', 'APIXABAN', '0', '0', 0, 'APIXABAN', '1', 2, 2, '2023-09-09 06:50:20'),
+(1, 1, '1', 'APIGAT', 'APIXABAN', '0', '0', 20, 'APIXABAN', '1', 2, 2, '2025-06-16 05:03:21'),
 (2, 1, '3', 'ASCORIL +', 'TERBUTALINE + BROMHEXINE', '0', '0', 0, 'APIXABAN', '1', 2, 2, '2023-09-09 06:50:13'),
 (3, 1, '1', 'AUGMENTIN', 'AMOXICILLIN + CLAVULANATE', '0', '0', 0, 'APIXABAN', '1', 2, 2, '2023-09-09 06:49:55'),
 (4, 1, '4', 'BARIVIT', 'MULTIVITAMIN', '0', '0', 0, 'APIXAN', '1', 2, 2, '2023-09-09 06:49:54'),
@@ -2287,7 +2599,8 @@ INSERT INTO `menus` (`menu_id`, `menu_name`, `menu_type`, `menu_order`, `status`
 (67, 'IP Discharge Summary', 's', 4, '1', 'inp_discharge_summary.php', 46, '2025-06-06 17:11:34', '', '', 1, 1, '2025-06-06 11:41:34', 0),
 (68, 'IP Dashboard', 'p', 9, '1', 'ipdashboard.php', 0, '2025-04-17 15:00:02', '', 'home', 1, 1, '2025-06-09 05:09:43', 0),
 (69, 'Add Rooms', 's', 1, '1', 'addroomsandbeds.php', 43, '2025-06-12 11:26:18', '', '', 1, 1, '2025-06-16 07:00:58', 0),
-(70, 'Add Room Management Data', 's', 1, '1', 'inp_roomManagementMenus.php', 42, '2025-06-13 12:02:32', '', '', 1, 1, '2025-06-13 06:32:32', 0);
+(70, 'Add Room Management Data', 's', 1, '1', 'inp_roomManagementMenus.php', 42, '2025-06-13 12:02:32', '', '', 1, 1, '2025-06-13 06:32:32', 0),
+(71, 'Patient Overall Report', 's', 5, '1', 'inp_patient_overall_info.php', 46, '2025-06-18 10:39:45', '', '', 1, 1, '2025-06-18 05:09:45', 0);
 
 -- --------------------------------------------------------
 
@@ -2612,138 +2925,138 @@ INSERT INTO `role_menus` (`role_menus_id`, `role_id`, `menu_id`, `created_by`, `
 (405, 8, 28, 1, '2025-05-13 05:51:05', 0),
 (406, 8, 29, 1, '2025-05-13 05:51:05', 0),
 (407, 8, 30, 1, '2025-05-13 05:51:05', 0),
-(1485, 1, 1, 1, '2025-06-13 06:33:27', 0),
-(1486, 1, 2, 1, '2025-06-13 06:33:27', 0),
-(1487, 1, 3, 1, '2025-06-13 06:33:27', 0),
-(1488, 1, 4, 1, '2025-06-13 06:33:27', 0),
-(1489, 1, 5, 1, '2025-06-13 06:33:27', 0),
-(1490, 1, 33, 1, '2025-06-13 06:33:27', 0),
-(1491, 1, 34, 1, '2025-06-13 06:33:27', 0),
-(1492, 1, 6, 1, '2025-06-13 06:33:27', 0),
-(1493, 1, 7, 1, '2025-06-13 06:33:27', 0),
-(1494, 1, 8, 1, '2025-06-13 06:33:27', 0),
-(1495, 1, 9, 1, '2025-06-13 06:33:27', 0),
-(1496, 1, 10, 1, '2025-06-13 06:33:27', 0),
-(1497, 1, 11, 1, '2025-06-13 06:33:27', 0),
-(1498, 1, 12, 1, '2025-06-13 06:33:27', 0),
-(1499, 1, 13, 1, '2025-06-13 06:33:27', 0),
-(1500, 1, 14, 1, '2025-06-13 06:33:27', 0),
-(1501, 1, 15, 1, '2025-06-13 06:33:27', 0),
-(1502, 1, 16, 1, '2025-06-13 06:33:27', 0),
-(1503, 1, 18, 1, '2025-06-13 06:33:27', 0),
-(1504, 1, 19, 1, '2025-06-13 06:33:27', 0),
-(1505, 1, 20, 1, '2025-06-13 06:33:27', 0),
-(1506, 1, 21, 1, '2025-06-13 06:33:27', 0),
-(1507, 1, 22, 1, '2025-06-13 06:33:27', 0),
-(1508, 1, 23, 1, '2025-06-13 06:33:27', 0),
-(1509, 1, 24, 1, '2025-06-13 06:33:27', 0),
-(1510, 1, 25, 1, '2025-06-13 06:33:27', 0),
-(1511, 1, 26, 1, '2025-06-13 06:33:27', 0),
-(1512, 1, 35, 1, '2025-06-13 06:33:27', 0),
-(1513, 1, 28, 1, '2025-06-13 06:33:27', 0),
-(1514, 1, 29, 1, '2025-06-13 06:33:27', 0),
-(1515, 1, 30, 1, '2025-06-13 06:33:27', 0),
-(1516, 1, 31, 1, '2025-06-13 06:33:27', 0),
-(1517, 1, 32, 1, '2025-06-13 06:33:27', 0),
-(1518, 1, 68, 1, '2025-06-13 06:33:28', 0),
-(1519, 1, 42, 1, '2025-06-13 06:33:28', 0),
-(1520, 1, 70, 1, '2025-06-13 06:33:28', 0),
-(1521, 1, 50, 1, '2025-06-13 06:33:28', 0),
-(1522, 1, 43, 1, '2025-06-13 06:33:28', 0),
-(1523, 1, 47, 1, '2025-06-13 06:33:28', 0),
-(1524, 1, 48, 1, '2025-06-13 06:33:28', 0),
-(1525, 1, 69, 1, '2025-06-13 06:33:28', 0),
-(1526, 1, 51, 1, '2025-06-13 06:33:28', 0),
-(1527, 1, 52, 1, '2025-06-13 06:33:28', 0),
-(1528, 1, 49, 1, '2025-06-13 06:33:28', 0),
-(1529, 1, 60, 1, '2025-06-13 06:33:28', 0),
-(1530, 1, 44, 1, '2025-06-13 06:33:28', 0),
-(1531, 1, 37, 1, '2025-06-13 06:33:28', 0),
-(1532, 1, 62, 1, '2025-06-13 06:33:28', 0),
-(1533, 1, 45, 1, '2025-06-13 06:33:28', 0),
-(1534, 1, 38, 1, '2025-06-13 06:33:28', 0),
-(1535, 1, 56, 1, '2025-06-13 06:33:28', 0),
-(1536, 1, 57, 1, '2025-06-13 06:33:28', 0),
-(1537, 1, 55, 1, '2025-06-13 06:33:28', 0),
-(1538, 1, 58, 1, '2025-06-13 06:33:28', 0),
-(1539, 1, 40, 1, '2025-06-13 06:33:28', 0),
-(1540, 1, 59, 1, '2025-06-13 06:33:28', 0),
-(1541, 1, 61, 1, '2025-06-13 06:33:28', 0),
-(1542, 1, 36, 1, '2025-06-13 06:33:28', 0),
-(1543, 1, 53, 1, '2025-06-13 06:33:28', 0),
-(1544, 1, 54, 1, '2025-06-13 06:33:28', 0),
-(1545, 1, 39, 1, '2025-06-13 06:33:28', 0),
-(1546, 1, 63, 1, '2025-06-13 06:33:28', 0),
-(1547, 1, 46, 1, '2025-06-13 06:33:28', 0),
-(1548, 1, 65, 1, '2025-06-13 06:33:28', 0),
-(1549, 1, 64, 1, '2025-06-13 06:33:28', 0),
-(1550, 1, 66, 1, '2025-06-13 06:33:28', 0),
-(1551, 1, 67, 1, '2025-06-13 06:33:28', 0),
-(1552, 2, 1, 1, '2025-06-13 06:33:39', 0),
-(1553, 2, 2, 1, '2025-06-13 06:33:39', 0),
-(1554, 2, 3, 1, '2025-06-13 06:33:39', 0),
-(1555, 2, 4, 1, '2025-06-13 06:33:39', 0),
-(1556, 2, 5, 1, '2025-06-13 06:33:39', 0),
-(1557, 2, 6, 1, '2025-06-13 06:33:39', 0),
-(1558, 2, 7, 1, '2025-06-13 06:33:39', 0),
-(1559, 2, 8, 1, '2025-06-13 06:33:39', 0),
-(1560, 2, 9, 1, '2025-06-13 06:33:39', 0),
-(1561, 2, 10, 1, '2025-06-13 06:33:39', 0),
-(1562, 2, 11, 1, '2025-06-13 06:33:39', 0),
-(1563, 2, 12, 1, '2025-06-13 06:33:39', 0),
-(1564, 2, 13, 1, '2025-06-13 06:33:39', 0),
-(1565, 2, 14, 1, '2025-06-13 06:33:39', 0),
-(1566, 2, 15, 1, '2025-06-13 06:33:39', 0),
-(1567, 2, 16, 1, '2025-06-13 06:33:39', 0),
-(1568, 2, 18, 1, '2025-06-13 06:33:39', 0),
-(1569, 2, 19, 1, '2025-06-13 06:33:39', 0),
-(1570, 2, 20, 1, '2025-06-13 06:33:39', 0),
-(1571, 2, 21, 1, '2025-06-13 06:33:39', 0),
-(1572, 2, 22, 1, '2025-06-13 06:33:39', 0),
-(1573, 2, 23, 1, '2025-06-13 06:33:39', 0),
-(1574, 2, 24, 1, '2025-06-13 06:33:39', 0),
-(1575, 2, 25, 1, '2025-06-13 06:33:39', 0),
-(1576, 2, 26, 1, '2025-06-13 06:33:39', 0),
-(1577, 2, 35, 1, '2025-06-13 06:33:39', 0),
-(1578, 2, 28, 1, '2025-06-13 06:33:39', 0),
-(1579, 2, 29, 1, '2025-06-13 06:33:39', 0),
-(1580, 2, 30, 1, '2025-06-13 06:33:39', 0),
-(1581, 2, 31, 1, '2025-06-13 06:33:39', 0),
-(1582, 2, 32, 1, '2025-06-13 06:33:39', 0),
-(1583, 2, 68, 1, '2025-06-13 06:33:39', 0),
-(1584, 2, 42, 1, '2025-06-13 06:33:39', 0),
-(1585, 2, 70, 1, '2025-06-13 06:33:39', 0),
-(1586, 2, 50, 1, '2025-06-13 06:33:39', 0),
-(1587, 2, 43, 1, '2025-06-13 06:33:39', 0),
-(1588, 2, 47, 1, '2025-06-13 06:33:39', 0),
-(1589, 2, 48, 1, '2025-06-13 06:33:39', 0),
-(1590, 2, 69, 1, '2025-06-13 06:33:39', 0),
-(1591, 2, 51, 1, '2025-06-13 06:33:39', 0),
-(1592, 2, 52, 1, '2025-06-13 06:33:39', 0),
-(1593, 2, 49, 1, '2025-06-13 06:33:39', 0),
-(1594, 2, 60, 1, '2025-06-13 06:33:39', 0),
-(1595, 2, 44, 1, '2025-06-13 06:33:39', 0),
-(1596, 2, 37, 1, '2025-06-13 06:33:39', 0),
-(1597, 2, 62, 1, '2025-06-13 06:33:39', 0),
-(1598, 2, 45, 1, '2025-06-13 06:33:39', 0),
-(1599, 2, 38, 1, '2025-06-13 06:33:39', 0),
-(1600, 2, 56, 1, '2025-06-13 06:33:39', 0),
-(1601, 2, 57, 1, '2025-06-13 06:33:39', 0),
-(1602, 2, 55, 1, '2025-06-13 06:33:39', 0),
-(1603, 2, 58, 1, '2025-06-13 06:33:39', 0),
-(1604, 2, 40, 1, '2025-06-13 06:33:39', 0),
-(1605, 2, 59, 1, '2025-06-13 06:33:39', 0),
-(1606, 2, 61, 1, '2025-06-13 06:33:39', 0),
-(1607, 2, 36, 1, '2025-06-13 06:33:39', 0),
-(1608, 2, 53, 1, '2025-06-13 06:33:39', 0),
-(1609, 2, 54, 1, '2025-06-13 06:33:39', 0),
-(1610, 2, 39, 1, '2025-06-13 06:33:39', 0),
-(1611, 2, 63, 1, '2025-06-13 06:33:39', 0),
-(1612, 2, 46, 1, '2025-06-13 06:33:39', 0),
-(1613, 2, 65, 1, '2025-06-13 06:33:39', 0),
-(1614, 2, 64, 1, '2025-06-13 06:33:39', 0),
-(1615, 2, 66, 1, '2025-06-13 06:33:39', 0),
-(1616, 2, 67, 1, '2025-06-13 06:33:39', 0);
+(1747, 2, 1, 1, '2025-06-18 05:10:00', 0),
+(1748, 2, 2, 1, '2025-06-18 05:10:00', 0),
+(1749, 2, 3, 1, '2025-06-18 05:10:00', 0),
+(1750, 2, 4, 1, '2025-06-18 05:10:00', 0),
+(1751, 2, 5, 1, '2025-06-18 05:10:00', 0),
+(1752, 2, 6, 1, '2025-06-18 05:10:00', 0),
+(1753, 2, 7, 1, '2025-06-18 05:10:00', 0),
+(1754, 2, 8, 1, '2025-06-18 05:10:00', 0),
+(1755, 2, 9, 1, '2025-06-18 05:10:00', 0),
+(1756, 2, 10, 1, '2025-06-18 05:10:00', 0),
+(1757, 2, 11, 1, '2025-06-18 05:10:00', 0),
+(1758, 2, 12, 1, '2025-06-18 05:10:00', 0),
+(1759, 2, 13, 1, '2025-06-18 05:10:00', 0),
+(1760, 2, 14, 1, '2025-06-18 05:10:00', 0),
+(1761, 2, 15, 1, '2025-06-18 05:10:00', 0),
+(1762, 2, 16, 1, '2025-06-18 05:10:00', 0),
+(1763, 2, 18, 1, '2025-06-18 05:10:00', 0),
+(1764, 2, 19, 1, '2025-06-18 05:10:00', 0),
+(1765, 2, 20, 1, '2025-06-18 05:10:00', 0),
+(1766, 2, 21, 1, '2025-06-18 05:10:00', 0),
+(1767, 2, 22, 1, '2025-06-18 05:10:00', 0),
+(1768, 2, 23, 1, '2025-06-18 05:10:00', 0),
+(1769, 2, 24, 1, '2025-06-18 05:10:00', 0),
+(1770, 2, 25, 1, '2025-06-18 05:10:00', 0),
+(1771, 2, 26, 1, '2025-06-18 05:10:00', 0),
+(1772, 2, 35, 1, '2025-06-18 05:10:00', 0),
+(1773, 2, 28, 1, '2025-06-18 05:10:00', 0),
+(1774, 2, 29, 1, '2025-06-18 05:10:00', 0),
+(1775, 2, 30, 1, '2025-06-18 05:10:00', 0),
+(1776, 2, 31, 1, '2025-06-18 05:10:00', 0),
+(1777, 2, 32, 1, '2025-06-18 05:10:00', 0),
+(1778, 2, 68, 1, '2025-06-18 05:10:00', 0),
+(1779, 2, 42, 1, '2025-06-18 05:10:00', 0),
+(1780, 2, 70, 1, '2025-06-18 05:10:00', 0),
+(1781, 2, 50, 1, '2025-06-18 05:10:00', 0),
+(1782, 2, 43, 1, '2025-06-18 05:10:00', 0),
+(1783, 2, 69, 1, '2025-06-18 05:10:00', 0),
+(1784, 2, 49, 1, '2025-06-18 05:10:00', 0),
+(1785, 2, 52, 1, '2025-06-18 05:10:00', 0),
+(1786, 2, 48, 1, '2025-06-18 05:10:00', 0),
+(1787, 2, 51, 1, '2025-06-18 05:10:00', 0),
+(1788, 2, 60, 1, '2025-06-18 05:10:00', 0),
+(1789, 2, 44, 1, '2025-06-18 05:10:00', 0),
+(1790, 2, 37, 1, '2025-06-18 05:10:00', 0),
+(1791, 2, 62, 1, '2025-06-18 05:10:00', 0),
+(1792, 2, 45, 1, '2025-06-18 05:10:00', 0),
+(1793, 2, 38, 1, '2025-06-18 05:10:00', 0),
+(1794, 2, 56, 1, '2025-06-18 05:10:00', 0),
+(1795, 2, 57, 1, '2025-06-18 05:10:00', 0),
+(1796, 2, 55, 1, '2025-06-18 05:10:00', 0),
+(1797, 2, 58, 1, '2025-06-18 05:10:00', 0),
+(1798, 2, 40, 1, '2025-06-18 05:10:00', 0),
+(1799, 2, 59, 1, '2025-06-18 05:10:00', 0),
+(1800, 2, 61, 1, '2025-06-18 05:10:00', 0),
+(1801, 2, 36, 1, '2025-06-18 05:10:00', 0),
+(1802, 2, 53, 1, '2025-06-18 05:10:00', 0),
+(1803, 2, 54, 1, '2025-06-18 05:10:00', 0),
+(1804, 2, 39, 1, '2025-06-18 05:10:00', 0),
+(1805, 2, 63, 1, '2025-06-18 05:10:00', 0),
+(1806, 2, 46, 1, '2025-06-18 05:10:00', 0),
+(1807, 2, 65, 1, '2025-06-18 05:10:00', 0),
+(1808, 2, 64, 1, '2025-06-18 05:10:00', 0),
+(1809, 2, 66, 1, '2025-06-18 05:10:00', 0),
+(1810, 2, 67, 1, '2025-06-18 05:10:00', 0),
+(1811, 2, 71, 1, '2025-06-18 05:10:00', 0),
+(1812, 1, 1, 1, '2025-06-18 05:10:10', 0),
+(1813, 1, 2, 1, '2025-06-18 05:10:10', 0),
+(1814, 1, 3, 1, '2025-06-18 05:10:10', 0),
+(1815, 1, 4, 1, '2025-06-18 05:10:10', 0),
+(1816, 1, 5, 1, '2025-06-18 05:10:10', 0),
+(1817, 1, 33, 1, '2025-06-18 05:10:10', 0),
+(1818, 1, 34, 1, '2025-06-18 05:10:10', 0),
+(1819, 1, 6, 1, '2025-06-18 05:10:10', 0),
+(1820, 1, 7, 1, '2025-06-18 05:10:10', 0),
+(1821, 1, 8, 1, '2025-06-18 05:10:10', 0),
+(1822, 1, 9, 1, '2025-06-18 05:10:10', 0),
+(1823, 1, 10, 1, '2025-06-18 05:10:10', 0),
+(1824, 1, 11, 1, '2025-06-18 05:10:10', 0),
+(1825, 1, 12, 1, '2025-06-18 05:10:10', 0),
+(1826, 1, 13, 1, '2025-06-18 05:10:10', 0),
+(1827, 1, 14, 1, '2025-06-18 05:10:10', 0),
+(1828, 1, 15, 1, '2025-06-18 05:10:10', 0),
+(1829, 1, 16, 1, '2025-06-18 05:10:10', 0),
+(1830, 1, 18, 1, '2025-06-18 05:10:10', 0),
+(1831, 1, 19, 1, '2025-06-18 05:10:10', 0),
+(1832, 1, 20, 1, '2025-06-18 05:10:10', 0),
+(1833, 1, 21, 1, '2025-06-18 05:10:10', 0),
+(1834, 1, 22, 1, '2025-06-18 05:10:10', 0),
+(1835, 1, 23, 1, '2025-06-18 05:10:10', 0),
+(1836, 1, 24, 1, '2025-06-18 05:10:10', 0),
+(1837, 1, 25, 1, '2025-06-18 05:10:10', 0),
+(1838, 1, 26, 1, '2025-06-18 05:10:10', 0),
+(1839, 1, 35, 1, '2025-06-18 05:10:10', 0),
+(1840, 1, 28, 1, '2025-06-18 05:10:10', 0),
+(1841, 1, 29, 1, '2025-06-18 05:10:10', 0),
+(1842, 1, 30, 1, '2025-06-18 05:10:10', 0),
+(1843, 1, 31, 1, '2025-06-18 05:10:10', 0),
+(1844, 1, 32, 1, '2025-06-18 05:10:10', 0),
+(1845, 1, 68, 1, '2025-06-18 05:10:10', 0),
+(1846, 1, 42, 1, '2025-06-18 05:10:10', 0),
+(1847, 1, 70, 1, '2025-06-18 05:10:10', 0),
+(1848, 1, 50, 1, '2025-06-18 05:10:10', 0),
+(1849, 1, 43, 1, '2025-06-18 05:10:10', 0),
+(1850, 1, 69, 1, '2025-06-18 05:10:10', 0),
+(1851, 1, 49, 1, '2025-06-18 05:10:10', 0),
+(1852, 1, 52, 1, '2025-06-18 05:10:10', 0),
+(1853, 1, 48, 1, '2025-06-18 05:10:10', 0),
+(1854, 1, 51, 1, '2025-06-18 05:10:10', 0),
+(1855, 1, 60, 1, '2025-06-18 05:10:10', 0),
+(1856, 1, 44, 1, '2025-06-18 05:10:10', 0),
+(1857, 1, 37, 1, '2025-06-18 05:10:10', 0),
+(1858, 1, 62, 1, '2025-06-18 05:10:10', 0),
+(1859, 1, 45, 1, '2025-06-18 05:10:10', 0),
+(1860, 1, 38, 1, '2025-06-18 05:10:10', 0),
+(1861, 1, 56, 1, '2025-06-18 05:10:10', 0),
+(1862, 1, 57, 1, '2025-06-18 05:10:10', 0),
+(1863, 1, 55, 1, '2025-06-18 05:10:10', 0),
+(1864, 1, 58, 1, '2025-06-18 05:10:10', 0),
+(1865, 1, 40, 1, '2025-06-18 05:10:10', 0),
+(1866, 1, 59, 1, '2025-06-18 05:10:10', 0),
+(1867, 1, 61, 1, '2025-06-18 05:10:10', 0),
+(1868, 1, 36, 1, '2025-06-18 05:10:10', 0),
+(1869, 1, 53, 1, '2025-06-18 05:10:10', 0),
+(1870, 1, 54, 1, '2025-06-18 05:10:10', 0),
+(1871, 1, 39, 1, '2025-06-18 05:10:10', 0),
+(1872, 1, 63, 1, '2025-06-18 05:10:10', 0),
+(1873, 1, 46, 1, '2025-06-18 05:10:10', 0),
+(1874, 1, 65, 1, '2025-06-18 05:10:10', 0),
+(1875, 1, 64, 1, '2025-06-18 05:10:10', 0),
+(1876, 1, 66, 1, '2025-06-18 05:10:10', 0),
+(1877, 1, 67, 1, '2025-06-18 05:10:10', 0),
+(1878, 1, 71, 1, '2025-06-18 05:10:10', 0);
 
 -- --------------------------------------------------------
 
@@ -3012,6 +3325,7 @@ CREATE TABLE `tests` (
   `test_name` varchar(50) NOT NULL,
   `test_price` int(11) NOT NULL,
   `test_gst` varchar(255) NOT NULL,
+  `normal_range` varchar(250) DEFAULT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
   `created_by` int(11) NOT NULL,
   `modified_by` int(11) NOT NULL,
@@ -3023,143 +3337,143 @@ CREATE TABLE `tests` (
 -- Dumping data for table `tests`
 --
 
-INSERT INTO `tests` (`test_id`, `test_name`, `test_price`, `test_gst`, `status`, `created_by`, `modified_by`, `create_date_time`, `org_id`) VALUES
-(1, 'Blood Group & Rh Type', 110, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(2, 'Blood Urea Nitrogen Serum', 140, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(3, 'Complete Blood Counts', 350, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(4, 'C-Reactive Protein Serum', 400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(5, 'Creatinine Serum', 200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(6, 'D-Dimer', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(7, 'Electrolytes Serum', 400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(8, 'ESR 1 Hour', 120, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(9, 'Glucose Post Prandial - 2hrs Plasma', 80, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(10, 'Glucose-Fasting Plasma', 80, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(11, 'Glucose-Random Plasma', 80, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(12, 'Complete Haemogram', 600, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(13, 'HbA1c', 400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(14, 'Hemoglobin', 120, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(15, 'High Sensitivity CRP', 800, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(16, 'Homocystiene Serum', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(17, 'Serum Iron Studies', 520, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(18, 'Lipid profile', 500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(19, 'Liver Function Test', 680, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(20, 'Thyroid profile', 500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(21, 'TSH (Ultrasensitive) Serum', 370, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(22, 'Urea Serum', 120, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(23, 'Uric Acid Serum', 200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(24, 'Urine Routine Examination', 150, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(25, 'Vitamin B12 Serum', 1350, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(26, 'VITAMIN D 1 25- DIHYDROXY#', 4000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(27, 'Vitamin D total - 25 hydroxy (Serum)', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(28, 'Ferritin Serum', 900, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(29, 'Thyroid profile - II (Free T3 and T4)', 650, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(30, 'ECG', 400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(31, '2D ECHO', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(32, 'TREADMILL TEST', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(33, 'Activated Partial Thrombo- plastin Time', 600, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(34, 'Calcium Serum', 225, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(35, 'Culture Aerobic Blood', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(36, 'Culture Aerobic PUS', 1000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(37, 'Culture Aerobic', 1000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(38, 'Culture Aerobic Sputum', 1000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(39, 'Culture Aerobic Throat swab', 1200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(40, 'Culture Aerobic Urine', 750, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(41, 'Dengue IgG Serum', 900, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(42, 'Dengue IgM Serum', 900, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(43, 'Dengue NS1Ag Serum', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(44, 'Ferritin Serum', 900, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(45, 'Free T3 Serum', 400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(46, 'Free T4 Serum', 400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(47, 'Lipase Serum', 600, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(48, 'Malarial parasites by QBC', 200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(49, 'Prostate Specific Antigen Serum', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(50, 'Rheumatoid Factor Serum', 600, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(51, 'Smear for Malarial parasites', 250, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(52, 'WIDAL Serum', 300, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(53, 'Anti Cardiolipin IgG Serum', 800, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(54, 'Anti Cardiolipin IgM Serum', 800, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(55, 'Anti Phospholipid IgG#', 840, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(56, 'Anti Phospholipid IgM#', 840, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(57, 'CARDIOLIPIN ANTIBODIES PANEL IgG IgA & IgM#', 4000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(58, 'Fibrinogen level', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(59, 'PROTEIN C FUNCTIONAL #', 5000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(60, 'PROTEIN S FUNCTIONAL #', 4000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(61, 'LUPUS ANTICOAGULANT#', 1000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(62, 'FACTOR V LEIDEN MUTATION', 3000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(63, '24 hrs Urine Protein', 300, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(64, 'Adenosine Deaminase', 700, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(65, 'Amylase Serum', 530, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(66, 'Amylase Fluid', 530, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(67, 'ANA PROFILE (Auto antibody profile)', 4500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(68, 'Angiotensin Converting Enzyme Serum#', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(69, 'Anti DS DNA by IFA', 1200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(70, 'Anti HAV IgM Serum', 1190, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(71, 'Anti HBc IgM Serum', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(72, 'Anti HBc Total Serum', 1080, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(73, 'Anti HBe Serum', 1100, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(74, 'Anti HBs Serum', 1170, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(75, 'Anti HCV Serum', 1200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(76, 'Anti Nuclear Antibody by ELISA Serum', 700, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(77, 'Anti Nuclear Antibody by IFA', 1000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(78, 'ANTI THYROID ANTIBODIES PANEL', 2400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(79, 'Anti-CCP Serum', 2000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(80, 'ASO Titre Serum', 600, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(81, 'c-ANCA(PR3) Serum', 1250, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(82, 'CYTOLOGY (PAP SMEAR) (LBC)', 1200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(83, 'Direct Coombs Test', 475, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(84, 'ELECTROLYTES RANDOM URINE', 500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(85, 'Folic Acid Serum', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(86, 'GAD 65 Antibody', 6500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(87, 'HBeAg', 1200, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(88, 'HCV Genotyping#', 6500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(89, 'HISTOPATHOLOGY BIOPSY LARGE COMPLEX', 6500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(90, 'HISTOPATHOLOGY BIOPSY MEDIUM SPECIMEN', 800, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(91, 'HISTOPATHOLOGY BIOPSY SMALL SPECIMEN', 800, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(92, 'HIV -1&2 WESTERN BLOT Serum', 3500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(93, 'HIV PROVIRAL DNA QUALITATIVE#', 7000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(94, 'HIV-1 RNA Detection by Real Time PCR', 7000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(95, 'HLA - B27 Flowcytometry', 2500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(96, 'HLA - B27 Flowcytometry', 2500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(97, 'Immunoglobulin E Serum', 950, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(98, 'Indirect Coombs Test', 600, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(99, 'Insulin Fasting Serum', 900, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(100, 'Insulin-Random Serum', 1000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(101, 'Leptospira IgG Serum#', 1400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(102, 'Leptospira IgM Serum', 1400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(103, 'Osmolality Serum#', 690, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(104, 'Osmolality Urine#', 690, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(105, 'p-ANCA(MPO) Serum', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(106, 'PSA PROFILE', 1500, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(107, 'Thyroglobulin Antibody Serum', 1300, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(108, 'Thyroglobulin Serum', 1650, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(109, 'Thyroid Peroxidase Antibody Serum', 1250, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(110, 'HEPATITIS B SURFACE ANTIGEN (HBsAg) QUANTITATIVE#', 1400, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(111, 'HEPATITIS B VIRUS (HBV) DNA QUANTITATIVE TEST- REA', 6000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(112, 'HEPATITIS C VIRUS (HCV) RNA QUANTIFICATION', 8000, '0', '1', 2, 2, '0000-00-00 00:00:00', 1),
-(113, 'Complete Blood Picture', 350, '0', '1', 2, 2, '2023-09-14 11:42:13', 1),
-(114, 'Kidney Function Test', 600, '0', '1', 2, 2, '2023-09-14 12:28:50', 1),
-(115, 'Iron Studies', 700, '0', '1', 2, 2, '2023-09-14 12:29:06', 1),
-(116, 'Calcium', 100, '0', '1', 2, 2, '2023-09-14 12:49:44', 1),
-(117, 'Phosphorus', 100, '0', '1', 2, 2, '2023-09-14 12:50:01', 1),
-(118, 'Vitamin D', 1000, '0', '1', 2, 2, '2023-09-14 12:50:19', 1),
-(119, 'CUE', 100, '0', '1', 2, 2, '2023-09-14 12:50:34', 1),
-(120, 'ESR', 100, '0', '1', 2, 2, '2023-09-14 12:50:46', 1),
-(121, 'Uric Acid', 200, '0', '1', 2, 2, '2023-09-14 12:51:01', 1),
-(122, 'RBS', 80, '0', '1', 2, 2, '2023-09-14 12:51:12', 1),
-(123, 'Folic Acid', 450, '0', '1', 2, 2, '2023-09-14 12:51:30', 1),
-(124, 'Vitamin B12', 450, '0', '1', 2, 2, '2023-09-14 12:52:28', 1),
-(125, 'eGFR', 50, '0', '1', 2, 2, '2023-09-14 12:52:45', 1),
-(126, 'hs CRP', 800, '0', '0', 2, 1, '2023-09-14 12:58:06', 1),
-(127, 'widal', 650, '12', '1', 2, 2, '2023-10-16 18:34:16', 2),
-(128, 'hs CRP', 100, '1%', '0', 2, 2, '2023-10-18 11:47:21', 1),
-(129, 'CBC', 350, '3', '1', 1, 1, '2023-10-18 16:02:10', 2),
-(130, 'THYROID PROFILE', 900, '5', '1', 1, 1, '2023-10-18 16:02:30', 2),
-(131, 'ECG', 150, '5', '1', 1, 1, '2023-10-18 16:02:42', 2),
-(132, 'SERUM CREATINE', 300, '3', '0', 1, 1, '2023-10-18 16:03:20', 2),
-(133, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:44:58', 1),
-(134, 'SV HEALTH CARE', 50, '3', '0', 1, 1, '2023-10-20 11:45:34', 1),
-(147, 'HISTOPATHOLOGY BIOPSY SMALL SPECIMEN', 200, '0', '1', 1, 1, '2025-06-03 16:38:46', 0),
-(148, 'HIV PROVIRAL DNA QUALITATIVE#', 6000, '0', '1', 1, 1, '2025-06-03 16:38:46', 0);
+INSERT INTO `tests` (`test_id`, `test_name`, `test_price`, `test_gst`, `normal_range`, `status`, `created_by`, `modified_by`, `create_date_time`, `org_id`) VALUES
+(1, 'Blood Group & Rh Type', 110, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(2, 'Blood Urea Nitrogen Serum', 140, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(3, 'Complete Blood Counts', 350, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(4, 'C-Reactive Protein Serum', 400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(5, 'Creatinine Serum', 200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(6, 'D-Dimer', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(7, 'Electrolytes Serum', 400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(8, 'ESR 1 Hour', 120, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(9, 'Glucose Post Prandial - 2hrs Plasma', 80, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(10, 'Glucose-Fasting Plasma', 80, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(11, 'Glucose-Random Plasma', 80, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(12, 'Complete Haemogram', 600, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(13, 'HbA1c', 400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(14, 'Hemoglobin', 120, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(15, 'High Sensitivity CRP', 800, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(16, 'Homocystiene Serum', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(17, 'Serum Iron Studies', 520, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(18, 'Lipid profile', 500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(19, 'Liver Function Test', 680, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(20, 'Thyroid profile', 500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(21, 'TSH (Ultrasensitive) Serum', 370, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(22, 'Urea Serum', 120, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(23, 'Uric Acid Serum', 200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(24, 'Urine Routine Examination', 150, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(25, 'Vitamin B12 Serum', 1350, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(26, 'VITAMIN D 1 25- DIHYDROXY#', 4000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(27, 'Vitamin D total - 25 hydroxy (Serum)', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(28, 'Ferritin Serum', 900, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(29, 'Thyroid profile - II (Free T3 and T4)', 650, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(30, 'ECG', 400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(31, '2D ECHO', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(32, 'TREADMILL TEST', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(33, 'Activated Partial Thrombo- plastin Time', 600, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(34, 'Calcium Serum', 225, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(35, 'Culture Aerobic Blood', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(36, 'Culture Aerobic PUS', 1000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(37, 'Culture Aerobic', 1000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(38, 'Culture Aerobic Sputum', 1000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(39, 'Culture Aerobic Throat swab', 1200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(40, 'Culture Aerobic Urine', 750, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(41, 'Dengue IgG Serum', 900, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(42, 'Dengue IgM Serum', 900, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(43, 'Dengue NS1Ag Serum', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(44, 'Ferritin Serum', 900, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(45, 'Free T3 Serum', 400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(46, 'Free T4 Serum', 400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(47, 'Lipase Serum', 600, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(48, 'Malarial parasites by QBC', 200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(49, 'Prostate Specific Antigen Serum', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(50, 'Rheumatoid Factor Serum', 600, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(51, 'Smear for Malarial parasites', 250, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(52, 'WIDAL Serum', 300, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(53, 'Anti Cardiolipin IgG Serum', 800, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(54, 'Anti Cardiolipin IgM Serum', 800, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(55, 'Anti Phospholipid IgG#', 840, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(56, 'Anti Phospholipid IgM#', 840, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(57, 'CARDIOLIPIN ANTIBODIES PANEL IgG IgA & IgM#', 4000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(58, 'Fibrinogen level', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(59, 'PROTEIN C FUNCTIONAL #', 5000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(60, 'PROTEIN S FUNCTIONAL #', 4000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(61, 'LUPUS ANTICOAGULANT#', 1000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(62, 'FACTOR V LEIDEN MUTATION', 3000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(63, '24 hrs Urine Protein', 300, '0', '23-50', '1', 2, 2, '0000-00-00 00:00:00', 1),
+(64, 'Adenosine Deaminase', 700, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(65, 'Amylase Serum', 530, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(66, 'Amylase Fluid', 530, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(67, 'ANA PROFILE (Auto antibody profile)', 4500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(68, 'Angiotensin Converting Enzyme Serum#', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(69, 'Anti DS DNA by IFA', 1200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(70, 'Anti HAV IgM Serum', 1190, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(71, 'Anti HBc IgM Serum', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(72, 'Anti HBc Total Serum', 1080, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(73, 'Anti HBe Serum', 1100, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(74, 'Anti HBs Serum', 1170, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(75, 'Anti HCV Serum', 1200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(76, 'Anti Nuclear Antibody by ELISA Serum', 700, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(77, 'Anti Nuclear Antibody by IFA', 1000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(78, 'ANTI THYROID ANTIBODIES PANEL', 2400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(79, 'Anti-CCP Serum', 2000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(80, 'ASO Titre Serum', 600, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(81, 'c-ANCA(PR3) Serum', 1250, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(82, 'CYTOLOGY (PAP SMEAR) (LBC)', 1200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(83, 'Direct Coombs Test', 475, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(84, 'ELECTROLYTES RANDOM URINE', 500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(85, 'Folic Acid Serum', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(86, 'GAD 65 Antibody', 6500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(87, 'HBeAg', 1200, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(88, 'HCV Genotyping#', 6500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(89, 'HISTOPATHOLOGY BIOPSY LARGE COMPLEX', 6500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(90, 'HISTOPATHOLOGY BIOPSY MEDIUM SPECIMEN', 800, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(91, 'HISTOPATHOLOGY BIOPSY SMALL SPECIMEN', 800, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(92, 'HIV -1&2 WESTERN BLOT Serum', 3500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(93, 'HIV PROVIRAL DNA QUALITATIVE#', 7000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(94, 'HIV-1 RNA Detection by Real Time PCR', 7000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(95, 'HLA - B27 Flowcytometry', 2500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(96, 'HLA - B27 Flowcytometry', 2500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(97, 'Immunoglobulin E Serum', 950, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(98, 'Indirect Coombs Test', 600, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(99, 'Insulin Fasting Serum', 900, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(100, 'Insulin-Random Serum', 1000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(101, 'Leptospira IgG Serum#', 1400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(102, 'Leptospira IgM Serum', 1400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(103, 'Osmolality Serum#', 690, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(104, 'Osmolality Urine#', 690, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(105, 'p-ANCA(MPO) Serum', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(106, 'PSA PROFILE', 1500, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(107, 'Thyroglobulin Antibody Serum', 1300, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(108, 'Thyroglobulin Serum', 1650, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(109, 'Thyroid Peroxidase Antibody Serum', 1250, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(110, 'HEPATITIS B SURFACE ANTIGEN (HBsAg) QUANTITATIVE#', 1400, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(111, 'HEPATITIS B VIRUS (HBV) DNA QUANTITATIVE TEST- REA', 6000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(112, 'HEPATITIS C VIRUS (HCV) RNA QUANTIFICATION', 8000, '0', NULL, '1', 2, 2, '0000-00-00 00:00:00', 1),
+(113, 'Complete Blood Picture', 350, '0', NULL, '1', 2, 2, '2023-09-14 11:42:13', 1),
+(114, 'Kidney Function Test', 600, '0', NULL, '1', 2, 2, '2023-09-14 12:28:50', 1),
+(115, 'Iron Studies', 700, '0', NULL, '1', 2, 2, '2023-09-14 12:29:06', 1),
+(116, 'Calcium', 100, '0', NULL, '1', 2, 2, '2023-09-14 12:49:44', 1),
+(117, 'Phosphorus', 100, '0', NULL, '1', 2, 2, '2023-09-14 12:50:01', 1),
+(118, 'Vitamin D', 1000, '0', NULL, '1', 2, 2, '2023-09-14 12:50:19', 1),
+(119, 'CUE', 100, '0', NULL, '1', 2, 2, '2023-09-14 12:50:34', 1),
+(120, 'ESR', 100, '0', NULL, '1', 2, 2, '2023-09-14 12:50:46', 1),
+(121, 'Uric Acid', 200, '0', NULL, '1', 2, 2, '2023-09-14 12:51:01', 1),
+(122, 'RBS', 80, '0', NULL, '1', 2, 2, '2023-09-14 12:51:12', 1),
+(123, 'Folic Acid', 450, '0', NULL, '1', 2, 2, '2023-09-14 12:51:30', 1),
+(124, 'Vitamin B12', 450, '0', NULL, '1', 2, 2, '2023-09-14 12:52:28', 1),
+(125, 'eGFR', 50, '0', NULL, '1', 2, 2, '2023-09-14 12:52:45', 1),
+(126, 'hs CRP', 800, '0', NULL, '0', 2, 1, '2023-09-14 12:58:06', 1),
+(127, 'widal', 650, '12', NULL, '1', 2, 2, '2023-10-16 18:34:16', 2),
+(128, 'hs CRP', 100, '1%', NULL, '0', 2, 2, '2023-10-18 11:47:21', 1),
+(129, 'CBC', 350, '3', NULL, '1', 1, 1, '2023-10-18 16:02:10', 2),
+(130, 'THYROID PROFILE', 900, '5', NULL, '1', 1, 1, '2023-10-18 16:02:30', 2),
+(131, 'ECG', 150, '5', NULL, '1', 1, 1, '2023-10-18 16:02:42', 2),
+(132, 'SERUM CREATINE', 300, '3', NULL, '0', 1, 1, '2023-10-18 16:03:20', 2),
+(133, 'SV HEALTH CARE', 50, '3', NULL, '0', 1, 1, '2023-10-20 11:44:58', 1),
+(134, 'SV HEALTH CARE', 50, '3', NULL, '0', 1, 1, '2023-10-20 11:45:34', 1),
+(147, 'HISTOPATHOLOGY BIOPSY SMALL SPECIMEN', 200, '0', NULL, '1', 1, 1, '2025-06-03 16:38:46', 0),
+(148, 'HIV PROVIRAL DNA QUALITATIVE#', 6000, '0', NULL, '1', 1, 1, '2025-06-03 16:38:46', 0);
 
 -- --------------------------------------------------------
 
@@ -3516,6 +3830,12 @@ ALTER TABLE `inp_medical_services`
 --
 ALTER TABLE `inp_medication`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `inp_package`
+--
+ALTER TABLE `inp_package`
+  ADD PRIMARY KEY (`package_id`);
 
 --
 -- Indexes for table `inp_package_type`
@@ -3885,13 +4205,13 @@ ALTER TABLE `cheifcomplaint_template`
 -- AUTO_INCREMENT for table `department`
 --
 ALTER TABLE `department`
-  MODIFY `dept_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `dept_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `doctors`
 --
 ALTER TABLE `doctors`
-  MODIFY `doc_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `doc_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `doctors_time_slot`
@@ -3933,109 +4253,121 @@ ALTER TABLE `frequency`
 -- AUTO_INCREMENT for table `inp_beds`
 --
 ALTER TABLE `inp_beds`
-  MODIFY `bed_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `bed_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `inp_bed_no`
 --
 ALTER TABLE `inp_bed_no`
-  MODIFY `bed_no_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `bed_no_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `inp_bed_type`
 --
 ALTER TABLE `inp_bed_type`
-  MODIFY `bed_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `bed_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `inp_billing`
 --
 ALTER TABLE `inp_billing`
-  MODIFY `billing_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `billing_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `inp_category`
 --
 ALTER TABLE `inp_category`
-  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `inp_charges`
 --
 ALTER TABLE `inp_charges`
-  MODIFY `charge_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `charge_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `inp_discharge`
 --
 ALTER TABLE `inp_discharge`
-  MODIFY `discharge_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `discharge_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_doctor_allocation`
 --
 ALTER TABLE `inp_doctor_allocation`
-  MODIFY `doctor_allocation_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `doctor_allocation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_doctor_notes`
 --
 ALTER TABLE `inp_doctor_notes`
-  MODIFY `doctor_note_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `doctor_note_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_doctor_visit_logs`
 --
 ALTER TABLE `inp_doctor_visit_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_facilities`
 --
 ALTER TABLE `inp_facilities`
-  MODIFY `facility_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `facility_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `inp_final_prescription`
 --
 ALTER TABLE `inp_final_prescription`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_floor`
 --
 ALTER TABLE `inp_floor`
-  MODIFY `floor_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `floor_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `inp_investigations`
 --
 ALTER TABLE `inp_investigations`
-  MODIFY `investigation_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `investigation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `inp_medical_services`
 --
 ALTER TABLE `inp_medical_services`
-  MODIFY `medical_service_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `medical_service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+
+--
+-- AUTO_INCREMENT for table `inp_medication`
+--
+ALTER TABLE `inp_medication`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `inp_package`
+--
+ALTER TABLE `inp_package`
+  MODIFY `package_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_package_type`
 --
 ALTER TABLE `inp_package_type`
-  MODIFY `package_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `package_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_patient_procedures`
 --
 ALTER TABLE `inp_patient_procedures`
-  MODIFY `patient_procedure_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `patient_procedure_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_patient_registration`
 --
 ALTER TABLE `inp_patient_registration`
-  MODIFY `patient_registration_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `patient_registration_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `inp_payment`
@@ -4047,73 +4379,73 @@ ALTER TABLE `inp_payment`
 -- AUTO_INCREMENT for table `inp_prescription`
 --
 ALTER TABLE `inp_prescription`
-  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `prescription_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `inp_prescription_list`
 --
 ALTER TABLE `inp_prescription_list`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `inp_procedures`
 --
 ALTER TABLE `inp_procedures`
-  MODIFY `procedure_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `procedure_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_procedure_type`
 --
 ALTER TABLE `inp_procedure_type`
-  MODIFY `procedure_type_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `procedure_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `inp_roles`
 --
 ALTER TABLE `inp_roles`
-  MODIFY `roles_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `roles_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `inp_rooms_beds`
 --
 ALTER TABLE `inp_rooms_beds`
-  MODIFY `room_bed_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `room_bed_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `inp_room_allocation`
 --
 ALTER TABLE `inp_room_allocation`
-  MODIFY `room_allocation_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `room_allocation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `inp_room_no`
 --
 ALTER TABLE `inp_room_no`
-  MODIFY `room_no_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `room_no_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `inp_room_types`
 --
 ALTER TABLE `inp_room_types`
-  MODIFY `room_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `room_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `inp_schemes`
 --
 ALTER TABLE `inp_schemes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_scheme_management`
 --
 ALTER TABLE `inp_scheme_management`
-  MODIFY `scheme_management_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `scheme_management_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT for table `inp_scheme_type`
 --
 ALTER TABLE `inp_scheme_type`
-  MODIFY `scheme_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `scheme_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `inp_shift_details`
@@ -4125,31 +4457,31 @@ ALTER TABLE `inp_shift_details`
 -- AUTO_INCREMENT for table `inp_staff_details`
 --
 ALTER TABLE `inp_staff_details`
-  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `inp_staff_logs`
 --
 ALTER TABLE `inp_staff_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_testreports`
 --
 ALTER TABLE `inp_testreports`
-  MODIFY `testreport_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `testreport_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `inp_vitals`
 --
 ALTER TABLE `inp_vitals`
-  MODIFY `vitals_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `vitals_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `inp_wards`
 --
 ALTER TABLE `inp_wards`
-  MODIFY `ward_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `ward_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `in_take_period`
@@ -4173,7 +4505,7 @@ ALTER TABLE `medicines`
 -- AUTO_INCREMENT for table `menus`
 --
 ALTER TABLE `menus`
-  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
+  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
 
 --
 -- AUTO_INCREMENT for table `meta`
@@ -4245,7 +4577,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `role_menus`
 --
 ALTER TABLE `role_menus`
-  MODIFY `role_menus_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1617;
+  MODIFY `role_menus_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1879;
 
 --
 -- AUTO_INCREMENT for table `route`
