@@ -256,8 +256,26 @@ $SessionOrgId = $_SESSION['org_id'];
         GetRoomAllocation();
         fetchInitialDropdownData();
 
+        var now = new Date().toISOString().slice(0, 16);
+        $('#end_date').attr('min', now);
 
+        $('#start_date').on('change', function () {
+            var startDate = $(this).val();
+            if (startDate) {
+                var minEnd = new Date(startDate);
+                minEnd.setMinutes(minEnd.getMinutes() + 1);
+                var minEndVal = minEnd.toISOString().slice(0, 16);
+                $('#end_date').attr('min', minEndVal);
+                if ($('#end_date').val() && $('#end_date').val() < minEndVal) {
+                    $('#end_date').val('');
+                }
+            } else {
+                $('#end_date').attr('min', now);
+            }
         });
+
+
+    });
          var bedprice='';
 
         $('#floor_num').on('change', function() {
