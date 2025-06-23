@@ -1186,6 +1186,7 @@ $('#regisformid').on('submit', function(e) {
     
     const billingId = $('#billing_id').val();
     const isUpdate = billingId && billingId.trim() !== '';
+    const bill_category = $('#package_name').val();
     
     const requiredFields = [
         { id: 'patientId', name: 'Patient ID' },
@@ -1279,6 +1280,7 @@ if (netAmount <= 0) {
         let totalAdditionalCharges = $('#hidden_total_additional_charges').val() || 0;
         datalist += '&total_additional_charges=' + encodeURIComponent(totalAdditionalCharges);
     }
+    datalist += '&bill_category=' + encodeURIComponent(bill_category);
         console.log(datalist);
     
     $.ajax({

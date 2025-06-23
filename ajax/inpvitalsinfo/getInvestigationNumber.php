@@ -12,13 +12,14 @@ $response = [];
 if (!empty($_POST['patId'])) {    
     $patId =$_POST['patId'];
 
-    $qry = "SELECT investigation_id FROM inp_investigations WHERE patient_id='$patId' AND status1='1'";
+    $qry = "SELECT DISTINCT inv_id FROM inp_investigations WHERE patient_id='$patId' AND status1='1'";
     $getInvNum = mysqli_query($conn, $qry);
 
     if ($getInvNum) {
         while ($invNum = mysqli_fetch_object($getInvNum)) {
             $response[] = [
-                'id' => $invNum->investigation_id,
+                // 'id' => $invNum->investigation_id,
+                'number' => $invNum->inv_id,
             ];
         }
     } else {
@@ -27,7 +28,7 @@ if (!empty($_POST['patId'])) {
 } elseif (!empty($_POST['investigationNum'])) {
     $invNum = $_POST['investigationNum'];
 
-    $qry = "SELECT test_name FROM inp_investigations WHERE investigation_id='$invNum' AND status1='1'";
+    $qry = "SELECT test_name FROM inp_investigations WHERE inv_id='$invNum' AND status1='1'";
     $getTests = mysqli_query($conn, $qry);
 
     if ($getTests) {

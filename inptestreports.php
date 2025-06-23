@@ -606,7 +606,7 @@ function getnormalrange(test) {
                 if (response.length > 0) {                    
                     response.forEach(function(item) {
                         $("#inv_num").append(
-                            `<option value="${item.id}">${item.id}</option>`
+                            `<option value="${item.number}">${item.number}</option>`
                         );
                     });
                 } else {                    
