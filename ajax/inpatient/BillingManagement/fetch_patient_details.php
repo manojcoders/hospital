@@ -27,6 +27,9 @@ if (!empty($org_id) && !empty($patient_id)) {
             ON ipr.package_id = ip.package_id
         WHERE ipr.patient_id = ? 
         AND ipr.org_id = ?
+        AND ipr.admission_status = 'Admitted'
+        ORDER BY ipr.created_at DESC
+        LIMIT 1
     ";
 
     $stmt = mysqli_prepare($conn, $query);
