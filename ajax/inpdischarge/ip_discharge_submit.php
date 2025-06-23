@@ -119,8 +119,25 @@ try {
                 status1 = '$status',
                 updated_by = '$updated_by'
                 WHERE discharge_id = '$discharge_id'";
+
+                 $query = "UPDATE inp_patient_registration SET
+            admission_status = 'Discharged' 
+          WHERE patient_id = '$patient_id' 
+            AND appointment_id = '$application_id' 
+            AND org_id = '$sessionOrgId'";
+            if (mysqli_query($conn, $query)) {
+                
+            $response = array(
+                'status' => 'success', 
+                'message' => "Discharge record $action successfully.$bed_update_message",
+                'discharge_id' => $new_discharge_id
+            );}else{
+            error_log("Executing query: " . $e->getMessage());
+                
+            }   
         } else {
             // Insert new record
+
             $query = "INSERT INTO inp_discharge (
                 org_id, patient_id, application_id, discharge_date, final_diagnosis, 
                 treatment_summary, medications_on_discharge, follow_up_date,
@@ -184,12 +201,22 @@ try {
             } else {
                 $bed_update_message = ' (Note: No active room allocation found for this patient)';
             }
-            
+             $query = "UPDATE inp_patient_registration SET
+            admission_status = 'Discharged' 
+          WHERE patient_id = '$patient_id' 
+            AND appointment_id = '$application_id' 
+            AND org_id = '$sessionOrgId'";
+            if (mysqli_query($conn, $query)) {
+                
             $response = array(
                 'status' => 'success', 
                 'message' => "Discharge record $action successfully.$bed_update_message",
                 'discharge_id' => $new_discharge_id
-            );
+            );}else{
+            error_log("Executing query: " . $e->getMessage());
+                
+            }   
+            
         } else {
             throw new Exception('Database error: ' . mysqli_error($conn));
         }
