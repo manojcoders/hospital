@@ -96,7 +96,7 @@ $SessionOrgId = $_SESSION['org_id'];
             $resAppointmentData = mysqli_fetch_object($getappoint);
 
 
-            $getroomallocation = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE status1='1' AND patient_id='$id2' AND org_id='$org_id'ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
+            $getroomallocation = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE status1='1' AND patient_id='$id2' AND org_id='$org_id'ORDER BY room_allocation_id DESC LIMIT 1") or die(mysqli_error($conn));
             $resroomallocation = mysqli_fetch_object($getroomallocation);
 
             $getdischarge = mysqli_query($conn, "SELECT * FROM inp_discharge WHERE status1='1' AND patient_id='$id2'  AND org_id='$org_id'ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
@@ -116,7 +116,16 @@ $SessionOrgId = $_SESSION['org_id'];
             $getbed = mysqli_query($conn, "SELECT * FROM inp_beds WHERE status='1' AND bed_id='$resroomallocation->bed_id' AND org_id='$org_id'") or die(mysqli_error($conn));
             $resbed = mysqli_fetch_object($getbed);
 
-             $getward = mysqli_query($conn, "SELECT * FROM inp_wards WHERE status='1' AND ward_id='$resbed->ward_id' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $getfloorNumber = mysqli_query($conn, "SELECT * FROM inp_floor WHERE status='1' AND floor_id ='$resroomallocation->floor_number' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $resfloorNumber = mysqli_fetch_object($getfloorNumber);
+
+            $getroomNumber = mysqli_query($conn, "SELECT * FROM inp_room_no WHERE status='1' AND room_no_id='$resroomallocation->room_number' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $resroomNumber = mysqli_fetch_object($getroomNumber);
+
+            $getbednumber = mysqli_query($conn, "SELECT * FROM inp_bed_no WHERE status='1' AND bed_no_id ='$resroomallocation->bed_number' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $resbednumber = mysqli_fetch_object($getbednumber);
+
+            $getward = mysqli_query($conn, "SELECT * FROM inp_wards WHERE status='1' AND ward_id='$resbed->ward_id' AND org_id='$org_id'") or die(mysqli_error($conn));
             $resward = mysqli_fetch_object($getward);
 
             $getcategory = mysqli_query($conn, "SELECT * FROM inp_category WHERE status1='1' AND category_id='$respatientData->patient_category' AND org_id='$org_id'") or die(mysqli_error($conn));
@@ -163,17 +172,17 @@ $SessionOrgId = $_SESSION['org_id'];
                 <div><strong><?= strtoupper($respatientData->gender) ?> | <?= $respatientData->age ?> YRS</strong></div>
                 <div><strong>APP ID :</strong> <?= $respatientData->appointment_id ?></div>
                 <div><strong>PAT ID :</strong> <?= $respatientData->patient_id ?></div>
-                <i class="bi bi-geo-alt-fill me-1"></i><strong><?= 'F-'.strtoupper($resbed->floor_number).'/'.strtoupper($resward->ward_name).'/ R-'.strtoupper($resbed->room_number).'/ B-'.strtoupper($resbed->bed_number) ?></strong>
+                <i class="bi bi-geo-alt-fill me-1"></i><strong><?= 'F-'.strtoupper($resfloorNumber->floor_name).'/'.strtoupper($resward->ward_name).'/ R-'.strtoupper($resroomNumber->room_no_name).'/ B-'.strtoupper($resbednumber->bed_no_name) ?></strong>
 
 
             </div>
-<?php
-$admission_ts = strtotime($respatientData->admission_date);
-                $pdd_ts = strtotime($resdischarge->discharge_date);
-                $los = 0;
-                if ($admission_ts && $pdd_ts && $pdd_ts > $admission_ts) {
-                    $los = floor(($pdd_ts - $admission_ts) / (60 * 60 * 24));
-                }
+                <?php
+                    $admission_ts = strtotime($respatientData->admission_date);
+                    $pdd_ts = strtotime($resdischarge->discharge_date);
+                    $los = 0;
+                    if ($admission_ts && $pdd_ts && $pdd_ts > $admission_ts) {
+                        $los = floor(($pdd_ts - $admission_ts) / (60 * 60 * 24));
+                    }
                 ?>
             <!-- Admission, Doctor, LOS -->
             <div class="col-7 text-start mt-3 md-0 ps-4 pe-0">
@@ -190,7 +199,6 @@ $admission_ts = strtotime($respatientData->admission_date);
                         <strong>Doctor :-</strong>
                         <?= strtoupper($resdoctor->doctor_name) . " (" . strtoupper($resdepartment->departmentName) . ")" ?>
                     </div>
-                    <div class="mt-2"><strong>Category :</strong> <?= strtoupper($rescategory->category_name) ?></div>
                 </div>
             </div>
         </div>

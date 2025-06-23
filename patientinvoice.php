@@ -23,20 +23,19 @@ require_once("ajax/header.php");
 <!-- Main Content -->
 <div class="main-content">
     <section class="section">
-        <ul class="breadcrumb breadcrumb-style">
+        <ul class="breadcrumb breadcrumb-style ">
             <li class="breadcrumb-item">
-                <h4 class="page-title m-b-0">Test Reports</h4>
+                <h4 class="page-title m-b-0">Billing Reports</h4>
             </li>
             <li class="breadcrumb-item">
                 <a href="dashboard.php">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                         <polyline points="9 22 9 12 15 12 15 22"></polyline>
                     </svg>
                 </a>
-            </li>
             <li class="breadcrumb-item active">Reports</li>
-            <li class="breadcrumb-item active">Test Reports</li>
+            <li class="breadcrumb-item active">Billing Reports</li>
         </ul>
 
         <div class="card">
