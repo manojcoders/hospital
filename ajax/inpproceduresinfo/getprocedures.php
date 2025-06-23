@@ -14,30 +14,30 @@ $applyFilter = $_GET['applyFilter'] ?? ''; // New parameter to control filtering
 if ($applyFilter === 'true' && !empty($PatientID) && !empty($applicationID)) {
     // Filtered query (when explicit filter is applied)
     if ($SessionUserId == "1" && $SessionRoleId == "1") {
-        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name, pr.appointment_id 
                                             FROM inp_patient_procedures pp 
-                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id AND pp.application_id = pr.appointment_id
                                             WHERE pp.patient_id='$PatientID' AND pp.application_id='$applicationID' AND pp.status1='1' 
                                             ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
     } else {
-        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name, pr.appointment_id 
                                             FROM inp_patient_procedures pp 
-                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id AND pp.application_id = pr.appointment_id
                                             WHERE pp.org_id='$orgId' AND pp.patient_id='$PatientID' AND pp.application_id='$applicationID' AND pp.status1='1' 
                                             ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
     }
 } else {
     // Default: Load ALL procedures (no filtering based on input field selections)
     if ($SessionUserId == "1" && $SessionRoleId == "1") {
-        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name, pr.appointment_id 
                                             FROM inp_patient_procedures pp 
-                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id AND pp.application_id = pr.appointment_id
                                             WHERE pp.status1='1' 
                                             ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
     } else {
-        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name 
+        $getprocedures = mysqli_query($conn, "SELECT pp.*, pr.full_name, pr.appointment_id 
                                             FROM inp_patient_procedures pp 
-                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id 
+                                            LEFT JOIN inp_patient_registration pr ON pp.patient_id = pr.patient_id AND pp.application_id = pr.appointment_id
                                             WHERE pp.org_id='$SessionOrgId' AND pp.status1='1' 
                                             ORDER BY pp.patient_procedure_id DESC") or die(mysqli_error($conn));
     }
