@@ -1,7 +1,10 @@
 <?php
 require_once("../../config/functions.php");
-
+$SessionUserId = $_SESSION['security_id'];
+$SessionRoleId = $_SESSION['role_id'];
+$SessionOrgId  = $_SESSION['org_id'];
 $patient_id = $_GET['patient_id'] ?? '';
+$org_id = $_GET['org_id'] ?? $SessionOrgId;
 $response = [];
 
 if (!empty($patient_id)) {
@@ -10,6 +13,7 @@ if (!empty($patient_id)) {
               WHERE patient_id = ? 
                 AND status1 = '1' 
                 AND admission_status = 'Admitted'
+                AND org_id = $org_id 
               ORDER BY patient_registration_id DESC 
               LIMIT 1";
 
