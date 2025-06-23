@@ -16,7 +16,7 @@ if ($SessionUserId == "1") {
  $getvitals = mysqli_query($conn, "
     SELECT v.*, p.full_name 
     FROM inp_vitals v 
-    LEFT JOIN inp_patient_registration p ON v.patient_id = p.patient_id 
+    LEFT JOIN inp_patient_registration p ON v.patient_id = p.patient_id AND v.application_id = p.appointment_id
     WHERE v.status1 = '1' $addorgid 
     ORDER BY v.vitals_id DESC
 ") or die(mysqli_error($conn));
@@ -37,6 +37,7 @@ if ($SessionUserId == "1") {
             <th>S.No</th>
             <th>Action</th>
             <th>Patient Id</th>
+            <th>Application Id</th>
             <th>Patient Name</th>
             <th>BP Sit (Systolic/Diastolic)</th>
             <th>BP Stand (Systolic/Diastolic)</th>
@@ -90,6 +91,7 @@ if ($SessionUserId == "1") {
                     </a>
                 </td>
                 <td> <?= $resvitals->patient_id; ?></td>
+                <td> <?= $resvitals->application_id; ?></td>
                 <td> <?= $resvitals->full_name; ?></td>
                 <td><?= $resvitals->bpSit_systolic . '/' . $resvitals->bpSit_diastolic; ?></td>
                 <td><?= $resvitals->bpStand_systolic . '/' . $resvitals->bpStand_diastolic; ?></td>
