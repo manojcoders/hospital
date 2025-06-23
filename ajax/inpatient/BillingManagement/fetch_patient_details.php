@@ -18,7 +18,7 @@ if (!empty($org_id) && !empty($patient_id)) {
             COALESCE(ip.total_medicine_cost, 0) as total_medicine_cost,
             COALESCE(ip.total_tests_cost, 0) as total_tests_cost,
             COALESCE(ip.total_procedure_cost, 0) as total_procedure_cost,
-            COALESCE(ip.total_facility_cost, 0) as total_facility_cost,
+            COALESCE(ip.total_cost, 0) as total_cost,
             COALESCE(ip.doctor_total_charge, 0) as doctor_total_charge,
             COALESCE(ip.visit_doctors_total_charge, 0) as visit_doctors_total_charge
 
@@ -57,7 +57,7 @@ if (!empty($org_id) && !empty($patient_id)) {
             'original_medicine'             => (float)($row['total_medicine_cost'] ?? 0),
             'original_prescription'         => (float)($row['total_tests_cost'] ?? 0),
             'original_lab'                  => (float)($row['total_procedure_cost'] ?? 0),
-            'original_room'                 => (float)($row['total_facility_cost'] ?? 0),
+            'original_room'                 => (float)($row['total_cost'] ?? 0),
             'original_doctor_charge'        => $original_doctor_charge,
             'original_visit_doctor_charge'  => $original_visit_doctor_charge,
             'original_doctor'               => $total_original_doctor,
