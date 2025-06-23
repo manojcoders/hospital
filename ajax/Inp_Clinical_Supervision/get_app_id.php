@@ -28,6 +28,9 @@ $sql = "
   FROM inp_patient_registration
   WHERE patient_id = '{$pid}'
     AND org_id      = '{$orgId}'
+    AND status1 = '1' 
+    AND admission_status = 'Admitted'
+  ORDER BY patient_registration_id DESC 
   LIMIT 1
 ";
 $res = mysqli_query($conn, $sql);
