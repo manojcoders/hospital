@@ -192,9 +192,16 @@ $SessionOrgId = $_SESSION['org_id'];
                                 </select>
                             </div>
 
-                            <div class="form-group col-lg-3 col-sm-12">
-                                <label for=""> Application ID <span class="text-danger">*</span> </label>
-                                <input type="text" class="form-control" name="appointID" id="appointID" readonly required>
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <!-- <label for=""> Application ID <span class="text-danger">*</span> </label>
+                                <input type="text" class="form-control" name="appointID" id="appointID" readonly required> -->
+                                <label for="appointID">Application Number<span class="text-danger">*</span></label>
+                                  <div class="input-group">
+                                      <input type="text" class="form-control" name="appointID" id="appointID" placeholder="Enter Application ID">
+                                      <button type="button" class="btn btn-outline-secondary" style="color:grey !important;background-color:white!important;border:1px solid grey !important" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i></button>
+                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                          
+                                    </div>
                             </div>
                         </div>
                         <div class="row">
@@ -473,14 +480,11 @@ $SessionOrgId = $_SESSION['org_id'];
     });
 
     $("#appoint_unicode").on("change", function () {
-      fetchAppIds(this.value);
+      loadApplicationIds();
     });
 
-    $("#appointID").on("change", loadPatientFlow);
+    // $("#appointID").on("change", loadPatientFlow);
 
-    if ($("#organizations").val()) {
-      fetchPatientdId();
-    }
   });
 
   function fetchPatientdId() {
@@ -518,20 +522,72 @@ $SessionOrgId = $_SESSION['org_id'];
     });
   }
 
-  function fetchAppIds(patientId) {
-    var orgId = $("#organizations").val();
+  function loadApplicationIds() {
+        const patientId = $('#appoint_unicode').val();
+        var orgId = $("#organizations").val();
+        if (patientId !== "") {
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                type: 'GET',
+                data: { patient_id: patientId,org_id:orgId },
+                dataType: 'json',
+                success: function(data) {
+                    $('#appointID').val(data.appointment_id);
+                    $('#appointID').prop('readonly', true);
+                    // fetchvitals();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        }
+    }
 
-    $.getJSON("ajax/inpatient/inp_prescriptionreports/inp_fetch_app_ids.php", { org_id: orgId, patient_id: patientId }, function (data) {
-      if (data && data.length > 0) {
-        const latestAppId = data[0];
-        $("#appointID").val(latestAppId);
-        loadPatientFlow();
-      } else {
-        $("#appointID").val('');
-        $("#showData").hide();
-      }
-    });
-  }
+    function checkApplicationId() {
+        const appId = $('#appointID').val().trim();
+        var orgId = $("#organizations").val();
+        if (appId === "") {
+            alert("Please enter Application ID");
+            return;
+        }
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appId,org_id:orgId },
+            success: function (response) {
+                if (response.status === 'success') {
+                    $('#appoint_unicode').val(response.patient_id).trigger('change');
+                    $('#appointID').prop('readonly', true);
+                    $('#editAppIdBtn').show();
+                    $('#appoint_unicode').prop('disabled', false);
+                } else {
+                    alert("No matching patient found for this Application ID.");
+                }
+            },
+            error: function () {
+                alert("Error while fetching patient data.");
+            }
+        });
+    }
+
+    function enableAppIdEdit() {
+        $('#appointID').prop('readonly', false).focus();
+    }
+
+  // function fetchAppIds(patientId) {
+  //   var orgId = $("#organizations").val();
+
+  //   $.getJSON("ajax/inpatient/inp_prescriptionreports/inp_fetch_app_ids.php", { org_id: orgId, patient_id: patientId }, function (data) {
+  //     if (data && data.length > 0) {
+  //       const latestAppId = data[0];
+  //       $("#appointID").val(latestAppId);
+  //       loadPatientFlow();
+  //     } else {
+  //       $("#appointID").val('');
+  //       $("#showData").hide();
+  //     }
+  //   });
+  // }
 
       function renderAdmission(data) {
   let leftHtml = '';

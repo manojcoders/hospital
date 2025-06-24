@@ -50,7 +50,7 @@ require_once("ajax/header.php");
                             <div class="row mb-4">
                                 <div class="form-group col-lg-4">
                                     <label for="organizations">Organization <span class="text-danger">*</span></label>
-                                    <select class="form-control organizations" name="organizations" id="organizations">
+                                    <select class="form-control organizations" name="organizations" id="organizations" onchange="getPatientIds();">
                                         <option value="">Select Organization</option>
                                         <?php
                                         $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -70,17 +70,24 @@ require_once("ajax/header.php");
                                 <label for="appoint_unicode">
                                     <i class="bi bi-person-vcard"></i> Patient ID <span class="text-danger">*</span>
                                 </label>
-                                <select class="form-control appoint_unicode" name="appoint_unicode" id="appoint_unicode">
+                                <select class="form-control appoint_unicode" name="appoint_unicode" id="appoint_unicode" onchange="loadApplicationIds()">
                                     <option value="">Select Patient ID</option>
                                 </select>
                             </div>
-                            <div class="form-group col-lg-3">
+                            <div class="form-group col-lg-4">
                                 <label for="appoint_register_id">
-                                    <i class="bi bi-postcard-fill"></i> Appointment ID <span class="text-danger">*</span>
+                                    <i class="bi bi-postcard-fill"></i> Appointment Number <span class="text-danger">*</span>
                                 </label>
-                                <select class="form-control appoint_register_id" name="appoint_register_id" id="appoint_register_id">
+                                <!-- <select class="form-control appoint_register_id" name="appoint_register_id" id="appoint_register_id">
                                     <option value="">Select Appointment ID</option>
-                                </select>
+                                </select> -->
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="appoint_register_id" id="appoint_register_id" placeholder="Enter Application ID">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                        
+                                </div>
                             </div>
                         </div>
 
@@ -112,38 +119,123 @@ require_once("ajax/header.php");
 <script>
 $(document).ready(function() {
     const orgSelect = $('#organizations');
-
-    if (orgSelect.is('select')) {
-        orgSelect.on('change', function() {
-            fetchPatients($(this).val());
+    $('#appoint_unicode').select2({
+            placeholder: "Select Patient ID",
+            allowClear: true
         });
-    } else {
-        fetchPatients(orgSelect.val());
-    }
+    getPatientIds();
+    // if (orgSelect.is('select')) {
+    //     orgSelect.on('change', function() {
+    //         fetchPatients();
+    //     });
+    // } else {
+    //     fetchPatients(orgSelect.val());
+    // }
 
-    function fetchPatients(orgId) {
-        if (orgId) {
-            $.post('ajax/inp_patientinvoice/getpatientid.php', { org_id: orgId }, function(response) {
-                $('#appoint_unicode').html(response);
-                $('#appoint_register_id').html('<option value="">Select Appointment ID</option>');
-            });
-        } else {
+//     function fetchPatients(orgId) {
+//         if (orgId) {
+//             $.post('ajax/inp_patientinvoice/getpatientid.php', { org_id: orgId }, function(response) {
+//                 $('#appoint_unicode').html(response);
+//                 $('#appoint_register_id').html('<option value="">Select Appointment ID</option>');
+//             });
+//         } else {
+//             $('#appoint_unicode').html('<option value="">Select Patient ID</option>');
+//             $('#appoint_register_id').html('<option value="">Select Appointment ID</option>');
+//         }
+//     }
+
+//     $('#appoint_unicode').on('change', function() {
+//         const patientId = $(this).val();
+//         if (patientId) {
+//             $.post('ajax/inp_patientinvoice/get_appointmentid.php', { patient_id: patientId }, function(response) {
+//                 $('#appoint_register_id').html(response).trigger('change');
+//             });
+//         } else {
+//             $('#appoint_register_id').html('<option value="">Select Appointment ID</option>');
+//         }
+//     });
+});
+
+function getPatientIds() {
+    var orgId = $("#organizations").val();
+
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/fetchpatientids.php',
+        method: 'POST',
+        data: {
+            orgId: orgId
+        },
+        success: function(response) {
             $('#appoint_unicode').html('<option value="">Select Patient ID</option>');
-            $('#appoint_register_id').html('<option value="">Select Appointment ID</option>');
-        }
-    }
 
-    $('#appoint_unicode').on('change', function() {
-        const patientId = $(this).val();
-        if (patientId) {
-            $.post('ajax/inp_patientinvoice/get_appointmentid.php', { patient_id: patientId }, function(response) {
-                $('#appoint_register_id').html(response).trigger('change');
-            });
-        } else {
-            $('#appoint_register_id').html('<option value="">Select Appointment ID</option>');
+            if (response && Array.isArray(response)) {
+                response.forEach(function(id) {
+                    $('#appoint_unicode').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+                });
+            } else {
+                $('#appoint_unicode').append('<option value="">No patient IDs available</option>');
+            }
+        },
+        error: function(error) {
+            console.error('AJAX Error:', error);
         }
     });
-});
+}
+
+ function loadApplicationIds() {
+        const patientId = $('#appoint_unicode').val();
+        var orgId = $("#organizations").val();
+        if (patientId !== "") {
+            $.ajax({
+                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                type: 'GET',
+                data: { patient_id: patientId,org_id:orgId },
+                dataType: 'json',
+                success: function(data) {
+                    $('#appoint_register_id').val(data.appointment_id);
+                    $('#appoint_register_id').prop('readonly', true);
+                    // fetchvitals();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                }
+            });
+        }
+    }
+
+
+    var org_id = '<?=$SessionOrgId ?>';
+
+    function checkApplicationId() {
+        const appId = $('#appoint_register_id').val().trim();
+        var orgId = $("#organizations").val();
+        if (appId === "") {
+            alert("Please enter Application ID");
+            return;
+        }
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appId,org_id:orgId },
+            success: function (response) {
+                if (response.status === 'success') {
+                    $('#appoint_unicode').val(response.patient_id).trigger('change');
+                    $('#appoint_register_id').prop('readonly', true);
+                    $('#editAppIdBtn').show();
+                    $('#appoint_unicode').prop('disabled', false);
+                } else {
+                    alert("No matching patient found for this Application ID.");
+                }
+            },
+            error: function () {
+                alert("Error while fetching patient data.");
+            }
+        });
+    }
+
+    function enableAppIdEdit() {
+        $('#appoint_register_id').prop('readonly', false).focus();
+    }
 
 // 🟢 Combined Fetch Function
 function fetchAllData() {
