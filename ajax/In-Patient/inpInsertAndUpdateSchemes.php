@@ -23,11 +23,11 @@ $approved_status = $_POST['approved_status'];
 $remarks = $_POST['remarks'];
 
 if ($id == "") {    
-    $checkQry = "SELECT id FROM inp_schemes WHERE patient_id='$patient_id' AND application_id='$application_id' AND scheme_name='$scheme_name' AND status1 ='1'";
+    $checkQry = "SELECT id FROM inp_schemes WHERE patient_id='$patient_id' AND application_id='$application_id' AND org_id = '$orgId' AND status1 ='1'";
     $checkResult = mysqli_query($conn, $checkQry) or die(mysqli_error($conn));
 
     if (mysqli_num_rows($checkResult) > 0) {
-        $message = "Scheme already exists for that patient ID.";
+        $message = "Scheme already exists for that patient.";
     } else {
         $qry = "INSERT INTO inp_schemes 
             (patient_id, application_id, scheme_name, scheme_type, policy_number, valid_from, valid_to, scheme_status, approved_status, remarks, created_by, org_id) 

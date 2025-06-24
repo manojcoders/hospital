@@ -340,36 +340,36 @@ require_once("ajax/header.php");
     }
 
    function fetchschemetypes(schemename) {
-    var orgId = $("#organizations").val();
+        var orgId = $("#organizations").val();
 
-    $.ajax({
-        url: "ajax/In-Patient/getschemetype.php",
-        method: "GET",
-        dataType: "json",
-        data: {
-            org_id: orgId,
-            scheme_name: schemename
-        },
-        success: function (data) {
-            console.log(data);
-            const schemetypeSelect = $("#scheme_type");
-            schemetypeSelect.empty(); // Clear previous options
+        $.ajax({
+            url: "ajax/In-Patient/getschemetype.php",
+            method: "GET",
+            dataType: "json",
+            data: {
+                org_id: orgId,
+                scheme_name: schemename
+            },
+            success: function (data) {
+                console.log(data);
+                const schemetypeSelect = $("#scheme_type");
+                schemetypeSelect.empty(); // Clear previous options
 
-            if (data.scheme_type_id && data.scheme_type_name) {
-                schemetypeSelect.append(
-                    `<option value="${data.scheme_type_id}" selected>
-                        ${data.scheme_type_name}
-                    </option>`
-                );
-            } else {
-                schemetypeSelect.append('<option value="">-- Select Type --</option>');
+                if (data.scheme_type_id && data.scheme_type_name) {
+                    schemetypeSelect.append(
+                        `<option value="${data.scheme_type_id}" selected>
+                            ${data.scheme_type_name}
+                        </option>`
+                    );
+                } else {
+                    schemetypeSelect.append('<option value="">-- Select Type --</option>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching scheme type: ", error);
             }
-        },
-        error: function (xhr, status, error) {
-            console.error("Error fetching scheme type: ", error);
-        }
-    });
-}
+        });
+    }
 
 
     function GetScheme() {
@@ -474,21 +474,21 @@ require_once("ajax/header.php");
             success: function(response) {
                 // console.log(response);
                 if (response.msg.toLowerCase().includes('duplicate')) {
-            swal('', response.msg, 'warning');
-        } else if (response.msg.toLowerCase().includes('successfully')) {
-            swal('', response.msg, 'success');
-            clearForm();
-            GetScheme();
+                    swal('', response.msg, 'warning');
+                } else if (response.msg.toLowerCase().includes('successfully')) {
+                    swal('', response.msg, 'success');
+                    clearForm();
+                    GetScheme();
 
-            // Reset form or update UI as needed
-            // Example:
-            // $("#id").val('');
-            // $('#remarkDiv').hide();
-            // $('#remarks').val('');
-        } else {
-            // For any other message or error
-            swal('', response.msg, 'info');
-        }
+                    // Reset form or update UI as needed
+                    // Example:
+                    // $("#id").val('');
+                    // $('#remarkDiv').hide();
+                    // $('#remarks').val('');
+                } else {
+                    // For any other message or error
+                    swal('', response.msg, 'info');
+                }
             },
             error: function(err)  {
                 console.log(err);
