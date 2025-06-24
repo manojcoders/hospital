@@ -46,7 +46,16 @@ $SessionOrgId = $_SESSION["org_id"];
                     $testReport = mysqli_fetch_object(
                         $getTestReports
                     )
-                ) { ?>
+                ) { 
+                    $testName = '';
+                    if (!empty($testReport->test_name)) {
+                        $testId = mysqli_real_escape_string($conn, $testReport->test_name);
+                        $testQuery = mysqli_query($conn, "SELECT test_name FROM tests WHERE test_id = '$testId' LIMIT 1");
+                        if ($testRow = mysqli_fetch_assoc($testQuery)) {
+                            $testName = $testRow['test_name'];
+                        }
+                    }
+                ?>
                     <tr class="text-center">
                         <td> <?= $i++ ?> </td>
 
@@ -59,19 +68,19 @@ $SessionOrgId = $_SESSION["org_id"];
 
                         <td class="text-center">
                             <a class="has-icon me-3" style="cursor:pointer;" onclick='editTestReports(
-           `<?= $testReport->testreport_id ?>`,
-           `<?= $testReport->org_id ?>`,
-           `<?= $testReport->patient_id ?>`,
-           `<?= $testReport->application_id ?>`,
-           `<?= addslashes($testReport->test_name) ?>`,
-           `<?= $testReport->test_date ?>`,
-           `<?= addslashes($testReport->result) ?>`,
-           `<?= addslashes($testReport->normal_range) ?>`,
-           `<?= addslashes($testReport->investigation_number) ?>`,
-           `<?= addslashes($testReport->unit) ?>`,
-           `<?= addslashes($testReport->lab_technician) ?>`,
-           `<?= addslashes($testReport->remarks) ?>`
-       )'>
+                                    `<?= $testReport->testreport_id ?>`,
+                                    `<?= $testReport->org_id ?>`,
+                                    `<?= $testReport->patient_id ?>`,
+                                    `<?= $testReport->application_id ?>`,
+                                    `<?= addslashes($testReport->test_name) ?>`,
+                                    `<?= $testReport->test_date ?>`,
+                                    `<?= addslashes($testReport->result) ?>`,
+                                    `<?= addslashes($testReport->normal_range) ?>`,
+                                    `<?= addslashes($testReport->investigation_number) ?>`,
+                                    `<?= addslashes($testReport->unit) ?>`,
+                                    `<?= addslashes($testReport->lab_technician) ?>`,
+                                    `<?= addslashes($testReport->remarks) ?>`
+                                )'>
                                 <i class="fa fa-edit fa-lg"></i>
                             </a>
                             <a class="has-icon text-danger" style="cursor:pointer;"
@@ -82,7 +91,7 @@ $SessionOrgId = $_SESSION["org_id"];
 
                         <td> <?= $testReport->patient_id ?> </td>
                         <td> <?= $testReport->application_id ?> </td>
-                        <td> <?= $testReport->test_name ?> </td>
+                        <td><?= htmlspecialchars($testName) ?></td>
                         <td> <?= $testReport->test_date ?> </td>
                         <td> <?= $testReport->result ?> </td>
                         <td> <?= $testReport->normal_range ?> </td>
