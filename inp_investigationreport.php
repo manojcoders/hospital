@@ -108,7 +108,11 @@
     </section>
 
      <div class="card">
-        <div class="card-header"><h4>Patient Test Reports</h4></div>
+        <div class="card-header">
+            <h4>Patient Test Reports</h4>    
+            <button class="btn btn-primary" type="button" onclick="openReportInNewTab()">Download</button>
+
+        </div>
         <div class="card-body" id="showData">
             <div class="col-12 col-md-12 table-responsive"></div>
         </div>
@@ -251,5 +255,21 @@
                 console.log("AJAX Error:", error);
             }
         });
+    }
+
+    function openReportInNewTab() {
+        var orgId = $("#organizations").val();
+        var patId = $("#patient_id").val();
+        var appId = $("#application_id").val();
+        var invNum = $("#inv_num").val();
+
+        if (!orgId || !patId || !appId || !invNum) {
+            swal('', 'Please fill out all fields before printing.', 'warning');
+            return;
+        }
+
+        var url = `ajax/inp_test/print_test_details.php?orgId=${encodeURIComponent(orgId)}&patId=${encodeURIComponent(patId)}&appId=${encodeURIComponent(appId)}&invNum=${encodeURIComponent(invNum)}`;
+
+        window.open(url, '_blank');
     }
 </script>
