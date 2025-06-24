@@ -397,6 +397,32 @@ $(function() {
     });
   });
 
+  function getPatientIds() {
+    var orgId = $("#organization_select").val();
+
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/fetchpatientids.php',
+        method: 'POST',
+        data: {
+            orgId: orgId
+        },
+        success: function(response) {
+            $('#patient_select').html('<option value="">Select Patient ID</option>');
+
+            if (response && Array.isArray(response)) {
+                response.forEach(function(id) {
+                    $('#patient_select').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+                });
+            } else {
+                $('#patient_select').append('<option value="">No patient IDs available</option>');
+            }
+        },
+        error: function(error) {
+            console.error('AJAX Error:', error);
+        }
+    });
+}
+
   
   $('#treatment_type').on('change', function() {
     const treatment = $(this).val();
@@ -763,6 +789,7 @@ if (selectEl) {
     resetForm();
   });                   
 $("document").ready(function() {
+  getPatientIds();
   GetAppointment();
 });
   // $(document).ready(GetAppointment, getPatientIds);
