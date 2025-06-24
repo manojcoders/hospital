@@ -131,6 +131,8 @@ require_once("ajax/header.php");
         loadApplicationIds();
     });
 
+    
+
    function fetchpatientdetails() {
         var orgId = $("#organizations").val();
 
@@ -194,26 +196,57 @@ require_once("ajax/header.php");
 
     function loadApplicationIds() {
         const patientId = $('#patient_id').val();
-
+        var orgId = $("#organizations").val();
         if (patientId !== "") {
             $.ajax({
                 url: 'ajax/inpvitalsinfo/get_application_ids.php',
                 type: 'GET',
                 data: {
-                    patient_id: patientId
+                    patient_id: patientId,org_id:orgId
                 },
                 dataType: 'json',
                 success: function(data) {
                     var appointid=data.appointment_id;
                     $('#appointment_id').val(data.appointment_id);
                     $('#appointment_id').prop('readonly', true);
-                    fetchschemedetails(patientId,appointid);
+                    // fetchschemedetails(patientId,appointid);
                 },
                 error: function(xhr, status, error) {
                     console.error('Error:', error);
                 }
             });
         }
+    }
+
+    function enableAppIdEdit() {
+        $('#appointment_id').prop('readonly', false).focus();
+    }
+
+    function checkApplicationId() {
+        const appId = $('#appointment_id').val().trim();
+        var orgId = $("#organizations").val();
+        if (appId === "") {
+            alert("Please enter Application ID");
+            return;
+        }
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appId,org_id:orgId },
+            success: function (response) {
+                if (response.status === 'success') {
+                    $('#patient_id').val(response.patient_id).trigger('change');
+                    $('#appointment_id').prop('readonly', true);
+                    $('#editAppIdBtn').show();
+                    $('#patient_id').prop('disabled', false);
+                } else {
+                    alert("No matching patient found for this Application ID.");
+                }
+            },
+            error: function () {
+                alert("Error while fetching patient data.");
+            }
+        });
     }
    
 </script>

@@ -95,7 +95,7 @@ if ($SessionRoleId !== '1') {
                 <select
                   class="form-control form-select select2"
                   name="organization_select"
-                  id="organization_select"
+                  id="organization_select" 
                   required
                 >
                   <option value="">Select Organization</option>
@@ -103,7 +103,7 @@ if ($SessionRoleId !== '1') {
                   $orgQuery  = "SELECT org_id, organization_name 
                                 FROM organization 
                                 WHERE status='1' 
-                                ORDER BY organization_name ASC";
+                                ORDER BY org_id ASC";
                   $orgResult = mysqli_query($conn, $orgQuery) or die(mysqli_error($conn));
                   while ($orgRow = mysqli_fetch_assoc($orgResult)) {
                       $oid   = $orgRow['org_id'];
@@ -130,19 +130,6 @@ if ($SessionRoleId !== '1') {
                 <label for="patient_select">Patient ID <span class="text-danger">*</span></label>
                 <select class="form-control form-select select2" name="patient_select" id="patient_select" style="width: 100%;" >
                     <option value="">Select Patient ID</option>
-                    <?php
-
-                    $GetPatientId = mysqli_query($conn, "
-                                                    SELECT DISTINCT patient_id 
-                                                    FROM inp_patient_registration 
-                                                    WHERE status1 = '1' 
-                                                    ORDER BY patient_registration_id DESC
-                                                ") or die(mysqli_error($conn));
-                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-
-                    ?>
-                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                    <?php } ?>
                 </select>
             </div>
 
@@ -491,7 +478,7 @@ if (selectEl) {
 
       window.checkApplicationId = function() {
       const appId = $('#application_id').val().trim();
-
+        var orgId = $("#organization_select").val();
       if (appId === "") {
         Swal.fire({
           icon: 'warning',
@@ -504,7 +491,7 @@ if (selectEl) {
       $.ajax({
         url: 'ajax/inpvitalsinfo/get_patient_id.php',
         type: 'GET',
-        data: { appointment_id: appId },
+        data: { appointment_id: appId,org_id: orgId },
         success: function(response) {
           console.log("Response:", response);
 
@@ -775,8 +762,36 @@ if (selectEl) {
   $('#cancelEditBtn').on('click', function() {
     resetForm();
   });                   
+$("document").ready(function() {
+  GetAppointment();
+});
+  // $(document).ready(GetAppointment, getPatientIds);
 
-  $(document).ready(GetAppointment);
+//   function getPatientIds() {
+//     var orgId = $("#organization_select").val();
+
+//     $.ajax({
+//         url: 'ajax/inpvitalsinfo/fetchpatientids.php',
+//         method: 'POST',
+//         data: {
+//             orgId: orgId
+//         },
+//         success: function(response) {
+//             $('#patient_select').html('<option value="">Select Patient ID</option>');
+
+//             if (response && Array.isArray(response)) {
+//                 response.forEach(function(id) {
+//                     $('#patient_select').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+//                 });
+//             } else {
+//                 $('#patient_select').append('<option value="">No patient IDs available</option>');
+//             }
+//         },
+//         error: function(error) {
+//             console.error('AJAX Error:', error);
+//         }
+//     });
+// }
 
   // Organization change handler: load patients, doctors, and staff
 $('#organization_select').on('change', function() {

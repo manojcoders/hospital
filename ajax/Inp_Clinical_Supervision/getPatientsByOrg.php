@@ -8,13 +8,15 @@ $orgId = intval($_GET['org_id'] ?? ($SessionRoleId !== '1' ? $SessionOrgId : 0))
 
 // build query
 $sql = "
-  SELECT DISTINCT appointment_id AS application_id,
-         patient_id,
-         full_name
-  FROM inp_patient_registration
-  WHERE status1='1'
-    AND org_id = {$orgId}
-  ORDER BY full_name ASC
+  SELECT 
+    patient_id,
+    MAX(appointment_id) AS application_id,
+    MAX(full_name) AS full_name
+FROM inp_patient_registration
+WHERE status1 = '1'
+  AND org_id = {$orgId}
+GROUP BY patient_id
+ORDER BY full_name ASC
 ";
 $res = mysqli_query($conn, $sql) or die(mysqli_error($conn));
 
