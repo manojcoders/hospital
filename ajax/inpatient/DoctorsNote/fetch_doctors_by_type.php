@@ -19,9 +19,9 @@ if (!empty($doctor_type) && !empty($patientId)) {
         $stmt1 = $conn->prepare("
             SELECT doctor_in_charge
             FROM inp_patient_registration
-            WHERE patient_id = ? AND admission_status = 'Admitted'
+            WHERE patient_id = ? AND admission_status = 'Admitted' AND org_id = ?
         ");
-        $stmt1->bind_param("s", $patientId);
+        $stmt1->bind_param("si", $patientId, $org_id);
         $stmt1->execute();
         $result1 = $stmt1->get_result();
         if ($row1 = $result1->fetch_assoc()) {
@@ -34,7 +34,7 @@ if (!empty($doctor_type) && !empty($patientId)) {
             SELECT DISTINCT d.doc_id, d.doctor_name
             FROM inp_doctor_allocation a
             JOIN doctors d ON a.doctor_name = d.doc_id
-            WHERE a.patient_id = ? AND d.status = '1' AND d.org_id = ?
+            WHERE a.patient_id = ? AND a.status1 = '1' AND a.org_id = ?
         ");
         $stmt2->bind_param("si", $patientId, $org_id);
         $stmt2->execute();
