@@ -175,21 +175,10 @@ require_once("ajax/header.php");
                                             <div class="form-group col-lg-3 col-sm-12">
                                                 <label for="patientId">Patient ID <span class="text-danger">*</span></label>
                                                 <select class="form-control form-select" name="patientId" id="patientId" style="width: 100%;" onchange="getAppointmentId()">
-                                                    <option value="">Select Patient ID</option>
-                                                    <?php
-                                                    $GetPatientId = mysqli_query($conn, "
-                                                    SELECT DISTINCT patient_id 
-                                                    FROM inp_patient_registration 
-                                                    WHERE status1 = '1' 
-                                                    ORDER BY patient_id ASC
-                                                ") or die(mysqli_error($conn));
-                                                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-
-                                                    ?>
-                                                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                                    <?php } ?>
+                                                    <option value="">Select Patient IDs...</option>
                                                 </select>
                                             </div>
+
 
                                             <div class="form-group col-lg-4 col-sm-12">
                                                 <label for="applicationId">Application ID <span class="text-danger">*</span></label>
@@ -316,20 +305,9 @@ require_once("ajax/header.php");
                                                 <label for="doc_patient_id">Patient ID <span class="text-danger">*</span></label>
                                                 <select class="form-control form-select" name="doc_patient_id" id="doc_patient_id" style="width: 100%;" onchange="getDoctorPatientDetails()">
                                                     <option value="">Select Patient ID</option>
-                                                    <?php
-                                                    $GetPatientId = mysqli_query($conn, "
-                                                    SELECT DISTINCT patient_id 
-                                                    FROM inp_patient_registration 
-                                                    WHERE status1 = '1' 
-                                                    ORDER BY patient_id ASC
-                                                ") or die(mysqli_error($conn));
-                                                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-
-                                                    ?>
-                                                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                                    <?php } ?>
                                                 </select>
                                             </div>
+
 
                                             <div class="form-group col-lg-4 col-sm-12">
                                                 <label for="doc_application_id">Application ID <span class="text-danger">*</span></label>
@@ -439,13 +417,12 @@ require_once("ajax/header.php");
 <script>
     $(document).ready(function() {
         $('.form-select').select2();
-        // getPatientIds();
+        getPatientIds();
         getStaffRole();
         GetStaffLogs();
         getDoctorPatientIds();
         GetDoctorLogs();
         loadDepartments();
-
         $('#dept_id').change(function() {
 
             var deptId = $(this).val();
@@ -457,6 +434,8 @@ require_once("ajax/header.php");
             }
         });
     })
+
+  
 
 
     function getPatientIds() {
@@ -660,6 +639,8 @@ require_once("ajax/header.php");
             }
         });
     }
+
+    
 
     $("#staffForm").submit(function(event) {
         event.preventDefault();
