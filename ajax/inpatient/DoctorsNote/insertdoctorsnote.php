@@ -14,7 +14,8 @@ try {
     $visitType = $_POST['doctor_type'] ?? null;
     $doctorName = $_POST['doctor_name'] ?? null;
     $patientStatus = $_POST['patient_status'] ?? null;
-    $clinicalNote = $_POST['clinical_note'] ?? null;
+    $clinicalNote = escape($_POST['clinical_note']);
+    
     $doctor_note_id = $_POST['doctor_note_id'] ?? null;
 
     if (!$orgId || !$patientId || !$applicationId || !$dateOfNote || !$doctorName) {
