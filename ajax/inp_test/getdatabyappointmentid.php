@@ -80,27 +80,28 @@ $SessionOrgId = $_SESSION['org_id'];
 
 <div class="pages">
             <?php
-            $id = $_POST['appoint_register_id'];
-            $id2 = $_POST['appoint_unicode'];
+            $appointmentId = $_POST['appoint_register_id'];
+            $patientId = $_POST['appoint_unicode'];
+            $investigationNumber = $_POST['investigationNumber'];
             $org_id = $_POST['org_id'];
 
-           $getOrganizationAddress = mysqli_query($conn, "SELECT * FROM organization WHERE status='1' AND org_id='$org_id'") or die(mysqli_error($conn));
+            $getOrganizationAddress = mysqli_query($conn, "SELECT * FROM organization WHERE status='1' AND org_id='$org_id'") or die(mysqli_error($conn));
             $resOrganizationAddress = mysqli_fetch_object($getOrganizationAddress);
 
-            $getpatientData = mysqli_query($conn, "SELECT * FROM inp_patient_registration WHERE status1='1' AND patient_id='$id2' AND org_id='$org_id' ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
+            $getpatientData = mysqli_query($conn, "SELECT * FROM inp_patient_registration WHERE status1='1' AND patient_id='$patientId' AND org_id='$org_id' ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
             $respatientData = mysqli_fetch_object($getpatientData);
 
-             $getappoint = mysqli_query($conn, "SELECT * FROM inp_testreports WHERE status1='1' AND application_id='$id' AND org_id='$org_id'");
+            $getappoint = mysqli_query($conn, "SELECT * FROM inp_testreports WHERE status1='1' AND application_id='$appointmentId' AND org_id='$org_id'");
             $resAppointmentData = mysqli_fetch_object($getappoint);
 
 
-            $getroomallocation = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE status1='1' AND patient_id='$id2' AND org_id='$org_id'ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
+            $getroomallocation = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE status1='1' AND patient_id='$patientId' AND org_id='$org_id'ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
             $resroomallocation = mysqli_fetch_object($getroomallocation);
 
-            $getdischarge = mysqli_query($conn, "SELECT * FROM inp_discharge WHERE status1='1' AND patient_id='$id2'  AND org_id='$org_id'ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
+            $getdischarge = mysqli_query($conn, "SELECT * FROM inp_discharge WHERE status1='1' AND patient_id='$patientId'  AND org_id='$org_id'ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
             $resdischarge = mysqli_fetch_object($getdischarge);
 
-            $getbillData = mysqli_query($conn, "SELECT * FROM inp_billing WHERE status1='1' AND patient_id='$id2'  AND org_id='$org_id' ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
+            $getbillData = mysqli_query($conn, "SELECT * FROM inp_billing WHERE status1='1' AND patient_id='$patientId'  AND org_id='$org_id' ORDER BY patient_id DESC LIMIT 1") or die(mysqli_error($conn));
             $resbillData = mysqli_fetch_object($getbillData);
 
             
@@ -200,146 +201,179 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
 
-    <div class="row border-bottom">
-    <table style="width: 100%;">
-        <thead class="text-center">
-            <tr>
-                <th><b>S.No</b></th>
-                <th><b>Date</b></th>
-                <th><b>Test</b></th>
-                <th><b>GST</b></th>
-                <th><b>Actual Amount</b></th>
-                <th><b>Billed Amount</b></th>
-            </tr>
-        </thead>
-        <tbody class="text-center">
-            <?php
-            $getappoint1 = mysqli_query($conn, "SELECT test_name, created_at FROM inp_testreports WHERE status1='1' AND application_id='$id' AND org_id='$org_id'");
-
-            $test_name_array = [];
-            $report_date = '';
-            $i = 1;
-            $actual_total = 0;
-            $final_total = 0;
-
-            while ($resAppointmentData1 = mysqli_fetch_object($getappoint1)) {
-                if (!empty($resAppointmentData1->test_name)) {
-                    $names = explode(',', $resAppointmentData1->test_name);
-                    $report_date = $resAppointmentData1->created_at;
-
-                    foreach ($names as $testName) {
-                        $testName = trim($testName);
-
-                        // Fetch matching test data from `tests` table
-                        $getTest = mysqli_query($conn, "SELECT * FROM tests WHERE test_name = '" . mysqli_real_escape_string($conn, $testName) . "' LIMIT 1");
-                        if ($res6 = mysqli_fetch_object($getTest)) {
-                            $gst = $res6->test_gst ?? 0;
-                            $standard_price = $res6->test_price ?? 0;
-                            $doctor_price = $standard_price + ($standard_price * $gst / 100);
-
-                            $actual_total += $standard_price;
-                            $final_total += $doctor_price;
-                            ?>
-                            <tr>
-                                <td><?= $i++ ?></td>
-                                <td><?= date('d-m-Y h:i:s A', strtotime($report_date)) ?></td>
-                                <td><?= htmlspecialchars($res6->test_name) ?></td>
-                                <td><?= $gst ?>%</td>
-                                <td>Rs. <?= number_format($standard_price, 2) ?> /-</td>
-                                <td>Rs. <?= number_format($doctor_price, 2) ?> /-</td>
-                            </tr>
-                            <?php
-                        }
-                    }
-                }
-            }
-
-            if ($i === 1) {
-                echo "<tr><td colspan='6'>No test data found.</td></tr>";
-            } else {
-                ?>
+    <div class="row border-bottom mb-5">
+        <table style="width: 100%;">
+            <thead class="text-center">
                 <tr>
-                    <td colspan="4"><b>Sub Total</b></td>
-                    <td>
-                        <?php if ($actual_total != $final_total): ?>
-                            <span style="text-decoration: line-through; color: #888;">
-                                Rs <?= number_format($actual_total, 2) ?> /-
-                            </span>
-                        <?php else: ?>
-                            Rs <?= number_format($actual_total, 2) ?> /-
-                        <?php endif; ?>
-                    </td>
-                    <td><b>Rs <?= number_format($final_total, 2) ?> /-</b></td>
+                    <th><b>S.No</b></th>
+                    <th><b>Performed Date</b></th>
+                    <th><b>Test</b></th>
+                    <th><b>Amount</b></th>
                 </tr>
-            <?php } ?>
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody class="text-center">
+                <?php
+                $getappoint1 = mysqli_query($conn, "
+                    SELECT created_at, test_name 
+                    FROM inp_testreports 
+                    WHERE status1 = '1' 
+                    AND application_id = '$appointmentId' 
+                    AND patient_id = '$patientId' 
+                    AND investigation_number = '$investigationNumber' 
+                    AND org_id = '$org_id'
+                ");
 
-    <div class="row mt-5">
-    <div class="col-sm-12" style="display: flex; flex-wrap: wrap; gap: 10px; overflow-x: auto; padding: 10px;">
-        <?php
-        // Fetch all matching test reports
-        $getPres = mysqli_query($conn, "SELECT file_url, result FROM inp_testreports WHERE status1='1' AND application_id='$resAppointmentData->application_id' AND org_id='$org_id'") or die(mysqli_error($conn));
+                $i = 1;
+                $totalAmount = 0;
+                while ($res = mysqli_fetch_object($getappoint1)) {
+                    $testId = $res->test_name; 
+                    $createdDate = $res->created_at;
 
-        while ($row = mysqli_fetch_object($getPres)) {
-            // Explode file_url and result arrays
-            $fileUrls = !empty($row->file_url) ? explode(',', $row->file_url) : [];
-            $results = !empty($row->result) ? explode(',', $row->result) : [];
+                    // Fetch test name from `tests` table using ID
+                    $getTestName = mysqli_query($conn, "SELECT test_name FROM tests WHERE test_id = '$testId' LIMIT 1");
+                    $testRow = mysqli_fetch_object($getTestName);
 
-            foreach ($fileUrls as $index => $file) {
-                $file = trim($file);
-                $filePath = "ajax/inptestreports/" . htmlspecialchars($file);
-                $fileExt = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+                    // Fetch amount from inp_investigations using all matching conditions
+                    $getAmount = mysqli_query($conn, "
+                        SELECT charge 
+                        FROM inp_investigations 
+                        WHERE patient_id = '$patientId' 
+                        AND application_id = '$appointmentId' 
+                        AND inv_id = '$investigationNumber' 
+                        AND test_name = '$testId' 
+                        AND org_id = '$org_id' 
+                        LIMIT 1
+                    ");
+                    $amountRow = mysqli_fetch_object($getAmount);
+                    $amount = $amountRow->charge ?? 0;
 
-                // Match corresponding result by index
-                $resultValue = isset($results[$index]) ? trim($results[$index]) : 'N/A';
+                    $totalAmount += $amount;
 
-                // Container
-                echo '<div style="display: inline-block; margin: 10px; vertical-align: top;">';
+                    ?>
+                    <tr>
+                        <td><?= $i++ ?></td>
+                        <td><?= date('d-m-Y h:i:s A', strtotime($createdDate)) ?></td>
+                        <td><?= htmlspecialchars($testRow->test_name ?? 'N/A') ?></td>
+                        <td>Rs. <?= number_format($amount, 2) ?> /-</td>
+                    </tr>
+                <?php }
 
-                // Card wrapper
-                echo '<div style="width: 180px; border: 1px solid #ccc; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); padding: 8px; display: flex; flex-direction: column; align-items: center;">';
+                if ($i === 1) {
+                    echo "<tr><td colspan='4'>No test data found.</td></tr>";
+                } else { ?>
+                    <tr>
+                        <td colspan="3"><b>Total</b></td>
+                        <td><b>Rs. <?= number_format($totalAmount, 2) ?> /-</b></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
 
-                // File preview
-                echo '<div style="width: 100%; height: 160px; display: flex; align-items: center; justify-content: center;">';
-                if (in_array($fileExt, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
-                    echo '<img src="' . $filePath . '" alt="Report Image" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;">';
-                } elseif ($fileExt === 'pdf') {
-                    echo '<object data="' . $filePath . '" type="application/pdf" width="100%" height="100%">
-                            <a href="' . $filePath . '" target="_blank">View PDF</a>
-                          </object>';
-                } else {
-                    echo '<a href="' . $filePath . '" target="_blank" style="font-size: 14px;">Download File</a>';
-                }
-                echo '</div>';
-
-                // Action buttons
-                echo '<div style="margin-top: 10px; text-align: center; display: flex; justify-content: space-around; width: 100%;">';
-                echo '<a href="' . $filePath . '" target="_blank" title="View">
-                        <i class="fa-solid fa-eye" style="background-color: #4f5ecd; color: white; padding: 5px; border-radius: 4px;"></i>
-                      </a>';
-                echo '<a href="' . $filePath . '" download title="Download">
-                        <i class="fa-solid fa-download" style="background-color: #4f5ecd; color: white; padding: 5px; border-radius: 4px;"></i>
-                      </a>';
-                echo '</div>';
-
-                echo '</div>'; // end of card
-
-                // Result input
-                echo '<div style="margin-top: 5px; width: 180px;">';
-                echo '<label style="font-size: 13px; font-weight: 500;">Result:</label>';
-                echo '<input type="text" class="form-control" value="' . htmlspecialchars($resultValue) . '" readonly>';
-                echo '</div>';
-
-                echo '</div>'; // end of outer wrapper
-            }
-        }
-        ?>
     </div>
-</div>
+
+    <div class="row border-bottom mb-5">
+        <table style="width: 100%;">
+            <thead class="text-center">
+                <tr>
+                    <th><b>S.No</b></th>
+                    <th><b>Test Name</b></th>
+                    <th><b>Result</b></th>
+                    <th><b>Normal Range</b></th>
+                    <th><b>Attachment</b></th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <?php
+                $query = mysqli_query($conn, "
+                    SELECT test_name, result, normal_range, file_url 
+                    FROM inp_testreports 
+                    WHERE status1 = '1' 
+                    AND patient_id = '$patientId' 
+                    AND application_id = '$appointmentId' 
+                    AND investigation_number = '$investigationNumber' 
+                    AND org_id = '$org_id'
+                ");
+
+                $i = 1;
+                while ($row = mysqli_fetch_object($query)) {
+                    $testId = $row->test_name;
+                    $testName = 'N/A';
+                    $testQuery = mysqli_query($conn, "SELECT test_name FROM tests WHERE test_id = '$testId' LIMIT 1");
+                    if ($testRow = mysqli_fetch_object($testQuery)) {
+                        $testName = $testRow->test_name;
+                    }
+
+                    $result = $row->result ?? '';
+                    $normalRange = $row->normal_range ?? '';
+                    $attachments = explode(',', $row->file_url ?? '');
+
+                    echo "<tr >";
+                    echo "<td>" . $i++ . "</td>";
+                    echo "<td>" . htmlspecialchars($testName) . "</td>";
+                    echo "<td>" . htmlspecialchars($result) . "</td>";
+                    echo "<td>" . htmlspecialchars($normalRange) . "</td>";
+                    echo "<td class='text-center'>";
+
+                    if (!empty($attachments)) {
+                        // Build base URL dynamically
+                        $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+                        $host = $_SERVER['HTTP_HOST'];
+                        $projectPath = "/h360"; // Change or empty this if your project root is different in production
+                        $base_url = $protocol . $host . $projectPath . "/ajax/inptestreports/";
+
+                        // Clean and convert attachment paths to full URLs
+                        $fullPaths = array_map(function($file) use ($base_url) {
+                            return $base_url . trim($file);
+                        }, $attachments);
+
+                        $encodedFiles = htmlspecialchars(json_encode($fullPaths), ENT_QUOTES, 'UTF-8');
+
+                        echo "<a href='javascript:void(0);' class='download-all-files' data-files='$encodedFiles'>
+                                <i class='fa fa-paperclip fa-lg'></i>
+                            </a>";
+                    } else {
+                        echo "No files";
+                    }
+
+
+                    echo "</td>";
+                    echo "</tr>";
+                }
+
+                if ($i === 1) {
+                    echo "<tr><td colspan='5'>No test reports found.</td></tr>";
+                }
+                ?>
+            </tbody>
+        </table>
+    </div>
+          
+
+
 
 </div>
 
 <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('.download-all-files').on('click', function () {
+        var files = $(this).data('files'); 
+        if (Array.isArray(files)) {
+            files.forEach(function (fileUrl) {
+                var fileName = fileUrl.split('/').pop();
+                var link = $('<a>')
+                    .attr('href', fileUrl)
+                    .attr('download', fileName)
+                    .attr('target', '_blank')
+                    .css('display', 'none')
+                    .appendTo('body');
+
+                link[0].click(); 
+                link.remove();   
+            });
+        }
+    });
+    
+});
+</script>

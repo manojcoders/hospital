@@ -17,6 +17,8 @@
 </style>
 
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+ <!-- <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script> -->
+
 
 <div class="main-content">
     <section class="section">
@@ -30,9 +32,12 @@
         </ul>
 
         <div class="card">
-            <div class="card-header"><h4>Patient Test Reports</h4></div>
+            <div class="card-header">
+                <h4>Patient Test Reports</h4>
+            </div>
             <div class="col-12 col-md-12 col-lg-12">
-                <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="needs-validation" novalidate>
+                <form method="POST" id="FormId" action="" enctype="multipart/form-data" class="needs-validation"
+                    novalidate>
                     <input type="hidden" name="patient_code" id="patient_code" value="">
 
                     <div class="card-body">
@@ -58,7 +63,8 @@
                         <div class="row">
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="patient_id" id="patient_id" onchange="loadApplicationIds()">
+                                <select class="form-control form-select" name="patient_id" id="patient_id"
+                                    onchange="loadApplicationIds();getInvestigationNumber();">
                                     <option value="">Select Patient ID</option>
                                     <?php
                                     $getPatients = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC");
@@ -70,18 +76,29 @@
                             </div>
 
                             <div class="form-group col-lg-4 col-sm-12">
-                                <label for="application_id">Application Number <span class="text-danger">*</span></label>
+                                <label for="application_id">Application Number <span
+                                        class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
-                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn"><i class="fa fa-edit"></i></button>
-                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                    <input type="text" class="form-control" name="application_id" id="application_id"
+                                        placeholder="Enter Application ID">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()"
+                                        id="editAppIdBtn"><i class="fa fa-edit"></i></button>
+                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i
+                                            class="bi bi-check2-circle"></i></button>
                                 </div>
+                            </div>
+                            <div class="form-group col-lg-4 col-sm-12">
+                                <label for="inv_num">Investigation Number</label>
+                                <select class="form-control form-select" name="inv_num" id="inv_num">
+                                    <option value="">Select Investigation Number</option>
+                                </select>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="card-footer text-center">
-                                <button type="button" class="btn btn-primary" id="saveData" onclick="myFunction()">Submit</button>
+                                <button type="button" class="btn btn-primary" id="saveData"
+                                    onclick="myFunction()">Submit</button>
                             </div>
                         </div>
                     </div>
@@ -90,7 +107,7 @@
         </div>
     </section>
 
-    <div class="card">
+     <div class="card">
         <div class="card-header"><h4>Patient Test Reports</h4></div>
         <div class="card-body" id="showData">
             <div class="col-12 col-md-12 table-responsive"></div>
@@ -102,7 +119,7 @@
 
 <script>
     $(document).ready(function () {
-         $('#patient_id').select2();
+        $('#patient_id').select2();
         const orgSelect = $('#organizations');
         if (orgSelect.is('select')) {
             orgSelect.on('change', function () {
@@ -163,6 +180,7 @@
                     $('#application_id').prop('readonly', true);
                     $('#editAppIdBtn').show();
                     $('#patient_id').prop('disabled', false);
+                    getInvestigationNumber();
                 } else {
                     $('#patient_id').val('').trigger('change.select2');
                     alert("No matching patient found for this Application ID.");
@@ -177,10 +195,15 @@
     function myFunction() {
         var patientId = $('#patient_id').val();
         var appointmentId = $('#application_id').val();
+        var investigationNumber = $('#inv_num').val();
         var orgId = $("#organizations").val();
 
         if (!appointmentId || !patientId) {
             swal('', 'Submission is empty. Please fill out the mandatory fields.', 'warning');
+            return;
+        }
+        if (!investigationNumber) {
+            swal('', 'Please select an Investigation Number.', 'warning');
             return;
         }
 
@@ -190,12 +213,42 @@
             data: {
                 appoint_unicode: patientId,
                 appoint_register_id: appointmentId,
+                investigationNumber: investigationNumber,
                 org_id: orgId
             },
             success: function (data) {
                 if (data) {
                     $("#showData").html(data).show();
                 }
+            }
+        });
+    }
+
+    function getInvestigationNumber() {
+        var patId = $("#patient_id").val();
+
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/getInvestigationNumber.php',
+            method: 'POST',
+            data: { patId: patId },
+            dataType: 'json',
+            success: function (response) {
+
+                $("#inv_num").find('option:not(:first)').remove();
+                if (response.length > 0) {
+                    response.forEach(function (item) {
+                        $("#inv_num").append(
+                            `<option value="${item.number}">${item.number}</option>`
+                        );
+                    });
+                } else {
+                    $("#inv_num").append(
+                        `<option value="">No investigation numbers found</option>`
+                    );
+                }
+            },
+            error: function (error) {
+                console.log("AJAX Error:", error);
             }
         });
     }
