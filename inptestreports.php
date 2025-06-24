@@ -560,6 +560,7 @@ function getnormalrange(test) {
 
     function loadApplicationIds() {
         const patientId = $('#patient_id').val();
+        var orgId = $("#organizations").val();
         // const appSelect = $('#applicationID');
         // appSelect.html('<option value="">Select Application ID</option>');
 
@@ -567,7 +568,7 @@ function getnormalrange(test) {
             $.ajax({
                 url: 'ajax/inpvitalsinfo/get_application_ids.php',
                 type: 'GET',
-                data: { patient_id: patientId },
+                data: { patient_id: patientId ,org_id:orgId },
                 dataType: 'json',
                 success: function (data) {
                     $('#appointment_id').val(data.appointment_id);
@@ -652,6 +653,7 @@ function getnormalrange(test) {
 
     function checkApplicationId() {
         const appId = $('#appointment_id').val().trim();
+        var orgId = $("#organizations").val();
         if (appId === "") {
             alert("Please enter Application ID");
             return;
@@ -659,7 +661,7 @@ function getnormalrange(test) {
         $.ajax({
             url: 'ajax/inpvitalsinfo/get_patient_id.php',
             type: 'GET',
-            data: { appointment_id: appId },
+            data: { appointment_id: appId,org_id:orgId  },
             success: function (response) {
                 if (response.status === 'success') {
                     $('#patient_id').val(response.patient_id).trigger('change');
@@ -739,16 +741,16 @@ function getnormalrange(test) {
                         });
                     }
 
-                    // Appointment ID handling
-                    const $appointmentField = $('#appointment_id');
-                    if ($appointmentField.prop('tagName').toLowerCase() === 'select') {
-                        $appointmentField.empty().append('<option value="">Select Application ID</option>');
-                        data.appointment_ids.forEach(item => {
-                            if (item.appointment_id) {
-                                $appointmentField.append(`<option value="${item.appointment_id}">${item.appointment_id}</option>`);
-                            }
-                        });
-                    }
+                    // // Appointment ID handling
+                    // const $appointmentField = $('#appointment_id');
+                    // if ($appointmentField.prop('tagName').toLowerCase() === 'select') {
+                    //     $appointmentField.empty().append('<option value="">Select Application ID</option>');
+                    //     data.appointment_ids.forEach(item => {
+                    //         if (item.appointment_id) {
+                    //             $appointmentField.append(`<option value="${item.appointment_id}">${item.appointment_id}</option>`);
+                    //         }
+                    //     });
+                    // }
                 },
                 error: function (error) {
                     console.log("AJAX error:", error);

@@ -17,7 +17,7 @@ $query = mysqli_query($conn, "
         WHERE org_id = '$orgId' AND status1 = '1'
         GROUP BY patient_id
     ) latest ON pr.patient_id = latest.patient_id AND pr.appointment_id = latest.latest_appointment
-    WHERE pr.org_id = '$orgId' AND pr.status1 = '1'
+    WHERE pr.org_id = '$orgId' AND pr.status1 = '1' AND pr.admission_status = 'Admitted'
 ");
 
 while ($row = mysqli_fetch_assoc($query)) {

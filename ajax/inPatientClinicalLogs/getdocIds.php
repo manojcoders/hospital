@@ -11,7 +11,7 @@ if ($patId == "") {
     $getPatientIds = mysqli_query($conn, "
         SELECT DISTINCT patient_id 
         FROM inp_patient_registration 
-        WHERE status1 = '1' AND org_id = '$orgId'
+        WHERE status1 = '1' AND org_id = '$orgId' AND admission_status = 'Admitted'
         ORDER BY patient_id ASC
     ") or die(mysqli_error($conn));
 

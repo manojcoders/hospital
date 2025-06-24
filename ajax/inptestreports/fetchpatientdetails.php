@@ -23,7 +23,7 @@ while ($row = mysqli_fetch_assoc($appointIdQuery)) {
 $patientIdQuery = mysqli_query($conn, "
     SELECT patient_id 
     FROM inp_patient_registration
-    WHERE status1 = '1' AND org_id = '$orgId'
+    WHERE status1 = '1' AND org_id = '$orgId' AND admission_status = 'Admitted'
     ORDER BY patient_registration_id DESC
 ") or die(mysqli_error($conn));
 $patientIds = [];

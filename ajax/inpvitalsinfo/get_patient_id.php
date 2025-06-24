@@ -11,7 +11,7 @@ $org_id = $_GET['org_id'] ?? $SessionOrgId;
 $response = ['status' => 'fail']; // default
 
 if (!empty($appointment_id)) {
-    $query = "SELECT patient_id FROM inp_patient_registration WHERE appointment_id = ? AND org_id =$org_id AND  status1 = '1'";
+    $query = "SELECT patient_id FROM inp_patient_registration WHERE appointment_id = ? AND org_id =$org_id AND  status1 = '1' AND admission_status = 'Admitted'";
     $stmt = $conn->prepare($query);
     $stmt->bind_param("s", $appointment_id);
     $stmt->execute();
