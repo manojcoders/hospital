@@ -21,6 +21,7 @@ if ($patient_id !== '' && $appoint_id !== '' && $org_id !== '') {
          WHERE patient_id = '$patient_id' 
            AND application_id = '$appoint_id' 
            AND org_id = '$org_id' 
+           AND approved_status = 'Approved'
            AND status1 = '1' 
          ORDER BY id"
     ) or die(mysqli_error($conn));
