@@ -15,10 +15,11 @@ if (!isset($_POST['patient_id'])) {
 }
 
 $patient_id = mysqli_real_escape_string($conn, $_POST['patient_id']);
+$application_id = mysqli_real_escape_string($conn, $_POST['application_id']);
 $org_id = ($SessionUserId == "1") ? $organizations : $SessionOrgId;
 
 $query = "SELECT * FROM inp_final_prescription 
-          WHERE patient_id = '$patient_id' AND org_id = '$org_id' 
+          WHERE patient_id = '$patient_id' AND application_id = '$application_id' AND org_id = '$org_id' 
           ORDER BY id DESC LIMIT 1";
 
 $sql = mysqli_query($conn, $query);

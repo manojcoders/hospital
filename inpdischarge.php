@@ -183,7 +183,7 @@ $patientList = [];
                                     <div class="row g-3">
                                         <div class="col-md-3 col-sm-6">
                                             <label for="discharge_date" class="form-label">
-                                                <i class="fas fa-calendar-days me-2"></i>Discharge Date & Time
+                                                <i class="fas fa-calendar-days me-2"></i>Discharge Date & Time <span class="text-danger">*</span>
                                             </label>
                                             <input type="datetime-local" class="form-control" name="discharge_date" id="discharge_date" 
                                                 onchange="validateFollowUpDate()"required>

@@ -121,14 +121,8 @@ require_once("ajax/header.php");
 
                                     <div class="form-group col-lg-3 col-sm-12">
                                         <label for=""> Patient ID <span class="text-danger">*</span> </label>
-                                        <select class="form-control form-select" name="patient_id" id="patient_id" onchange="GetPreviousPrescriptionData(); loadApplicationIds();" required>
-                                            <option value="">Select Patient ID</option>
-                                            <?php
-                                            $GetPatientId = mysqli_query($conn, "SELECT DISTINCT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id DESC") or die(mysqli_error($conn));
-                                            while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-                                            ?>
-                                                <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                            <?php } ?>
+                                        <select class="form-control form-select" name="patient_id" id="patient_id" onchange="loadApplicationIds();" required>
+                                            <option value="">Select Patient ID</option>                                           
                                         </select>
                                     </div>
 
@@ -137,7 +131,7 @@ require_once("ajax/header.php");
                                         <div class="input-group">
                                             <input type="text" class="form-control" name="application_id" id="application_id" placeholder="Enter Application ID">
                                             <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn" ><i class="fa fa-edit"></i></button>
-                                            <button type="button" class="btn btn-primary" onclick="checkApplicationId()"><i class="bi bi-check2-circle"></i></button>
+                                            <button type="button" class="btn btn-primary" onclick="checkApplicationId();"><i class="bi bi-check2-circle"></i></button>
                                         </div>
                                     </div>
 
@@ -2032,6 +2026,7 @@ require_once("ajax/header.php");
         // alert();
         let selectElement = document.getElementById("patient_id");
         let patient_id = selectElement.value;  
+        let application_id = $('#application_id').val();
         if (!patient_id) {
             console.error("Patient ID not found.");
             return;
@@ -2042,7 +2037,7 @@ require_once("ajax/header.php");
         $.ajax({
             url: 'ajax/In-Patient/getPatientDetails.php',
             type: 'POST',
-            data: { patient_id: patient_id, organizations: organizations },
+            data: { patient_id: patient_id, organizations: organizations,application_id:application_id },
             dataType: 'json',
             success: function(data) {
                 // console.log(data);
@@ -2054,7 +2049,7 @@ require_once("ajax/header.php");
                     // if (prescriptionDate !== today) {
 
                         $('#prescription_date').val('');
-                        $('#department_name').val('');
+                        $('#department_name').val('').trigger('change.select2');
                         $('#doc_name').val('');
                         $('#reviewInput').val('');
                         $('#reviewSelect').val('');
@@ -2077,7 +2072,7 @@ require_once("ajax/header.php");
                         $('#reviewInput').val(reviewValue);
                         $('#reviewSelect').val(reviewUnit);
                         $('#prescription_date').val(prescriptionDate);
-                        $('#department_name').val(prescription.departments);
+                        $('#department_name').val(prescription.departments).trigger('change.select2');
                         loadDoctorsByDepartment(() => {
                             $('#doc_name').val(prescription.doctor_name).change();
                         });
@@ -2342,6 +2337,7 @@ function checkApplicationId() {
                 $('application_id').prop('readonly', true);
                 $('#editAppIdBtn').show();
                 $('#patient_id').prop('disabled', false);
+                GetPreviousPrescriptionData(); 
             } else {
                 $('#patient_id').val('').trigger('change.select2');
                   Swal.fire({
@@ -2414,7 +2410,8 @@ function checkApplicationId() {
                 success: function(data) {
                     $('#application_id').val(data.appointment_id);
                     $('#application_id').prop('readonly', true);
-                    fetchpatientprocedures();
+                     GetPreviousPrescriptionData();
+                    // fetchpatientprocedures();
                 },
                 error: function(xhr, status, error) {
                     console.error('Error:', error);

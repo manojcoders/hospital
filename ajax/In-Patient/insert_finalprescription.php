@@ -147,11 +147,12 @@ if (!empty($id)) {
 
     error_log("Prescription Date from Form: $new_prescriptiondate");
 
-    $prescription_qry = mysqli_query($conn, "SELECT patient_id FROM inp_final_prescription WHERE id = '$id'") or die(mysqli_error($conn));
+    $prescription_qry = mysqli_query($conn, "SELECT patient_id,	application_id FROM inp_final_prescription WHERE id = '$id'") or die(mysqli_error($conn));
     $prescription_data = mysqli_fetch_assoc($prescription_qry);
     $patient_id = $prescription_data['patient_id'];
+    $application_id = $prescription_data['application_id'];
 
-    $discharge_qry = mysqli_query($conn, "SELECT discharge_date FROM inp_discharge WHERE patient_id = '$patient_id' AND discharge_date IS NOT NULL") or die(mysqli_error($conn));
+    $discharge_qry = mysqli_query($conn, "SELECT discharge_date FROM inp_discharge WHERE patient_id = '$patient_id' AND application_id = '$application_id' AND discharge_date IS NOT NULL") or die(mysqli_error($conn));
     $discharge_data = mysqli_fetch_assoc($discharge_qry);
     $discharge_datetime = $discharge_data['discharge_date'] ?? null;
 
