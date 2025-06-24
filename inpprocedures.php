@@ -77,7 +77,7 @@ if (!empty($orgId)) {
                             ?>
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
-                                <select class="form-control form-select" name="organizations" id="organizations" onchange="getProcedureAndDoctorNames()">
+                                <select class="form-control form-select" name="organizations" id="organizations" onchange="getPatientIds();getProcedureAndDoctorNames()">
                                     <option value="">Select Organization</option>
                                     <?php
                                     $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
@@ -100,12 +100,6 @@ if (!empty($orgId)) {
                                 <label for="PatientID">Patient ID <span class="text-danger">*</span></label>
                                 <select class="form-control form-select select2" name="PatientID" id="PatientID" style="width: 100%;" onchange="loadApplicationIds()">
                                     <option value="">Select Patient ID</option>
-                                    <?php
-                                    $GetPatientId = mysqli_query($conn, "SELECT DISTINCT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id DESC") or die(mysqli_error($conn));
-                                    while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-                                    ?>
-                                        <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?></option>
-                                    <?php } ?>
                                 </select>
                             </div>
 
@@ -212,14 +206,42 @@ if (!empty($orgId)) {
 
 <script>
     $("document").ready(function() {
+        getPatientIds();
         getProcedureAndDoctorNames();
         fetchpatientprocedures();
     });
+
+    function getPatientIds() {
+    var orgId = $("#organizations").val();
+
+    $.ajax({
+        url: 'ajax/inpvitalsinfo/fetchpatientids.php',
+        method: 'POST',
+        data: {
+            orgId: orgId
+        },
+        success: function(response) {
+            $('#PatientID').html('<option value="">Select Patient ID</option>');
+
+            if (response && Array.isArray(response)) {
+                response.forEach(function(id) {
+                    $('#PatientID').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+                });
+            } else {
+                $('#PatientID').append('<option value="">No patient IDs available</option>');
+            }
+        },
+        error: function(error) {
+            console.error('AJAX Error:', error);
+        }
+    });
+}
     
     var org_id = '<?=$SessionOrgId ?>';
 
     function checkApplicationId() {
         const appId = $('#applicationID').val().trim();
+        var orgId = $("#organizations").val();
         if (appId === "") {
             alert("Please enter Application ID");
             return;
@@ -227,7 +249,7 @@ if (!empty($orgId)) {
         $.ajax({
             url: 'ajax/inpvitalsinfo/get_patient_id.php',
             type: 'GET',
-            data: { appointment_id: appId },
+            data: { appointment_id: appId,org_id:orgId },
             success: function (response) {
                 if (response.status === 'success') {
                     $('#PatientID').val(response.patient_id).trigger('change');
@@ -376,12 +398,12 @@ if (!empty($orgId)) {
     // Modified to NOT auto-filter
     function loadApplicationIds() {
         const patientId = $('#PatientID').val();
-
+        var orgId = $("#organizations").val();
         if (patientId !== "") {
             $.ajax({
                 url: 'ajax/inpvitalsinfo/get_application_ids.php',
                 type: 'GET',
-                data: { patient_id: patientId },
+                data: { patient_id: patientId ,org_id:orgId},
                 dataType: 'json',
                 success: function(data) {
                     $('#applicationID').val(data.appointment_id);
