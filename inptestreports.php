@@ -313,57 +313,57 @@ if (!empty($patient_id)) {
 
     function getInpTestReportsData() {
 
-    $.ajax({
-        url: 'ajax/inptestreports/getInpTestReports.php',
-        method: 'GET',  
-        success: function(response) {
-            // console.log(response);
-            $('#tableData').html(response);
-            if ($.fn.dataTable.isDataTable('#tableExport1')) {
-                $('#tableExport1').DataTable().destroy();
+        $.ajax({
+            url: 'ajax/inptestreports/getInpTestReports.php',
+            method: 'GET',  
+            success: function(response) {
+                // console.log(response);
+                $('#tableData').html(response);
+                if ($.fn.dataTable.isDataTable('#tableExport1')) {
+                    $('#tableExport1').DataTable().destroy();
+                }
+                $('#tableExport1').DataTable({
+                    retrieve: true,
+                    dom: 'lBrftip',
+                    buttons: [{
+                            extend: 'copy',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3]
+                            },
+                        },
+                        {
+                            extend: 'excel',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3]
+                            },
+                        },
+                        {
+                            extend: 'csv',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3]
+                            },
+                        },
+                        {
+                            extend: 'pdf',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3]
+                            },
+                        },
+                        {
+                            extend: 'print',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3]
+                            },
+                        },
+                    ]
+                });
+            },
+            error : function(xhr, status, error) {
+                console.error("Error fetching appointment list:", error);
+                $('#tableData').html('<p class="text-danger">Failed to load appointment data.</p>');
             }
-            $('#tableExport1').DataTable({
-                retrieve: true,
-                dom: 'lBrftip',
-                buttons: [{
-                        extend: 'copy',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        },
-                    },
-                    {
-                        extend: 'excel',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        },
-                    },
-                    {
-                        extend: 'csv',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        },
-                    },
-                    {
-                        extend: 'pdf',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        },
-                    },
-                    {
-                        extend: 'print',
-                        exportOptions: {
-                            columns: [0, 1, 2, 3]
-                        },
-                    },
-                ]
-            });
-        },
-        error : function(xhr, status, error) {
-            console.error("Error fetching appointment list:", error);
-            $('#tableData').html('<p class="text-danger">Failed to load appointment data.</p>');
-        }
-    });
-}
+        });
+    }
 
 function getnormalrange(test) {
     $.ajax({

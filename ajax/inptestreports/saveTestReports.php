@@ -7,7 +7,7 @@ $SessionOrgId = $_SESSION["org_id"];
 
 $callType = $_POST['callType'];
 
-$id = $_POST['id'] ?? '';
+$id = $_POST['id'] ?? '';    
 $organization_id = $_POST['organizations'] ?? '';
 $application_id = $_POST['application_id'] ?? '';
 $appoint_unicode = $_POST['appoint_unicode'] ?? '';
@@ -50,7 +50,8 @@ if (!empty($_FILES['file_upload']['name'][0])) {
         $tmp_name = $_FILES['file_upload']['tmp_name'][$key];
         $extension = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
 
-        $new_filename = $appoint_unicode . '.' . $extension;
+        $unique_id = uniqid($key . '_');
+        $new_filename = $appoint_unicode . '_' . $unique_id . '.' . $extension;
         $target_file = $upload_dir . $new_filename;
 
         if (move_uploaded_file($tmp_name, $target_file)) {
