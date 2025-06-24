@@ -239,7 +239,7 @@ if (!empty($patient_id)) {
                     <div class="row">
                         <div class="card-footer text-center">
                             <button type="button" class="btn btn-primary" id="saveData"
-                                onclick="savedata()">Upload</button>
+                                onclick="savedata()">Submit</button>
                         </div>
                     </div>
                 </form>
