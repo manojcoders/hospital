@@ -53,6 +53,7 @@ if ($applyFilter === 'true' && !empty($PatientID) && !empty($applicationID)) {
             <th>Patient Name</th>
             <th>Application ID</th>
             <th>Procedure Name</th>
+            <th>Cost</th>
             <th>Procedure Type</th>
             <th>Duration</th>
             <th>Prescribed By</th>
@@ -69,11 +70,12 @@ if ($applyFilter === 'true' && !empty($PatientID) && !empty($applicationID)) {
             $prescribedby = $resprocedures->prescribed_by;
 
             // Get procedure details
-            $procedureDetails = mysqli_query($conn, "SELECT procedure_name, procedure_type, procedure_duration FROM inp_procedures WHERE procedure_id='$procedure_id' AND status1='1'") or die(mysqli_error($conn));
+            $procedureDetails = mysqli_query($conn, "SELECT procedure_name,procedure_cost, procedure_type, procedure_duration FROM inp_procedures WHERE procedure_id='$procedure_id' AND status1='1'") or die(mysqli_error($conn));
             $procedureData = mysqli_fetch_assoc($procedureDetails);
             $procedurename = $procedureData['procedure_name'] ?? '';
             $proceduretype = $procedureData['procedure_type'] ?? '';
             $procedureduration = $procedureData['procedure_duration'] ?? '';
+            $procedurecost = $procedureData['procedure_cost'] ?? '';
 
             // Get procedure_type_name from procedure_type_id
             $procedureTypeName = '';
@@ -114,6 +116,7 @@ if ($applyFilter === 'true' && !empty($PatientID) && !empty($applicationID)) {
                 <td><?= htmlspecialchars($resprocedures->full_name ?? 'N/A'); ?></td>
                 <td><?= htmlspecialchars($resprocedures->application_id); ?></td>
                 <td><?= htmlspecialchars($procedurename); ?></td>
+                <td><?= htmlspecialchars($procedurecost); ?></td>
                 <td><?= htmlspecialchars($procedureTypeName); ?></td>
                 <td><?= htmlspecialchars($procedureduration); ?> Hours</td>
                 <td><?= htmlspecialchars($doctorName); ?></td>
