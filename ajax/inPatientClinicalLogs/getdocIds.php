@@ -4,12 +4,8 @@ $SessionUserId = $_SESSION["security_id"];
 $SessionRoleId = $_SESSION["role_id"];
 $SessionOrgId = $_SESSION["org_id"];
 
-$orgId = $_POST["orgId"] ?? '';
+$orgId = $_POST["orgId"] ?? $SessionOrgId;
 $patId = $_POST["patId"] ?? '';
-
-if (empty($orgId)) {
-    $orgId = $SessionOrgId;
-}
 
 if ($patId == "") {
     $getPatientIds = mysqli_query($conn, "
