@@ -2,9 +2,12 @@
 require_once("../../config/functions.php");
 
 // get org_id, guard non-superadmin
-$SessionRoleId = $_SESSION['role_id'] ?? '';
-$SessionOrgId  = $_SESSION['org_id']   ?? '';
-$orgId = intval($_GET['org_id'] ?? ($SessionRoleId !== '1' ? $SessionOrgId : 0));
+$SessionUserId = $_SESSION['security_id'];
+$SessionRoleId = $_SESSION['role_id'];
+$SessionOrgId = $_SESSION['org_id'];
+// $orgId = intval($_GET['org_id'] ?? ($SessionRoleId !== '1' ? $SessionOrgId : 0));
+$orgId = !empty($_POST['orgId']) ? $_POST['orgId'] : $SessionOrgId;
+
 
 // build query
 $sql = "
