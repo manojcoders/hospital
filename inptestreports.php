@@ -103,18 +103,6 @@ if (!empty($patient_id)) {
                             <select class="form-control form-select" name="patient_id" id="patient_id"
                                 onchange="loadApplicationIds(), getInvestigationNumber()" required>
                                 <option value="">Select Patient ID</option>
-                                <?php
-                                 $GetPatientId = mysqli_query($conn, "
-                                                    SELECT DISTINCT patient_id 
-                                                    FROM inp_patient_registration 
-                                                    WHERE status1 = '1' 
-                                                    ORDER BY patient_id ASC
-                                                ") or die(mysqli_error($conn));
-                                while ($ResPatientId = mysqli_fetch_object($GetPatientId)) {
-                                    ?>
-                                    <option value="<?= $ResPatientId->patient_id ?>"><?= $ResPatientId->patient_id ?>
-                                    </option>
-                                <?php } ?>
                             </select>
                         </div>
 
@@ -292,6 +280,7 @@ if (!empty($patient_id)) {
         $('#patient_id').select2();
         $('#role_id').select2();
         $('#lab_technician').select2();
+        fetchpatientdetails();
         loadRoles();
         getInpTestReportsData();
     });
