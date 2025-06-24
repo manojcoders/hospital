@@ -86,7 +86,7 @@ require_once("ajax/header.php");
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-card-list"></i></span>
                                     <select class="form-control form-select" name="procedure_type" id="procedure_type" required>
-                                <option value="">Select Type</option>
+                                    <option value="">Select Type</option>
                                         <?php
                                         $typeQuery = mysqli_query($conn, "SELECT procedure_type_id, procedure_type_name FROM inp_procedure_type WHERE status = 1");
                                         while ($type = mysqli_fetch_assoc($typeQuery)) {
@@ -96,7 +96,7 @@ require_once("ajax/header.php");
                                     </select>
                                 </div>
                             </div>
-   <div class="form-group col-lg-4 col-sm-12">
+                            <div class="form-group col-lg-4 col-sm-12">
                                 <label>Duration Per Day <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-clock-fill"></i></span>
@@ -184,55 +184,78 @@ $(function () {
 
     $(document).ready(function () {
         GetProcedures();
+        getprocedureTypes();
+        $("#organization_id").on("change", function () {
+           getprocedureTypes();
+        });
     });
     var org_id = '<?= $SessionOrgId ?>';
-  function GetProcedures() {
-    $.ajax({
-        url: 'ajax/inpprocedures/getprocedures.php',
-        type: 'GET',
-        success: function (data) {
-            if (data) {
-                $("#showProceduresData").html(data);
-                document.getElementById("ProcedureFormId").reset();
 
-                var buttons_array = [0, 1, 2, 3];
-                if (org_id == "0") {
-                    buttons_array = [0, 1, 2, 3, 4];
+    function getprocedureTypes() {
+        var org_id = $("#organization_id").val();
+        if (org_id) {
+            $.ajax({   
+                url: 'ajax/inpprocedures/get_procedure_types_by_org.php',
+                type: 'POST',
+                data: { org_id: org_id },       
+                success: function (data) {
+                    $("#procedure_type").html(data);
+                },
+                error: function (err) {
+                    console.log(err);   
                 }
-                var table = $("#tableExportProcedure").DataTable({
-                    retrieve: true,
-                dom: '<"row"<"col-md-6"l><"col-md-6 text-end">>Bfrtip',
-                    buttons: [
-                        {
-                            extend: 'copy',
-                            exportOptions: { columns: buttons_array },
-                        },
-                        {
-                            extend: 'excel',
-                            exportOptions: { columns: buttons_array },
-                        },
-                        {
-                            extend: 'csv',
-                            exportOptions: { columns: buttons_array },
-                        },
-                        {
-                            extend: 'pdf',
-                            exportOptions: { columns: buttons_array },
-                        },
-                        {
-                            extend: 'print',
-                            exportOptions: { columns: buttons_array },
-                        },
-                    ],
-                });
-                table.buttons().container().appendTo('#procedureExportButtons');
-            }
-        },
-        error: function (err) {
-            console.log(err);
+            });
+        } else {
+            $("#procedure_type").html('<option value="">Select Type</option>');
         }
-    });
-}
+    }
+    function GetProcedures() {
+        $.ajax({
+            url: 'ajax/inpprocedures/getprocedures.php',
+            type: 'GET',
+            success: function (data) {
+                if (data) {
+                    $("#showProceduresData").html(data);
+                    document.getElementById("ProcedureFormId").reset();
+
+                    var buttons_array = [0, 1, 2, 3];
+                    if (org_id == "0") {
+                        buttons_array = [0, 1, 2, 3, 4];
+                    }
+                    var table = $("#tableExportProcedure").DataTable({
+                        retrieve: true,
+                    dom: '<"row"<"col-md-6"l><"col-md-6 text-end">>Bfrtip',
+                        buttons: [
+                            {
+                                extend: 'copy',
+                                exportOptions: { columns: buttons_array },
+                            },
+                            {
+                                extend: 'excel',
+                                exportOptions: { columns: buttons_array },
+                            },
+                            {
+                                extend: 'csv',
+                                exportOptions: { columns: buttons_array },
+                            },
+                            {
+                                extend: 'pdf',
+                                exportOptions: { columns: buttons_array },
+                            },
+                            {
+                                extend: 'print',
+                                exportOptions: { columns: buttons_array },
+                            },
+                        ],
+                    });
+                    table.buttons().container().appendTo('#procedureExportButtons');
+                }
+            },
+            error: function (err) {
+                console.log(err);
+            }
+        });
+    }
 
 
 
@@ -284,35 +307,28 @@ $.ajax({
     });
 
 
-   console.log("Procedure Type:", procedure_type);
+//    console.log("Procedure Type:", procedure_type);
    window.editProcedure = function (
-    procedure_id,
-    procedure_name,
-    procedure_duration,
-    procedure_type,
-    organization_id,
-    procedure_cost,        
-    description            
-) {
-  $("#procedure_id").val(procedure_id);
-    $("#procedure_name").val(procedure_name);
-    $("#procedure_duration").val(procedure_duration);
-    $("#organization_id").val(organization_id);
-    $("#procedure_cost").val(procedure_cost);     
-    $("#description").val(description);             
+        procedure_id,
+        procedure_name,
+        procedure_duration,
+        procedure_type,
+        organization_id,
+        procedure_cost,        
+        description            
+    ) {
+            $("#procedure_id").val(procedure_id);
+            $("#procedure_name").val(procedure_name);
+            $("#procedure_duration").val(procedure_duration);
+            $("#organization_id").val(organization_id);
+            $("#procedure_cost").val(procedure_cost);     
+            $("#description").val(description);             
 
-    $.ajax({
-        url: 'ajax/inpprocedures/get_procedure_types_by_org.php',
-        type: 'POST',
-        data: { org_id: organization_id },
-        success: function (data) {
-            $("#procedure_type").html(data);
+            getprocedureTypes();
             setTimeout(function () {
                 $("#procedure_type").val(procedure_type);
             }, 100);
-        }
-    });
-};
+    };
 
 window.deleteProcedure = function(procedure_id, procedure_name) {
     console.log("Attempting to delete ID:", procedure_id);
@@ -346,20 +362,4 @@ error: function (err) {
 };
 });
 
-$('#organization_id').on('change', function () {
-    var org_id = $(this).val();
-    
-    if (org_id) {
-        $.ajax({
-            url: 'ajax/inpprocedures/get_procedure_types_by_org.php',
-            type: 'POST',
-           data: { org_id: org_id },
-            success: function (response) {
-                $('#procedure_type').html(response);
-            }
-        });
-    } else {
-        $('#procedure_type').html('<option value="">Select Type</option>');
-    }
-});
 </script>
