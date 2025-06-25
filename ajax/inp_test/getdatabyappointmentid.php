@@ -214,7 +214,7 @@ $SessionOrgId = $_SESSION['org_id'];
             <tbody class="text-center">
                 <?php
                 $getappoint1 = mysqli_query($conn, "
-                    SELECT performaed_on, test_name 
+                    SELECT performaed_on, test_name , charge
                     FROM inp_investigations 
                     WHERE status1 = '1' 
                     AND application_id = '$appointmentId' 
