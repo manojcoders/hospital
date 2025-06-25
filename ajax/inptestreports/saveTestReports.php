@@ -37,33 +37,34 @@ if ($callType == 'del' && !empty($id)) {
     exit;
 }
 
-// ✅ File Upload
-if (!empty($_FILES['file_upload']['name'][0])) {
-    $upload_dir = __DIR__ . "/iptestreports/";
-    $web_dir = "/iptestreports/";
-
-    if (!is_dir($upload_dir)) {
-        mkdir($upload_dir, 0777, true);
-    }
-
-    foreach ($_FILES['file_upload']['name'] as $key => $original_name) {
-        $tmp_name = $_FILES['file_upload']['tmp_name'][$key];
-        $extension = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
-
-        $unique_id = uniqid($key . '_');
-        $new_filename = $appoint_unicode . '_' . $unique_id . '.' . $extension;
-        $target_file = $upload_dir . $new_filename;
-
-        if (move_uploaded_file($tmp_name, $target_file)) {
-            $uploaded_files[] = $web_dir . $new_filename;
-        }
-    }
-
-    $file_names = implode(',', $uploaded_files);
-}
 
 // ✅ Update or Insert
 if (!empty($id)) {
+    // ✅ File Upload
+    if (!empty($_FILES['file_upload']['name'][0])) {
+        $upload_dir = __DIR__ . "/iptestreports/";
+        $web_dir = "/iptestreports/";
+
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0777, true);
+        }
+
+        foreach ($_FILES['file_upload']['name'] as $key => $original_name) {
+            $tmp_name = $_FILES['file_upload']['tmp_name'][$key];
+            $extension = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
+
+            $unique_id = uniqid($key . '_');
+            $new_filename = $appoint_unicode . '_' . $unique_id . '.' . $extension;
+            $target_file = $upload_dir . $new_filename;
+
+            if (move_uploaded_file($tmp_name, $target_file)) {
+                $uploaded_files[] = $web_dir . $new_filename;
+            }
+        }
+
+        $file_names = implode(',', $uploaded_files);
+    }
+
     $update_sql = "
         UPDATE inp_testreports SET 
             org_id = '$organization_id', 
@@ -89,30 +90,77 @@ if (!empty($id)) {
     }
 
 } else {
-    $insert_sql = "
-        INSERT INTO inp_testreports 
-        (org_id, application_id, patient_id, test_name, test_date, result, normal_range, lab_technician, remarks, file_url, investigation_number, unit, created_by)
-        VALUES (
-            '$organization_id',
-            '$application_id',
-            '$appoint_unicode',
-            '$tests',
-            '$test_date',
-            '$result',
-            '$normal_range',
-            '$lab_technician',
-            '$remarks',
-            '$file_names',
-            '$inv_num',
-            '$role_id',
-            '$SessionRoleId'
-        )
+
+    $check_sql = "
+        SELECT 1 FROM inp_testreports 
+        WHERE patient_id = '$appoint_unicode' 
+        AND application_id = '$application_id' 
+        AND org_id = '$organization_id' 
+        AND test_name = '$tests'
+        AND investigation_number = '$inv_num'
+        AND status1 = '1'
+        LIMIT 1
     ";
 
-    if (mysqli_query($conn, $insert_sql)) {
-        echo json_encode(['status' => 'success', 'message' => 'Test report saved successfully.']);
+    $check_result = mysqli_query($conn, $check_sql);
+
+    if (mysqli_num_rows($check_result) > 0) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'A report with the same test already exists for this patient.'
+        ]);
     } else {
-        echo json_encode(['status' => 'error', 'message' => 'Failed to save test report.']);
+        // ✅ File Upload
+        if (!empty($_FILES['file_upload']['name'][0])) {
+            $upload_dir = __DIR__ . "/iptestreports/";
+            $web_dir = "/iptestreports/";
+
+            if (!is_dir($upload_dir)) {
+                mkdir($upload_dir, 0777, true);
+            }
+
+            foreach ($_FILES['file_upload']['name'] as $key => $original_name) {
+                $tmp_name = $_FILES['file_upload']['tmp_name'][$key];
+                $extension = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
+
+                $unique_id = uniqid($key . '_');
+                $new_filename = $appoint_unicode . '_' . $unique_id . '.' . $extension;
+                $target_file = $upload_dir . $new_filename;
+
+                if (move_uploaded_file($tmp_name, $target_file)) {
+                    $uploaded_files[] = $web_dir . $new_filename;
+                }
+            }
+
+            $file_names = implode(',', $uploaded_files);
+        }
+
+
+        $insert_sql = "
+            INSERT INTO inp_testreports 
+            (org_id, application_id, patient_id, test_name, test_date, result, normal_range, lab_technician, remarks, file_url, investigation_number, unit, created_by)
+            VALUES (
+                '$organization_id',
+                '$application_id',
+                '$appoint_unicode',
+                '$tests',
+                '$test_date',
+                '$result',
+                '$normal_range',
+                '$lab_technician',
+                '$remarks',
+                '$file_names',
+                '$inv_num',
+                '$role_id',
+                '$SessionRoleId'
+            )
+        ";
+
+        if (mysqli_query($conn, $insert_sql)) {
+            echo json_encode(['status' => 'success', 'message' => 'Test report saved successfully.']);
+        } else {
+            echo json_encode(['status' => 'error', 'message' => 'Failed to save test report.']);
+        }
     }
 }
 
