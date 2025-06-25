@@ -188,7 +188,7 @@ $patientList = [];
                                             <input type="datetime-local" class="form-control" name="discharge_date" id="discharge_date" 
                                                 onchange="validateFollowUpDate()"required>
                                         </div>
-
+                                        <input type="hidden"  id="underscheme" name="underscheme" value="">
                                         <div class="col-md-3 col-sm-6">
                                             <label for="follow_up_date" class="form-label">
                                                 <i class="fas fa-calendar-days me-2"></i>Follow-Up Date
@@ -196,23 +196,27 @@ $patientList = [];
                                             <input type="date" class="form-control" name="follow_up_date" id="follow_up_date" 
                                                 onchange="validateFollowUpDate()">
                                         </div>
-                                        
-                                        <div class="col-md-3 col-sm-6">
-                                            <label for="scheme_processed_date" class="form-label">
-                                                <i class="fas fa-calendar-check me-2"></i>Scheme Approval Date
-                                            </label>
-                                            <input type="date" class="form-control" name="scheme_processed_date" id="scheme_processed_date">
-                                        </div>
-                                        
-                                        <div class="col-md-3 col-sm-6">
-                                            <label for="scheme_bill_status" class="form-label">
-                                                <i class="fas fa-check-circle me-2"></i>Scheme Approval Status
-                                            </label>
-                                            <select class="form-select" name="scheme_bill_status" id="scheme_bill_status" required>
-                                                <option value="">Select Status</option>
-                                                <option value="yes">Yes</option>
-                                                <option value="no">No</option>
-                                            </select>
+                                        <div id="schemebaseddiv1" class="col-md-6"> 
+                                            <div class="row">                                        
+                                                <div class="col-md-6 col-sm-12">
+                                                    <label for="scheme_processed_date" class="form-label">
+                                                        <i class="fas fa-calendar-check me-2"></i>Scheme Approval Date
+                                                    </label>
+                                                    <input type="date" class="form-control" name="scheme_processed_date" id="scheme_processed_date">
+                                                </div>
+                                                
+                                                <div class="col-md-6 col-sm-12">
+                                                    <label for="scheme_bill_status" class="form-label">
+                                                        <i class="fas fa-check-circle me-2"></i>Scheme Approval Status
+                                                    </label>
+                                                    <select class="form-select" name="scheme_bill_status" id="scheme_bill_status" required>
+                                                        <option value="">Select Status</option>
+                                                        <option value="yes">Yes</option>
+                                                        <option value="no">No</option>
+                                                        <option value="No Scheme">No Scheme</option>
+                                                    </select>
+                                                </div>
+                                            </div> 
                                         </div>
                                     </div>
                                 </div>
@@ -281,7 +285,7 @@ $patientList = [];
                                             <input type="hidden" name="doctor_approval" id="doctor_approval" value="false">
                                         </div>
                                         
-                                        <div class="col-md-6">
+                                        <div id="schemebaseddiv2" class="col-md-6">
                                             <label class="form-label d-block">Insurance Team Approval</label>
                                             <div class="btn-group w-100" role="group">
                                                 <button type="button" class="btn btn-warning" id="insurance_approval_btn">Pending</button>
@@ -484,14 +488,30 @@ function setupReferButton() {
         }
     });
 }
-
+//  $('#insurance_approval_btn').on('click', function () {
+//         const current = $('#insurance_team_approval').val();
+//         if (current === 'true') {
+//             $('#insurance_team_approval').val('false');
+//             $(this).removeClass('btn-success').addClass('btn-warning').text('Pending');
+//         } else {
+//             $('#insurance_team_approval').val('true');
+//             $(this).removeClass('btn-warning').addClass('btn-success').text('Approved');
+//         }
+//     });
 // Form submission handler
 function setupFormSubmission() {
-    $('#submit_btn').on('click', function(e) {
-        e.preventDefault(); // Prevent default form submission
+   
+    // Insurance team approval toggle
+   
+
+    // Form submission
+    $('#submit_btn').on('click', function (e) {
+        e.preventDefault();
         console.log("Submit button clicked at", new Date().toISOString());
 
-        // Client-side validation
+        // Get all values
+        var underscheme = $('#underscheme').val().trim();
+
         var organization_id = $('#organizations').val();
         var discharge_id = $('#id').val();
         var application_id = $('#application_id').val();
@@ -501,12 +521,25 @@ function setupFormSubmission() {
         var refer_to_another_hospital = $('#refer_to_another_hospital').val();
         var refered_hospital_name = $('#refered_hospital_name').val();
         var doctor_approval = $('#doctor_approval').val();
-        var insurance_team_approval = $('#insurance_team_approval').val();
-        var scheme_processed_date = $('#scheme_processed_date').val();
-        var scheme_bill_status = $('#scheme_bill_status').val();
-        var discharge_date = $('#discharge_date').val(); 
 
-        // Validate required fields
+        var insurance_team_approval = 'No Scheme';
+        var scheme_processed_date = '';
+        var scheme_bill_status = 'No Scheme';
+
+        // Only read from DOM if the div is visible
+        if (underscheme && $('#schemebaseddiv1').is(':visible') && $('#schemebaseddiv2').is(':visible')) {
+            insurance_team_approval = $('#insurance_team_approval').val() || 'false';
+            scheme_processed_date = $('#scheme_processed_date').val() || '';
+            scheme_bill_status = $('#scheme_bill_status').val() || 'No';
+        }
+        // console.log(underscheme);
+        // console.log(insurance_team_approval);
+        // console.log(scheme_processed_date);
+        // console.log(scheme_bill_status);
+
+        var discharge_date = $('#discharge_date').val();
+
+        // Mandatory field validation
         if (!organization_id || !application_id || !patient_id || !discharged_by || !discharge_date) {
             Swal.fire('', 'Please fill out all mandatory fields (Application ID, Patient ID, Discharge Date, Approved By).', 'warning');
             console.log("Validation failed: Missing fields", {
@@ -519,30 +552,38 @@ function setupFormSubmission() {
             return;
         }
 
-        // If referred to another hospital, validate referred hospital name
+        // Validate referred hospital name
         if (refer_to_another_hospital === 'true' && !refered_hospital_name) {
             Swal.fire('', 'Please provide the referred hospital name.', 'warning');
-            console.log("Validation failed: Missing referred hospital name");
             return;
         }
 
-        // Validate both doctor and scheme approvals
-        if (doctor_approval !== 'true' || insurance_team_approval !== 'true') {
-            Swal.fire('', 'Both Doctor Approval and Insurance Team Approval are required.', 'warning');
-            console.log("Validation failed: Approvals missing", {
-                doctor_approval,
-                insurance_team_approval
-            });
+        // Doctor & Insurance Approval validation
+        if (doctor_approval !== 'true') {
+            Swal.fire('', 'Doctor Approval is required.', 'warning');
             return;
         }
 
-        // Collect form data
+        // Scheme-based validation
+        if (underscheme.trim()) {
+            if (!scheme_processed_date || !scheme_bill_status) {
+                Swal.fire('', 'Please complete Scheme Approval Date and Scheme Approval Status.', 'warning');
+                return;
+            }
+
+            if (insurance_team_approval !== 'true') {
+                Swal.fire('', 'Insurance Team Approval is required.', 'warning');
+                return;
+            }
+        }
+
+        // Prepare form data
         var formData = new FormData();
         formData.append('organizations', organization_id);
         formData.append('id', discharge_id);
         formData.append('application_id', application_id);
         formData.append('appoint_unicode', patient_id);
-        formData.append('discharge_date', $('#discharge_date').val());
+        formData.append('discharge_date', discharge_date);
         formData.append('treatment_summary', $('#treatment_summary').val());
         formData.append('follow_up_date', $('#follow_up_date').val());
         formData.append('department_name', department_name);
@@ -553,17 +594,13 @@ function setupFormSubmission() {
         formData.append('insurance_team_approval', insurance_team_approval);
         formData.append('follow_up_instructions', $('#follow_up_instructions').val());
         formData.append('remarks', $('#remarks').val());
-        // Add the new fields to formData
         formData.append('scheme_processed_date', scheme_processed_date);
         formData.append('scheme_bill_status', scheme_bill_status);
 
-        // Log form data for debugging
-        // console.log('Form data:', Array.from(formData.entries()));
-
-        // Show loading state
+        // Disable button and show loading
         $('#submit_btn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Processing...');
 
-        // Submit via AJAX
+        // AJAX submission
         $.ajax({
             url: 'ajax/inpdischarge/ip_discharge_submit.php',
             type: 'POST',
@@ -571,8 +608,8 @@ function setupFormSubmission() {
             contentType: false,
             processData: false,
             dataType: 'json',
-            success: function(response) {
-                console.log("AJAX success response:", response);
+            success: function (response) {
+                console.log("AJAX success:", response);
                 if (response.status === 'success') {
                     Swal.fire({
                         icon: 'success',
@@ -581,7 +618,6 @@ function setupFormSubmission() {
                         showConfirmButton: true
                     }).then(() => {
                         window.location.reload();
-                    
                     });
                 } else {
                     Swal.fire({
@@ -594,10 +630,8 @@ function setupFormSubmission() {
                     });
                 }
             },
-            error: function(xhr, status, err) {
+            error: function (xhr, status, err) {
                 console.error("AJAX error:", status, err);
-                console.log("Response text:", xhr.responseText);
-                console.log("Status code:", xhr.status);
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
@@ -605,7 +639,7 @@ function setupFormSubmission() {
                     showConfirmButton: true
                 });
             },
-            complete: function() {
+            complete: function () {
                 $('#submit_btn').prop('disabled', false).html('Submit');
             }
         });
@@ -614,16 +648,19 @@ function setupFormSubmission() {
 
 
 function editDischargeData(
-    discharge_id, application_id, patient_id, discharge_date, follow_up_date, scheme_processed_date, scheme_bill_status, department_id,
-    discharged_by, treatment_summary, refered_hospital, scheme_approval, doctor_approval, org_id, follow_up_instructions, remarks
+    discharge_id, application_id, patient_id, discharge_date, follow_up_date, scheme_processed_date,
+    scheme_bill_status, department_id, discharged_by, treatment_summary, refered_hospital,
+    scheme_approval, doctor_approval, org_id, follow_up_instructions, remarks
 ) {
-    // console.log("editDischargeData called");
     window.scrollTo(0, 0);
     $("#submit_btn").text("Update");
 
     // Normalize approvals to "true" or "false"
     var normalizedDoctorApproval = (doctor_approval && doctor_approval.toLowerCase() === 'approved') ? 'true' : 'false';
-    var normalizedSchemeApproval = (scheme_approval && scheme_approval.toLowerCase() === 'approved') ? 'true' : 'false';
+    var normalizedSchemeApproval = (scheme_approval && scheme_approval.toLowerCase() === 'approved') ? 'true'
+                                 : (scheme_approval && scheme_approval.toLowerCase() === 'no scheme') ? 'No Scheme'
+                                 : 'false';
+
     var normalizedSchemeBillStatus = '';
     if (scheme_bill_status) {
         if (scheme_bill_status.toLowerCase() === 'yes' || scheme_bill_status.toLowerCase() === 'true') {
@@ -636,8 +673,8 @@ function editDischargeData(
     // Fill form fields
     $("#id").val(discharge_id);
     $("#organizations").val(org_id);
-    var superAdmin = "<?= $SessionRoleId ?>"
-    
+    var superAdmin = "<?= $SessionRoleId ?>";
+
     if (superAdmin == '1') {
         setTimeout(() => {
             $("#application_id").val(application_id);
@@ -650,8 +687,6 @@ function editDischargeData(
 
     $("#discharge_date").val(discharge_date);
     $("#follow_up_date").val(follow_up_date);
-    $("#scheme_processed_date").val(scheme_processed_date);
-    $("#scheme_bill_status").val(normalizedSchemeBillStatus);
     $("#department_name").val(department_id).trigger("change");
 
     // Call the function to populate doctors and then set the selected value
@@ -659,38 +694,55 @@ function editDischargeData(
 
     $("#treatment_summary").val(treatment_summary);
     $("#refered_hospital_name").val(refered_hospital);
-    $("#insurance_team_approval").val(normalizedSchemeApproval);
     $("#doctor_approval").val(normalizedDoctorApproval);
     $("#follow_up_instructions").val(follow_up_instructions);
     $("#remarks").val(remarks);
 
-    // Set approval buttons to correct state
+    // Set doctor approval button
     if (normalizedDoctorApproval === 'true') {
         $('#doctor_approval_btn').removeClass('btn-warning').addClass('btn-success').text('Approved');
     } else {
         $('#doctor_approval_btn').removeClass('btn-success').addClass('btn-warning').text('Pending');
     }
 
-    if (normalizedSchemeApproval === 'true') {
-        $('#insurance_approval_btn').removeClass('btn-warning').addClass('btn-success').text('Approved');
+    // Handle scheme-related fields
+    if (normalizedSchemeApproval !== 'No Scheme') {
+        // Show and populate scheme-related divs
+        document.getElementById("schemebaseddiv1").style.display = "block";
+        document.getElementById("schemebaseddiv2").style.display = "block";
+
+        $("#scheme_processed_date").val(scheme_processed_date);
+        $("#scheme_bill_status").val(normalizedSchemeBillStatus);
+        $("#insurance_team_approval").val(normalizedSchemeApproval);
+
+        if (normalizedSchemeApproval === 'true') {
+            $('#insurance_approval_btn').removeClass('btn-warning').addClass('btn-success').text('Approved');
+        } else {
+            $('#insurance_approval_btn').removeClass('btn-success').addClass('btn-warning').text('Pending');
+        }
     } else {
+        // Hide and clear scheme-related fields
+        document.getElementById("schemebaseddiv1").style.display = "none";
+        document.getElementById("schemebaseddiv2").style.display = "none";
+
+        $("#scheme_processed_date").val('');
+        $("#scheme_bill_status").val('');
+        $("#insurance_team_approval").val('No Scheme');
         $('#insurance_approval_btn').removeClass('btn-success').addClass('btn-warning').text('Pending');
     }
 
     // Handle referral layout
     if (refered_hospital && refered_hospital.trim() !== '') {
-        // Activate referral mode
         $('#referHospitalBtn').removeClass('btn-primary').addClass('btn-success').text('Referred');
         $('#refer_to_another_hospital').val('true');
         $('#refered_hospital_name_container').show();
     } else {
-        // Deactivate referral mode
         $('#referHospitalBtn').removeClass('btn-success').addClass('btn-primary').text('Refer');
         $('#refer_to_another_hospital').val('false');
         $('#refered_hospital_name_container').hide();
     }
-   
 }
+
 
    function deleteDischargeData(discharge_id, patient_id) {
     Swal.fire({
@@ -806,8 +858,10 @@ function editDischargeData(
             },
             dataType: 'json',
             success: function(data) {
+                var appointid=data.appointment_id;
                 $('#application_id').val(data.appointment_id);
                 $('#application_id').prop('readonly', true);
+                 fetchschemedetails(patientId,appointid);
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
@@ -819,6 +873,33 @@ function editDischargeData(
         }
     }
 }
+
+function fetchschemedetails(patientId,appointid){
+        var orgId = $("#organizations").val();
+         $.ajax({
+            url: 'ajax/patientinve/get_scheme_details.php',
+            type: 'POST', 
+            dataType: 'json',
+            data: { patient_id: patientId,appoint_id:appointid, org_id:orgId},
+            success: function(response) {
+                if (response && response.scheme_id) {
+                    $('#underscheme').val(response.scheme_id);
+                    document.getElementById("schemebaseddiv1").style.display = "block";
+                    document.getElementById("schemebaseddiv2").style.display = "block";
+                } else {
+                    console.warn("Invalid or empty scheme response", response);
+                    $('#underscheme').val('');
+                    document.getElementById("schemebaseddiv1").style.display = "none";
+                    document.getElementById("schemebaseddiv2").style.display = "none";
+                }
+            },
+            error: function() {
+                console.error("Failed to fetch bed type name.");
+                callback(null); 
+            }
+        });
+
+    }
 
 function loadPatientIds() {
     const orgId = $('#organizations').val(); // Get organization ID from the form

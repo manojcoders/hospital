@@ -63,11 +63,11 @@ try {
         $medications_on_discharge = isset($_POST['medications_on_discharge']) ? mysqli_real_escape_string($conn, $_POST['medications_on_discharge']) : '';
         $follow_up_date = isset($_POST['follow_up_date']) ? mysqli_real_escape_string($conn, $_POST['follow_up_date']) : '';
         $scheme_processed_date = isset($_POST['scheme_processed_date']) ? mysqli_real_escape_string($conn, $_POST['scheme_processed_date']) : '';
-        $scheme_bill_status = isset($_POST['scheme_bill_status']) && $_POST['scheme_bill_status'] == 'yes' ? 'Yes' : 'No';
+        $scheme_bill_status = isset($_POST['scheme_bill_status']) ? mysqli_real_escape_string($conn, $_POST['scheme_bill_status']) : '';
         $department_id = mysqli_real_escape_string($conn, $_POST['department_name']);
         $discharged_by = mysqli_real_escape_string($conn, $_POST['doctor_name']);
         $refered_hospital = isset($_POST['refered_hospital_name']) ? mysqli_real_escape_string($conn, $_POST['refered_hospital_name']) : '';
-        $scheme_approval = isset($_POST['insurance_team_approval']) && $_POST['insurance_team_approval'] == 'true' ? 'Approved' : 'Pending';
+        $scheme_approval = isset($_POST['insurance_team_approval']) && $_POST['insurance_team_approval'] == 'true' ? 'Approved' : 'No Scheme';
         $doctor_approval = isset($_POST['doctor_approval']) && $_POST['doctor_approval'] == 'true' ? 'Approved' : 'Pending';
         $follow_up_instructions = isset($_POST['follow_up_instructions']) ? mysqli_real_escape_string($conn, $_POST['follow_up_instructions']) : '';
         $remarks = isset($_POST['remarks']) ? mysqli_real_escape_string($conn, $_POST['remarks']) : '';
