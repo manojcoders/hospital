@@ -67,6 +67,24 @@ foreach ($procedureIds as $rawPid) {
         $row = mysqli_fetch_assoc($checkRes);
         $procedureRecordId = intval($row['patient_procedure_id']);
 
+        // Step 1: Check if the procedure is already performed
+        $checkPerformedSql = "
+            SELECT performed_by, performed_from 
+            FROM inp_patient_procedures 
+            WHERE patient_procedure_id = '{$procedureRecordId}' 
+            AND performed_by IS NOT NULL 
+            AND performed_by != '' 
+            AND performed_from IS NOT NULL 
+            AND performed_from != ''
+        ";
+
+        $checkPerformedRes = mysqli_query($conn, $checkPerformedSql);
+
+        if ($checkPerformedRes && mysqli_num_rows($checkPerformedRes) > 0) {
+            echo 56;
+            exit;
+        }
+
         $updateSql = "
             UPDATE inp_patient_procedures SET
                 prescribed_by    = '{$prescribedBy}',

@@ -105,6 +105,7 @@ require_once("ajax/header.php");
     <div class="card">
         <div class="card-header">
             <h4>Patient Billing Reports</h4>
+            <button class="btn btn-primary" onclick="openReportInNewTab()">Print</button>
         </div>
         <div class="card-body" id="invoice-table">
             <div class="col-12 table-responsive">
@@ -156,6 +157,24 @@ $(document).ready(function() {
 //     });
 });
 
+function openReportInNewTab() {
+        var patId = $("#appoint_unicode").val();
+        var appId = $("#appoint_register_id").val();
+        var orgId = $("#organizations").val();
+        var ward = $
+        
+        
+        // var invNum = $("#inv_num").val();
+
+        if (patId =="" || appId == "") {
+            swal('', 'Please fill out all fields before printing.', 'warning');
+            return;
+        }
+
+        var url = `ajax/inp_patientinvoice/print_billing_details.php?orgId=${encodeURIComponent(orgId)}&patId=${encodeURIComponent(patId)}&appId=${encodeURIComponent(appId)}`;
+
+        window.open(url, '_blank');
+    }
 function getPatientIds() {
     var orgId = $("#organizations").val();
 

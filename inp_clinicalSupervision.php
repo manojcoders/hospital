@@ -160,6 +160,21 @@ if ($SessionRoleId !== '1') {
                 <option value="procedures">Procedures</option>
               </select>
             </div>
+            <div
+              class="form-group col-lg-3 col-sm-12 hidden"
+              id="invnum_div"
+            >
+              <label for="invnum">Investigation Number<span class="text-danger">*</span></label>
+              <select
+                class="form-select"
+                id="invnum"
+                name="invnum"
+                required
+              >
+                <option value="">Select Investigation Number</option>
+              </select>
+
+            </div>
 
             <!-- 5) Details (searchable multi-select) -->
             <div class="form-group col-lg-3 col-sm-12">
@@ -340,6 +355,7 @@ if ($SessionRoleId !== '1') {
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
+   
 $(function() {
 
   let choicesProcedure = new Choices('#procedure_details', {
@@ -423,6 +439,9 @@ $(function() {
     });
 }
 
+$('#patient_select').on('change', function() {
+  $('#treatment_type').trigger('change');
+});
   
   $('#treatment_type').on('change', function() {
     const treatment = $(this).val();
@@ -479,10 +498,21 @@ if (selectEl) {
           title: 'Incomplete',
           text: 'Please select a patient to load items.'
         });
+        $('#treatment_type').val('');
         return;
       }
       // Load the appropriate items
-      loadItems(appId, orgId, treatment);
+      if (treatment !== 'investigations'){
+          loadItems(appId, orgId, treatment);
+           $('#invnum_div').hide().find('select').prop('required', false);
+      } else {
+
+        choicesProcedure.clearStore();
+        $('#invnum_div').show().find('select').prop('required', true);
+        getInvestigationNumber();
+
+      }
+      
     } else {
       const placeholder2 = '— Select “Medicines”, “Investigations”, or “Procedures” to load —';
       choicesProcedure.clearStore();
@@ -492,6 +522,45 @@ if (selectEl) {
       );
     }
   });
+
+   
+
+
+    function getInvestigationNumber() {
+        var patId = $("#patient_select").val();
+        var orgId = $("#organization_select").val();
+        var appointId = $("#application_id").val();
+
+        if(!patId || !orgId || !appointId) {
+            alert("Please select Patient ID, Organization, and Application ID first.");
+            return;
+        }
+
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/getInvestigationNumber.php',
+            method: 'POST',
+            data: {action : '1',  patId: patId, appointId: appointId, orgId: orgId },
+            dataType: 'json',
+            success: function(response) {                  
+                // console.log(response);
+                $("#invnum").find('option:not(:first)').remove();
+                if (response.length > 0) {                    
+                    response.forEach(function(item) {
+                        $("#invnum").append(
+                            `<option value="${item.number}">${item.number}</option>`
+                        );
+                    });
+                } else {                    
+                    $("#invnum").append(
+                        `<option value="">No investigation numbers found</option>`
+                    );
+                }
+            },
+            error: function(error) {
+                console.log("AJAX Error:", error);
+            }
+        });
+    }
 
       window.enableAppIdEdit = function() {
         $('#application_id').prop('readonly', false).focus();
@@ -547,7 +616,54 @@ if (selectEl) {
 
 
     
+    $('#invnum').on('change', function() {
+      
+        var investigationNum = $("#invnum").val();
+        var patId = $("#patient_select").val();
+        var orgId = $("#organization_select").val();
+        var appointId = $("#application_id").val();
 
+        if (!patId || !orgId || !appointId || !investigationNum) {
+            alert("Please select Patient ID, Organization, and Application ID first.");
+            return;
+        }
+
+        $.ajax({
+            url: 'ajax/inpvitalsinfo/getInvestigationNumber.php',
+            method: 'POST',
+            data: {
+                action: '3',
+                investigationNum: investigationNum,
+                patId: patId,
+                orgId: orgId,
+                appointId: appointId
+            },
+            dataType: 'json',
+            success: function (response) {
+                console.log(response);
+
+                if (Array.isArray(response)) {
+                    const newChoices = response.map(function (test) {
+                        return {
+                            value: test.test_id,
+                            label: test.test_name,
+                            selected: false,
+                            disabled: false
+                        };
+                    });
+
+                    // Append new options without clearing existing ones
+                    choicesProcedure.setChoices(newChoices, 'value', 'label', false); // addItems=false means append
+                } else {
+                    alert("Invalid response received from server.");
+                }
+            },
+            error: function (error) {
+                console.log(error);
+                alert("Failed to fetch test names.");
+            }
+        });
+     });
 
   function loadItems(appId, orgId, treatmentType, doneCallback) {
     const url = 'ajax/Inp_Clinical_Supervision/get_prescription_options.php'
@@ -615,6 +731,7 @@ if (selectEl) {
     const remarks      = $('#observations').val().trim();
     const selectedItems= $('#procedure_details').val() || [];
     const performed_on = $('#performed_on').val() || '';
+    const invnum = $('#invnum').val() || '';
 
     // Basic validation
     if (!patientId) {
@@ -695,6 +812,9 @@ if (selectEl) {
           case '3':
             Swal.fire({ icon:'error', title:'Error', text:'Missing required fields on server-side.' });
             break;
+          case '56':
+            Swal.fire({ icon:'error', title:'Error', text:'This procedure has already been performed. Updates are not allowed.' });
+            break;
           default:
             Swal.fire({ icon:'error', title:'Unexpected', text:'Server replied: ' + resp });
         }
@@ -750,7 +870,8 @@ if (selectEl) {
         org_id:         orgId,
         items:          selectedItems,
         performed_on:   performed_on,
-        original_mode: treatment
+        original_mode: treatment,
+        invnum: invnum
       };
       console.log('Payload:', payload);
 
@@ -774,6 +895,9 @@ if (selectEl) {
             break;
           case '3':
             Swal.fire({ icon:'error', title:'Error', text:'Missing required fields on server-side.' });
+            break;
+          case '56':
+            Swal.fire({ icon:'error', title:'Error', text:'This investigation has already been performed. Updates are not allowed.' });
             break;
           default:
             Swal.fire({ icon:'error', title:'Unexpected', text:'Server replied: ' + resp });

@@ -28,6 +28,7 @@ $performedOn       = mysqli_real_escape_string($conn, $_POST['performed_on'] ?? 
 $investigationStatus = mysqli_real_escape_string($conn, $_POST['treatsment_status'] ?? '');
 $remarks           = mysqli_real_escape_string($conn, $_POST['remarks'] ?? '');
 $orgId             = intval($_POST['org_id'] ?? $SessionOrgId);
+$invnum = mysqli_real_escape_string($conn, $_POST['invnum'] ?? '');
 
 
 if (
@@ -70,6 +71,7 @@ foreach ($selectedTests as $rawTest) {
           AND test_name     = '{$testName}'
           AND org_id         = '{$orgId}'
           AND status1        = '1'
+          AND inv_id         = '{$invnum}'
          ORDER BY investigation_id DESC
         LIMIT 1
     ";
@@ -79,6 +81,25 @@ foreach ($selectedTests as $rawTest) {
         // Update existing
         $existing = mysqli_fetch_assoc($checkRes);
         $investigationId = $existing['investigation_id'];
+
+        $checkPerformedSql = "
+            SELECT performed_by, performaed_on 
+            FROM inp_investigations 
+            WHERE investigation_id = '{$investigationId}' 
+              AND performed_by IS NOT NULL 
+              AND performed_by != '' 
+              AND performaed_on IS NOT NULL 
+              AND performaed_on != ''
+        ";
+
+        $checkPerformedRes = mysqli_query($conn, $checkPerformedSql);
+
+        if ($checkPerformedRes && mysqli_num_rows($checkPerformedRes) > 0) {
+            // Already performed — do not allow update
+            echo 56;
+            exit;
+        }
+
 
         $updateSql = "
             UPDATE inp_investigations
@@ -139,6 +160,7 @@ foreach ($selectedTests as $rawTest) {
 
     } else {
         // Insert new investigation
+
         $insertSql = "
           INSERT INTO inp_investigations (
             patient_id,
