@@ -5,16 +5,18 @@ $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $bill_id = $_POST['bill_id'] ?? '';
-    $payment_date = $_POST['payment_date'] ?? '';
-    $new_paid_amount = floatval($_POST['paid_amount'] ?? 0);
-    $payment_mode = $_POST['payment_mode'] ?? '';
-    $paid_by = $_POST['paid_by'] ?? '';
-    $reference_number = $_POST['reference_number'] ?? '';
-    $remarks = $_POST['remarks'] ?? '';
-    $org_id = $SessionOrgId;
-    $created_by = $_SESSION['security_id'];
-    $created_at = date('Y-m-d H:i:s');
+
+    $bill_id           = escape($_POST['bill_id'] ?? '');
+    $payment_date      = escape($_POST['payment_date'] ?? '');
+    $new_paid_amount   = floatval($_POST['paid_amount'] ?? 0);
+    $payment_mode      = escape($_POST['payment_mode'] ?? '');
+    $paid_by           = escape($_POST['paid_by'] ?? '');
+    $reference_number  = escape($_POST['reference_number'] ?? '');
+    $remarks           = escape($_POST['remarks'] ?? '');
+    $org_id            = $SessionOrgId;
+    $created_by        = $_SESSION['security_id'];
+    $created_at        = date('Y-m-d H:i:s');
+
 
     // Get existing total paid amount from all active payments for this bill
     $getExistingPaidQuery = "SELECT COALESCE(SUM(paid_amount), 0) as total_paid 

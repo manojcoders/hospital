@@ -9,7 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
 $msg = 0;
 
 $scheme_type_id    = $_POST['scheme_type_id'] ?? '';
-$scheme_type_name  = trim($_POST['scheme_type'] ?? '');
+$scheme_type_name = escape($_POST['scheme_type']);
 $org_id            = $_POST['org_id'] ?? '';
 
 if ($scheme_type_name == '' || $org_id == '') {

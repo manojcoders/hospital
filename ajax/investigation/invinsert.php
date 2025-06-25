@@ -17,7 +17,7 @@ $test_ids         = $_POST['test_name'] ?? ''; // ⚠️ test IDs sent as test_n
 $organizations    = $_POST['organizations'] ?? '';
 $inv_id           = $_POST['inv_id'] ?? '';
 $inv_id_val       = $_POST['inv_id_val'] ?? 0;
-$remarks          = $_POST['remarks'] ?? '';
+$remarks          = escape($_POST['remarks'] ?? '');
 $datetime         = date('Y-m-d H:i:s');
 
 // Sanitize

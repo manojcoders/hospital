@@ -18,7 +18,7 @@ $bed_id             = $_POST['bed_id'] ?? '';
 $allocation_start   = $_POST['start_date'] ?? '';
 $allocation_end     = $_POST['end_date'] ?? '';
 $ward_name          = $_POST['ward_name'] ?? '';
-$note               = $_POST['note'] ?? '';
+$note               = escape($_POST['note'] ?? '');
 $prevcharge         = $_POST['previous_charge'];
 
 $extra_charge  = isset($_POST['extra_charge']) && trim($_POST['extra_charge']) !== '' ? trim($_POST['extra_charge']) : 0;

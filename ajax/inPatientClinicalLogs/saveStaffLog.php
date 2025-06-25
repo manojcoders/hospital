@@ -15,7 +15,8 @@ $staff_role   = $_POST['staff_role'] ?? '';
 $staff_name   = $_POST['staff_name'] ?? '';
 $shift_id     = $_POST['shift'] ?? '';
 $visit_date   = $_POST['visit_datetime'] ?? '';
-$notes=$_POST['notes']??'';
+$notes = escape($_POST['notes'] ?? '');
+
 
 $org_id = isset($_POST['organizations']) && $_POST['organizations'] !== "" ? $_POST['organizations'] : $SessionOrgId;
 

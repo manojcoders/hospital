@@ -7,15 +7,15 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionOrgId  = $_SESSION['org_id'];
 
 // Receive POST data
-$scheme_id = $_POST['scheme_id'] ?? '';
-$scheme_name = $_POST['scheme_name'] ?? '';
-$scheme_type = $_POST['scheme_type'] ?? '';
-$description = $_POST['description'] ?? '';
-$approved_amount = $_POST['approved_amount'] ?? '';
-$issue_date = $_POST['issue_date'] ?? '';
-$department_id = $_POST['dept_id'] ?? '';
-$is_department_eligible = $_POST['is_department_eligible'] ?? 'No';
-$room_type = $_POST['room_type'] ?? '';
+$scheme_id             = escape($_POST['scheme_id'] ?? '');
+$scheme_name           = escape($_POST['scheme_name'] ?? '');
+$scheme_type           = escape($_POST['scheme_type'] ?? '');
+$description           = escape($_POST['description'] ?? '');
+$approved_amount       = escape($_POST['approved_amount'] ?? '');
+$issue_date            = escape($_POST['issue_date'] ?? '');
+$department_id         = escape($_POST['dept_id'] ?? '');
+$is_department_eligible = escape($_POST['is_department_eligible'] ?? 'No');
+$room_type             = escape($_POST['room_type'] ?? '');
 
 // Use session org_id
 $organization = $SessionOrgId;

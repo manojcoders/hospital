@@ -7,7 +7,7 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
 $package_type_id   = $_POST['package_type_id'] ?? '';
-$package_type_name = trim($_POST['package_type'] ?? '');
+$package_type_name = escape($_POST['package_type']);
 $org_id            = $_POST['organizations_package'] ?? '';
 $msg = 0;
 

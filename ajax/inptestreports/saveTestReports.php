@@ -13,10 +13,10 @@ $application_id = $_POST['application_id'] ?? '';
 $appoint_unicode = $_POST['appoint_unicode'] ?? '';
 $tests = $_POST['tests'] ?? '';
 $test_date = $_POST['test_date'] ?? '';
-$result = $_POST['result'] ?? '';
-$normal_range = $_POST['normal_range'] ?? '';
 $lab_technician = $_POST['lab_technician'] ?? '';
-$remarks = $_POST['remarks'] ?? '';
+$remarks       = escape($_POST['remarks'] ?? '');
+$result        = escape($_POST['result'] ?? '');
+$normal_range  = escape($_POST['normal_range'] ?? '');
 $inv_num = $_POST['inv_num'] ?? '';
 $role_id = $_POST['role_id'] ?? '';
 

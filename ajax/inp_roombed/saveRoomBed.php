@@ -9,14 +9,14 @@ $SessionOrgId    = $_SESSION['org_id'];
 $datetime        = date('Y-m-d H:i:s');
 
 // Incoming POST variables
-$room_bed_id         = $_POST['room_bed_id'];
-$floor_id            = $_POST['floor_number']; // maps to 'floor_id'
-$ward_id             = $_POST['ward_id'];
-$room_type_id        = $_POST['room_type_id'];
-$room_no_id          = $_POST['room_number']; // from dropdown, maps to 'room_no_id'
-$number_of_beds      = $_POST['number_of_beds'];
-$gender_restriction  = $_POST['gender_restriction'];
-$room_features       = $_POST['room_features'];
+$room_bed_id         = escape($_POST['room_bed_id']);
+$floor_id            = escape($_POST['floor_number']);       // maps to 'floor_id'
+$ward_id             = escape($_POST['ward_id']);
+$room_type_id        = escape($_POST['room_type_id']);
+$room_no_id          = escape($_POST['room_number']);        // maps to 'room_no_id'
+$number_of_beds      = escape($_POST['number_of_beds']);
+$gender_restriction  = escape($_POST['gender_restriction']);
+$room_features       = escape($_POST['room_features']);
 $org_id = isset($_POST['organizations']) && $_POST['organizations'] !== "" ? $_POST['organizations'] : $SessionOrgId;
 
 if ($SessionUserId == "1" && empty($_POST['organizations'])) {

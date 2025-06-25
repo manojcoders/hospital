@@ -9,7 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
 $msg = 0;
 
 $role_name_id = $_POST['role_name_id'] ?? '';
-$role_name    = trim($_POST['role_name'] ?? '');
+$role_name = escape($_POST['role_name']);
 $org_id       = $_POST['org_id'] ?? '';
 
 if ($role_name == '' || $org_id == '') {

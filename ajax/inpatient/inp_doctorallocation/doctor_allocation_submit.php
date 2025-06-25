@@ -44,7 +44,7 @@ try {
         'reviewCalculatedDate' => $_POST['reviewCalculatedDate'] ?? '',
         'start_date'           =>  !empty($_POST['start_date']) ? $_POST['start_date'] : null,
         'end_date'             =>  !empty($_POST['end_date']) ? $_POST['end_date'] : null,
-        'testnotes'            => $_POST['testnotes'] ?? '',
+        'testnotes'            => mysqli_real_escape_string($conn, $_POST['testnotes'] ?? ''),
         'organizations'        => intval($orgId)
     ];
 

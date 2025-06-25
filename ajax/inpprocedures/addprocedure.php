@@ -5,13 +5,13 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId  = $_SESSION['org_id'];
 
-$procedure_id       = $_POST['procedure_id'];
-$procedure_name     = $_POST['procedure_name'];
-$procedure_type     = $_POST['procedure_type'];
-$procedure_duration = $_POST['procedure_duration'];
-$procedure_cost     = !empty($_POST['procedure_cost']) ? $_POST['procedure_cost'] : 0;
-$procedure_description  = !empty($_POST['description']) ? mysqli_real_escape_string($conn, $_POST['description']) : '';
-$org_id             = $_POST['organization_id'];
+$procedure_id        = escape($_POST['procedure_id'] ?? '');
+$procedure_name      = escape($_POST['procedure_name'] ?? '');
+$procedure_type      = escape($_POST['procedure_type'] ?? '');
+$procedure_duration  = escape($_POST['procedure_duration'] ?? '');
+$procedure_cost      = !empty($_POST['procedure_cost']) ? escape($_POST['procedure_cost']) : 0;
+$procedure_description = !empty($_POST['description']) ? escape($_POST['description']) : '';
+$org_id              = escape($_POST['organization_id'] ?? '');
 $current_time       = date("Y-m-d H:i:s");
 
 if (empty($procedure_id) || $procedure_id == "0") {

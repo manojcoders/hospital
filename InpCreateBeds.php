@@ -302,7 +302,7 @@
         });
 
         // Update bed number options when selection changes
-        $(document).on('change', '.bednumber-select', function() {
+    $(document).on('change', '.bednumber-select', function() {
             updateBedNumberOptions();
         });
 

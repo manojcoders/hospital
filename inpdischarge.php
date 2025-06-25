@@ -558,7 +558,7 @@ function setupFormSubmission() {
         formData.append('scheme_bill_status', scheme_bill_status);
 
         // Log form data for debugging
-        console.log('Form data:', Array.from(formData.entries()));
+        // console.log('Form data:', Array.from(formData.entries()));
 
         // Show loading state
         $('#submit_btn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Processing...');

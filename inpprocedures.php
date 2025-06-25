@@ -482,17 +482,17 @@ $("#submit_btn").click(function (event) {
     }
 
     // Debug log
-    console.log("Submitting data:", {
-        procedures_id: proceduresId,
-        organizations: organizations,
-        PatientID: patientId,
-        applicationID: applicationId,
-        procedure_name: procedurename,
-        procedure_type: proceduretype,
-        duration: duration,
-        prescribed_by: prescribedby,
-        remarks: remarks
-    });
+    // console.log("Submitting data:", {
+    //     procedures_id: proceduresId,
+    //     organizations: organizations,
+    //     PatientID: patientId,
+    //     applicationID: applicationId,
+    //     procedure_name: procedurename,
+    //     procedure_type: proceduretype,
+    //     duration: duration,
+    //     prescribed_by: prescribedby,
+    //     remarks: remarks
+    // });
 
     // AJAX call
     $.ajax({

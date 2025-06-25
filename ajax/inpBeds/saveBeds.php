@@ -8,9 +8,9 @@ $SessionOrgId = $_SESSION['org_id'];
 $orgId = $_POST['orgId'];
 $org_id = ($SessionUserId == "1" && $SessionRoleId == "1") ? $orgId : $SessionOrgId;
 
-$floor = $_POST['floor'];
-$ward = $_POST['ward'];
-$roomType = $_POST['roomType'];
+$floor     = escape($_POST['floor']);
+$ward      = escape($_POST['ward']);
+$roomType  = escape($_POST['roomType']);
 $rooms = $_POST['room'];
 $bedNumbers = $_POST['bedNumber'];
 $bedTypes = $_POST['bedType'];
@@ -22,10 +22,11 @@ $response = [];
 $roomBeds = [];
 for ($i = 0; $i < count($bedNumbers); $i++) {
     $room = $rooms[$i];
+    $price = escape($prices[$i]);
     $roomBeds[$room][] = [
         'bedNumber' => $bedNumbers[$i],
         'bedType'   => $bedTypes[$i],
-        'price'     => $prices[$i]
+        'price'     => $price
     ];
 }
 

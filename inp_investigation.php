@@ -566,73 +566,73 @@ $(document).ready(function() {
 
 
     $(document).on('submit', '#investigationForm', function(e) {
-    e.preventDefault();
+        e.preventDefault();
 
-    // Mandatory Fields Validation
-    let organization = $('#organizations').val();
-    let patientId = $('#patient_id').val();
-    let applicationId = $('#application_id').val();
-    let invId = $('#inv_id').val();
-    let department = $('#department_name').val();
-    let prescribedBy = $('#prescribed_by').val();
+        // Mandatory Fields Validation
+        let organization = $('#organizations').val();
+        let patientId = $('#patient_id').val();
+        let applicationId = $('#application_id').val();
+        let invId = $('#inv_id').val();
+        let department = $('#department_name').val();
+        let prescribedBy = $('#prescribed_by').val();
 
-    let investigationId = $('#investigation_id').val(); // If present => Update Mode
-    let testName = $('#test_name').val();
+        let investigationId = $('#investigation_id').val(); // If present => Update Mode
+        let testName = $('#test_name').val();
 
-    // Validate mandatory fields
-    if (!organization || !patientId || !applicationId || !invId || !department || !prescribedBy) {
-        Swal.fire('Warning', 'Please fill all the mandatory fields.', 'warning');
-        return;
-    }
-
-    if (investigationId) {
-        // Update mode – validate single test selection
-        if (!testName) {
-            Swal.fire('Warning', 'Please select a test.', 'warning');
+        // Validate mandatory fields
+        if (!organization || !patientId || !applicationId || !invId || !department || !prescribedBy) {
+            Swal.fire('Warning', 'Please fill all the mandatory fields.', 'warning');
             return;
         }
-    } else {
-        // Insert mode – validate test array
-        if (!medicineArray.length) {
-            Swal.fire('Warning', 'Please add at least one test.', 'warning');
-            return;
-        }
-    }
 
-    let formData = new FormData(this);
-
-    if (investigationId) {
-        // Update mode – only one test
-        formData.append('test_name', testName); // Store test ID
-    } else {
-        // Insert mode – multiple tests
-        const testIds = medicineArray.map(med => med.test_id).join(',');
-        formData.append('test_name', testIds); // Send IDs in field named 'test_name'
-    }
-
-    $.ajax({
-        url: 'ajax/investigation/invinsert.php',
-        type: 'POST',
-        data: formData,
-        contentType: false,
-        processData: false,
-        dataType: 'json',
-        success: function(response) {
-            if (response.status === 'success') {
-                Swal.fire('Success', response.message, 'success').then(() => {
-                $("#investigationForm")[0].reset();
-                GetInvestigationData();
-                resetInvestigationForm();
-        });
-            } else {
-                Swal.fire('Error', response.message, 'error');
+        if (investigationId) {
+            // Update mode – validate single test selection
+            if (!testName) {
+                Swal.fire('Warning', 'Please select a test.', 'warning');
+                return;
             }
-        },
-        error: function(xhr, status, error) {
-            Swal.fire('Error', 'AJAX failed: ' + error, 'error');
+        } else {
+            // Insert mode – validate test array
+            if (!medicineArray.length) {
+                Swal.fire('Warning', 'Please add at least one test.', 'warning');
+                return;
+            }
         }
+
+        let formData = new FormData(this);
+
+        if (investigationId) {
+            // Update mode – only one test
+            formData.append('test_name', testName); // Store test ID
+        } else {
+            // Insert mode – multiple tests
+            const testIds = medicineArray.map(med => med.test_id).join(',');
+            formData.append('test_name', testIds); // Send IDs in field named 'test_name'
+        }
+
+        $.ajax({
+            url: 'ajax/investigation/invinsert.php',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+            success: function(response) {
+                if (response.status === 'success') {
+                    Swal.fire('Success', response.message, 'success').then(() => {
+                    $("#investigationForm")[0].reset();
+                    GetInvestigationData();
+                    resetInvestigationForm();
+            });
+                } else {
+                    Swal.fire('Error', response.message, 'error');
+                }
+            },
+            error: function(xhr, status, error) {
+                Swal.fire('Error', 'AJAX failed: ' + error, 'error');
+            }
+        });
     });
-});
     
     function GetInvestigationData() {
         $.ajax({

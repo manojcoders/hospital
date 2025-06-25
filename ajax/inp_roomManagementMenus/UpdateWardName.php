@@ -9,7 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
 $msg = 0;
 
 $ward_id    = $_POST['ward_id'] ?? '';
-$ward_name  = trim($_POST['ward_name'] ?? '');
+$ward_name = escape($_POST['ward_name']);
 $org_id     = $_POST['org_id'] ?? '';
 
 if ($ward_name == '' || $org_id == '') {

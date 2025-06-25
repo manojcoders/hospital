@@ -14,7 +14,7 @@ $bed_id         = $_POST['doc_bed_id'] ?? '';
 $dept_id        =$_POST['dept_id']??'';
 $doctor_name    = $_POST['doctor_name'] ?? '';
 $visit_date     = $_POST['visit_datetime'] ?? '';
-$notes          = $_POST['notes'] ?? '';
+$notes          = escape($_POST['notes'] ?? '');
 $fee            =$_POST['fee']?? '';
 $app_id          =$_POST['app_id']?? '';
 

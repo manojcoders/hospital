@@ -9,8 +9,8 @@ $SessionOrgId  = $_SESSION['org_id'];
 $msg = 0;
 
 $facility_id   = $_POST['facility_id'] ?? '';
-$facility_name = trim($_POST['facility_name'] ?? '');
-$facility_cost = trim($_POST['facility_cost'] ?? '');
+$facility_name = escape($_POST['facility_name']);
+$facility_cost = escape($_POST['facility_cost']);
 $org_id        = $_POST['organizations_facilities'] ?? '';
 
 if ($facility_name == '' || $facility_cost == '' || $org_id == '') {

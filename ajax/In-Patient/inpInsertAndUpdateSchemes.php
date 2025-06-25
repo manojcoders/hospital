@@ -10,17 +10,18 @@ if ($orgId == "") {
     $orgId = $SessionOrgId;
 }
 
-$id = $_POST['id'];
-$application_id = $_POST['application_id'];
-$patient_id = $_POST['patient_id'];
-$scheme_name = $_POST['scheme_name'];
-$scheme_type = $_POST['scheme_type'];
-$policy_number = $_POST['policy_no'];
-$valid_from = $_POST['valid_from'];
-$valid_to = $_POST['valid_to'];
-$scheme_status = $_POST['scheme_status'];
-$approved_status = $_POST['approved_status'];
-$remarks = $_POST['remarks'];
+$id               = escape($_POST['id'] ?? '');
+$application_id   = escape($_POST['application_id'] ?? '');
+$patient_id       = escape($_POST['patient_id'] ?? '');
+$scheme_name      = escape($_POST['scheme_name'] ?? '');
+$scheme_type      = escape($_POST['scheme_type'] ?? '');
+$policy_number    = escape($_POST['policy_no'] ?? '');
+$valid_from       = escape($_POST['valid_from'] ?? '');
+$valid_to         = escape($_POST['valid_to'] ?? '');
+$scheme_status    = escape($_POST['scheme_status'] ?? '');
+$approved_status  = escape($_POST['approved_status'] ?? '');
+$remarks          = escape($_POST['remarks'] ?? '');
+
 
 if ($id == "") {    
     $checkQry = "SELECT id FROM inp_schemes WHERE patient_id='$patient_id' AND application_id='$application_id' AND org_id = '$orgId' AND status1 ='1'";

@@ -29,7 +29,7 @@ $investigation = $data['investigation'] ?? [];
 
 $doc_id =$data['doc_name'] ?? [];
 $department_id =$data['department_name'] ?? [];
-$remarks = $data['remarks'] ?? [];
+$remarks = escape($data['remarks'] ?? '');
 $reviewInput = $data['reviewInput'] ?? '';
 $reviewSelect = $data['reviewSelect'] ?? '';
 $reviewCalculatedDate = $data['reviewCalculatedDate'] ?? '';
@@ -54,7 +54,7 @@ foreach ($medicine as &$item) {
     $duration = trim($item['duration'] ?? '');
 
     $duration = trim($item['timeText'] ?? '');
-    $notes = trim($item['dosageText'] ?? '');
+    $notes = escape($item['notes'] ?? '');
     $med_status = trim($item['whenText'] ?? '');
 
     if ($type_id === '') {
@@ -119,9 +119,9 @@ foreach ($medicine as &$item) {
 }
 
 foreach ($investigation as &$item) {
-    $test_name = trim($item['test_name'] ?? '');
-    $instruction = trim($item['instruction'] ?? '');
-    $doctor_price = trim($item['doctor_price'] ?? '');
+    $test_name = escape($item['test_name'] ?? '');
+    $instruction = escape($item['instruction'] ?? '');
+    $doctor_price = escape($item['doctor_price'] ?? '');
 
     $test_id = '';
     $test_query = "SELECT test_id FROM tests WHERE test_name = '$test_name' AND org_id = '$SessionOrgId' LIMIT 1";

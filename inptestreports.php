@@ -430,7 +430,7 @@ function getnormalrange(test) {
             formData.append('file_upload[]', files[i]);
         }
         
-        console.log('Form data:', Array.from(formData.entries()));
+        //console.log('Form data:', Array.from(formData.entries()));
 
         $.ajax({
             // url: 'ajax/inptestreports/save_test_report.php',

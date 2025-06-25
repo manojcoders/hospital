@@ -260,32 +260,32 @@ $(function () {
 
 
     $("#ProcedureFormId").submit(function (event) {
-     event.preventDefault();
-let procedure_id = $("#procedure_id").val();
-let procedure_name = $("#procedure_name").val();
-let procedure_type = $("#procedure_type").val();
-let procedure_duration = $("#procedure_duration").val();
-let procedure_cost = $("#procedure_cost").val();
-let description = $("#description").val();
-let organization_id = $("#organization_id").val();
-if (!procedure_name || !procedure_duration || !procedure_type) {
-            swal('', "Please fill in all required fields", 'warning');
-            return false;
-        }
-$.ajax({
-    url: 'ajax/inpprocedures/addprocedure.php',
-    type: 'POST',
-  data: {
-    'procedure_id': procedure_id,
-    'procedure_name': procedure_name,
-    'procedure_duration': procedure_duration,
-    'procedure_type': procedure_type,
-    'procedure_cost': procedure_cost,
-    'description': description,
-   'organization_id': organization_id,
+        event.preventDefault();
+        let procedure_id = $("#procedure_id").val();
+        let procedure_name = $("#procedure_name").val();
+        let procedure_type = $("#procedure_type").val();
+        let procedure_duration = $("#procedure_duration").val();
+        let procedure_cost = $("#procedure_cost").val();
+        let description = $("#description").val();
+        let organization_id = $("#organization_id").val();
+        if (!procedure_name || !procedure_duration || !procedure_type) {
+                    swal('', "Please fill in all required fields", 'warning');
+                    return false;
+                }
+        $.ajax({
+            url: 'ajax/inpprocedures/addprocedure.php',
+            type: 'POST',
+            data: {
+                'procedure_id': procedure_id,
+                'procedure_name': procedure_name,
+                'procedure_duration': procedure_duration,
+                'procedure_type': procedure_type,
+                'procedure_cost': procedure_cost,
+                'description': description,
+                'organization_id': organization_id,
 
-},
-  success: function (data) {
+            },
+            success: function (data) {
                 if (data == 1) {
                     swal('', "Procedure Added Successfully", 'success');
                     $("#procedure_id").val('');

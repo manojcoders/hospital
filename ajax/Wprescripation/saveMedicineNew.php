@@ -91,7 +91,7 @@ foreach ($medicine as $med) {
     $durationDays  = $durationVal . ' ' . $durationUnit;
     $route         = trim($med['routeText'] ?? '');
     $status        = trim($med['medicineStatus'] ?? '');
-    $notes         = trim($med['notes'] ?? '');
+    $notes         = escape($med['notes'] ?? '');
     $status1       = 1;
 
     if (!empty($listId)) {

@@ -7,7 +7,7 @@ $SessionUserId = $_SESSION['security_id'] ?? '';
 $SessionOrgId  = $_SESSION['org_id'] ?? '';
 
 $room_no_id = $_POST['room_no_id'] ?? '';
-$room_name  = trim($_POST['room_name'] ?? '');
+$room_name = escape($_POST['room_name']);
 $org_id     = $_POST['org_id'] ?? '';
 
 if ($room_name === '' || $org_id === '') {

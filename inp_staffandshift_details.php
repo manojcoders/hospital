@@ -704,9 +704,9 @@ require_once("ajax/header.php");
             return;
         }
         if(contact && contact.length < 10) {
-        swal('', 'Mobile number should not be less than 10 digits.', 'warning');
-        return;
-    }
+            swal('', 'Mobile number should not be less than 10 digits.', 'warning');
+            return;
+        }
 
         var formData = new FormData();
         formData.append('orgId', $('#organizations').val());

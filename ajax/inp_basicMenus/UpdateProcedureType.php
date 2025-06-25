@@ -9,7 +9,7 @@ $SessionOrgId  = $_SESSION['org_id'];
 $msg = 0;
 
 $procedure_type_id = $_POST['procedure_type_id'] ?? '';
-$procedure_type    = trim($_POST['procedure_type'] ?? '');
+$procedure_type = escape($_POST['procedure_type']);
 $org_id            = $_POST['org_id'] ?? '';
 
 if ($procedure_type == '' || $org_id == '') {

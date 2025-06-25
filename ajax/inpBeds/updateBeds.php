@@ -11,16 +11,16 @@ if (empty($orgId)) {
     $orgId = $SessionOrgId;
 }
 
-$bedId = $_POST["bedId"] ?? "";
-$floor = $_POST["floor"] ?? "";
-$ward = $_POST["ward"] ?? "";
-$room = $_POST["room"] ?? "";
-$roomType = $_POST["roomType"] ?? "";
-$bed = $_POST["bed"] ?? "";
-$type = $_POST["type"] ?? "";
-$price = $_POST["price"] ?? "";
+$bedId    = escape($_POST["bedId"] ?? "");
+$floor    = escape($_POST["floor"] ?? "");
+$ward     = escape($_POST["ward"] ?? "");
+$room     = escape($_POST["room"] ?? "");
+$roomType = escape($_POST["roomType"] ?? "");
+$bed      = escape($_POST["bed"] ?? "");
+$type     = escape($_POST["type"] ?? "");
+$price    = escape($_POST["price"] ?? "");
 
-$callType = $_POST["callType"];
+$callType = escape($_POST["callType"] ?? "");
 
 if (empty($bedId)) {
     echo json_encode([
