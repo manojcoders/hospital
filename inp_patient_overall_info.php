@@ -475,6 +475,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
 
   $(document).ready(function () {
+    fetchPatientdId();
     $("#organizations").change(function () {
       fetchPatientdId();
     });
@@ -491,10 +492,10 @@ $SessionOrgId = $_SESSION['org_id'];
     var orgId = $("#organizations").val();
 
     $.ajax({
-      url: "ajax/inpatient/inp_doctorallocation/fetchpatientid.php",
+      url: "ajax/inpvitalsinfo/reportsbasedpatientids.php",
       method: "GET",
       dataType: "json",
-      data: { org_id: orgId },
+      data: { orgId: orgId },
       success: function (data) {
         const patientIdSelect = $("#appoint_unicode");
         const applicationIdInput = $("#appointID");
@@ -510,11 +511,11 @@ $SessionOrgId = $_SESSION['org_id'];
           );
         });
 
-        patientIdSelect.on('change', function () {
-          const selectedOption = $(this).find("option:selected");
-          const appId = selectedOption.data("appid") || '';
-          applicationIdInput.val(appId);
-        });
+        // patientIdSelect.on('change', function () {
+        //   const selectedOption = $(this).find("option:selected");
+        //   const appId = selectedOption.data("appid") || '';
+        //   applicationIdInput.val(appId);
+        // });
       },
       error: function (xhr, status, error) {
         console.error("Error fetching patient data: ", error);
@@ -527,7 +528,7 @@ $SessionOrgId = $_SESSION['org_id'];
         var orgId = $("#organizations").val();
         if (patientId !== "") {
             $.ajax({
-                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                url: 'ajax/inpvitalsinfo/reportsbasedappids.php',
                 type: 'GET',
                 data: { patient_id: patientId,org_id:orgId },
                 dataType: 'json',

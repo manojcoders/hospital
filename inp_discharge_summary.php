@@ -137,10 +137,10 @@ require_once("ajax/header.php");
         var orgId = $("#organizations").val();
 
         $.ajax({
-            url: "ajax/inpatient/inp_doctorallocation/fetchpatientid.php",
+            url: "ajax/inpvitalsinfo/reportsbasedpatientids.php",
             method: "GET",
             dataType: "json",
-            data: { org_id: orgId },
+            data: { orgId: orgId },
             success: function (data) {
                 
                 const patientIdSelect = $("#patient_id");
@@ -199,7 +199,7 @@ require_once("ajax/header.php");
         var orgId = $("#organizations").val();
         if (patientId !== "") {
             $.ajax({
-                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                url: 'ajax/inpvitalsinfo/reportsbasedappids.php',
                 type: 'GET',
                 data: {
                     patient_id: patientId,org_id:orgId

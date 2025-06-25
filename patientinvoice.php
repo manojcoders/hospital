@@ -40,7 +40,7 @@ require_once("ajax/header.php");
 
         <div class="card">
             <div class="card-header">
-                <h4>Patient Test Reports</h4>
+                <h4>Patient Billing Reports</h4>
             </div>
             <div class="col-12">
                 <form method="POST" id="FormId" enctype="multipart/form-data" class="needs-validation" novalidate>
@@ -160,7 +160,7 @@ function getPatientIds() {
     var orgId = $("#organizations").val();
 
     $.ajax({
-        url: 'ajax/inpvitalsinfo/fetchpatientids.php',
+        url: 'ajax/inpvitalsinfo/reportsbasedpatientids.php',
         method: 'POST',
         data: {
             orgId: orgId
@@ -170,7 +170,7 @@ function getPatientIds() {
 
             if (response && Array.isArray(response)) {
                 response.forEach(function(id) {
-                    $('#appoint_unicode').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+                    $('#appoint_unicode').append('<option value="' + id.patient_id + '">' + id.patient_id + '</option>');
                 });
             } else {
                 $('#appoint_unicode').append('<option value="">No patient IDs available</option>');
@@ -187,7 +187,7 @@ function getPatientIds() {
         var orgId = $("#organizations").val();
         if (patientId !== "") {
             $.ajax({
-                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                url: 'ajax/inpvitalsinfo/reportsbasedappids.php',
                 type: 'GET',
                 data: { patient_id: patientId,org_id:orgId },
                 dataType: 'json',

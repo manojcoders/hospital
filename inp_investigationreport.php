@@ -135,21 +135,50 @@
         }
 
         function fetchPatients(orgId) {
-            if (orgId !== '') {
-                $.post('ajax/inp_test/get_patients_by_org.php', { org_id: orgId }, function (res) {
-                    $('#patient_id').html(res);
+            var orgId = $("#organizations").val();
+
+        $.ajax({
+            url: "ajax/inpvitalsinfo/reportsbasedpatientids.php",
+            method: "GET",
+            dataType: "json",
+            data: { orgId: orgId },
+            success: function (data) {
+                
+                const patientIdSelect = $("#patient_id");
+                const applicationIdInput = $("#appointment_id");
+                
+
+                patientIdSelect.empty().append('<option value="">Select Patient ID</option>');
+                applicationIdInput.val('');
+
+                data.forEach(function (item) {
+                    patientIdSelect.append(
+                        `<option value="${item.patient_id}" data-appid="${item.appointment_id}">
+                            ${item.patient_id}
+                        </option>`
+                    );
                 });
-            } else {
-                $('#patient_id').html('<option value="">Select Patient ID</option>');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching patient data: ", error);
             }
-        }
+        });
+        //     if (orgId !== '') {
+        //         $.post('ajax/inpvitalsinfo/reportsbasedpatientids.php', { orgId: orgId }, function (res) {
+        //             $('#patient_id').html(res);
+        //         });
+        //     } else {
+        //         $('#patient_id').html('<option value="">Select Patient ID</option>');
+        //     }
+    }
     });
 
     function loadApplicationIds() {
         const patientId = $('#patient_id').val();
         if (patientId !== "") {
             $.ajax({
-                url: 'ajax/inpvitalsinfo/get_application_ids.php',
+                url: 'ajax/inpvitalsinfo/reportsbasedappids.php',
                 type: 'GET',
                 data: { patient_id: patientId },
                 dataType: 'json',
