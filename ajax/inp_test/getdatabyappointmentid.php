@@ -214,45 +214,38 @@ $SessionOrgId = $_SESSION['org_id'];
             <tbody class="text-center">
                 <?php
                 $getappoint1 = mysqli_query($conn, "
-                    SELECT created_at, test_name 
-                    FROM inp_testreports 
+                    SELECT performaed_on, test_name 
+                    FROM inp_investigations 
                     WHERE status1 = '1' 
                     AND application_id = '$appointmentId' 
                     AND patient_id = '$patientId' 
-                    AND investigation_number = '$investigationNumber' 
+                    AND inv_id = '$investigationNumber' 
                     AND org_id = '$org_id'
+                    AND investigation_status = 'Completed'
                 ");
 
                 $i = 1;
                 $totalAmount = 0;
                 while ($res = mysqli_fetch_object($getappoint1)) {
                     $testId = $res->test_name; 
-                    $createdDate = $res->created_at;
+                    $createdDate = $res->performaed_on;
 
                     // Fetch test name from `tests` table using ID
                     $getTestName = mysqli_query($conn, "SELECT test_name FROM tests WHERE test_id = '$testId' LIMIT 1");
                     $testRow = mysqli_fetch_object($getTestName);
 
-                    // Fetch amount from inp_investigations using all matching conditions
-                    $getAmount = mysqli_query($conn, "
-                        SELECT charge 
-                        FROM inp_investigations 
-                        WHERE patient_id = '$patientId' 
-                        AND application_id = '$appointmentId' 
-                        AND inv_id = '$investigationNumber' 
-                        AND test_name = '$testId' 
-                        AND org_id = '$org_id' 
-                        LIMIT 1
-                    ");
-                    $amountRow = mysqli_fetch_object($getAmount);
-                    $amount = $amountRow->charge ?? 0;
+                    $amount = $res->charge ?? 0;
 
                     $totalAmount += $amount;
 
                     ?>
                     <tr>
                         <td><?= $i++ ?></td>
-                        <td><?= date('d-m-Y h:i:s A', strtotime($createdDate)) ?></td>
+                        <td>
+                            <?= (!empty($createdDate) && $createdDate != '0000-00-00 00:00:00') 
+                            ? date('d-m-Y h:i:s A', strtotime($createdDate)) 
+                            : '' ?>
+                        </td>
                         <td><?= htmlspecialchars($testRow->test_name ?? 'N/A') ?></td>
                         <td>Rs. <?= number_format($amount, 2) ?> /-</td>
                     </tr>
