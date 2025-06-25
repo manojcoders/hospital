@@ -64,7 +64,7 @@
                             <div class="form-group col-lg-3 col-sm-12">
                                 <label for="patient_id">Patient ID <span class="text-danger">*</span></label>
                                 <select class="form-control form-select" name="patient_id" id="patient_id"
-                                    onchange="loadApplicationIds();getInvestigationNumber();">
+                                    onchange="loadApplicationIds();">
                                     <option value="">Select Patient ID</option>
                                     <?php
                                     $getPatients = mysqli_query($conn, "SELECT patient_id FROM inp_patient_registration WHERE status1='1' ORDER BY patient_registration_id ASC");
@@ -184,6 +184,7 @@
                 dataType: 'json',
                 success: function (data) {
                     $('#application_id').val(data.appointment_id).prop('readonly', true);
+                    getInvestigationNumber();
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
@@ -259,14 +260,20 @@
 
     function getInvestigationNumber() {
         var patId = $("#patient_id").val();
+        var orgId = $("#organizations").val();
+        var appointId = $("#application_id").val();
 
+        if(!patId || !orgId  || !appointId) {
+            alert("Please select Patient ID, Organization, and Application ID first.");
+            return;
+        }
         $.ajax({
             url: 'ajax/inpvitalsinfo/getInvestigationNumber.php',
             method: 'POST',
-            data: { patId: patId },
+            data: {action : '1', patId: patId, orgId: orgId, appointId: appointId },
             dataType: 'json',
             success: function (response) {
-
+                console.log("Response:", response);
                 $("#inv_num").find('option:not(:first)').remove();
                 if (response.length > 0) {
                     response.forEach(function (item) {

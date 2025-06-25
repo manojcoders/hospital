@@ -684,6 +684,7 @@ function getnormalrange(test) {
                     $('#appointment_id').prop('readonly', true);
                     $('#editAppIdBtn').show();
                     $('#patient_id').prop('disabled', false);
+                    getInvestigationNumber();
                 } else {
                     alert("No matching patient found for this Application ID.");
                 }
