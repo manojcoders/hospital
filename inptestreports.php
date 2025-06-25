@@ -101,7 +101,7 @@ if (!empty($patient_id)) {
                             <input type="hidden" name="id" id="id">
                             <label for=""> Patient ID <span class="text-danger">*</span> </label>
                             <select class="form-control form-select" name="patient_id" id="patient_id"
-                                onchange="loadApplicationIds(), getInvestigationNumber()" required>
+                                onchange="loadApplicationIds()" required>
                                 <option value="">Select Patient ID</option>
                             </select>
                         </div>
@@ -574,6 +574,7 @@ function getnormalrange(test) {
                     $('#appointment_id').val(data.appointment_id);
                     $('#appointment_id').prop('readonly', true);
                     // fetchpatientprocedures();
+                    getInvestigationNumber();
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
@@ -584,14 +585,21 @@ function getnormalrange(test) {
 
     function getInvestigationNumber() {
         var patId = $("#patient_id").val();
+        var orgId = $("#organizations").val();
+        var appointId = $("#appointment_id").val();
+
+        if(!patId || !orgId || !appointId) {
+            alert("Please select Patient ID, Organization, and Application ID first.");
+            return;
+        }
 
         $.ajax({
             url: 'ajax/inpvitalsinfo/getInvestigationNumber.php',
             method: 'POST',
-            data: { patId: patId },
+            data: {action : '1',  patId: patId, appointId: appointId, orgId: orgId },
             dataType: 'json',
             success: function(response) {                  
-                              
+                // console.log(response);
                 $("#inv_num").find('option:not(:first)').remove();
                 if (response.length > 0) {                    
                     response.forEach(function(item) {
@@ -613,11 +621,19 @@ function getnormalrange(test) {
 
     function getTestNames() {
         var investigationNum = $("#inv_num").val();
+        var patId = $("#patient_id").val();
+        var orgId = $("#organizations").val();
+        var appointId = $("#appointment_id").val();
+
+        if(!patId || !orgId || !appointId || !investigationNum) {
+            alert("Please select Patient ID, Organization, and Application ID first.");
+            return;
+        }
 
         $.ajax({
             url: 'ajax/inpvitalsinfo/getInvestigationNumber.php',
             method: 'POST',
-            data: { investigationNum: investigationNum },
+            data: { action : '2', investigationNum: investigationNum, patId: patId, orgId: orgId, appointId: appointId },
             dataType: 'json',
             success: function(response) {
                 console.log(response);                   
