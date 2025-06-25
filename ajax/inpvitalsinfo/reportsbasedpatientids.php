@@ -13,7 +13,7 @@ $getPatientIds = mysqli_query($conn, "
     SELECT DISTINCT patient_id 
     FROM inp_patient_registration 
     WHERE status1 = '1' AND org_id = '$orgId'
-    ORDER BY patient_id ASC
+    ORDER BY patient_registration_id DESC 
 ") or die(mysqli_error($conn));
 
 $patientIds = [];
