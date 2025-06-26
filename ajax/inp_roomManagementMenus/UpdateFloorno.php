@@ -9,7 +9,7 @@ $SessionOrgId = $_SESSION['org_id'];
 $msg = 0;
 
 $floor_id      = $_POST['floor_id'] ?? '';
-$floor_number = escape($_POST['floor_number']);
+$floor_number  = trim($_POST['floor_number'] ?? '');
 $org_id        = $_POST['org_id'] ?? '';
 
 if ($floor_number == '' || $org_id == '') {

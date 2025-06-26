@@ -30,6 +30,14 @@ if (empty($bedId)) {
     exit();
 }
 
+// ✅ Fetch ward_type from inp_wards
+$wardType = '';
+$wardQuery = mysqli_query($conn, "SELECT ward_type FROM inp_wards WHERE ward_id = '$ward' AND status = '1' LIMIT 1");
+if ($wardQuery && mysqli_num_rows($wardQuery) > 0) {
+    $wardRow = mysqli_fetch_assoc($wardQuery);
+    $wardType = $wardRow['ward_type'];
+}
+
 if ($callType == "del") {
     $query = "UPDATE inp_beds SET status = '0' WHERE bed_id = '$bedId'";
     if (mysqli_query($conn, $query)) {
@@ -40,11 +48,26 @@ if ($callType == "del") {
     } else {
         echo json_encode([
             "status" => "error",
-            "message" => "Failed to deleted bed: " . mysqli_error($conn),
+            "message" => "Failed to delete bed: " . mysqli_error($conn),
         ]);
     }
 } else {
-    $query = "UPDATE inp_beds SET floor_id = '$floor', ward_id = '$ward', room_no_id = '$room', room_type_id = '$roomType', bed_no_id = '$bed', bed_type_id = '$type', bed_price = '$price', org_id = '$orgId' WHERE bed_id = '$bedId'";
+    // ✅ Include ward_type in the update query
+    $query = "
+        UPDATE inp_beds 
+        SET 
+            floor_id = '$floor',
+            ward_id = '$ward',
+            ward_type = '$wardType',
+            room_no_id = '$room',
+            room_type_id = '$roomType',
+            bed_no_id = '$bed',
+            bed_type_id = '$type',
+            bed_price = '$price',
+            org_id = '$orgId' 
+        WHERE bed_id = '$bedId'
+    ";
+
     if (mysqli_query($conn, $query)) {
         echo json_encode([
             "status" => "success",
@@ -58,5 +81,4 @@ if ($callType == "del") {
         ]);
     }
 }
-
 ?>

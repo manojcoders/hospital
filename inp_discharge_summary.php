@@ -112,6 +112,7 @@ require_once("ajax/header.php");
         <div class="card">
             <div class="card-header">
                 <h4> Discharge Summary</h4>
+                <button class="btn btn-primary" onclick="openReportInNewTab()">Print</button>
             </div>
 
             <div class="card-body" id="showData">
@@ -248,5 +249,22 @@ require_once("ajax/header.php");
             }
         });
     }
-   
+   function openReportInNewTab() {
+        var patId = $("#patient_id").val();
+        var appId = $("#appointment_id").val();
+        var orgId = $("#organizations").val();
+        var ward = $
+        
+        
+        // var invNum = $("#inv_num").val();
+
+        if (patId =="" || appId == "") {
+            swal('', 'Please fill out all fields before printing.', 'warning');
+            return;
+        }
+
+        var url = `ajax/inpdischarge/print_discharge_details_new.php?orgId=${encodeURIComponent(orgId)}&patId=${encodeURIComponent(patId)}&appId=${encodeURIComponent(appId)}`;
+
+        window.open(url, '_blank');
+    }
 </script>

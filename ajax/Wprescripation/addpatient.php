@@ -22,8 +22,9 @@ $variables = [
     'appoint_register_id', 'age', 'Gender', 'personal_note', 'reviewInput', 'reviewSelect', 'reviewCalculatedDate',
     'finalDiagnosis', 'chiefComplaint', 'pastHistory', 'bpSit_systolic', 'bpSit_diastolic',
     'bpStand_systolic', 'bpStand_diastolic', 'weight', 'height', 'bmi', 'grbs', 'heart_rate',
-    'temperature', 'respiration_rate', 'spO2', 'patient_overview'
+    'temperature', 'respiration_rate', 'spO2', 'patient_overview','patient_data','advise'
 ];
+
 
 foreach ($variables as $var) {
     $$var = $data[$var] ?? '';
@@ -180,6 +181,8 @@ if (!empty($prescription_id)) {
         personal_note = '$personal_note',
         reviewafter = '$reviewafter',
         reviewafterdate = '$reviewCalculatedDate',
+        patient_data= '$patient_data',
+        advise = '$advise',
         status = '1',
         modify_by = '$SessionUserId',
         org_id = '$org_id'
@@ -193,12 +196,12 @@ if (!empty($prescription_id)) {
     $insert_query = "INSERT INTO prescripition (
         patient_name, appoint_register_id, patient_uid, age, gender, rx_id,
         test_group_id, test_id, medicine_id, prescriptiondate, patient_vitals,
-        finalDiagnosis, chiefcomplaint, pasthistory, personal_note, reviewafter, reviewafterdate,
+        finalDiagnosis, chiefcomplaint, pasthistory, personal_note, reviewafter, reviewafterdate,patient_data,advise,
         status, create_date_time, create_by, modify_by, org_id
     ) VALUES (
         '$patientIdName', '$appoint_register_id', '$patientId', '$age', '$Gender', '',
         '', '$investigation_json', '$medicine_json', NOW(), '$appoint_register_id',
-        '$finalDiagnosis', '$chiefComplaint', '$pastHistory', '$personal_note', '$reviewafter', '$reviewCalculatedDate',
+        '$finalDiagnosis', '$chiefComplaint', '$pastHistory', '$personal_note', '$reviewafter', '$reviewCalculatedDate','$patient_data','$advise',
         '1', NOW(), '$SessionUserId', '$SessionUserId', '$org_id'
     )";
     mysqli_query($conn, $insert_query) or die(mysqli_error($conn));

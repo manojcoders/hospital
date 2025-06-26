@@ -204,6 +204,14 @@ require_once("ajax/header.php");
                                             <label for="ward_name">Ward Name <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" name="ward_name" id="ward_name" placeholder="Enter Ward Name" required>
                                         </div>
+                                        <div class="form-group col-lg-6 col-sm-12">
+                                            <label for="ward_type">Ward Type <span class="text-danger">*</span></label>
+                                            <select class="form-control" name="ward_type" id="ward_type" required>
+                                                <option value=""> Select Ward Type </option>
+                                                <option value="Emergency">Emergency</option>
+                                                <option value="General">General</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -731,14 +739,10 @@ require_once("ajax/header.php");
 
             var ward_id = $("#ward_id").val();
             var ward_name = $("#ward_name").val().trim();
+            var ward_type = $("#ward_type").val(); 
             var org_id = ($("#organizations_ward").length > 0) ?
                 $("#organizations_ward").val() :
                 $("#organizations").val();
-            console.log({
-                ward_id,
-                ward_name,
-                org_id
-            });
             if (ward_name == "") {
                 swal('', "Please Enter Ward Name", 'warning');
                 return false;
@@ -755,6 +759,7 @@ require_once("ajax/header.php");
                 data: {
                     ward_id: ward_id,
                     ward_name: ward_name,
+                    ward_type: ward_type,
                     org_id: org_id
                 },
                 success: function(data) {
@@ -782,13 +787,14 @@ require_once("ajax/header.php");
         });
     });
 
-    function editWard(id, name, orgId) {
+    function editWard(id, name, orgId, type) {
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
         });
         $('#ward_id').val(id);
         $('#ward_name').val(name);
+        $('#ward_type').val(type); 
         if ($("#organizations_ward").length > 0) {
             $("#organizations_ward").val(orgId);
         } else {

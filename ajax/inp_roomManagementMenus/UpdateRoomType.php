@@ -10,7 +10,7 @@ $SessionUserId = $_SESSION['security_id'] ?? '';
 $SessionOrgId  = $_SESSION['org_id'] ?? '';
 
 $room_type_id   = $_POST['room_type_id'] ?? '';
-$room_type_name = escape($_POST['room_type']);
+$room_type_name = trim($_POST['room_type'] ?? '');
 $org_id         = $_POST['organizations_room'] ?? $SessionOrgId;
 
 // Debugging Step 1: Input check

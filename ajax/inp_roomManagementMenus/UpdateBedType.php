@@ -5,7 +5,7 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionOrgId = $_SESSION['org_id'];
 
 $bed_type_id   = $_POST['bed_type_id'] ?? '';
-$bed_type_name = escape($_POST['bed_type']);
+$bed_type_name = trim($_POST['bed_type'] ?? '');
 $org_id        = $_POST['organizations_bed'] ?? $SessionOrgId;
 
 if ($bed_type_name == '' || $org_id == '') {

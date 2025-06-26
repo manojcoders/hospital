@@ -19,14 +19,14 @@ if ($action === '1') {
         $floorIdQuery = mysqli_query($conn, "
         SELECT DISTINCT floor_id 
         FROM inp_beds 
-        WHERE status = '1' AND org_id = '$orgId' AND bed_price > '$bedPrice'
+        WHERE status = '1' AND org_id = '$orgId' AND bed_price > '$bedPrice' OR ward_type = 'Emergency'
     ") or die(mysqli_error($conn));
 
     }elseif($roomtypeId){
         $floorIdQuery = mysqli_query($conn, "
         SELECT DISTINCT floor_id 
         FROM inp_beds 
-        WHERE status = '1' AND org_id = '$orgId' AND room_type_id = '$roomtypeId'
+        WHERE status = '1' AND org_id = '$orgId' AND room_type_id = '$roomtypeId'OR ward_type = 'Emergency'
     ") or die(mysqli_error($conn));
 
     }else{
@@ -74,13 +74,13 @@ if ($action === '1') {
         $wardIdsQuery = mysqli_query($conn, "
             SELECT DISTINCT ward_id 
             FROM inp_beds 
-            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'
+            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } elseif ($roomtypeId) {
         $wardIdsQuery = mysqli_query($conn, "
             SELECT DISTINCT ward_id 
             FROM inp_beds 
-            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'
+            WHERE status = '1' AND org_id = '$orgId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } else {
         $wardIdsQuery = mysqli_query($conn, "
@@ -128,13 +128,13 @@ if ($action === '1') {
         $query = mysqli_query($conn, "
             SELECT DISTINCT room_no_id 
             FROM inp_beds 
-            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'
+            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id' AND bed_price > '$bedPrice'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } elseif ($roomtypeId) {
         $query = mysqli_query($conn, "
             SELECT DISTINCT room_no_id 
             FROM inp_beds 
-            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'
+            WHERE status = '1' AND org_id = '$orgId' AND ward_id = '$wardId' AND floor_id = '$floor_id' AND room_type_id = '$roomtypeId'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } else {
         $query = mysqli_query($conn, "
@@ -247,7 +247,7 @@ if ($action === '1') {
             WHERE status = '1' AND org_id = '$orgId'
               AND room_no_id = '$room_id' AND ward_id = '$wardId'
               AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
-              AND bed_price > '$bedPrice'
+              AND bed_price > '$bedPrice'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } elseif ($roomtypeId) {
         $query = mysqli_query($conn, "
@@ -256,7 +256,7 @@ if ($action === '1') {
             WHERE status = '1' AND org_id = '$orgId'
               AND room_no_id = '$room_id' AND ward_id = '$wardId'
               AND floor_id = '$floor_id' AND bed_type_id = '$bed_type'
-              AND room_type_id = '$roomtypeId'
+              AND room_type_id = '$roomtypeId'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } else {
         $query = mysqli_query($conn, "
@@ -321,6 +321,7 @@ if ($action === '1') {
       AND patient_id = '$patientId' 
       AND org_id = '$orgId'
       AND status1 = '1' 
+      AND ward_type != 'Emergency'
     ORDER BY room_allocation_id DESC 
     LIMIT 1
 ") or die(mysqli_error($conn));
@@ -342,7 +343,7 @@ if ($action === '1') {
             FROM inp_beds 
             WHERE status = '1' AND org_id = '$orgId' 
               AND floor_id = '$floor_id' AND ward_id = '$ward_id'
-              AND bed_price > '$bedPrice'
+              AND bed_price > '$bedPrice'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } elseif ($roomtypeId) {
         $roomtypesQuery = mysqli_query($conn, "
@@ -350,7 +351,7 @@ if ($action === '1') {
             FROM inp_beds 
             WHERE status = '1' AND org_id = '$orgId' 
               AND floor_id = '$floor_id' AND ward_id = '$ward_id'
-              AND room_type_id = '$roomtypeId'
+              AND room_type_id = '$roomtypeId'OR ward_type = 'Emergency'
         ") or die(mysqli_error($conn));
     } else {
         $roomtypesQuery = mysqli_query($conn, "

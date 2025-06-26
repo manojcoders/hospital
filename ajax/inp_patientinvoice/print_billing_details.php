@@ -68,9 +68,10 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
         display: block;
         margin: 0 auto;
         width: 21cm;
-        height: 29.7cm;
+        /* height: 29.7cm; */
+        height: auto;
         padding: 1cm;
-        page-break-after: always;
+        page-break-after: auto;
     }
 
     @media print {
@@ -93,11 +94,13 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
         left: 50px;
     }
 
-    .salary-slip {
-        display: flex;
-        flex-direction: column;
-        height: 25.7cm;
-    }
+.salary-slip {
+    display: flex;
+    flex-direction: column;
+    height:0%;
+    justify-content: space-between;
+}
+
 
     .empDetail {
         width: 100%;
@@ -106,6 +109,7 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
         border-collapse: collapse;
         table-layout: fixed;
         flex-grow: 1;
+        margin-bottom: 10px;
     }
 
     .companyName {
@@ -130,7 +134,7 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
     }
 
     tr {
-        height: 30px;
+        height: 24px;
     }
 
     h5, h6 {
@@ -139,28 +143,33 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
     }
 
      body { font-family: Arial, sans-serif; background-color: #fff; margin: 0; padding: 0; }
-        .container { width: 80%; max-width: 670px; margin: 20px auto; padding: 10px; box-sizing: border-box; }
+        .container-fluid { padding: 10px; box-sizing: border-box; margin-top: 54px;}
         .invoice-table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-bottom: 20px; }
         .invoice-table, .invoice-table th, .invoice-table td { border: 2px solid #000; }
         .invoice-table th, .invoice-table td { padding: 10px; text-align: left; vertical-align: top; }
-        .summary-container { display: flex; justify-content: space-between; margin-top: 10px; }
+        .summary-container { display: flex; justify-content: space-between; margin-top: 10px;min-height:150px !important; }
+
         .empty-block { 
-    flex: 1; 
-    border: 2px solid #000; 
-    min-height: 200px; 
-    margin-right: 10px; 
-    padding: 10px; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    text-align: center;
-}
+            flex: 1; 
+            border: 2px solid #000; 
+            min-height: 200px; 
+            margin-right: 10px; 
+            padding: 10px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+        }
 
         .summary-table { border-collapse: collapse; width: 200px; }
         .summary-table td { border: 2px solid #000; padding: 8px; text-align: left; }
-        .declaration { border: 2px solid #000; padding: 10px; margin-top: 20px; }
-        h2, h4 { text-align: center; margin: 10px 0; }
+        .declaration { border: 2px solid #000; padding: 10px; margin-top: 400px; font-size: 15px;}
+        h1 { text-align: center; margin: 10px;}
         #amount-in-words { font-weight: bold; margin-top: 10px; }
+
+        .invoice-body {
+    flex-grow: 1;
+} 
 
 </style>
 
@@ -310,11 +319,11 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
     $sno = 1;
     while ($row = mysqli_fetch_object($items_result)) {
         $rows .= "<tr>";
-        $rows .= "<td>{$sno}</td>";
-        $rows .= "<td>{$row->bill_category}</td>";
-        $rows .= "<td>" . number_format($row->total_amount, 2) . "</td>";
-        $rows .= "<td>" . number_format($row->tax_amount, 2) . "</td>";
-        $rows .= "<td>" . number_format($row->net_amount, 2) . "</td>";
+        $rows .= "<td style='text-align:center; font-size:14px;'>{$sno}</td>";
+        $rows .= "<td style='text-align:center; font-size:14px;'>{$row->bill_category}</td>";
+        $rows .= "<td style='text-align:center; font-size:14px;'>" . number_format($row->total_amount, 2) . "</td>";
+        $rows .= "<td style='text-align:center; font-size:14px;'>" . number_format($row->tax_amount, 2) . "</td>";
+        $rows .= "<td style='text-align:center; font-size:14px;'>" . number_format($row->net_amount, 2) . "</td>";
         $rows .= "</tr>";
 
         // Calculate totals
@@ -385,21 +394,20 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
                         <td colspan='2' class="table-border-right"><?= 'F-'.strtoupper($resfloorNumber->floor_name).'/'.strtoupper($resward->ward_name).'/ R-'.strtoupper($resroomNumber->room_no_name).'/ B-'.strtoupper($resbednumber->bed_no_name) ?></td>
                     </tr>  
                 </thead>
-            <tbody></tbody>
+
 
             </table>
 
-            <div class="container">
-                <h2>Patient Invoice</h2>
-       
+            <div class="container-fluid">
+                <h1>Patient Invoice</h1>
                 <table class="table invoice-table">
                     <thead>
                         <tr>
-                            <th style="width: 7%;font-size:12px">S.No</th>
-                            <th style="width: 40%;font-size:12px">Description (Category)</th>
-                            <th style="width: 15%;font-size:12px">Total Amount</th>
-                            <th style="width: 15%;font-size:12px">GST</th>
-                            <th style="width: 15%;font-size:12px">Net Amount</th>
+                            <th style="width: 7%;font-size:14px;text-align: center;">S.No</th>
+                            <th style="width: 40%;font-size:14px;text-align: center;">Description (Category)</th>
+                            <th style="width: 15%;font-size:14px;text-align: center;">Total Amount</th>
+                            <th style="width: 15%;font-size:14px;text-align: center;">GST</th>
+                            <th style="width: 15%;font-size:14px;text-align: center;">Net Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -410,23 +418,40 @@ if ($items_result && mysqli_num_rows($items_result) > 0) {
                 <div class="summary-container">
                     <div class="empty-block">
                         <div style="font-size:14px; line-height:1.4;">
-                            <strong>Amount in Words:</strong><br>
-                            <?php echo strtoupper(convertNumber(round($final_amount))) ; ?>
-
+                            <strong style="font-size:16px;">Amount in Words:</strong><br>
+                            <span style="font-size:16px;">
+                                <?php echo strtoupper(convertNumber(round($final_amount))); ?>
+                            </span>
                         </div>
                     </div>
                     <table class="table summary-table">
-                        <tr><td>Subtotal</td><td><?php echo number_format($subtotal, 2); ?></td></tr>
-                        <tr><td>Discount</td><td><?php echo number_format($discount, 2); ?></td></tr>
-                        <tr><td>Final Amount</td><td><?php echo number_format($final_amount, 2); ?></td></tr>
-                        <tr><td>Amount Paid</td><td><?php echo number_format($paid_amount, 2); ?></td></tr>
-                        <tr><td>Balance</td><td><?php echo number_format($balance_amount, 2); ?></td></tr>
+                        <tr>
+                            <td style="font-weight:600;">Subtotal</td>
+                            <td><?php echo number_format($subtotal, 2); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600;">Discount</td>
+                            <td><?php echo number_format($discount, 2); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600;">Final Amount</td>
+                            <td><?php echo number_format($final_amount, 2); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600;">Amount Paid</td>
+                            <td><?php echo number_format($paid_amount, 2); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600;">Balance</td>
+                            <td><?php echo number_format($balance_amount, 2); ?></td>
+                        </tr>
                     </table>
                 </div>
 
-                <div class="declaration">
-                    <strong>Declaration:</strong> I hereby declare that the above information is true and correct to the best of my knowledge.
-                </div>
+            </div>
+
+            <div class="declaration">
+                <strong>Declaration :</strong> I hereby declare that the above information is true and correct to the best of my knowledge.
             </div>
 
         </div>

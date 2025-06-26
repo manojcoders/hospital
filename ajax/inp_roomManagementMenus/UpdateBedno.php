@@ -7,7 +7,7 @@ $SessionUserId = $_SESSION['security_id'];
 $SessionOrgId  = $_SESSION['org_id'];
 
 $bed_id      = $_POST['bed_id'] ?? '';
-$bed_name = escape($_POST['bed_number']);
+$bed_name    = trim($_POST['bed_number'] ?? '');
 $org_id      = $_POST['organizations_bed_no'] ?? '';
 file_put_contents('debug_post.txt', print_r($_POST, true));
 

@@ -498,6 +498,14 @@ require_once("ajax/header.php");
                                         </div>
                                     </div>
                                 </div> 
+                                 <div class="row">
+                                    <div class="form-group col-md-12 col-sm-12">
+                                    <label for="patient_data">Patient Data </label>
+                                     <textarea class="form-control" id="patient_data" name="patient_data"></textarea>
+
+
+                                </div>
+                                </div>  
                                 <hr class="mt-5"> 
                                 <h6 class="text-dark">Assessment</h6>
                                 <div class="row mt-lg-4 mt-sm-4" >
@@ -553,15 +561,18 @@ require_once("ajax/header.php");
                                 </div>   
                         
                             </div>   
-                            
-                            
-                            
-                                
-                                
+                             <div class="row">
+                                    <div class="form-group col-md-12 col-sm-12">
+                                    <label for="advise">Advise/Refund </label>
+                                     <textarea class="form-control" id="advise" name="advise"></textarea>
+
+
+                                </div>
+                                </div>      
                         </div>
                     </div>
 
-                   
+                                            
                     
                     <div class="adding-new-record card-body">
                         <hr>
@@ -1148,6 +1159,7 @@ require_once("ajax/header.php");
             $('#duration_value').val('0').prop('disabled', true);
         } else {
             $('#duration_value').prop('disabled', false);
+            $('#duration_value').val('');
         }
     });
     $('#totalPrice').on('input', function () {
@@ -1289,7 +1301,7 @@ require_once("ajax/header.php");
         let notes = $('#notes').val();
         let shortNotes = notes.length > 10 ? notes.substring(0, 10) + "..." : notes;
 
-        if (!drugName || !typeText || !unitText || !dosageId || !whenId || !timeId || !duration_value || !duration) {
+        if (!drugName || !typeText || !unitText || !dosageId || !whenId || !duration_value || !duration) {
             
             Swal.fire({
                 text: 'Please fill all fields before adding.',
@@ -1322,8 +1334,9 @@ require_once("ajax/header.php");
             let thead = $('<thead></thead>').append(
                 $('<tr></tr>').append(
                     $('<th>S.No</th>'),
-                    $('<th>Medicine</th>'),
                     $('<th>Type</th>'),
+                    $('<th>Medicine</th>'),
+                
                     $('<th>Unit</th>'),
                     $('<th>Dosage</th>'),
                     $('<th>In-take</th>'),
@@ -1355,6 +1368,9 @@ require_once("ajax/header.php");
         appendRowToTable(medDisplay, medicineArray.length - 1); // Use the correct index
 
         $('#drugName, #medicineType, #unit, #dosage, #when, #time, #duration_value, #notes').val('');
+         $('#duration_value').prop('disabled', false);
+        $('#duration').val('Days');
+        
         toggleMedSpans();
         // console.log(medicineArray);
     });
@@ -1362,8 +1378,9 @@ require_once("ajax/header.php");
     function appendRowToTable(data, index) {
         let row = $('<tr></tr>');
         row.append($('<td class="sno"></td>').text(index + 1));
+         row.append($('<td></td>').text(data.typeText));
         row.append($('<td></td>').text(data.drugName));
-        row.append($('<td></td>').text(data.typeText));
+       
         row.append($('<td></td>').text(data.unitText));
         row.append($('<td></td>').text(data.dosageText));
         row.append($('<td></td>').text(data.whenText));
@@ -1421,9 +1438,9 @@ require_once("ajax/header.php");
     $(document).on('click', '.edit-btn', function () {
         editingIndex = $(this).data('index');
         const med = medicineArray[editingIndex];
-
-        $('#edit_drugName').val(med.drugName);
         $('#edit_medicineType').val(med.typeText);
+        $('#edit_drugName').val(med.drugName);
+       
         $('#edit_unit').val(med.unitText);
         $('#edit_dosage').val(med.dosageId);
         getmodalTimeForDose(med.dosageId);
@@ -1443,8 +1460,8 @@ require_once("ajax/header.php");
     $('#updateVitals').on('click', function () {
         if (editingIndex !== null) {
             const updated = {
-                drugName: $('#edit_drugName').val(),
                 typeText: $('#edit_medicineType').val(),
+                drugName: $('#edit_drugName').val(),
                 unitText: $('#edit_unit').val(),
                 dosageId: $('#edit_dosage').val(),
                 whenId: $('#edit_when').val(),
@@ -1460,8 +1477,9 @@ require_once("ajax/header.php");
             medicineArray[editingIndex] = updated;
 
             const display = {
-                drugName: updated.drugName,
                 typeText: updated.typeText,
+                drugName: updated.drugName,
+              
                 unitText: updated.unitText,
                 dosageText: $('#edit_dosage option:selected').text(),
                 whenText: $('#edit_when option:selected').text(),
@@ -1473,9 +1491,9 @@ require_once("ajax/header.php");
 
             const row = $('#medicineTable tbody tr').eq(editingIndex);
             const cells = row.find('td');
-
-            cells.eq(1).text(display.drugName);
-            cells.eq(2).text(display.typeText);
+            cells.eq(1).text(display.typeText);
+            cells.eq(2).text(display.drugName);
+          
             cells.eq(3).text(display.unitText);
             cells.eq(4).text(display.dosageText);
             cells.eq(5).text(display.whenText);
@@ -1753,6 +1771,10 @@ require_once("ajax/header.php");
                     $('#finalDiagnosis').val(prescription.finalDiagnosis);
                     $('#reviewCalculatedDate').val(prescription.reviewafterdate);
                     $('#personal_note').val(prescription.personal_note);
+                    $('#patient_data').val(prescription.patient_data);
+                    $('#advise').val(prescription.advise);
+                    
+                    
 
 
                     let medicineEditList = [];
@@ -1777,8 +1799,9 @@ require_once("ajax/header.php");
                         let thead = $('<thead></thead>').append(
                             $('<tr></tr>').append(
                                 $('<th>S.No</th>'),
-                                $('<th>Medicine</th>'),
                                 $('<th>Type</th>'),
+                                $('<th>Medicine</th>'),
+                               
                                 $('<th>Unit</th>'),
                                 $('<th>Dosage</th>'),
                                 $('<th>In-take</th>'),
@@ -1811,8 +1834,9 @@ require_once("ajax/header.php");
 
                     medicineEditList.forEach((med, index) => {
                         const medData = {
-                            drugName: med.medicine_name,
                             typeText: med.type_text,
+                            drugName: med.medicine_name,
+                          
                             unitText: med.unit_text,
                             dosageId: med.dosage_id,
                             whenId: med.when_id,
@@ -1826,8 +1850,9 @@ require_once("ajax/header.php");
                         };
 
                         const medDisplay = {
-                            drugName: med.medicine_name,
                             typeText: med.type_text,
+                            drugName: med.medicine_name,
+                          
                             unitText: med.unit_text,
                             dosageText: med.dosageText,
                             whenText: med.whenText,
@@ -2249,8 +2274,11 @@ require_once("ajax/header.php");
         var appoint_register_id = $("#appoint_register_id").val();
         var age = $("#age").val();
         var Gender = $("input[name='gender']:checked").val();
-        var personal_note = $("#personal_note").val();
+        var personal_note = $("#personal_note").val(); 
+        var patient_data = $("#patient_data").val();
+        var advise = $("#advise").val();
 
+        
         var bpSit_systolic = $("#existing_bpSit_systolic").val();
         var bpSit_diastolic = $("#existing_bpSit_diastolic").val();
         var bpStand_systolic = $("#existing_bpStand_systolic").val();
@@ -2264,11 +2292,13 @@ require_once("ajax/header.php");
         var respiration_rate = $("#existing_respiration_rate").val();
         var spO2 = $("#existing_spO2").val();
         var patient_overview = $("#existing_patient_overview").val();
+       
+
 
 
         if (!organizations) {
             Swal.fire({
-                icon: 'warning',
+                icon: 'warning', 
                 title: 'Missing Patient Name',
                 text: 'Please enter the Organization Id. Incase Please Login Again',
                 confirmButtonText: 'OK'
@@ -2442,6 +2472,8 @@ require_once("ajax/header.php");
             chiefComplaint,
             pastHistory,
             personal_note,
+            patient_data,
+            advise,
             medicine: subitem,
             investigation: investigationItems,
             totalDoctorPrice,
@@ -2460,7 +2492,12 @@ require_once("ajax/header.php");
             respiration_rate,
             spO2,
             patient_overview
+           
+
+
         };
+        // console.log(postData);
+      
 
         $.ajax({
             url: 'ajax/Wprescripation/addpatient.php',

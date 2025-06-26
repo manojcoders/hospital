@@ -875,7 +875,6 @@ $('#submitBtn').on('click', function(e) {
     let bedType = $("#bed_type").val();
     let bedNumber = $("#bed_number").val();
     let previouscharge = '';
-
     if ($('#previousbed_charge').is(':visible')) {
         previouscharge = $('#previousbed_charge').val();
     }
@@ -907,7 +906,13 @@ $('#submitBtn').on('click', function(e) {
                     roomAllocationForm[0].reset();
                     location.reload();
                 });
-            } else if (data.startsWith('error')) {
+            }else if (data == 10){
+                Swal.fire('Warning', 'Please mention the end date for the previous Non-Emergency room before allocating a new room!', 'warning').then(function() {
+                });
+            }else if (data == 11){
+                Swal.fire('Warning', 'Please choose start date greater than the previous Non-Emergency bed end date!', 'warning').then(function() {
+                 });
+            }else if (data.startsWith('error')) {
                 Swal.fire('Error', data.replace('error: ', ''), 'error');
             } else if (data == 'duplicate') {
                 Swal.fire('Error', 'Duplicate allocation found for this patient.', 'error');

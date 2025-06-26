@@ -161,8 +161,8 @@ if (!empty($org_id) && !empty($patient_id)) {
         while ($roomRow = mysqli_fetch_assoc($roomResult)) {
             $roomAllocations[] = $roomRow;
         }
-
-        // Process each room allocation with improved logic
+        $enddatestring='';
+                // Process each room allocation with improved logic
         for ($i = 0; $i < count($roomAllocations); $i++) {
             $currentAllocation = $roomAllocations[$i];
             $startDate = $currentAllocation['allocation_start'];
@@ -171,18 +171,21 @@ if (!empty($org_id) && !empty($patient_id)) {
             // If end date is null or invalid (0000-00-00 00:00:00)
             if (empty($endDate) || $endDate == '0000-00-00 00:00:00' || $endDate == '0000-00-00') {
                 // Check if there's a next allocation
-                if (isset($roomAllocations[$i + 1])) {
-                    // Use the next allocation's start date as current allocation's end date
-                    $nextStartDate = $roomAllocations[$i + 1]['allocation_start'];
+                // if (isset($roomAllocations[$i + 1])) {
+                //     // Use the next allocation's start date as current allocation's end date
+                //     $nextStartDate = $roomAllocations[$i + 1]['allocation_start'];
                     
-                    // Calculate end date as the day before next allocation starts
-                    $nextStart = new DateTime($nextStartDate);
-                    $nextStart->modify('-1 day');
-                    $endDate = $nextStart->format('Y-m-d H:i:s');
-                } else {
+                //     // Calculate end date as the day before next allocation starts
+                //     $nextStart = new DateTime($nextStartDate);
+                //     $nextStart->modify('-1 day');
+                //     $endDate = $nextStart->format('Y-m-d H:i:s');
+                //     $enddatestring.=$endDate.'_1';
+                    
+                // } else {
                     // No next allocation found, use current date as end date
                     $endDate = date('Y-m-d H:i:s');
-                }
+                    $enddatestring.=$endDate.'_2';
+            //}
             }
             
             // Calculate days between start and end date
@@ -211,7 +214,7 @@ if (!empty($org_id) && !empty($patient_id)) {
             }
         }
         // ========== END FIXED ROOM CHARGES CALCULATION ==========
-
+        $item['enddates'] =$enddatestring;
         $item['actual_room'] = $totalRoom + $totalExtra;
         $item['room_diff'] = max(0, $item['actual_room'] - $item['original_room']);
         $item['total_room_amount'] = $totalRoom;     // Just for tooltip display
