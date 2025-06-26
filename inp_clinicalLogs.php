@@ -937,22 +937,23 @@ require_once("ajax/header.php");
             dataType: 'json',
             success: function(data) {
                 console.log(data);
+
                 if (data.status == 1) {
                     swal('', 'Doctor Log Added Successfully', 'success');
                     $('.form-select').val('').trigger('change');
                     $('#doctorForm')[0].reset();
                     $('#doc_bed_id').empty().append('<option value="">Select Bed</option>');
-
                     GetDoctorLogs();
                 } else if (data.status == 2) {
                     swal('', 'Doctor Log Updated Successfully', 'success');
                     $('.form-select').val('').trigger('change');
                     $('#doctorForm')[0].reset();
                     $('#doc_bed_id').empty().append('<option value="">Select Bed</option>');
-
                     GetDoctorLogs();
                 } else if (data.status === "DUPLICATE") {
                     swal('', 'Duplicate entry found. Please edit existing record.', 'warning');
+                } else if (data.status === "ORG_MISSING") {
+                    swal('', 'Organization is missing. Please select a valid organization.', 'warning');
                 } else {
                     swal('', 'An error occurred. Please try again.', 'error');
                 }

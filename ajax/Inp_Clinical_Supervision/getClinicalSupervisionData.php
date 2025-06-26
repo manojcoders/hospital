@@ -29,7 +29,8 @@ SELECT DISTINCT
     ''                       AS performed_from,
     ''                       AS performed_to,
     m.org_id,
-    o.organization_name
+    o.organization_name,
+    m.created_at
 FROM inp_medication m
 JOIN inp_prescription_list pl
   ON pl.id = m.prescription_list_id
@@ -64,7 +65,8 @@ SELECT
     ''                       AS performed_from,
     ''                       AS performed_to,
     i.org_id,
-    o.organization_name
+    o.organization_name,
+    i.created_at
 FROM inp_investigations i
 JOIN inp_patient_registration pr
   ON pr.patient_id = i.patient_id
@@ -99,7 +101,8 @@ SELECT
     ''                       AS performed_from,
     ''                       AS performed_to,
     p.org_id,
-    o.organization_name
+    o.organization_name,
+    p.created_at
 FROM inp_patient_procedures p
 JOIN inp_patient_registration pr
   ON pr.patient_id = p.patient_id
@@ -138,7 +141,7 @@ if (isset($_GET['treatment']) && in_array($_GET['treatment'], ['medicines','inve
       ) AS combined
     ";
 }
-$finalSql .= " ORDER BY patient_id DESC";
+$finalSql .= " ORDER BY created_at DESC";
 
 $result = mysqli_query($conn, $finalSql);
 if (!$result) {

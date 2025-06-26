@@ -30,6 +30,8 @@ try {
         throw new Exception("Session expired - please login again");
     }
 
+    $conn->begin_transaction();
+
     $orgId = $_POST['organizations'] ?? $_SESSION['org_id'] ?? null;
     if (empty($orgId)) {
         throw new Exception("Organization ID is required");
@@ -42,8 +44,8 @@ try {
         'department_name'      => intval($_POST['department_name'] ?? 0),
         'doctor_name'          => intval($_POST['doctor_name'] ?? 0),
         'reviewCalculatedDate' => $_POST['reviewCalculatedDate'] ?? '',
-        'start_date'           =>  !empty($_POST['start_date']) ? $_POST['start_date'] : null,
-        'end_date'             =>  !empty($_POST['end_date']) ? $_POST['end_date'] : null,
+        'start_date'           => !empty($_POST['start_date']) ? $_POST['start_date'] : null,
+        'end_date'             => !empty($_POST['end_date']) ? $_POST['end_date'] : null,
         'testnotes'            => mysqli_real_escape_string($conn, $_POST['testnotes'] ?? ''),
         'organizations'        => intval($orgId)
     ];
@@ -64,26 +66,23 @@ try {
     $end = $input['end_date'];
     $allocation_id = $input['doctor_allocation_id'];
 
-   $checkQuery = "
-    SELECT COUNT(*) as conflict_count 
-    FROM inp_doctor_allocation 
-    WHERE doctor_name = '$doctor_name'
-      AND patient_id = '{$input['appoint_unicode']}'
-      AND application_id = '{$input['appointID']}'
-      AND status1 = '1'
-      AND (
-            (DATE('$start') BETWEEN start_date AND end_date) 
-         OR (DATE('$end') BETWEEN start_date AND end_date) 
-         OR (start_date BETWEEN DATE('$start') AND DATE('$end'))
-         OR (end_date BETWEEN DATE('$start') AND DATE('$end'))
-      )
-";
-
-
-   if ($allocation_id) {
-    $checkQuery .= " AND doctor_allocation_id != '$allocation_id'";
-}
-
+    $checkQuery = "
+        SELECT COUNT(*) as conflict_count 
+        FROM inp_doctor_allocation 
+        WHERE doctor_name = '$doctor_name'
+          AND patient_id = '{$input['appoint_unicode']}'
+          AND application_id = '{$input['appointID']}'
+          AND status1 = '1'
+          AND (
+                (DATE('$start') BETWEEN start_date AND end_date) 
+             OR (DATE('$end') BETWEEN start_date AND end_date) 
+             OR (start_date BETWEEN DATE('$start') AND DATE('$end'))
+             OR (end_date BETWEEN DATE('$start') AND DATE('$end'))
+          )
+    ";
+    if ($allocation_id) {
+        $checkQuery .= " AND doctor_allocation_id != '$allocation_id'";
+    }
 
     $conflictRes = mysqli_query($conn, $checkQuery);
     $conflictRow = mysqli_fetch_assoc($conflictRes);
@@ -123,22 +122,20 @@ try {
             WHERE doctor_allocation_id = '$allocation_id'
         ";
         $result = mysqli_query($conn, $updateQuery);
+        if (!$result) throw new Exception("Failed to update allocation");
 
-        if ($result) {
-            $updateChargeQuery = "
-                UPDATE inp_charges SET
-                    total_amount = '$doctorCharge',
-                    charge_name = '$doctor_name',
-                    modified_by = '$securityId',
-                    updated_at = '$now'
-                WHERE patient_id = '{$input['appoint_unicode']}'
-                  AND application_id = '{$input['appointID']}'
-                  AND charge_type = 'Doctor Charge'
-            ";
-            $chargeUpdateResult = mysqli_query($conn, $updateChargeQuery);
-            if (!$chargeUpdateResult) {
-                throw new Exception("Failed to update doctor charge: " . mysqli_error($conn));
-            }
+        $updateChargeQuery = "
+            UPDATE inp_charges SET
+                total_amount = '$doctorCharge',
+                charge_name = '$doctorName',
+                modified_by = '$securityId',
+                updated_at = '$now'
+            WHERE patient_id = '{$input['appoint_unicode']}'
+              AND application_id = '{$input['appointID']}'
+              AND charge_type = 'Doctor Charge'
+        ";
+        if (!mysqli_query($conn, $updateChargeQuery)) {
+            throw new Exception("Failed to update doctor charge: " . mysqli_error($conn));
         }
 
     } else {
@@ -154,29 +151,27 @@ try {
             )
         ";
         $result = mysqli_query($conn, $insertQuery);
-        $allocation_id = mysqli_insert_id($conn);
+        if (!$result) throw new Exception("Failed to insert allocation");
 
-        if ($result) {
-            $createdAt = date('Y-m-d H:i:s');
-            $chargeInsert = "
-                INSERT INTO inp_charges (
-                    patient_id, application_id, total_amount, charge_type, charge_name,
-                    created_by, org_id, created_at
-                ) VALUES (
-                    '{$input['appoint_unicode']}', '{$input['appointID']}', '$doctorCharge',
-                    'Doctor Charge', '$doctor_name',
-                    '$securityId', '{$input['organizations']}', '$createdAt'
-                )
-            ";
-            if (!mysqli_query($conn, $chargeInsert)) {
-                throw new Exception("Failed to insert doctor charge: " . mysqli_error($conn));
-            }
+        $allocation_id = mysqli_insert_id($conn);
+        $createdAt = date('Y-m-d H:i:s');
+
+        $chargeInsert = "
+            INSERT INTO inp_charges (
+                patient_id, application_id, total_amount, charge_type, charge_name,
+                created_by, org_id, created_at
+            ) VALUES (
+                '{$input['appoint_unicode']}', '{$input['appointID']}', '$doctorCharge',
+                'Doctor Charge', '$doctorName',
+                '$securityId', '{$input['organizations']}', '$createdAt'
+            )
+        ";
+        if (!mysqli_query($conn, $chargeInsert)) {
+            throw new Exception("Failed to insert doctor charge: " . mysqli_error($conn));
         }
     }
 
-    if (!$result) {
-        throw new Exception("Error saving allocation: " . mysqli_error($conn));
-    }
+    $conn->commit();
 
     $response = [
         'status' => 'success',
@@ -185,7 +180,12 @@ try {
     ];
 
 } catch (Exception $e) {
+    if (isset($conn) && $conn->errno === 0) {
+        $conn->rollback();
+    }
+
     error_log("Doctor Allocation Error: " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
+
     $response = [
         'status' => 'error',
         'message' => $e->getMessage(),
