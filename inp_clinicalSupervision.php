@@ -796,27 +796,15 @@ if (selectEl) {
         resp = resp + '';
         // console.log(resp);
         switch (resp.trim()) {
-          case '1':
-            Swal.fire({
-              icon:'success',
-              title:'Success',
-              text: recordId ? 'Procedure updated.' : 'Procedure added.'
-            }).then(() => {
-              resetForm();
-              GetAppointment();
-            });
-            break;
-          case '2':
-            Swal.fire({ icon:'error', title:'Error', text:'Invalid request method.' });
-            break;
-          case '3':
-            Swal.fire({ icon:'error', title:'Error', text:'Missing required fields on server-side.' });
-            break;
-          case '56':
-            Swal.fire({ icon:'error', title:'Error', text:'This procedure has already been performed. Updates are not allowed.' });
-            break;
-          default:
-            Swal.fire({ icon:'error', title:'Unexpected', text:'Server replied: ' + resp });
+          case '1': Swal.fire({ icon: 'success', title: 'Success', text: recordId ? 'Procedure updated.' : 'Procedure added.' }).then(() => { resetForm(); GetAppointment(); }); break;
+          case '2': Swal.fire({ icon: 'error', title: 'Error', text: 'Invalid request method.' }); break;
+          case '3': Swal.fire({ icon: 'error', title: 'Error', text: 'Missing required fields on server-side.' }); break;
+          case '4': Swal.fire({ icon: 'error', title: 'Error', text: 'Procedure is not available.' }); break;
+          case '56': Swal.fire({ icon: 'error', title: 'Error', text: 'This procedure has already been provided. To modify please use edit option in the list.' }); break;
+          case '57': Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to update procedure.' }); break;
+          case '58': Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to add charge.' }); break;
+          case '99': Swal.fire({ icon: 'error', title: 'Unexpected', text: 'An unknown error occurred.' }); break;
+          default: Swal.fire({ icon: 'error', title: 'Unexpected', text: 'An unknown error occurred.' }); console.log('Server replied:', resp);
         }
       });
       return;
@@ -873,7 +861,7 @@ if (selectEl) {
         original_mode: treatment,
         invnum: invnum
       };
-      console.log('Payload:', payload);
+      // console.log('Payload:', payload);
 
       $.post(endpoint, payload, function(resp) {
         resp = resp + '';
@@ -897,10 +885,23 @@ if (selectEl) {
             Swal.fire({ icon:'error', title:'Error', text:'Missing required fields on server-side.' });
             break;
           case '56':
-            Swal.fire({ icon:'error', title:'Error', text:'This investigation has already been performed. Updates are not allowed.' });
+            Swal.fire({ icon:'error', title:'Error', text:'This investigation has already been provided. To modify please use edit option in the list.' });
+            break;
+          case '57':
+            Swal.fire({ icon:'error', title:'Error', text:'Failed to update investigation.' });
+            break;
+          case '58':
+            Swal.fire({ icon:'error', title:'Error', text:'Failed to add charge.' });
+            break;
+          case '4':
+            Swal.fire({ icon:'error', title:'Error', text:'Investigation is not available.' });
+            break;
+          case '99':
+            Swal.fire({ icon:'error', title:'Unexpected', text:'An unknown error occurred.' });
             break;
           default:
-            Swal.fire({ icon:'error', title:'Unexpected', text:'Server replied: ' + resp });
+            Swal.fire({ icon:'error', title:'Unexpected', text:'An unknown error occurred.' });
+            console.log('Server replied:', resp);
         }
       });
       return;
