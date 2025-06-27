@@ -66,14 +66,14 @@ if (!empty($orgId)) {
 
                         <div class="row">
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="PatientID">Patient ID <span class="text-danger">*</span></label>
+                                <label for="PatientID">Patient ID </label>
                                 <select class="form-control" name="PatientID" id="PatientID" onchange="loadApplicationIds()">
                                     <option value="">Select Patient ID</option>
                                 </select>
                             </div>
 
                             <div class="form-group col-lg-3 col-sm-12">
-                                <label for="applicationID">Application Number<span class="text-danger">*</span></label>
+                                <label for="applicationID">Application Number</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control" name="applicationID" id="applicationID" placeholder="Enter Application ID">
                                     <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn">
