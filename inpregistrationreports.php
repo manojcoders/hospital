@@ -16,7 +16,7 @@ $SessionOrgId = $_SESSION['org_id'];
     <section class="section">
         <ul class="breadcrumb breadcrumb-style ">
             <li class="breadcrumb-item">
-                <h4 class="page-title m-b-0">Appointment</h4>
+                <h4 class="page-title m-b-0">Registration Reports</h4>
             </li>
             <li class="breadcrumb-item">
                 <a href="dashboard.php">
@@ -28,13 +28,13 @@ $SessionOrgId = $_SESSION['org_id'];
                     </svg>
                 </a>
             </li>
-            <li class="breadcrumb-item">Billing</li>
-            <li class="breadcrumb-item">Add & Modify Appointment</li>
+            <li class="breadcrumb-item">IP Reports</li>
+            <li class="breadcrumb-item">Registration Reports</li>
         </ul>
         <div class="col-12 col-md-12 col-lg-12">
             <div class="card">
                 <div class="card-header">
-                    <h4>Appointments List</h4>
+                    <h4>Registration Status</h4>
                 </div>
                 <div class="card-body">
 
@@ -83,7 +83,7 @@ $SessionOrgId = $_SESSION['org_id'];
 
             <div class="card">
                 <div class="card-header">
-                    <h4>Appointments List</h4>
+                    <h4>Registration Reports</h4>
                 </div>
 
                 <div id="tableData"></div>
