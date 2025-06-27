@@ -27,6 +27,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
             <?php } ?>
             <th>Patient ID</th>
             <th>Application Number</th>
+            <th>Ward Type</th>
             <th>Allocated Room</th>
             <th>Price</th>
             <th>Start Date</th>
@@ -67,6 +68,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                 <?php } ?>
                 <td><?=htmlspecialchars($row->patient_id)?></td>
                 <td><?=htmlspecialchars($row->application_id)?></td>
+                <td><?= htmlspecialchars($row->ward_type) ?></td>
                 <td id="bed-detail-<?= $row->bed_id ?>" data-bed-id="<?= $row->bed_id ?>"></td>
                 <td><?=htmlspecialchars($row->amount)?></td>
                 <td><?=htmlspecialchars($row->allocation_start)?></td>
