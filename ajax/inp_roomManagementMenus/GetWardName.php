@@ -14,6 +14,7 @@ $SessionOrgId  = (int)$_SESSION['org_id'];
                 <th>Organization</th>
             <?php } ?>
             <th>Ward Name</th>
+            <th>Ward Type</th>
             <th>Action</th>
         </tr>
     </thead>
@@ -41,12 +42,14 @@ $SessionOrgId  = (int)$_SESSION['org_id'];
                     <td><?= htmlspecialchars($ward->organization_name) ?></td>
                 <?php } ?>
                 <td><?= htmlspecialchars($ward->ward_name) ?></td>
+                <td><?= htmlspecialchars($ward->ward_type) ?></td>
                 <td>
                     <a class="has-icon me-3" style="cursor:pointer;" 
                        onclick="editWard(
                          '<?= $ward->ward_id ?>',
                          '<?= htmlspecialchars($ward->ward_name, ENT_QUOTES, 'UTF-8') ?>',
-                         '<?= $ward->org_id ?>'
+                         '<?= $ward->org_id ?>',
+                         '<?= $ward->ward_type ?>' 
                        )">
                        <i class="fa fa-edit fa-lg"></i>
                     </a>

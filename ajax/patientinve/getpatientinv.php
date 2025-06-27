@@ -9,9 +9,9 @@ $CurrentDate = date('Y-m-d');
 
 // Sample query condition — adjust table/columns as per your DB schema
 if($SessionUserId == "1" && $SessionRoleId == "1"){
-    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE  allocation_status='1'  ORDER BY room_allocation_id DESC") or die(mysqli_error($conn));
+    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE status1='1'  ORDER BY room_allocation_id DESC") or die(mysqli_error($conn));
 } else {
-    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE  allocation_status='1' AND org_id='$SessionOrgId' ORDER BY room_allocation_id DESC") or die(mysqli_error($conn));
+    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE  status1='1' AND org_id='$SessionOrgId' ORDER BY room_allocation_id DESC") or die(mysqli_error($conn));
 }
 
  
@@ -28,6 +28,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
             <th>Patient ID</th>
             <th>Application Number</th>
             <th>Allocated Room</th>
+            <th>Price</th>
             <th>Start Date</th>
             <th>End Date</th>
             <th>Note</th>
@@ -67,6 +68,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                 <td><?=htmlspecialchars($row->patient_id)?></td>
                 <td><?=htmlspecialchars($row->application_id)?></td>
                 <td id="bed-detail-<?= $row->bed_id ?>" data-bed-id="<?= $row->bed_id ?>"></td>
+                <td><?=htmlspecialchars($row->amount)?></td>
                 <td><?=htmlspecialchars($row->allocation_start)?></td>
                 <td><?= (!empty($row->allocation_end) && $row->allocation_end !== '0000-00-00 00:00:00') ? htmlspecialchars($row->allocation_end) : '' ?></td>
                 <td><?=htmlspecialchars($row->note)?></td>

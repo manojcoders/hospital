@@ -24,7 +24,8 @@
    
 
   $patientvitalsID=$_Get['patient_vitals'];
-  
+
+
  
   $app = mysqli_query($conn, "SELECT * FROM prescripition p INNER JOIN appointment_online a   ON p.appoint_register_id = a.appoint_register_id  WHERE p.patient_uid = '$patientID'  AND p.prescription_id='$id' AND p.org_id ='$orgid'  AND a.org_id = '$orgid'") or die(mysqli_error($conn));
   $appdata = mysqli_fetch_object($app);
@@ -79,7 +80,7 @@
   $resData = mysqli_fetch_object($getSizes);
   
   $top = "100px";
-  $bottom = "0px";
+  $bottom = "30px";
   
   if (!empty($resData->top)) {
       $top = $resData->top;
@@ -93,7 +94,7 @@
   $resSingleData = mysqli_fetch_object($getSingleSize);
   
   $width = '21cm';
-  // $height = '29.7cm';
+  $height = '29.2cm';
   
   if (!empty($resSingleData->w_size)) {
       $width = $resSingleData->w_size;
@@ -104,6 +105,15 @@
   // }
   $hasMedicine = !empty($getallprescripitionData);
   $hasTest= !empty($getallprescripitiontestData);
+
+    $signature = mysqli_query($conn, "SELECT doctor_name,departments FROM doctors WHERE status='1' AND org_id='$org_id'") or die(mysqli_error($conn));
+    $resignature = mysqli_fetch_object($signature);
+
+    $sign = mysqli_query($conn, "SELECT signature_url FROM security WHERE status='1' AND org_id='$org_id'") or die(mysqli_error($conn));
+    $resig = mysqli_fetch_object($sign);
+
+    $dep = mysqli_query($conn, "SELECT departmentName FROM department WHERE status='1' AND dept_id='$resignature->departments'") or die(mysqli_error($conn));
+    $resdep = mysqli_fetch_object($dep);
 ?>
 
 <!DOCTYPE html> 
@@ -338,18 +348,43 @@
           margin-bottom: 0px !important;
         }
         
-        @media print {
-          .no-print {
-            display: none !important;
-          }
-        }
+       @media print {
+  /* Remove browser header/footer (in most cases) */
+  @page:first {
+    margin-top: 0mm;
+    margin-left: 10mm;
+    margin-right: 10mm;
+    margin-bottom: 15mm;
+  }
 
-      .print-button-wrapper {
-        position: sticky;
-        top: 10px;
-        z-index: 1000;
-        background: white;
-      }
+  @page {
+    margin-top: 30mm; /* This adds space on top of 2nd+ pages */
+    margin-left: 10mm;
+    margin-right: 10mm;
+    margin-bottom: 15mm;
+  }
+
+  /* Hide unnecessary parts like buttons, toolbars, URLs */
+  body * {
+    visibility: visible;
+  }
+
+  /* Hide all screen-only parts */
+  .noprint,
+  button,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  /* Optional: Avoid page breaks inside tables */
+  table, tr, td,{
+    page-break-inside: avoid !important;
+  }
+}
+
+
+
     </style>
 
   </head>
@@ -388,7 +423,7 @@
             <div class="form-group w-100">
               <label for="patient_name" class="mb-0 ms-3" >
                 <strong class="info-label" style="font-size:18px;">Name:</strong>
-                <span style="font-weight: bold;"><?= strtoupper($PatientName); ?></span>
+                <span><?= strtoupper($PatientName); ?></span>
               </label>
             </div>
           </div>
@@ -398,7 +433,7 @@
             <div class="form-group w-100">
               <label for="todaydate1" class="mb-0">
                 <strong class="info-label"  style="font-size:18px;">Date:</strong>
-                <span style="font-weight: bold;"><?= date("Y-m-d", strtotime($prescriptionData)); ?></span>
+                <span><?= date("Y-m-d", strtotime($prescriptionData)); ?></span>
               </label>
             </div>
           </div>
@@ -408,7 +443,7 @@
             <div class="form-group w-100">
               <label for="place" class="mb-0 ms-3">
                 <strong class="info-label"  style="font-size:18px;">Gender/Age:</strong>
-                <span style="font-weight: bold;"><?= strtoupper($resUid->gender) . " / " . $resUid->age ?> Y</span>
+                <span><?= strtoupper($resUid->gender) . " / " . $resUid->age ?> Y</span>
               </label>
             </div>
           </div>
@@ -665,9 +700,21 @@
                               </table>
                             </div>
                           <?php endif; ?>
-
-
-                      
+                           <div style="text-align: right; margin-top: 50px; padding-right: 30px;">
+                            <!-- <div style="font-size: 14px; color: grey;">Doctor Signature</div> -->
+                              <?php
+                                        $signature_url = $resig->signature_url ?? '';
+                                    if (!empty($signature_url)) {
+                                        echo "<img src='signature/$signature_url' alt='Digital Signature' style='max-width: 300px; max-height: 100px;' />";
+                                    }
+                                    ?>
+                                <div class="info-label" style="font-weight: bold; font-size: 16px;">
+                                  DR <?= $resignature->doctor_name; ?>   
+                               </div>
+                                <div class="info-label" style="font-weight: bold; font-size: 16px;">
+                                  <?= $resdep->departmentName;?>
+                               </div>
+                          </div>
                         </div>
                    
           

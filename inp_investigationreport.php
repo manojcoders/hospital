@@ -109,7 +109,7 @@
 
      <div class="card">
         <div class="card-header">
-            <h4>Patient Test Reports</h4>    
+            <h4>Patient Clinical Supervision Reports</h4>    
             <button class="btn btn-primary" type="button" onclick="openReportInNewTab()">Download</button>
 
         </div>

@@ -3,20 +3,28 @@ require_once("../../config/functions.php");
 
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
-$SessionOrgId = $_SESSION['org_id'];
+$SessionOrgId  = $_SESSION['org_id'];
 
-$orgId = $_POST['orgId'];
+$orgId  = $_POST['orgId'];
 $org_id = ($SessionUserId == "1" && $SessionRoleId == "1") ? $orgId : $SessionOrgId;
 
 $floor     = escape($_POST['floor']);
 $ward      = escape($_POST['ward']);
 $roomType  = escape($_POST['roomType']);
-$rooms = $_POST['room'];
+$rooms     = $_POST['room'];
 $bedNumbers = $_POST['bedNumber'];
-$bedTypes = $_POST['bedType'];
-$prices = $_POST['price'];
+$bedTypes   = $_POST['bedType'];
+$prices     = $_POST['price'];
 
 $response = [];
+
+// ✅ Step 1: Get ward_type from inp_wards
+$wardType = '';
+$wardTypeQuery = mysqli_query($conn, "SELECT ward_type FROM inp_wards WHERE ward_id = '$ward' AND status = '1' LIMIT 1");
+if ($wardTypeQuery && mysqli_num_rows($wardTypeQuery) > 0) {
+    $wardTypeRow = mysqli_fetch_assoc($wardTypeQuery);
+    $wardType = $wardTypeRow['ward_type'];
+}
 
 // Group beds by room
 $roomBeds = [];
@@ -32,19 +40,17 @@ for ($i = 0; $i < count($bedNumbers); $i++) {
 
 // Process each room
 foreach ($roomBeds as $room => $bedsToInsert) {
-    // Check room configuration and bed limit
     $bedLimitQuery = mysqli_query($conn, "
         SELECT number_of_beds 
         FROM inp_rooms_beds        
         WHERE floor_id = '$floor' AND ward_id = '$ward' AND room_type_id = '$roomType' AND room_no_id = '$room' AND status1 = '1' AND org_id = '$org_id' 
         LIMIT 1
     ") or die(mysqli_error($conn));
-    
+
     if (mysqli_num_rows($bedLimitQuery) > 0) {
         $bedLimitRow = mysqli_fetch_assoc($bedLimitQuery);
         $maxBedsAllowed = (int)$bedLimitRow['number_of_beds'];
-        
-        // Get current bed count in the room
+
         $currentBedsQuery = mysqli_query($conn, "
             SELECT COUNT(*) as total 
             FROM inp_beds 
@@ -54,15 +60,11 @@ foreach ($roomBeds as $room => $bedsToInsert) {
         $currentBedsRow = mysqli_fetch_assoc($currentBedsQuery);
         $currentBedCount = (int)$currentBedsRow['total'];
         $newBedsCount = count($bedsToInsert);
-        
-        // Check if adding new beds would exceed the limit
+
         if (($currentBedCount + $newBedsCount) <= $maxBedsAllowed) {
-            
-            // Check availability of each bed before inserting
             foreach ($bedsToInsert as $bed) {
                 $bedNoId = $bed['bedNumber']; 
-                
-                // Check if this specific bed number already exists in this room
+
                 $bedAvailabilityQuery = mysqli_query($conn, "
                     SELECT bed_no_id 
                     FROM inp_beds 
@@ -75,8 +77,7 @@ foreach ($roomBeds as $room => $bedsToInsert) {
                     AND org_id = '$org_id'
                     LIMIT 1
                 ") or die(mysqli_error($conn));
-                
-                // If bed number is already taken
+
                 if (mysqli_num_rows($bedAvailabilityQuery) > 0) {
                     $response[] = [
                         'status' => 'error',
@@ -84,15 +85,15 @@ foreach ($roomBeds as $room => $bedsToInsert) {
                         'room' => $room,
                         'message' => "Bed number $bedNoId is already occupied in Room $room."
                     ];
-                    continue; // Skip this bed and move to next
+                    continue;
                 }
-                
-                // If bed is available, proceed with insertion
+
+                // ✅ Step 2: Add ward_type into insert
                 $insertBedQuery = "
                     INSERT INTO inp_beds (
-                        floor_id, ward_id, room_type_id, room_no_id, bed_no_id, bed_type_id, bed_price, created_by, org_id
+                        floor_id, ward_id, ward_type, room_type_id, room_no_id, bed_no_id, bed_type_id, bed_price, created_by, org_id
                     ) VALUES (
-                        '$floor', '$ward', '$roomType', '$room', '$bedNoId', '{$bed['bedType']}', '{$bed['price']}', '$SessionUserId', '$org_id'
+                        '$floor', '$ward', '$wardType', '$roomType', '$room', '$bedNoId', '{$bed['bedType']}', '{$bed['price']}', '$SessionUserId', '$org_id'
                     )
                 ";
 
@@ -115,7 +116,6 @@ foreach ($roomBeds as $room => $bedsToInsert) {
                 }
             }
         } else {
-            // Room capacity would be exceeded
             $response[] = [
                 'status' => 'error',
                 'room' => $room,
@@ -123,7 +123,6 @@ foreach ($roomBeds as $room => $bedsToInsert) {
             ];
         }
     } else {
-        // Room configuration not found
         $response[] = [
             'status' => 'error',
             'room' => $room,

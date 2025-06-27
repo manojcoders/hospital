@@ -1,15 +1,10 @@
 <?php
 require_once("ajax/header.php");
-
 $SessionUserId = $_SESSION['security_id'];
 $SessionRoleId = $_SESSION['role_id'];
 $SessionOrgId = $_SESSION['org_id'];
-
 $qry = mysqli_query($conn, "SELECT * FROM security WHERE status='1' AND security_id='$SessionUserId'") or die(mysqli_error($conn));
-
 $ProfileData=mysqli_fetch_object($qry);
-
-
 // $_SESSION["id"] = 1; // User's session
 // $sessionId = $_SESSION["id"];
 $user = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM security WHERE security_id = $SessionUserId"));
@@ -60,7 +55,6 @@ if(isset($_FILES["image"]["name"])){
 }
 
 ?>
-
 <style>
     .upload{
     width: 125px;
@@ -86,7 +80,6 @@ if(isset($_FILES["image"]["name"])){
     border-radius: 50%;
     overflow: hidden;
     }
-
     .upload .round input[type = "file"]{
     position: absolute;
     transform: scale(2);
@@ -110,15 +103,10 @@ if(isset($_FILES["image"]["name"])){
         border: 1px solid #ededed;
         margin-top: 0px;
     }
+    .signature-wrapper:hover #deleteSignatureIcon {
+    display: inline-block !important;
+}
 </style>
-
-<?php
-
-
-?>
-
-
-
 <div class="main-content" style="min-height: 355px;">
     <section class="section">
         <ul class="breadcrumb breadcrumb-style ">
@@ -148,11 +136,7 @@ if(isset($_FILES["image"]["name"])){
                                     $id = $user["id"];
                                     $name = $user["name"];
                                     $image = $user["image"];
-
                                     $ProfileImage = $ProfileData->image_url;
-
-
-
                                     ?>
                                     <img src="img/<?= $ProfileImage  ?>" width = 125 height = 125 title="<?= $ProfileImage  ?>">
                                     <div class="round">
@@ -163,8 +147,6 @@ if(isset($_FILES["image"]["name"])){
                                     </div>
                                 </div>
                             </form>
-
-                                
                                 <div class="clearfix"></div>
                                 <div class="author-box-name mb-3 mt-2">
                                     <a href="#"><?= $ProfileData->admin_name?></a>
@@ -264,7 +246,10 @@ if(isset($_FILES["image"]["name"])){
                                 <a class="nav-link active" id="home-tab2" data-bs-toggle="tab" href="#about" role="tab" aria-selected="true">About</a>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="profile-tab2" data-bs-toggle="tab" href="#settings" role="tab" aria-selected="false" tabindex="-1">Setting</a>
+                                <a class="nav-link" id="profile-tab2" data-bs-toggle="tab" href="#settings" role="tab" aria-selected="false" tabindex="-1">Change Password</a>
+                                </li>
+                                 <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="profile-tab2" data-bs-toggle="tab" href="#signature" role="tab" aria-selected="false" tabindex="-1">Digital Signature</a>
                                 </li>
                             </ul>
                             <div class="tab-content tab-bordered" id="myTab3Content">
@@ -337,17 +322,72 @@ if(isset($_FILES["image"]["name"])){
                                         </div>
                                     </form>
                                 </div>
-                            </div>
-                        </div>
+                               <div class="tab-pane fade" id="signature" role="tabpanel" aria-labelledby="profile-tab2">
+                                <div class="card-header" style="margin-left: 280px;">
+                                    <h4>Digital Signature</h4>
+                                </div>
+
+                                <!-- Signature Form -->
+                                <form method="POST" id="signatureForm" enctype="multipart/form-data">
+                                   <div class="row mx-2">
+                                    <div class="col-md-6 col-sm-12">
+                                        <div class="form-group mt-5">
+                                            <label for="signature_file">Upload Digital Signature (Max: 30MB, Recommended: 300x100px)</label>
+                                            <input type="file" class="form-control" name="signature_file" id="signature_file" accept=".jpg,.jpeg,.png,.gif" onchange="showPreview(this)" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-12 d-flex align-items-center justify-content-end mt-5">
+                                        <div id="previewContainer">
+                                            <img id="previewImage" style="max-width: 150px;" />
+                                        </div>
+                                    </div>
+                                </div>
+                                    <div class="form-group mt-3 mx-4">
+                                        <button class="btn btn-primary" type="submit">Upload Signature</button>
+                                    </div>
+                                </form>
+
+                              <!-- Signature Preview (initially hidden) -->
+                                    <div class="text-center mt-4 d-flex justify-content-center signature-wrapper" style="<?php echo empty($ProfileData->signature_url) ? 'display:none;' : ''; ?>">
+                                    <?php 
+                                        $sig = $ProfileData->signature_url ?? '';
+                                    ?>
+                                    <div class="position-relative" style="display: inline-block;">
+                                        <img 
+                                            id="uploadedSignature" 
+                                            src="<?php echo !empty($sig) ? 'signature/' . $sig . '?t=' . time() : ''; ?>" 
+                                            alt="Signature" 
+                                            style="max-width:300px; max-height:100px; display:<?php echo !empty($sig) ? 'block' : 'none'; ?>;"
+                                        />
+                                        <span 
+                                            id="deleteSignatureIcon"
+                                            onclick="deleteSignature()"
+                                            title="Delete Signature"
+                                            style="
+                                                position: absolute;
+                                                top: -10px;
+                                                right: -10px;
+                                                background: red;
+                                                color: white;
+                                                border-radius: 50%;
+                                                padding: 4px 8px;
+                                                cursor: pointer;
+                                                font-weight: bold;
+                                                font-size: 16px;
+                                                box-shadow: 0 0 3px rgba(0,0,0,0.3);
+                                                display: none;
+                                            "
+                                        >×</span>
+                     </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 </div>
-
-
 <?php require_once("ajax/footer.php") ?>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
 
 <script type="text/javascript">
       document.getElementById("image").onchange = function(){
@@ -391,6 +431,118 @@ $("#FormId").submit(function() {
     }
 
 });
+document.getElementById("signatureForm").onsubmit = function (e) {
+  e.preventDefault();
+
+  const fileInput = document.getElementById("signature_file");
+  const file = fileInput.files[0];
+  if (!file) return;
+
+  // Validate size
+  if (file.size > 30 * 1024 * 1024) {
+    Swal.fire("Error", "File size exceeds 30MB!", "error");
+    return;
+  }
+
+  // Validate type
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!["jpg", "jpeg", "png", "gif"].includes(ext)) {
+    Swal.fire("Invalid File", "Only jpg, jpeg, png, gif allowed!", "warning");
+    return;
+  }
+
+  const formData = new FormData(this);
+
+  fetch("ajax/profiles/signature.php", {
+    method: "POST",
+    body: formData,
+  })
+    .then(res => res.text())
+    .then(response => {
+      const trimmed = response.trim();
+
+      if (/\.(jpg|jpeg|png|gif)$/i.test(trimmed)) {
+        Swal.fire({
+          icon: "success",
+          title: "Uploaded!",
+          text: "Signature saved successfully.",
+          timer: 1500,
+          showConfirmButton: false
+        });
+
+        const img = document.getElementById("uploadedSignature");
+        img.src = "signature/" + trimmed + "?t=" + new Date().getTime(); // avoid cache
+        img.style.display = "block";
+        img.alt = "Signature";
+
+        fileInput.value = ""; // clear input
+      } else {
+        Swal.fire("Error", response, "error");
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      Swal.fire("Error", "Upload failed. Try again.", "error");
+    });
+};
+function deleteSignature() {
+  Swal.fire({
+    title: "Delete Signature?",
+    text: "Are you sure you want to remove your signature?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, delete it!",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      fetch("ajax/profiles/delete.php", { method: "POST" })
+        .then((res) => res.text())
+        .then((response) => {
+          if (response.trim() === "success") {
+            Swal.fire("Deleted!", "Your signature has been removed.", "success");
+
+            const img = document.getElementById("uploadedSignature");
+            const cross = document.getElementById("deleteSignatureIcon");
+            const wrapper = document.querySelector(".signature-wrapper");
+
+            if (img) img.style.display = "none";
+            if (cross) cross.style.display = "none";
+            if (wrapper) wrapper.style.display = "none";
+          } else {
+            Swal.fire("Error", response, "error");
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          Swal.fire("Error", "Failed to delete signature.", "error");
+        });
+    }
+  });
+}
+ function showPreview(input) {
+    const file = input.files[0];
+    const preview = document.getElementById('previewImage');
+
+    if (file && (file.type === 'image/jpeg' || file.type === 'image/png')) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        preview.src = e.target.result;
+         container.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    } else {
+      // Reset to default image if invalid file
+      preview.src = "default-signature.png"; // Replace with your placeholder image path
+    }
+  }
+
+
+
+
+
+
+
+
 
 </script>
 
