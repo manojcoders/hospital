@@ -209,7 +209,7 @@ require_once("ajax/header.php");
                                             <select class="form-control" name="ward_type" id="ward_type" required>
                                                 <option value=""> Select Ward Type </option>
                                                 <option value="Emergency">Emergency</option>
-                                                <option value="General">General</option>
+                                                <option value="Non Emergency">Non Emergency</option>
                                             </select>
                                         </div>
                                     </div>
