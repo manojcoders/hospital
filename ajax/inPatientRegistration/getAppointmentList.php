@@ -14,7 +14,7 @@ $SessionOrgId = $_SESSION["org_id"];
             <thead class="text-center">
                 <tr id="schemeRow">
                     <th> S.No </th>
-                    <?php if ($SessionUserId == "1") { ?>
+                    <?php if ($SessionUserId == "1" && $SessionRoleId == "1") { ?>
                     <th> Organization </th>
                     <?php } ?>
                     <th> Action </th>
