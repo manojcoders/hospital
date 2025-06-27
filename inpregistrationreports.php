@@ -32,54 +32,69 @@ $SessionOrgId = $_SESSION['org_id'];
             <li class="breadcrumb-item">Registration Reports</li>
         </ul>
         <div class="col-12 col-md-12 col-lg-12">
-            <div class="card">
-                <div class="card-header">
-                    <h4>Registration Status</h4>
-                </div>
-                <div class="card-body">
-
-                    <div class="row">
-                        <?php 
-                            if($SessionUserId == "1" && $SessionRoleId=="1"){
-                        ?>
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="Organization" class="Organization"> Organization <span
-                                    class="text-danger">*</span></label>
-                            <select class="form-control form-select" name="organizations" id="organizations" onchange="getTableData()">
-                                <option value="">Select Organization</option>
-                                <?php
-                                    $GetOrganization=mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
-                                    while($ResOrganization=mysqli_fetch_object($GetOrganization)){
+            <form id="registrationForm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Registration Status</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <?php if($SessionUserId == "1" && $SessionRoleId=="1"){ ?>
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="Organization" class="Organization"> Organization <span class="text-danger">*</span></label>
+                                <select class="form-control form-select" name="organizations" id="organizations">
+                                    <option value="">Select Organization</option>
+                                    <?php
+                                        $GetOrganization = mysqli_query($conn, "SELECT org_id, organization_name FROM organization WHERE status='1' ORDER BY org_id ASC") or die(mysqli_error($conn));
+                                        while ($ResOrganization = mysqli_fetch_object($GetOrganization)) {
                                     ?>
-                                <option value="<?= $ResOrganization->org_id?>">
-                                    <?= $ResOrganization->organization_name?></option>
-                                <?php
-                                    }
-                                    ?>
-                            </select>
+                                    <option value="<?= $ResOrganization->org_id ?>"><?= $ResOrganization->organization_name ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                            <?php } else { ?>
+                                <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
+                            <?php } ?>
                         </div>
-                        <?php
-                            } else {
-                        ?>
-                            <input type="hidden" name="organizations" id="organizations" value="<?= $SessionOrgId ?>" />
-                        <?php 
-                            }
-                            ?>
-                        <div class="form-group col-lg-3 col-sm-12">
-                            <label for="admissionStatus">Admission Status</label>
-                            <select name="admissionStatus" id="admissionStatus" class="form-control">
-                                <option value="">All</option>
-                                <option value="Admitted">Admitted</option>
-                                <option value="Discharged">	Discharged</option>
-                                <option value="Cancelled">Cancelled</option>
-                            </select>
+
+                        <div class="row">
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="PatientID">Patient ID </label>
+                                <select class="form-control" name="PatientID" id="PatientID" onchange="loadApplicationIds()">
+                                    <option value="">Select Patient ID</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="applicationID">Application Number</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="applicationID" id="applicationID" placeholder="Enter Application ID">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="enableAppIdEdit()" id="editAppIdBtn">
+                                        <i class="fa fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="checkApplicationId()">
+                                        <i class="bi bi-check2-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group col-lg-3 col-sm-12">
+                                <label for="admissionStatus">Admission Status</label>
+                                <select name="admissionStatus" id="admissionStatus" class="form-control">
+                                    <option value="">All</option>
+                                    <option value="Admitted">Admitted</option>
+                                    <option value="Discharged">Discharged</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
+                    <div class="card-footer text-center">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
                 </div>
-                <div class="card-footer text-center">
-                    <button type="button" class="btn btn-primary" onclick="getTableData()">Submit</button>
-                </div>
-            </div>
+            </form>
+
 
             <div class="card">
                 <div class="card-header">
@@ -101,7 +116,21 @@ $SessionOrgId = $_SESSION['org_id'];
 <script>
 
 $(document).ready(function() {
+     $('#PatientID').select2({
+        placeholder: "Select Patient ID",
+        allowClear: true
+    });
+    getPatientIds();
     getTableData();
+
+    $('#registrationForm').submit(function (e) {
+        e.preventDefault(); 
+        getTableData();
+    });
+
+    $('#organizations').change(function () {
+        getPatientIds();
+    });
 });
 
 
@@ -109,15 +138,20 @@ function getTableData() {
 
     var orgId = $('#organizations').val();
     var admissionStatus = $('#admissionStatus').val();
+    var patientId = $("#PatientID").val();
+    var applicationId = $("#applicationID").val();
 
     $.ajax({
         url: 'ajax/inpreports/getAppointmentList.php',
         method: 'GET',  
         data: {
             orgId: orgId,
+            patientId: patientId,         
+            appointmentId: applicationId,  
             admissionStatus: admissionStatus
         },
         success: function(response) {
+            console.log(response);
             $('#tableData').html(response);
             if ($.fn.dataTable.isDataTable('#tableExport1')) {
                 $('#tableExport1').DataTable().destroy();
@@ -163,6 +197,106 @@ function getTableData() {
             $('#tableData').html('<p class="text-danger">Failed to load appointment data.</p>');
         }
     });
+}
+
+function getPatientIds() {
+    var orgId = $("#organizations").val();
+
+    $.ajax({
+        url: 'ajax/inpreports/fetchpatientids.php',
+        method: 'POST',
+        data: {
+            orgId: orgId
+        },
+        success: function(response) {
+            $('#PatientID').html('<option value="">Select Patient ID</option>');
+
+            if (response && Array.isArray(response)) {
+                response.forEach(function(id) {
+                    $('#PatientID').append('<option value="' + id.patientId + '">' + id.patientId + '</option>');
+                });
+            } else {
+                $('#PatientID').append('<option value="">No patient IDs available</option>');
+            }
+        },
+        error: function(error) {
+            console.error('AJAX Error:', error);
+        }
+    });
+}
+
+
+function checkApplicationId() {
+    const appId = $('#applicationID').val().trim();
+    var orgId = $("#organizations").val();
+    if (appId === "") {
+        alert("Please enter Application ID");
+        return;
+    }
+    $.ajax({
+        url: 'ajax/inpreports/get_patient_id.php',
+        type: 'GET',
+        data: { appointment_id: appId,org_id:orgId },
+        success: function (response) {
+            console.log(response);
+            if (response.status === 'success') {
+                $('#PatientID').val(response.patient_id).trigger('change');
+                $('#applicationID').prop('readonly', true);
+                $('#editAppIdBtn').show();
+                $('#PatientID').prop('disabled', false);
+            } else {
+                alert("No matching patient found for this Application ID.");
+            }
+        },
+        error: function () {
+            alert("Error while fetching patient data.");
+        }
+    });
+}
+
+function enableAppIdEdit() {
+    $('#applicationID').prop('readonly', false).focus();
+}
+
+function loadApplicationIds() {
+    const patientId = $('#PatientID').val();
+    var orgId = $("#organizations").val();
+    if (patientId !== "") {
+        $.ajax({
+            url: 'ajax/inpreports/get_application_ids.php',
+            type: 'GET',
+            data: { patient_id: patientId,org_id:orgId },
+            dataType: 'json',
+            success: function(data) {
+                $('#applicationID').val(data.appointment_id);
+                $('#applicationID').prop('readonly', true);
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+}
+
+function loadPatientIdFromApplication() {
+    const appointmentId = $('#applicationID').val();
+
+    if (appointmentId !== "") {
+        $.ajax({
+            url: 'ajax/inpreports/get_patient_id.php',
+            type: 'GET',
+            data: { appointment_id: appointmentId },
+            dataType: 'json',
+            success: function(data) {
+                if (data.patient_id) {
+                    $('#PatientID').val(data.patient_id);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
 }
 
 

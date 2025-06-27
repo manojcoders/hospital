@@ -10,18 +10,26 @@ $orgId = ($SessionUserId == "1" && $SessionRoleId == "1" && isset($_GET['orgId']
             : $SessionOrgId;
 
 $admissionStatus = isset($_GET['admissionStatus']) ? $_GET['admissionStatus'] : '';
+$patientId       = isset($_GET['patientId']) ? trim($_GET['patientId']) : '';
+$appointmentId   = isset($_GET['appointmentId']) ? trim($_GET['appointmentId']) : '';
 
 $conditions = ["inp_patient_registration.status1 = '1'"];
 
-// Add org_id condition only if it's not zero
 if ($orgId != '0') {
     $conditions[] = "inp_patient_registration.org_id = '$orgId'";
     $conditions[] = "doctors.org_id = '$orgId'";
 }
 
-// Add admission_status condition only if it's not empty
 if (!empty($admissionStatus) && $admissionStatus != '0') {
     $conditions[] = "inp_patient_registration.admission_status = '$admissionStatus'";
+}
+
+if (!empty($patientId)) {
+    $conditions[] = "inp_patient_registration.patient_id = '$patientId'";
+}
+
+if (!empty($appointmentId)) {
+    $conditions[] = "inp_patient_registration.appointment_id = '$appointmentId'";
 }
 
 $whereClause = implode(" AND ", $conditions);
@@ -36,6 +44,7 @@ $getInPatientData = mysqli_query(
      ORDER BY inp_patient_registration.created_at DESC"
 ) or die(mysqli_error($conn));
 ?>
+
 
 
 
