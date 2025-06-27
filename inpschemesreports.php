@@ -109,7 +109,7 @@ if (!empty($orgId)) {
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h4>Vitals List</h4>
+                    <h4>Schemes List</h4>
                 </div>
                 <div id="tableExport_wrapper"></div>
             </div>
