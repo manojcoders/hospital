@@ -276,7 +276,6 @@ if (!empty($orgId)) {
                 success: function(data) {
                     $('#applicationID').val(data.appointment_id);
                     $('#applicationID').prop('readonly', true);
-                    fetchvitals();
                 },
                 error: function(xhr, status, error) {
                     console.error('Error:', error);
@@ -297,7 +296,6 @@ if (!empty($orgId)) {
                 success: function(data) {
                     if (data.patient_id) {
                         $('#PatientID').val(data.patient_id);
-                        fetchvitals();
                     }
                 },
                 error: function(xhr, status, error) {
