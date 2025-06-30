@@ -180,10 +180,17 @@ if (!$result) {
           echo "<td>{$i}</td>";
 
           echo "<td>
-                  <a href=\"javascript:editClinical('{$modeLower}', {$id})\" class=\"fa fa-edit fa-lg\" title=\"Edit\"></a>
-                  &nbsp;&nbsp;
-                  <a href=\"javascript:deleteClinical('{$modeLower}', {$id})\" class=\"fa fa-trash text-danger fa-lg\" title=\"Delete\"></a>
-                </td>";
+            <a href=\"javascript:editClinical('{$modeLower}', {$id})\" 
+              class=\"has-icon me-3\" 
+              title=\"Edit\" 
+              style=\"cursor: pointer;\"> <i class='fas fa-edit'></i></a>
+
+            <a href=\"javascript:deleteClinical('{$modeLower}', {$id})\" 
+              class=\"has-icon text-danger\" 
+              title=\"Delete\" 
+              style=\"cursor: pointer;\"><i class='fas fa-trash'></i></a>
+          </td>";
+
 
           if ($SessionUserId === "1") {
           echo "<td>" . htmlspecialchars($row['organization_name'], ENT_QUOTES) . "</td>";

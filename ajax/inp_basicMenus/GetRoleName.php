@@ -46,13 +46,13 @@ $result = mysqli_query($conn, $query) or die(mysqli_error($conn));
                 <?php } ?>
                 <td><?= htmlspecialchars($row->roles_name) ?></td>
                 <td>
-                    <a style="cursor:pointer;" onclick="editRoleName(
+                    <a class="has-icon" style="cursor:pointer;" onclick="editRoleName(
                         '<?= $row->roles_id ?>',
                         '<?= htmlspecialchars($row->roles_name, ENT_QUOTES, 'UTF-8') ?>',
                         '<?= $row->org_id ?>')">
                         <i class="fa fa-edit fa-lg"></i>
                     </a>
-                    <a style="cursor:pointer; color:red;" onclick="deleteRoleName(
+                    <a class="has-icon text-danger" style="cursor:pointer; color:red;" onclick="deleteRoleName(
                         '<?= $row->roles_id ?>',
                         '<?= htmlspecialchars($row->roles_name, ENT_QUOTES, 'UTF-8') ?>')">
                         <i class="fa fa-trash fa-lg"></i>

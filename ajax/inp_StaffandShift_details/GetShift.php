@@ -43,12 +43,12 @@ while ($row = mysqli_fetch_assoc($result)) {
         <td>{$row['end_time']}</td>
         <td>{$row['shift_days']}</td>
         <td>
-            <button class='btn btn-sm btn-primary edit-shift' data-shift='{$dataAttributes}'>
+            <a class='has-icon edit-shift me-3' data-shift='{$dataAttributes}'>
                 <i class='fas fa-edit'></i>
-            </button>
-            <button class='btn btn-sm btn-danger delete-shift' data-id='{$row['shift_id']}'>
+            </a>
+            <a class='has-icon delete-shift' data-id='{$row['shift_id']}'>
                 <i class='fas fa-trash'></i>
-            </button>
+            </a>
         </td>
     </tr>";
 

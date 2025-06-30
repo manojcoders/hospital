@@ -93,12 +93,16 @@ if (!empty($row['medicines'])) {
         $html .= "<tr>
             <td>{$sn}</td>
              <td>
-                <button class='btn btn-sm  edit-package me-3' style='background: none; border: none; padding: 0; color: #4F46E5;' data-package='{$dataAttributes}'>
+               <a class='has-icon  edit-package me-3' style='cursor:pointer;'
+                    data-package='{$dataAttributes}'>
                     <i class='fa fa-edit fa-lg'></i>
-                </button>
-                <button class='btn btn-sm  delete-package'style='background: none; border: none; padding: 0; color: #EF4444;' data-id='{$row['package_id']}'>
+                    </a>
+
+                    <a class='has-icon  delete-package' style='cursor:pointer;'
+                    data-id='{$row['package_id']}'>
                     <i class='fa fa-trash fa-lg'></i>
-                </button>
+                    </a>
+
             </td>
             <td>{$row['organization_name']}</td>
             <td>{$row['departmentName']}</td>
@@ -111,26 +115,31 @@ if (!empty($row['medicines'])) {
             
         </tr>";
     } else {
-        $html .= "<tr>
-            <td>{$sn}</td>
-             <td>
-                <button class='btn btn-sm  edit-package me-3' style='background: none; border: none; padding: 0; color: #4F46E5;' data-package='{$dataAttributes}'>
-                    <i class='fa fa-edit fa-lg'></i>
-                </button>
-                <button class='btn btn-sm  delete-package'style='background: none; border: none; padding: 0; color: #EF4444;' data-id='{$row['package_id']}'>
-                    <i class='fa fa-trash fa-lg'></i>
-                </button>
-            </td>
-            <td>{$row['departmentName']}</td>
-            <td>{$row['package_name']}</td>
-            <td>{$row['package_type_name']}</td>
-            <td>{$medicines}</td>
-            <td>{$procedures}</td>
-            <td>{$tests}</td>
-            <td>₹{$row['final_price']}</td>
-           
-        </tr>";
-    }
+    $html .= "<tr>
+        <td>{$sn}</td>
+        <td>
+            <a class='has-icon edit-package me-3'
+                style='cursor:pointer;'
+                data-package='{$dataAttributes}'>
+                <i class='fa fa-edit fa-lg'></i>
+                </a>
+
+                <a class='has-icon delete-package' style='cursor:pointer;'
+                data-id='{$row['package_id']}'>
+                <i class='fa fa-trash fa-lg'></i>
+                </a>
+
+        </td>
+        <td>{$row['departmentName']}</td>
+        <td>{$row['package_name']}</td>
+        <td>{$row['package_type_name']}</td>
+        <td>{$medicines}</td>
+        <td>{$procedures}</td>
+        <td>{$tests}</td>
+        <td>₹{$row['final_price']}</td>
+    </tr>";
+}
+
 
     $sn++;
 }

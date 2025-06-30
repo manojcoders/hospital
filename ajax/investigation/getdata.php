@@ -50,7 +50,7 @@ while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
     <tr>
         <td><?= $i++; ?></td>
         <td>
-            <a href="#" onclick="editPatientInvestigation(
+            <a class="has-icon" style="cursor:pointer;" href="#" onclick="editPatientInvestigation(
                 `<?= $row->investigation_id ?>`,
                 `<?= $row->patient_id ?>`,
                 `<?= $row->application_id ?>`,
@@ -65,7 +65,7 @@ while($row = mysqli_fetch_object($getRoomAllocations)){ ?>
 
             &nbsp;&nbsp;
 
-            <a href="#" class="text-danger" onclick="deleteInvestigation(
+            <a href="#" class="has-icon danger" style="cursor:pointer;" onclick="deleteInvestigation(
                 '<?= $row->investigation_id ?>',
                 '<?= $row->patient_id ?>',
                 '<?= $row->org_id ?>'

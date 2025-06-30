@@ -43,12 +43,12 @@ while ($row = mysqli_fetch_assoc($result)) {
         <td>{$row['joining_date']}</td>
         <td>{$row['note']}</td>
         <td>
-            <button class='btn btn-sm btn-primary edit-staff' data-staff='{$dataAttributes}'>
+            <a class='has-icon  edit-staff me-3' style='cursor:pointer;' data-staff='{$dataAttributes}'>
                 <i class='fas fa-edit'></i>
-            </button>
-            <button class='btn btn-sm btn-danger delete-staff' data-id='{$row['staff_id']}'>
+            </a>
+            <a class='has-icon  delete-staff' style='cursor:pointer;' data-id='{$row['staff_id']}'>
                 <i class='fas fa-trash'></i>
-            </button>
+            </a>
         </td>
     </tr>";
 

@@ -176,6 +176,58 @@
       display: flex;
       justify-content: center;
     }
+    td a.has-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  padding: 4px 8px;
+  margin-right: 4px;
+  border-radius: 4px;
+  color: #fff !important;
+  text-decoration: none;
+  white-space: nowrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+/* Icon fix */
+td a.has-icon i {
+  font-size: 14px;
+  color: #fff;
+}
+
+/* View */
+td a.has-icon:has(.fa-eye) {
+  background-color: #0d6efd !important;
+}
+td a.has-icon:has(.fa-eye)::after {
+  content: " View";
+  color: #fff;
+}
+
+/* Edit */
+td a.has-icon:has(.fa-edit) {
+  background-color: #0d6efd !important;
+}
+td a.has-icon:has(.fa-edit)::after {
+  content: " Edit";
+  color: #fff;
+}
+
+/* Delete */
+td a.has-icon:has(.fa-trash) {
+  background-color: #dc3545 !important;
+}
+td a.has-icon:has(.fa-trash)::after {
+  content: " Delete";
+  color: #fff;
+}
+
+/* FIX: Parent <td> should not stack links */
+td {
+  white-space: nowrap; /* prevent wrapping */
+}
   
 </style>
 

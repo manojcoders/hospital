@@ -42,7 +42,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     <td>
 
 
-    <button 
+    <a class='has-icon' style='cursor:pointer;'
     onclick="updateScheme(
         '<?= $row['scheme_management_id']; ?>',
         '<?= $row['org_id']; ?>',
@@ -55,27 +55,20 @@ while ($row = mysqli_fetch_assoc($result)) {
         '<?= $row['approved_amount']; ?>',
         '<?= $row['issue_date']; ?>'
     )"
-           
-            
-    
-   class="btn btn-sm" 
-    title="Edit" 
-    style="background: none; border: none; padding: 0; color: #4F46E5;">
+    >
     <i class="fa fa-edit fa-lg"></i>
-</button>
+</a>
 
-        <button 
+       <a class='has-icon' style='cursor:pointer;'
             onclick="deleteScheme('<?= $row['scheme_management_id']; ?>')" 
-    class="btn btn-sm" 
-    title="Delete" 
-    style="background: none; border: none; padding: 0;">
-    <i class="fa fa-trash fa-lg" style="color: #EF4444;"></i>
+    >
+    <i class="fa fa-trash fa-lg"></i>
     
     
 
 
     
-        </button>
+</a>
 
         
     </td>

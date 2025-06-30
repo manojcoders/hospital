@@ -42,7 +42,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
             <tr>
                 <td><?=$i++;?></td>
                 <td>
-                    <a href="#" onclick="editRoomAllocation(
+                    <a class="has-icon" style="cursor:pointer;" href="#" onclick="editRoomAllocation(
                         '<?=$row->room_allocation_id ?>',
                         '<?= $row->patient_id ?>',
                         '<?= $row->application_id ?>',
@@ -61,7 +61,7 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
                         '<?= htmlspecialchars($row->note) ?>'
                     )"><i class="fa fa-edit fa-lg"></i></a>
                     &nbsp;&nbsp;
-                    <a href="#" class="text-danger" onclick="deleteRoomAllocation('<?=$row->room_allocation_id?>', '<?= $row->patient_id ?>','<?= $row->org_id ?>')"><i class="fa fa-trash fa-lg"></i></a>
+                    <a href="#" class="has-icon danger" style="cursor:pointer;"  onclick="deleteRoomAllocation('<?=$row->room_allocation_id?>', '<?= $row->patient_id ?>','<?= $row->org_id ?>')"><i class="fa fa-trash fa-lg"></i></a>
                 </td>
                 <?php if($SessionUserId=="1"){ ?>
                 <td><?= getUserNameByOrgId($conn, $row->org_id) ?></td>

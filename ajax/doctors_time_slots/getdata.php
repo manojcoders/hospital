@@ -67,7 +67,7 @@
             <td style="width: 100px;">
                 <?php $type = $resdoctor->doctortime_type; ?>
                 
-                <a class="text-dark me-3" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="cursor:pointer;" 
+                <a class="has-icon text-dark me-3" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="cursor:pointer;" 
                     onclick="viewdoctor(`<?=$resdoctor->doctors_time_id?>`,
                                         `<?=$res->doctor_name?>-<?=$res->doc_registration_number?>`, 
                                         `<?=$resdoctor->available_date ?>`,
@@ -77,7 +77,7 @@
                 </a>
 
                 <?php if ($type != "Range") { ?>
-                    <a class=" me-3" href="#" style="cursor:pointer;" 
+                    <a class="has-icon me-3" href="#" style="cursor:pointer;" 
                         onclick='editdoctor(`<?=$resdoctor->doctors_time_id?>`,
                                             `<?=$resdoctor->doctorName_registrationNumber?>`, 
                                             `<?=$resdoctor->available_date ?>`,
@@ -86,7 +86,7 @@
                                             `<?=$resdoctor->org_id?>`)'>
                         <i class="fa fa-edit fa-lg"></i>
                     </a>
-                    <a class="text-danger" href="#" style="cursor:pointer;" 
+                    <a class="has-icon text-danger" href="#" style="cursor:pointer;" 
                         onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>',
                                             '<?=$resmulti->multi_id?>',
                                             '<?=$resdoctor->doctorName_registrationNumber?>')">
@@ -95,7 +95,7 @@
                 <?php 
                 } else {
                 ?>
-                <a class="text-danger" href="#" style="cursor:pointer;" 
+                <a class="has-icon text-danger" href="#" style="cursor:pointer;" 
                     onclick="deletedoctor('<?=$resdoctor->doctors_time_id?>',
                                         '<?=$resmulti->multi_id?>',
                                         '<?=$resdoctor->doctorName_registrationNumber?>')">
