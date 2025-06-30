@@ -199,7 +199,7 @@ td a.has-icon i {
 
 /* View */
 td a.has-icon:has(.fa-eye) {
-  background-color: #0d6efd !important;
+  background-color: #4879c1 !important;
 }
 td a.has-icon:has(.fa-eye)::after {
   content: " View";
@@ -208,7 +208,7 @@ td a.has-icon:has(.fa-eye)::after {
 
 /* Edit */
 td a.has-icon:has(.fa-edit) {
-  background-color: #0d6efd !important;
+  background-color: #4879c1 !important;
 }
 td a.has-icon:has(.fa-edit)::after {
   content: " Edit";
@@ -217,7 +217,7 @@ td a.has-icon:has(.fa-edit)::after {
 
 /* Delete */
 td a.has-icon:has(.fa-trash) {
-  background-color: #dc3545 !important;
+  background-color: #d63f4d !important;
 }
 td a.has-icon:has(.fa-trash)::after {
   content: " Delete";
