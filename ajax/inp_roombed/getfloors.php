@@ -1,18 +1,19 @@
 <?php
 require_once("../../config/functions.php");
 
-$org_id = isset($_POST['org_id']) ? $_POST['org_id'] : '';
+$org_id = isset($_POST['org_id']) ? intval($_POST['org_id']) : 0;
 $response = [];
 
-if (!empty($org_id)) {
-  $stmt = $conn->prepare("SELECT floor_id, floor_name FROM inp_floor WHERE org_id = ? AND status = 1");
-  $stmt->bind_param("i", $org_id);
-  $stmt->execute();
-  $result = $stmt->get_result();
+if ($org_id > 0) {
+  $query = "SELECT floor_id, floor_name FROM inp_floor WHERE org_id = '$org_id' AND status = 1";
+  $result = mysqli_query($conn, $query);
 
-  while ($row = $result->fetch_assoc()) {
-    $response[] = $row;
+  if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+      $response[] = $row;
+    }
   }
 }
 
+header('Content-Type: application/json');
 echo json_encode($response);

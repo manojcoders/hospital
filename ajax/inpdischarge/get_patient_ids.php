@@ -7,28 +7,28 @@ $org_id = $_GET['org_id'] ?? '';
 $response = [];
 
 if (!empty($org_id)) {
+    $org_id = mysqli_real_escape_string($conn, $org_id);
+    $edit_mode = isset($_GET['edit_mode']) ? true : false;
+
     $query = "
-    SELECT DISTINCT pr.patient_id 
-    FROM inp_patient_registration pr
-    LEFT JOIN inp_discharge d ON d.patient_id = pr.patient_id AND d.status1 = '1'
-    WHERE pr.org_id = ?
-      AND pr.status1 = '1'
-      " . (empty($_GET['edit_mode']) ? "AND d.patient_id IS NULL" : "") . "
-    ORDER BY pr.patient_registration_id DESC
-";
+        SELECT DISTINCT pr.patient_id 
+        FROM inp_patient_registration pr
+        LEFT JOIN inp_discharge d 
+            ON d.patient_id = pr.patient_id AND d.status1 = '1'
+        WHERE pr.org_id = '$org_id'
+          AND pr.status1 = '1'
+          " . (!$edit_mode ? "AND d.patient_id IS NULL" : "") . "
+        ORDER BY pr.patient_registration_id DESC
+    ";
 
-    if ($stmt = $conn->prepare($query)) {
-        $stmt->bind_param("s", $org_id);
-        $stmt->execute();
-        $result = $stmt->get_result();
+    $result = mysqli_query($conn, $query);
 
-        while ($row = $result->fetch_assoc()) {
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
             $response[] = $row;
         }
-
-        $stmt->close();
     } else {
-        $response = ['error' => 'Query preparation failed: ' . $conn->error];
+        $response = ['error' => 'Query failed: ' . mysqli_error($conn)];
     }
 } else {
     $response = ['error' => 'Organization ID is missing'];

@@ -1,23 +1,27 @@
 <?php
 require_once("../../config/functions.php");
 
-$patient_registration_id = isset($_POST['patient_registration_id']) ? $_POST['patient_registration_id'] : '';
+$patient_registration_id = $_POST['patient_registration_id'] ?? '';
 
 if (empty($patient_registration_id)) {
     echo json_encode(['error' => 'Patient ID missing']);
     exit;
 }
 
-$query = "SELECT patient_registration_id, full_name, mobile_number, patient_id, appointment_id
-          FROM inp_patient_registration
-          WHERE patient_registration_id = ? LIMIT 1";
+// Sanitize input
+$patient_registration_id = escape($patient_registration_id);
 
-$stmt = $conn->prepare($query);
-$stmt->bind_param("i", $patient_registration_id);
-$stmt->execute();
-$result = $stmt->get_result();
+// Prepare query
+$query = "
+    SELECT patient_registration_id, full_name, mobile_number, patient_id, appointment_id
+    FROM inp_patient_registration
+    WHERE patient_registration_id = '$patient_registration_id'
+    LIMIT 1
+";
 
-if ($row = $result->fetch_assoc()) {
+$result = mysqli_query($conn, $query);
+
+if ($result && $row = mysqli_fetch_assoc($result)) {
     echo json_encode([
         'patient_registration_id' => $row['patient_registration_id'],
         'patient_name'            => $row['full_name'],
@@ -29,3 +33,4 @@ if ($row = $result->fetch_assoc()) {
     echo json_encode(['error' => 'Patient not found']);
 }
 exit;
+?>

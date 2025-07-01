@@ -503,14 +503,17 @@ require_once("ajax/header.php");
         $("#id").val(id);
         $("#application_id").val(application_id);
         setTimeout(function() {
-            $("#patient_id").val(patient_id).trigger('change');
+            $("#patient_id").val(patient_id).trigger('change.select2');
         }, 500);
-        // fetchschemenames();
+        fetchschemenames();
         setTimeout(function() {
             $("#scheme_name").val(scheme_name).trigger('change');
         }, 600);
 
-        $("#scheme_type").val(scheme_type);
+         setTimeout(function() {
+            $("#scheme_type").val(scheme_type);
+        }, 700);
+        
         $("#policy_no").val(policy_no);
         $("#valid_from").val(valid_from);
         $("#valid_to").val(valid_to);

@@ -14,35 +14,34 @@ if (isset($_GET['org_id']) && $SessionRoleId === '1') {
 }
 
 header('Content-Type: application/json');
+
 if ($orgId <= 0) {
     echo json_encode([]);
     exit;
 }
 
 try {
+    // Directly interpolate the escaped $orgId
     $sql = "
       SELECT staff_id AS id,
              fullname AS name
       FROM inp_staff_details
-      WHERE org_id = ?
+      WHERE org_id = '$orgId'
         AND status = '1'
       ORDER BY fullname ASC
     ";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param('i', $orgId);
-    $stmt->execute();
-    $res = $stmt->get_result();
 
+    $res = mysqli_query($conn, $sql);
     $out = [];
-    while ($row = $res->fetch_assoc()) {
+
+    while ($row = mysqli_fetch_assoc($res)) {
         $out[] = [
             'id'   => $row['id'],
             'name' => $row['name']
         ];
     }
+
     echo json_encode($out);
-    $stmt->close();
 } catch (Exception $e) {
-    // Optionally log error
     echo json_encode([]);
 }

@@ -29,17 +29,23 @@ try {
         exit;
     }
 
-    // Prepare and execute query using prepared statement for security
-    $stmt = mysqli_prepare($conn, "SELECT procedure_type_name FROM inp_procedure_type 
-                                   WHERE procedure_type_id = ? AND org_id = ? AND status = '1' LIMIT 1");
-    
-    if (!$stmt) {
-        throw new Exception('Failed to prepare statement: ' . mysqli_error($conn));
-    }
+    // Escape inputs
+    $procedure_type_id_esc = mysqli_real_escape_string($conn, $procedure_type_id);
+    $org_id_esc = mysqli_real_escape_string($conn, $org_id);
 
-    mysqli_stmt_bind_param($stmt, "ss", $procedure_type_id, $org_id);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+    // Direct query execution without bind_param
+    $query = "SELECT procedure_type_name 
+              FROM inp_procedure_type 
+              WHERE procedure_type_id = '$procedure_type_id_esc' 
+              AND org_id = '$org_id_esc' 
+              AND status = '1' 
+              LIMIT 1";
+
+    $result = mysqli_query($conn, $query);
+
+    if (!$result) {
+        throw new Exception('Query execution failed: ' . mysqli_error($conn));
+    }
 
     if ($row = mysqli_fetch_assoc($result)) {
         $response['success'] = true;
@@ -48,8 +54,6 @@ try {
     } else {
         $response['message'] = 'No procedure type found for the given parameters';
     }
-
-    mysqli_stmt_close($stmt);
 
 } catch (Exception $e) {
     $response['message'] = 'Database error: ' . $e->getMessage();

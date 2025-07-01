@@ -7,7 +7,9 @@ $patient_id = $_GET['patient_id'] ?? '';
 $response = [];
 
 if (!empty($org_id) && !empty($patient_id)) {
-    // Modified query to use LEFT JOIN so patients without packages are still included
+    $org_id = mysqli_real_escape_string($conn, $org_id);
+    $patient_id = mysqli_real_escape_string($conn, $patient_id);
+
     $query = "
         SELECT 
             ipr.patient_id,
@@ -21,21 +23,16 @@ if (!empty($org_id) && !empty($patient_id)) {
             COALESCE(ip.total_cost, 0) as total_cost,
             COALESCE(ip.doctor_total_charge, 0) as doctor_total_charge,
             COALESCE(ip.visit_doctors_total_charge, 0) as visit_doctors_total_charge
-
         FROM inp_patient_registration AS ipr
-        LEFT JOIN inp_package AS ip
-            ON ipr.package_id = ip.package_id
-        WHERE ipr.patient_id = ? 
-        AND ipr.org_id = ?
+        LEFT JOIN inp_package AS ip ON ipr.package_id = ip.package_id
+        WHERE ipr.patient_id = '$patient_id'
+        AND ipr.org_id = '$org_id'
         AND ipr.admission_status = 'Admitted'
         ORDER BY ipr.created_at DESC
         LIMIT 1
     ";
 
-    $stmt = mysqli_prepare($conn, $query);
-    mysqli_stmt_bind_param($stmt, "ss", $patient_id, $org_id);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+    $result = mysqli_query($conn, $query);
 
     if (!$result || mysqli_num_rows($result) === 0) {
         echo json_encode(['error' => 'No matching patient found']);
@@ -43,7 +40,6 @@ if (!empty($org_id) && !empty($patient_id)) {
     }
 
     while ($row = mysqli_fetch_assoc($result)) {
-        // Handle package values - use 0 if no package is assigned
         $original_doctor_charge = (float)($row['doctor_total_charge'] ?? 0);
         $original_visit_doctor_charge = (float)($row['visit_doctors_total_charge'] ?? 0);
         $total_original_doctor = $original_doctor_charge + $original_visit_doctor_charge;
@@ -82,41 +78,37 @@ if (!empty($org_id) && !empty($patient_id)) {
             'total_doctor_charge'           => 0
         ];
 
-        // Charges from inp_charges
-              $chargesQuery = "
-            SELECT 
-                LOWER(charge_type) AS charge_type,
-                SUM(total_amount) AS total_additional
-            FROM inp_charges 
-            WHERE patient_id = ? 
-            AND application_id = ?
-            AND org_id = ?
-            AND LOWER(charge_type) IN ('medication', 'procedures', 'investigations', 'doctor charge', 'initail_doctor_charge', 'doctor_visit_charge')
+        // Charges Query
+        $chargesQuery = "
+            SELECT LOWER(charge_type) AS charge_type, SUM(total_amount) AS total_additional
+            FROM inp_charges
+            WHERE patient_id = '{$row['patient_id']}'
+            AND application_id = '{$row['appointment_id']}'
+            AND org_id = '$org_id'
+            AND LOWER(charge_type) IN (
+                'medication', 'procedures', 'investigations',
+                'doctor charge', 'initail_doctor_charge', 'doctor_visit_charge'
+            )
             GROUP BY LOWER(charge_type)
         ";
-
-        $chargesStmt = mysqli_prepare($conn, $chargesQuery);
-        mysqli_stmt_bind_param($chargesStmt, "sss", $row['patient_id'], $row['appointment_id'], $org_id);
-        mysqli_stmt_execute($chargesStmt);
-        $chargesResult = mysqli_stmt_get_result($chargesStmt);
-
+        $chargesResult = mysqli_query($conn, $chargesQuery);
         while ($chargeRow = mysqli_fetch_assoc($chargesResult)) {
             $type = $chargeRow['charge_type'];
             $amount = (float)$chargeRow['total_additional'];
             switch ($type) {
-                case 'medication':  // Fixed: was 'medicines'
+                case 'medication':
                     $item['actual_medicine'] = $amount;
                     $item['medicine_diff'] = max(0, $amount - $item['original_medicine']);
                     break;
-                case 'procedures':  // Fixed: was 'prescription'
+                case 'procedures':
                     $item['actual_prescription'] = $amount;
                     $item['prescription_diff'] = max(0, $amount - $item['original_prescription']);
                     break;
-                case 'investigations':  // Fixed: was 'lab'
+                case 'investigations':
                     $item['actual_lab'] = $amount;
                     $item['lab_diff'] = max(0, $amount - $item['original_lab']);
                     break;
-                case 'doctor charge':  // Fixed: was 'doctor_charge'
+                case 'doctor charge':
                     $item['actual_doctor'] = $amount;
                     break;
                 case 'initail_doctor_charge':
@@ -128,135 +120,80 @@ if (!empty($org_id) && !empty($patient_id)) {
             }
         }
 
-        // Calculate total actual doctor charges
         $item['total_doctor_charge'] = $item['actual_doctor'] + $item['actual_initail_doctor_charge'] + $item['actual_doctor_visit_charge'];
-        
-        // Calculate doctor difference (actual vs original)
         $item['doctor_diff'] = max(0, $item['total_doctor_charge'] - $item['original_doctor']);
 
-        // ========== FIXED ROOM CHARGES CALCULATION ==========
+        // Room Charges
         $roomQuery = "
-            SELECT 
-                amount,
-                extra_charge,
-                allocation_start,
-                allocation_end
+            SELECT amount, extra_charge, allocation_start, allocation_end
             FROM inp_room_allocation
-            WHERE patient_id = ?
-            AND org_id = ?
+            WHERE patient_id = '{$row['patient_id']}'
+            AND org_id = '$org_id'
             AND status1 = '1'
             ORDER BY allocation_start ASC
         ";
-
-        $roomStmt = mysqli_prepare($conn, $roomQuery);
-        mysqli_stmt_bind_param($roomStmt, "ss", $row['patient_id'], $org_id);
-        mysqli_stmt_execute($roomStmt);
-        $roomResult = mysqli_stmt_get_result($roomStmt);
-
+        $roomResult = mysqli_query($conn, $roomQuery);
         $totalRoom = 0;
         $totalExtra = 0;
-        $roomAllocations = [];
+        $enddatestring = '';
 
-        // Fetch all room allocations into an array
         while ($roomRow = mysqli_fetch_assoc($roomResult)) {
-            $roomAllocations[] = $roomRow;
-        }
-        $enddatestring='';
-                // Process each room allocation with improved logic
-        for ($i = 0; $i < count($roomAllocations); $i++) {
-            $currentAllocation = $roomAllocations[$i];
-            $startDate = $currentAllocation['allocation_start'];
-            $endDate = $currentAllocation['allocation_end'];
-            
-            // If end date is null or invalid (0000-00-00 00:00:00)
-            if (empty($endDate) || $endDate == '0000-00-00 00:00:00' || $endDate == '0000-00-00') {
-                // Check if there's a next allocation
-                // if (isset($roomAllocations[$i + 1])) {
-                //     // Use the next allocation's start date as current allocation's end date
-                //     $nextStartDate = $roomAllocations[$i + 1]['allocation_start'];
-                    
-                //     // Calculate end date as the day before next allocation starts
-                //     $nextStart = new DateTime($nextStartDate);
-                //     $nextStart->modify('-1 day');
-                //     $endDate = $nextStart->format('Y-m-d H:i:s');
-                //     $enddatestring.=$endDate.'_1';
-                    
-                // } else {
-                    // No next allocation found, use current date as end date
-                    $endDate = date('Y-m-d H:i:s');
-                    $enddatestring.=$endDate.'_2';
-            //}
+            $startDate = $roomRow['allocation_start'];
+            $endDate = $roomRow['allocation_end'];
+
+            if (empty($endDate) || $endDate == '0000-00-00' || $endDate == '0000-00-00 00:00:00') {
+                $endDate = date('Y-m-d H:i:s');
+                $enddatestring .= $endDate . '_2';
             }
-            
-            // Calculate days between start and end date
+
             try {
                 $start = new DateTime($startDate);
                 $end = new DateTime($endDate);
-                
-                // Ensure end date is not before start date
-                if ($end < $start) {
-                    $end = clone $start;
-                }
-                
-                $days = $end->diff($start)->days + 1; // +1 to include both start and end day
-                
-                // Calculate charges for this allocation period
-                $roomAmount = (float)$currentAllocation['amount'];
-                $extraCharge = (float)$currentAllocation['extra_charge'];
-                
+                if ($end < $start) $end = clone $start;
+                $days = $end->diff($start)->days + 1;
+
+                $roomAmount = (float)$roomRow['amount'];
+                $extraCharge = (float)$roomRow['extra_charge'];
+
                 $totalRoom += $roomAmount * $days;
                 $totalExtra += $extraCharge * $days;
-                
             } catch (Exception $e) {
-                // Handle invalid date formats
-                error_log("Date calculation error for patient {$row['patient_id']}: " . $e->getMessage());
+                error_log("Date error for patient {$row['patient_id']}: " . $e->getMessage());
                 continue;
             }
         }
-        // ========== END FIXED ROOM CHARGES CALCULATION ==========
-        $item['enddates'] =$enddatestring;
+
+        $item['enddates'] = $enddatestring;
         $item['actual_room'] = $totalRoom + $totalExtra;
         $item['room_diff'] = max(0, $item['actual_room'] - $item['original_room']);
-        $item['total_room_amount'] = $totalRoom;     // Just for tooltip display
-        $item['total_extra_charge'] = $totalExtra;  // Just for tooltip display
-        // Calculate total difference including doctor charges
-        $item['total_diff'] = $item['medicine_diff'] + $item['prescription_diff'] +
-                              $item['lab_diff'] + $item['room_diff'] + $item['doctor_diff'];
+        $item['total_room_amount'] = $totalRoom;
+        $item['total_extra_charge'] = $totalExtra;
 
+        $item['total_diff'] = $item['medicine_diff'] + $item['prescription_diff'] + $item['lab_diff'] + $item['room_diff'] + $item['doctor_diff'];
         $item['additional_charges'] = $item['total_diff'];
 
-        // For patients without packages, set package amount to 0 and calculate differences
         if (empty($row['package_id']) || $item['final_price'] == 0) {
-            $item['final_price'] = 0; // No package means 0 base amount
-            // Since package charges are 0, all actual charges become differences (additional charges)
+            $item['final_price'] = 0;
             $item['medicine_diff'] = $item['actual_medicine'];
             $item['prescription_diff'] = $item['actual_prescription'];
             $item['lab_diff'] = $item['actual_lab'];
             $item['room_diff'] = $item['actual_room'];
             $item['doctor_diff'] = $item['total_doctor_charge'];
-            
-            // Recalculate total difference with actual charges as differences
-            $item['total_diff'] = $item['medicine_diff'] + $item['prescription_diff'] +
-                                  $item['lab_diff'] + $item['room_diff'] + $item['doctor_diff'];
-            
+            $item['total_diff'] = $item['medicine_diff'] + $item['prescription_diff'] + $item['lab_diff'] + $item['room_diff'] + $item['doctor_diff'];
             $item['additional_charges'] = $item['total_diff'];
         }
 
-        // Billing info
+        // Billing
         $billingQuery = "
             SELECT billing_id, bill_number, tax_amount, discount_amount
-            FROM inp_billing 
-            WHERE patient_id = ?
-            AND application_id = ?
-            AND org_id = ?
+            FROM inp_billing
+            WHERE patient_id = '{$row['patient_id']}'
+            AND application_id = '{$row['appointment_id']}'
+            AND org_id = '$org_id'
             AND status1 = '1'
             LIMIT 1
         ";
-
-        $billingStmt = mysqli_prepare($conn, $billingQuery);
-        mysqli_stmt_bind_param($billingStmt, "sss", $row['patient_id'], $row['appointment_id'], $org_id);
-        mysqli_stmt_execute($billingStmt);
-        $billingResult = mysqli_stmt_get_result($billingStmt);
+        $billingResult = mysqli_query($conn, $billingQuery);
 
         if ($billingResult && mysqli_num_rows($billingResult) > 0) {
             $billingRow = mysqli_fetch_assoc($billingResult);
@@ -265,16 +202,13 @@ if (!empty($org_id) && !empty($patient_id)) {
             $item['discount_amount'] = $billingRow['discount_amount'] ?? 0;
 
             $paymentQuery = "
-                SELECT SUM(paid_amount) AS total_paid 
-                FROM inp_payment 
-                WHERE bill_id = ?
-                AND org_id = ?
+                SELECT SUM(paid_amount) AS total_paid
+                FROM inp_payment
+                WHERE bill_id = '{$billingRow['bill_number']}'
+                AND org_id = '$org_id'
                 AND status1 = '1'
             ";
-            $paymentStmt = mysqli_prepare($conn, $paymentQuery);
-            mysqli_stmt_bind_param($paymentStmt, "ss", $billingRow['bill_number'], $org_id);
-            mysqli_stmt_execute($paymentStmt);
-            $paymentResult = mysqli_stmt_get_result($paymentStmt);
+            $paymentResult = mysqli_query($conn, $paymentQuery);
             if ($paymentResult) {
                 $paymentRow = mysqli_fetch_assoc($paymentResult);
                 $item['paid_amount'] = $paymentRow['total_paid'] ?? 0;
@@ -288,5 +222,5 @@ if (!empty($org_id) && !empty($patient_id)) {
 } else {
     echo json_encode(['error' => 'Missing org_id or patient_id']);
 }
+
 mysqli_close($conn);
-?>

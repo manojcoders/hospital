@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 01, 2025 at 09:04 AM
+-- Generation Time: Jul 01, 2025 at 09:18 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -855,7 +855,8 @@ INSERT INTO `dosage` (`dosage_id`, `dosages`, `status`, `create_by`, `modify_by`
 (4, '1-1-0', '1', 0, 0, '2023-09-09 05:13:28', 0),
 (5, '1-0-1', '1', 0, 0, '2023-09-09 05:13:34', 0),
 (6, '0-1-1', '1', 0, 0, '2023-09-09 05:13:43', 0),
-(7, '1-1-1', '1', 0, 0, '2023-09-09 05:14:09', 0);
+(7, '1-1-1', '1', 0, 0, '2023-09-09 05:14:09', 0),
+(8, 'S-O-S', '1', 0, 0, '2025-07-01 07:12:32', 0);
 
 -- --------------------------------------------------------
 
@@ -3426,7 +3427,10 @@ INSERT INTO `times` (`time_id`, `time`, `status`, `create_by`, `create_date_time
 (8, '9AM-2PM-9PM', '1', 1, '2025-04-10 06:48:00', 1, 7),
 (9, '9AM-4PM-9PM', '1', 1, '2025-04-10 06:49:18', 1, 7),
 (10, '0-2PM-9PM', '1', 1, '2025-04-10 08:06:36', 1, 6),
-(11, '0-4PM-9PM', '1', 1, '2025-04-10 08:07:25', 1, 6);
+(11, '0-4PM-9PM', '1', 1, '2025-04-10 08:07:25', 1, 6),
+(12, '6AM-0-0', '1', 1, '2025-07-01 09:12:49', 1, 1),
+(13, '6AM-0-6PM', '1', 1, '2025-07-01 09:13:29', 1, 5),
+(14, '--', '1', 1, '2025-07-01 09:15:52', 1, 8);
 
 -- --------------------------------------------------------
 
@@ -4131,7 +4135,7 @@ ALTER TABLE `doctors_time_slot2`
 -- AUTO_INCREMENT for table `dosage`
 --
 ALTER TABLE `dosage`
-  MODIFY `dosage_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `dosage_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `dosageandtime`
@@ -4551,7 +4555,7 @@ ALTER TABLE `test_group`
 -- AUTO_INCREMENT for table `times`
 --
 ALTER TABLE `times`
-  MODIFY `time_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `time_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `units`

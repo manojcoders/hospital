@@ -560,7 +560,7 @@ $(document).ready(function() {
 function getTableData() {
 
     $.ajax({
-        url: 'ajax/inPatientregistration/getAppointmentList.php',
+        url: 'ajax/inPatientRegistration/getAppointmentList.php',
         method: 'GET',  
         success: function(response) {
             // console.log(response);
@@ -614,7 +614,7 @@ function getTableData() {
 function getPatientUnicode() {
     var orgId = $("#organizations").val();
     $.ajax({
-        url: 'ajax/inPatientregistration/getpatientId.php',
+        url: 'ajax/inPatientRegistration/getPatientId.php',
         method: 'POST',
         data: {
             orgId: orgId,
@@ -683,7 +683,7 @@ function existingPatientID() {
 function getNewAppointmentId() {
     var orgId = $("#organizations").val();
     $.ajax({
-        url: 'ajax/inPatientregistration/getNewAppointmentId.php',
+        url: 'ajax/inPatientRegistration/getNewAppointmentId.php',
         method: 'POST',
         data: {
             orgId: orgId,
@@ -708,7 +708,7 @@ function getInsuranceSchemes() {
     // }
 
     $.ajax({
-        url: 'ajax/inPatientregistration/getInsuranceSchemes.php',
+        url: 'ajax/inPatientRegistration/getInsuranceSchemes.php',
         method: 'POST',
         data: {
             orgId: orgId,
@@ -741,7 +741,7 @@ function getDepartments() {
     // }
 
     $.ajax({
-        url: 'ajax/inPatientregistration/getDepartmentsByOrg.php',
+        url: 'ajax/inPatientRegistration/getDepartmentsByOrg.php',
         method: 'POST',
         data: {
             orgId: orgId,
@@ -768,7 +768,7 @@ function getDepartments() {
 function getDoctors() {
     var deptId = $("#department").val();
     $.ajax({
-        url: 'ajax/inPatientregistration/getDoctorsByDept.php',
+        url: 'ajax/inPatientRegistration/getDoctorsByDept.php',
         method: 'POST',
         data: { deptId: deptId },
         success: function(response) {

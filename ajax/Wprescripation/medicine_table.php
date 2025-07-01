@@ -102,7 +102,7 @@ $result = mysqli_query($conn, $query);
                 </a>
             </td>
             <td><?= htmlspecialchars($row['patient_id']) ?></td>
-            <td><?= htmlspecialchars($row['application_id`  ']) ?></td>
+            <td><?= htmlspecialchars($row['application_id']) ?></td>
             <td><?= htmlspecialchars($row['medicine_name']) ?></td>
             <td><?= htmlspecialchars($row['price']) ?></td>
             <td><?= htmlspecialchars($row['dosages']) ?></td>  

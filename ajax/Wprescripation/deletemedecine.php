@@ -2,41 +2,29 @@
 require_once("../../config/functions.php");
 header('Content-Type: application/json');
 
+$response = ['success' => false, 'message' => ''];
 
-// if (session_status() === PHP_SESSION_NONE) {
-//     session_start();
-// }
-
-// $response = ['success' => false, 'message' => ''];
-
-
-    $id = $_POST['id'];
+if (isset($_POST['id']) && is_numeric($_POST['id'])) {
+    $id = mysqli_real_escape_string($conn, $_POST['id']);
 
     error_log("Soft deleting medicine row ID: " . $id);
 
-    $sql = "UPDATE inp_prescription_list SET status1 = '0' WHERE id = ?";
-    $stmt = mysqli_prepare($conn, $sql);
+    $sql = "UPDATE inp_prescription_list SET status1 = '0' WHERE id = $id";
+    $result = mysqli_query($conn, $sql);
 
-    if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        if (mysqli_stmt_execute($stmt)) {
-            $affected = mysqli_stmt_affected_rows($stmt);
-            if ($affected > 0) {
-                $response['success'] = true;
-                $response['message'] = 'Prescription deleted successfully';
-            } else {
-                $response['message'] = 'No record found with this ID.';
-            }
+    if ($result) {
+        if (mysqli_affected_rows($conn) > 0) {
+            $response['success'] = true;
+            $response['message'] = 'Prescription deleted successfully';
         } else {
-            $response['message'] = 'Execution error: ' . mysqli_error($conn);
+            $response['message'] = 'No record found with this ID.';
         }
-        mysqli_stmt_close($stmt);
     } else {
-        $response['message'] = 'Preparation error: ' . mysqli_error($conn);
+        $response['message'] = 'Execution error: ' . mysqli_error($conn);
     }
-
-// error_log("Delete response: " . print_r($response, true));
+} else {
+    $response['message'] = 'Invalid ID.';
+}
 
 echo json_encode($response);
 exit();
-?>

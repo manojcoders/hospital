@@ -9,22 +9,29 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
-$userId = isset($_SESSION['security_id']) ? $_SESSION['security_id'] : 1;
+$userId = isset($_SESSION['security_id']) ? intval($_SESSION['security_id']) : 1;
 
 if ($id <= 0) {
     echo json_encode(['status' => 'error', 'message' => 'Invalid ID']);
     exit;
 }
 
-$updateSql = "UPDATE inp_medical_services SET status1 = '0', updated_by = ?, updated_at = NOW() WHERE medical_service_id = ?";
-$stmt = $conn->prepare($updateSql);
-$stmt->bind_param("ii", $userId, $id);
+// Sanitize inputs just to be safe, although intval already used
+$id = mysqli_real_escape_string($conn, $id);
+$userId = mysqli_real_escape_string($conn, $userId);
 
-if ($stmt->execute()) {
+$updateSql = "
+    UPDATE inp_medical_services 
+    SET status1 = '0', 
+        updated_by = '$userId', 
+        updated_at = NOW() 
+    WHERE medical_service_id = '$id'
+";
+
+if (mysqli_query($conn, $updateSql)) {
     echo json_encode(['status' => 'success', 'message' => 'Record deleted (soft) successfully.']);
 } else {
     echo json_encode(['status' => 'error', 'message' => 'Failed to delete record.']);
 }
 
-$stmt->close();
-$conn->close();
+mysqli_close($conn);

@@ -3,17 +3,22 @@ require_once("../../config/functions.php");
 
 header('Content-Type: application/json');
 
+// Get and sanitize POST input
 $deptId = $_POST['dept_id'] ?? '';
 
-if ($deptId) {
-    $stmt = mysqli_prepare($conn, "SELECT staff_id, fullname FROM inp_staff_details WHERE role = ? AND status = 1");
-    mysqli_stmt_bind_param($stmt, "s", $deptId);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+if (!empty($deptId)) {
+    // Escape input to avoid SQL injection
+    $deptId = mysqli_real_escape_string($conn, $deptId);
+
+    // Construct query
+    $query = "SELECT staff_id, fullname FROM inp_staff_details WHERE role = '$deptId' AND status = 1";
+    $result = mysqli_query($conn, $query);
 
     $data = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $data[] = $row;
+    if ($result && mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
     }
 
     echo json_encode($data);
