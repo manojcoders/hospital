@@ -14,7 +14,7 @@ if(empty($SessionOrgId)) {
     $orgId = "";
 } else {
     $orgId = $SessionOrgId;
-    $qry = "AND inp_schemes.org_id = '$orgId'";
+    $qry = "AND s.org_id = '$orgId'";
 
 }
 ?>
@@ -51,7 +51,18 @@ if(empty($SessionOrgId)) {
 // $addorgid="";
 // }
     // $getAdminDepartment = mysqli_query($conn, "SELECT * FROM inp_schemes WHERE status1='1' $addorgid ORDER BY id DESC") or die(mysqli_error($conn));
-    $getAdminDepartment = mysqli_query($conn, "SELECT * FROM inp_schemes, inp_scheme_type, inp_scheme_management WHERE inp_schemes.scheme_name = inp_scheme_management.scheme_management_id AND inp_schemes.scheme_type = inp_scheme_type.scheme_type_id AND inp_schemes.status1='1' $qry ORDER BY inp_schemes.id DESC ") or die(mysqli_error($conn));
+    $getAdminDepartment = mysqli_query($conn, "
+    SELECT s.*, st.*, sm.*
+    FROM inp_schemes s
+    JOIN inp_scheme_type st ON s.scheme_type = st.scheme_type_id
+    JOIN inp_scheme_management sm ON s.scheme_name = sm.scheme_management_id
+    JOIN inp_patient_registration p ON s.patient_id = p.patient_id AND s.application_id = p.appointment_id
+    WHERE s.status1 = '1'
+      AND p.admission_status = 'Admitted'
+      $qry
+    ORDER BY s.id DESC
+") or die(mysqli_error($conn));
+
 
 $i = 1;
 while($resAdminDepartment = mysqli_fetch_object($getAdminDepartment)){

@@ -39,7 +39,11 @@ $SessionOrgId = $_SESSION['org_id'];
             LEFT JOIN doctors d
                 ON fp.doctor_name = d.doc_id
                 AND fp.org_id = d.org_id
+            INNER JOIN inp_patient_registration pr
+                ON fp.patient_id = pr.patient_id
+                AND fp.application_id = pr.appointment_id
             WHERE fp.status1 = '1'
+                AND pr.admission_status = 'Admitted'
                 $addOrgFilter
             ORDER BY fp.id DESC
         ";

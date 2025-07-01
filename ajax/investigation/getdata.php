@@ -8,21 +8,32 @@ $SessionOrgId = $_SESSION['org_id'] ?? '';
 $CurrentDate = date('Y-m-d');
 
 // Sample query condition — adjust table/columns as per your DB schema
-if($SessionUserId == "1" && $SessionRoleId == "1"){
-    $getRoomAllocations = mysqli_query($conn, "SELECT i.*, d.departmentName
-FROM inp_investigations i
-JOIN department d ON i.department_name = d.dept_id
-WHERE i.status1 = '1'
-ORDER BY i.investigation_id DESC;") or die(mysqli_error($conn));
+if ($SessionUserId == "1" && $SessionRoleId == "1") {
+    $getRoomAllocations = mysqli_query($conn, "
+        SELECT i.*, d.departmentName
+        FROM inp_investigations i
+        JOIN department d ON i.department_name = d.dept_id
+        INNER JOIN inp_patient_registration p 
+            ON i.patient_id = p.patient_id 
+            AND i.application_id = p.appointment_id
+        WHERE i.status1 = '1'
+          AND p.admission_status = 'Admitted'
+        ORDER BY i.investigation_id DESC
+    ") or die(mysqli_error($conn));
 } else {
-    $getRoomAllocations = mysqli_query($conn, "SELECT i.*, d.departmentName
-FROM inp_investigations i
-JOIN department d ON i.department_name = d.dept_id
-WHERE i.status1 = '1'
-ORDER BY i.investigation_id DESC") or die(mysqli_error($conn));
-}
-
- 
+    $getRoomAllocations = mysqli_query($conn, "
+        SELECT i.*, d.departmentName
+        FROM inp_investigations i
+        JOIN department d ON i.department_name = d.dept_id
+        INNER JOIN inp_patient_registration p 
+            ON i.patient_id = p.patient_id 
+            AND i.application_id = p.appointment_id
+        WHERE i.status1 = '1'
+          AND p.admission_status = 'Admitted'
+          AND i.org_id = '$SessionOrgId'
+        ORDER BY i.investigation_id DESC
+    ") or die(mysqli_error($conn));
+} 
 ?>
 
 <table class="table" id="tableExport1" style="width:100%;">

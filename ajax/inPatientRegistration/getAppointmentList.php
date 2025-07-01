@@ -43,7 +43,7 @@ $SessionOrgId = $_SESSION["org_id"];
                     "SELECT inp_patient_registration.*, doctors.doctor_name 
                     FROM inp_patient_registration 
                     INNER JOIN doctors ON doctors.doc_id = inp_patient_registration.doctor_in_charge 
-                    WHERE inp_patient_registration.status1 = '1' 
+                    WHERE inp_patient_registration.status1 = '1' AND inp_patient_registration.admission_status = 'Admitted' 
                     ORDER BY inp_patient_registration.created_at DESC"
                 ) or die(mysqli_error($conn));
 

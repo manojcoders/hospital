@@ -25,11 +25,20 @@ $SessionOrgId = $_SESSION['org_id'];
     <tbody class="text-center">
 
 <?php
-$query = "SELECT * FROM inp_doctor_notes ";
+$query = "
+    SELECT n.* 
+    FROM inp_doctor_notes n
+    INNER JOIN inp_patient_registration p 
+        ON n.patient_id = p.patient_id 
+        AND n.application_id = p.appointment_id
+    WHERE p.admission_status = 'Admitted'
+";
+
 if ($SessionUserId != "1") {
-    $query .= "WHERE org_id = '$SessionOrgId' AND status1= '1'";
+    $query .= " AND n.org_id = '$SessionOrgId' AND n.status1 = '1'";
 }
-$query .= " ORDER BY doctor_note_id DESC";
+
+$query .= " ORDER BY n.doctor_note_id DESC";
 
 $getNotes = mysqli_query($conn, $query) or die(mysqli_error($conn));
 $i = 1;

@@ -17,7 +17,7 @@ if ($SessionUserId == "1") {
     SELECT v.*, p.full_name 
     FROM inp_vitals v 
     LEFT JOIN inp_patient_registration p ON v.patient_id = p.patient_id AND v.application_id = p.appointment_id
-    WHERE v.status1 = '1' $addorgid 
+    WHERE v.status1 = '1' AND p.admission_status = 'Admitted' $addorgid 
     ORDER BY v.vitals_id DESC
 ") or die(mysqli_error($conn));
 

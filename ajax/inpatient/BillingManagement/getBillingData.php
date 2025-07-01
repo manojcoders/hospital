@@ -31,17 +31,28 @@ $SessionOrgId = $_SESSION['org_id'];
     <tbody class="text-center">
 
 <?php
-$query = "SELECT * FROM inp_billing WHERE status1 = '1' ";
+$query = "
+    SELECT b.* 
+    FROM inp_billing b
+    INNER JOIN inp_patient_registration p 
+        ON b.patient_id = p.patient_id 
+        AND b.application_id = p.appointment_id
+    WHERE b.status1 = '1'
+      AND p.admission_status = 'Admitted'
+";
+
 if ($SessionUserId != "1") {
-    $query .= "AND org_id = '$SessionOrgId' ";
+    $query .= " AND b.org_id = '$SessionOrgId' ";
 }
-$query .= "ORDER BY billing_id ASC";
+
+$query .= " ORDER BY b.billing_id DESC";
 
 $getBilling = mysqli_query($conn, $query) or die(mysqli_error($conn));
 $i = 1;
 
 while ($res = mysqli_fetch_object($getBilling)) {
 ?>
+
     <tr>
         <td><?= $i++; ?></td>
         <?php if ($SessionUserId == "1") { ?>

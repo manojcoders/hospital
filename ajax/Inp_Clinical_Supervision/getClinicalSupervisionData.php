@@ -15,9 +15,9 @@ $medSql = "
 SELECT DISTINCT
     'Medicines'              AS treatment_type,
     m.id                     AS item_id,
-    m.application_id        AS application_id,   
+    m.application_id         AS application_id,   
     pl.medicine_name         AS item_name,
-    m.patient_id            AS patient_id,
+    m.patient_id             AS patient_id,
     ''                       AS patient_name,
     m.prescribed_by          AS prescribed_by_id,
     d1.doctor_name           AS prescribed_by,
@@ -32,16 +32,14 @@ SELECT DISTINCT
     o.organization_name,
     m.created_at
 FROM inp_medication m
-JOIN inp_prescription_list pl
-  ON pl.id = m.prescription_list_id
-JOIN doctors d1
-  ON d1.doc_id = m.prescribed_by
-LEFT JOIN inp_staff_details s1
-  ON s1.staff_id = m.performed_by
-JOIN organization o
-  ON o.org_id = m.org_id
+JOIN inp_prescription_list pl ON pl.id = m.prescription_list_id
+JOIN doctors d1 ON d1.doc_id = m.prescribed_by
+LEFT JOIN inp_staff_details s1 ON s1.staff_id = m.performed_by
+JOIN organization o ON o.org_id = m.org_id
+JOIN inp_patient_registration pr ON pr.patient_id = m.patient_id AND pr.appointment_id = m.application_id
 WHERE
     m.status1 = '1'
+    AND pr.admission_status = 'Admitted'
     {$orgFilterMed}
 ";
 
@@ -52,7 +50,7 @@ SELECT
     'Investigations'         AS treatment_type,
     i.investigation_id       AS item_id,
     pr.appointment_id        AS application_id,   
-    ii.test_name              AS item_name,
+    ii.test_name             AS item_name,
     i.patient_id             AS patient_id,
     pr.full_name             AS patient_name,
     i.prescribed_by          AS prescribed_by_id,
@@ -68,17 +66,14 @@ SELECT
     o.organization_name,
     i.created_at
 FROM inp_investigations i
-JOIN inp_patient_registration pr
-  ON pr.patient_id = i.patient_id
-JOIN doctors d2
-  ON d2.doc_id = i.prescribed_by
-LEFT JOIN inp_staff_details s2
-  ON s2.staff_id = i.performed_by
-JOIN organization o
-  ON o.org_id = i.org_id
-  JOIN tests ii ON ii.test_id= i.test_name
+JOIN inp_patient_registration pr ON pr.patient_id = i.patient_id AND pr.appointment_id = i.application_id
+JOIN doctors d2 ON d2.doc_id = i.prescribed_by
+LEFT JOIN inp_staff_details s2 ON s2.staff_id = i.performed_by
+JOIN organization o ON o.org_id = i.org_id
+JOIN tests ii ON ii.test_id = i.test_name
 WHERE
     i.status1 = '1'
+    AND pr.admission_status = 'Admitted'
     {$orgFilterInv}
 ";
 
@@ -104,20 +99,17 @@ SELECT
     o.organization_name,
     p.created_at
 FROM inp_patient_procedures p
-JOIN inp_patient_registration pr
-  ON pr.patient_id = p.patient_id
-JOIN doctors d3
-  ON d3.doc_id = p.prescribed_by
-LEFT JOIN inp_staff_details s3
-  ON s3.staff_id = p.performed_by
-LEFT JOIN inp_procedures pd
-  ON pd.procedure_id = p.procedure_id
-JOIN organization o
-  ON o.org_id = p.org_id
+JOIN inp_patient_registration pr ON pr.patient_id = p.patient_id AND pr.appointment_id = p.application_id
+JOIN doctors d3 ON d3.doc_id = p.prescribed_by
+LEFT JOIN inp_staff_details s3 ON s3.staff_id = p.performed_by
+LEFT JOIN inp_procedures pd ON pd.procedure_id = p.procedure_id
+JOIN organization o ON o.org_id = p.org_id
 WHERE
     p.status1 = '1'
+    AND pr.admission_status = 'Admitted'
     {$orgFilterProc}
 ";
+
 
 // 4) Build final SQL
 if (isset($_GET['treatment']) && in_array($_GET['treatment'], ['medicines','investigations','procedures'])) {

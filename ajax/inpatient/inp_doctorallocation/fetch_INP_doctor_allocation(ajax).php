@@ -31,10 +31,29 @@ $CurrentDate = date('Y-m-d');
     <tbody class="text-center">
 
 <?php
-if($SessionUserId == "1" && $SessionRoleId=="1"){
-    $getAppointmentData = mysqli_query($conn, "SELECT * FROM inp_doctor_allocation WHERE status1='1'  ORDER BY doctor_allocation_id  DESC") or die(mysqli_error($conn));
-} else{
-    $getAppointmentData = mysqli_query($conn, "SELECT * FROM inp_doctor_allocation WHERE status1='1' AND org_id='$SessionOrgId' ORDER BY doctor_allocation_id  DESC ") or die(mysqli_error($conn));
+if ($SessionUserId == "1" && $SessionRoleId == "1") {
+    $getAppointmentData = mysqli_query($conn, "
+        SELECT a.* 
+        FROM inp_doctor_allocation a
+        INNER JOIN inp_patient_registration p 
+            ON a.patient_id = p.patient_id 
+            AND a.application_id = p.appointment_id
+        WHERE a.status1 = '1' 
+          AND p.admission_status = 'Admitted'
+        ORDER BY a.doctor_allocation_id DESC
+    ") or die(mysqli_error($conn));
+} else {
+    $getAppointmentData = mysqli_query($conn, "
+        SELECT a.* 
+        FROM inp_doctor_allocation a
+        INNER JOIN inp_patient_registration p 
+            ON a.patient_id = p.patient_id 
+            AND a.application_id = p.appointment_id
+        WHERE a.status1 = '1' 
+          AND a.org_id = '$SessionOrgId'
+          AND p.admission_status = 'Admitted'
+        ORDER BY a.doctor_allocation_id DESC
+    ") or die(mysqli_error($conn));
 }
 
 $i = 1;

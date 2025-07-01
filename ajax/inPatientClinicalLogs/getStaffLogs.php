@@ -59,6 +59,7 @@ $SessionOrgId  = $_SESSION['org_id'];
       LEFT JOIN inp_bed_type bt ON ib.bed_type_id = bt.bed_type_id AND bt.org_id = sl.org_id AND bt.status = '1'
       LEFT JOIN inp_room_types rt ON ib.room_type_id = rt.room_type_id AND rt.org_id = '$SessionOrgId' AND rt.status = '1'
       WHERE sl.status1 = '1'
+      AND ipr.admission_status = 'Admitted'
     ";
 
     if (!($SessionUserId == "1" && $SessionRoleId == "1")) {

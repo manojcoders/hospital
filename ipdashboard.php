@@ -189,7 +189,7 @@ $dischargedCount = $row['count'];
 
             <?php
 $today = date('Y-m-d');
-$query = "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE DATE(admission_date) = '$today'";
+$query = "SELECT COUNT(*) AS count FROM inp_patient_registration WHERE DATE(admission_date) = '$today' AND org_id='$SessionOrgId'";
 $result = mysqli_query($conn, $query) or die(mysqli_error($conn));
 $row = mysqli_fetch_assoc($result);
 echo "Today’s admissions: " . $row['count'];
@@ -213,8 +213,8 @@ $sql = "
 SELECT COUNT(*) AS count 
 FROM inp_room_allocation ira
 JOIN inp_patient_registration ipr ON ira.patient_id = ipr.patient_id
-WHERE ira.ward_name = '2'
-  AND DATE(ira.allocation_start) = DATE(ipr.admission_date)
+WHERE ira.ward_type = 'Emergency'
+  AND ira.allocation_status = '1' AND ira.status1='1' AND ira.org_id='$SessionOrgId'
 ";
 
 

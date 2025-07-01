@@ -3,7 +3,6 @@ require_once("../../config/functions.php");
 
 $SessionUserId = $_SESSION['security_id'];
 $SessionOrgId = $_SESSION['org_id'];
-
 if ($SessionUserId == "1") {
     $query = "
         SELECT 
@@ -17,7 +16,11 @@ if ($SessionUserId == "1") {
         LEFT JOIN dosage d ON l.dosage = d.dosage_id
         LEFT JOIN in_take_period ip ON l.intake_period = ip.intake_id
         LEFT JOIN times t ON l.time = t.time_id
+        INNER JOIN inp_patient_registration pr 
+            ON l.patient_id = pr.patient_id 
+            AND l.application_id = pr.appointment_id
         WHERE l.status1 = '1' 
+          AND pr.admission_status = 'Admitted'
         ORDER BY l.prescription_id DESC
     ";
 } else {
@@ -33,17 +36,20 @@ if ($SessionUserId == "1") {
         LEFT JOIN dosage d ON l.dosage = d.dosage_id
         LEFT JOIN in_take_period ip ON l.intake_period = ip.intake_id
         LEFT JOIN times t ON l.time = t.time_id
+        INNER JOIN inp_patient_registration pr 
+            ON l.patient_id = pr.patient_id 
+            AND l.application_id = pr.appointment_id
         WHERE l.status1 = '1' 
           AND l.org_id = '$SessionOrgId'
+          AND pr.admission_status = 'Admitted'
         ORDER BY l.prescription_id DESC
     ";
 }
 
-
-
 $result = mysqli_query($conn, $query);
 ?>
 
+<div class="table-responsive" style="overflow-x: auto;">
 <table class="table" id="tableExportP" style="width:100%;">
     <thead class="text-center">
         <tr>
@@ -112,3 +118,4 @@ $result = mysqli_query($conn, $query);
         <?php } ?>
     </tbody>
 </table>
+</div>

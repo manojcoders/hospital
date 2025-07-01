@@ -34,13 +34,16 @@ $SessionOrgId = $_SESSION["org_id"];
                 // if ($SessionUserId == "1") {
                 //     $addorgid = "";
                 // }
-                
-                $getTestReports = mysqli_query(
-                    $conn,
-                    "SELECT * FROM inp_testreports WHERE status1='1'"
-                ) or die(mysqli_error($conn));
-
-
+                    $getTestReports = mysqli_query(
+                        $conn,
+                        "SELECT t.* 
+                        FROM inp_testreports t
+                        INNER JOIN inp_patient_registration p 
+                            ON t.patient_id = p.patient_id 
+                            AND t.application_id = p.appointment_id
+                        WHERE t.status1 = '1' 
+                        AND p.admission_status = 'Admitted'"
+                    ) or die(mysqli_error($conn));
                 $i = 1;
                 while (
                     $testReport = mysqli_fetch_object(

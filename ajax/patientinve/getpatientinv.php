@@ -8,15 +8,32 @@ $SessionOrgId = $_SESSION['org_id'] ?? '';
 $CurrentDate = date('Y-m-d');
 
 // Sample query condition — adjust table/columns as per your DB schema
-if($SessionUserId == "1" && $SessionRoleId == "1"){
-    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE status1='1'  ORDER BY room_allocation_id DESC") or die(mysqli_error($conn));
+if ($SessionUserId == "1" && $SessionRoleId == "1") {
+    $getRoomAllocations = mysqli_query($conn, "
+        SELECT r.*
+        FROM inp_room_allocation r
+        INNER JOIN inp_patient_registration p 
+            ON r.patient_id = p.patient_id 
+            AND r.application_id = p.appointment_id
+        WHERE r.status1 = '1'
+          AND p.admission_status = 'Admitted'
+        ORDER BY r.room_allocation_id DESC
+    ") or die(mysqli_error($conn));
 } else {
-    $getRoomAllocations = mysqli_query($conn, "SELECT * FROM inp_room_allocation WHERE  status1='1' AND org_id='$SessionOrgId' ORDER BY room_allocation_id DESC") or die(mysqli_error($conn));
+    $getRoomAllocations = mysqli_query($conn, "
+        SELECT r.*
+        FROM inp_room_allocation r
+        INNER JOIN inp_patient_registration p 
+            ON r.patient_id = p.patient_id 
+            AND r.application_id = p.appointment_id
+        WHERE r.status1 = '1'
+          AND r.org_id = '$SessionOrgId'
+          AND p.admission_status = 'Admitted'
+        ORDER BY r.room_allocation_id DESC
+    ") or die(mysqli_error($conn));
 }
-
- 
 ?>
-
+<div class="table-responsive" style="overflow-x: auto;">
 <table class="table" id="tableExport1" style="width:100%;">
     <thead class="text-center">
         <tr>
@@ -78,4 +95,4 @@ if($SessionUserId == "1" && $SessionRoleId == "1"){
         <?php } ?>
     </tbody>
 </table>
-                    
+</div>              
