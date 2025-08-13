@@ -498,14 +498,7 @@ require_once("ajax/header.php");
                                         </div>
                                     </div>
                                 </div> 
-                                 <div class="row">
-                                    <div class="form-group col-md-12 col-sm-12">
-                                    <label for="patient_data">Patient Data </label>
-                                     <textarea class="form-control" id="patient_data" name="patient_data"></textarea>
-
-
-                                </div>
-                                </div>  
+                                 
                                 <hr class="mt-5"> 
                                 <h6 class="text-dark">Assessment</h6>
                                 <div class="row mt-lg-4 mt-sm-4" >
@@ -560,20 +553,15 @@ require_once("ajax/header.php");
                                     </div>
                                 </div>   
                         
-                            </div>   
+                            </div> 
                              <div class="row">
                                     <div class="form-group col-md-12 col-sm-12">
-                                    <label for="advise">Advise/Refund </label>
-                                     <textarea class="form-control" id="advise" name="advise"></textarea>
-
-
-                                </div>
-                                </div>      
+                                    <label for="patient_data">Patient Data </label>
+                                     <textarea class="form-control" id="patient_data" name="patient_data"></textarea>
+                                 </div>
+                            </div>      
                         </div>
-                    </div>
-
-                                            
-                    
+                     </div>
                     <div class="adding-new-record card-body">
                         <hr>
                         <h6 class="text-dark">Medication</h6>
@@ -703,6 +691,12 @@ require_once("ajax/header.php");
                             <div class="card-body" id="medicineTableWrapper"></div>
 
                         </div>
+                          <div class="row">
+                                    <div class="form-group col-md-12 col-sm-12">
+                                    <label for="advise">Advise </label>
+                                     <textarea class="form-control" id="advise" name="advise"></textarea>
+                                </div>
+                                </div> 
                         <hr>
                         <h6 class="text-dark">Review</h6>
                         <div class= "row">
